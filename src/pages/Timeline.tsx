@@ -156,9 +156,10 @@ export default function Timeline() {
         {reviewing && p.status === 'submitted' && !(show && fits(w, t.label)) && (() => {
           // The bar that would carry the name is off screen or too short, so the review stretch names the venue.
           const a = x(t.deadline), b = x(t.noti)
-          return fits(b - a, t.label)
-            ? <span className="bar-out rev-name" style={{ left: `${(a + b) / 2}%` }}>{t.label}</span>
-            : <span className="bar-out" style={{ left: `calc(${b}% + 14px)` }}>{t.label}</span>
+          // Right of the result circle; only a result beyond the right edge puts the name on the stripe instead.
+          return inWin(t.noti)
+            ? <span className="bar-out rev-after" style={{ left: `calc(${b}% + 14px)` }}>{t.label}</span>
+            : <span className="bar-out rev-name" style={{ left: `${(a + b) / 2}%` }}>{t.label}</span>
         })()}
         {t && !working && t.noti && inWin(t.noti) && (
           <i className={`result ps-${p.status}`} style={{ left: `${x(t.noti)}%` }} title={`${paperStatusLabel(p.status)} · ${t.label} · ${fmt(t.noti)}`}>

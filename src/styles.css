@@ -899,3 +899,4 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 
 /* timeline: the venue name sits on the review stripe when the paper's own bar cannot carry it */
 .tl-paper .bar-out.rev-name { transform: translateX(-50%); padding: 0 6px; border-radius: 4px; background: var(--surface); color: var(--submitted); }
+.tl-paper .bar-out.rev-after { color: var(--submitted); }
