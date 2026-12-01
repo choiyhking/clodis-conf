@@ -105,6 +105,7 @@ export interface Paper {
   note: string
   link: string // legacy single link; new data uses `links`
   links?: string[]
+  after?: { label: string; date: string }[] // dates to keep once accepted: camera-ready and anything else the authors add
 }
 
 export const ROLES = ['Professor', 'Postdoc', 'PhD', 'MS', 'Undergrad', 'Alumni'] as const

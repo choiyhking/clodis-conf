@@ -58,8 +58,21 @@ export default function Timeline() {
   }, [rows, start, end, width, data.papers])
   const lanes = Math.max(1, ...keys.map((k) => k.lane + 1))
 
+  /** When the conference a paper targets starts, from the conference's own dates. */
+  const confStart = (p: Paper) => {
+    const t = p.target
+    if (!t) return ''
+    const y = Number(t.label.match(/20dd/)?.[0])
+    return (rows.find((r) => r.confId === t.confId && r.deadline === t.deadline) ?? rows.find((r) => r.confId === t.confId && r.year === y))?.event ?? ''
+  }
+  /** What is left once a paper is accepted: the dates its authors added, then the conference itself. */
+  const afterOf = (p: Paper) => {
+    if (p.status !== 'accepted' || !p.target) return []
+    const ev = confStart(p)
+    return [...(p.after ?? []), ...(ev ? [{ label: 'Conference', date: ev }] : [])].filter((a) => a.date).sort((a, b) => a.date.localeCompare(b.date))
+  }
   const visible = (p: Paper) => {
-    const last = [p.target?.noti, p.target?.deadline, ...p.history.map((h) => h.date)].filter(Boolean).sort().pop() || today
+    const last = [p.target?.noti, p.target?.deadline, ...afterOf(p).map((a) => a.date), ...p.history.map((h) => h.date)].filter(Boolean).sort().pop() || today
     return p.status === 'research' || p.status === 'writing' || p.status === 'submitted' || last >= start
   }
   const groups: { key: string; head: ReactNode; papers: Paper[] }[] =
@@ -160,6 +173,22 @@ export default function Timeline() {
           return inWin(t.noti)
             ? <span className="bar-out rev-after" style={{ left: `calc(${b}% + 14px)` }}>{t.label}</span>
             : <span className="bar-out rev-name" style={{ left: `${(a + b) / 2}%` }}>{t.label}</span>
+        })()}
+        {(() => {
+          // After acceptance: a line from the result to the last date left, with a dot for each one.
+          const pts = afterOf(p)
+          const a0 = t?.noti || t?.deadline || ''
+          const z = pts.length ? pts[pts.length - 1].date : ''
+          if (!z || !a0 || z <= a0 || z < start || a0 >= end) return null
+          return (
+            <>
+              <div className="aft" style={{ left: `${x(a0)}%`, width: `${x(z) - x(a0)}%` }} />
+              {pts.filter((a) => inWin(a.date)).map((a, i) => (
+                <i key={i} className={'aft-dot' + (a.date < today ? ' past' : '')} style={{ left: `${x(a.date)}%` }} title={`${a.label} · ${fmt(a.date)}`}><span>{a.label}</span></i>
+              ))}
+              {inWin(z) && !(show && fits(w, t!.label)) && <span className="bar-out aft-name" style={{ left: `calc(${x(z)}% + 16px)` }}>{t!.label}</span>}
+            </>
+          )
         })()}
         {t && !working && t.noti && inWin(t.noti) && (
           <i className={`result ps-${p.status}`} style={{ left: `${x(t.noti)}%` }} title={`${paperStatusLabel(p.status)} · ${t.label} · ${fmt(t.noti)}`}>

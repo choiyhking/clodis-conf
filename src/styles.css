@@ -900,3 +900,14 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* timeline: the venue name sits on the review stripe when the paper's own bar cannot carry it */
 .tl-paper .bar-out.rev-name { transform: translateX(-50%); padding: 0 6px; border-radius: 4px; background: var(--surface); color: var(--submitted); }
 .tl-paper .bar-out.rev-after { color: var(--submitted); }
+
+/* after acceptance: dates in the paper dialog, and a line with dots on the timeline */
+.after { display: grid; gap: 8px; }
+.after-row { display: grid; grid-template-columns: 1fr 170px auto; gap: 8px; align-items: center; }
+.after-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.aft { position: absolute; top: 19px; height: 2px; background: var(--accepted); }
+.aft-dot { position: absolute; top: 14px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accepted); z-index: 1; }
+.aft-dot.past { background: var(--accepted); }
+.aft-dot span { position: absolute; bottom: calc(100% + 1px); left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 600; font-style: normal; line-height: 1; white-space: nowrap; color: var(--accepted); }
+.tl-paper .bar-out.aft-name { color: var(--accepted); }
+.tl-paper .bar-out.aft-name { top: 14px; }

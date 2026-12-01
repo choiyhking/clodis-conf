@@ -546,13 +546,17 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const sameAttempt = (x: Paper) => x.history.some((h) => h.label === x.target!.label && h.deadline === x.target!.deadline)
   const links = paperLinks(p)
   const setLinks = (v: string[]) => setP((x) => ({ ...x, links: v, link: '' }))
+  // Dates after acceptance. An accepted paper starts with an empty Camera-ready line; lines without a date are not saved.
+  const after = p.after ?? (p.status === 'accepted' ? [{ label: 'Camera-ready', date: '' }] : [])
+  const setAfter = (v: { label: string; date: string }[]) => setP((x) => ({ ...x, after: v }))
+  const confStart = p.target ? (rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) ?? rows.find((r) => r.confId === p.target!.confId && r.year === Number(p.target!.label.match(/20dd/)?.[0])))?.event ?? '' : ''
   const submit = async () => {
     if (!p.title.trim()) return alert('Give the paper a working title.')
     let history = p.history
     if ((p.status === 'accepted' || p.status === 'rejected') && p.target && !sameAttempt(p)) {
       history = [...history, { label: p.target.label, deadline: p.target.deadline, result: p.status, date: today }]
     }
-    await save('papers', { ...p, history, links: links.map((l) => l.trim()).filter(Boolean), link: '' })
+    await save('papers', { ...p, history, links: links.map((l) => l.trim()).filter(Boolean), link: '', after: after.filter((a) => a.label.trim() && isDate(a.date)).map((a) => ({ label: a.label.trim(), date: a.date })) })
     onClose()
   }
   return (
@@ -599,6 +603,24 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           <span>Target deadline</span>
           <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r ? toTarget(r) : null)} />
         </div>
+        {p.status === 'accepted' && (
+          <div className="field span">
+            <span>After acceptance</span>
+            <div className="after">
+              {after.map((a, i) => (
+                <span className="after-row" key={i}>
+                  <input value={a.label} placeholder="e.g., Camera-ready, Registration, Slides" onChange={(e) => setAfter(after.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
+                  <DateInput value={a.date} onChange={(v) => setAfter(after.map((x, j) => (j === i ? { ...x, date: v } : x)))} />
+                  <button className="ghost" onClick={() => setAfter(after.filter((_, j) => j !== i))} aria-label="Remove date"><Icon name="close" size={14} /></button>
+                </span>
+              ))}
+              <span className="after-foot">
+                <button className="ghost add-link" onClick={() => setAfter([...after, { label: '', date: '' }])}><Icon name="plus" size={14} /> Add date</button>
+                <small className="muted">Conference starts {confStart ? fmt(confStart) : 'TBD'}, taken from the conference.</small>
+              </span>
+            </div>
+          </div>
+        )}
         <Field label="Notes" span><textarea className="notes" rows={3} value={p.note} onChange={(e) => set('note', e.target.value)} placeholder="e.g., what is still missing before submission" /></Field>
         <Field label="Links" span>
           <div className="links">
