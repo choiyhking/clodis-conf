@@ -142,6 +142,10 @@ export default function Timeline() {
                 </div>
               )}
               {back > wait && back > start && wait < end && <div className="rev" style={{ left: `${x(wait)}%`, width: `${x(back) - x(wait)}%` }} title={`${h.label}: under review until ${fmt(back)}`} />}
+              {/* A bar too short (or off screen) to carry the venue: the name goes on the review stripe after it. */}
+              {!(h.deadline > start && a < end && a < h.deadline && fits(wide, h.label)) && back > wait && back > start && wait < end && fits(x(back) - x(wait), h.label) && (
+                <span className={`bar-out rev-name try-name res-${h.result}`} style={{ left: `${(x(wait) + x(back)) / 2}%` }}>{h.label}</span>
+              )}
               {inWin(back) && (
                 <i className={`result res-${h.result}`} style={{ left: `${x(back)}%` }} title={`${h.result === 'accepted' ? 'Accepted' : h.result === 'rejected' ? 'Rejected' : 'Withdrawn'} at ${h.label} · ${fmt(back)}`}>
                   {h.result === 'accepted' ? '✓' : '✕'}
@@ -207,7 +211,7 @@ export default function Timeline() {
         </div>
       </header>
 
-      <div className="filters">
+      <div className="filters tl-filters">
         <div className="seg">
           <button onClick={() => setOffset(offset - 3)} aria-label="Earlier"><Icon name="left" size={14} /></button>
           <button onClick={() => setOffset(0)}>Today</button>

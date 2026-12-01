@@ -911,3 +911,9 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .aft-dot span { position: absolute; bottom: calc(100% + 1px); left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 600; font-style: normal; line-height: 1; white-space: nowrap; color: var(--accepted); }
 .tl-paper .bar-out.aft-name { color: var(--accepted); }
 .tl-paper .bar-out.aft-name { top: 14px; }
+
+/* timeline: the date controls stay at the top while the page scrolls */
+.tl-filters { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; margin: -10px 0 2px; }
+/* a short earlier attempt is named on its review stripe */
+.tl-paper .bar-out.try-name { color: var(--muted); }
+.tl-paper .bar-out.try-name.res-rejected { color: var(--rejected); }
