@@ -189,7 +189,7 @@ export function DateInput({ value, onChange }: { value: string; onChange: (v: st
 }
 
 export function toDeadline(r: Row): Deadline {
-  const { conf: _c, virtual: _v, derivedFrom: _d, autoDiff: _a, sources: _s, evidence: _e, at: _at, exact: _x, ...d } = r
+  const { conf: _c, virtual: _v, derivedFrom: _d, autoDiff: _a, sources: _s, evidence: _e, at: _at, exact: _x, more: _m, ...d } = r
   return d
 }
 
@@ -734,12 +734,18 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
   const conf = data.conferences.find((c) => c.id === live.confId) ?? live.conf
   const others = rows.filter((r) => r.confId === conf.id && r.id !== live.id && diffDays(r.deadline, today) > -200)
   const papers = data.papers.filter((p) => p.target?.confId === conf.id || p.history.some((h) => h.label.startsWith(conf.acronym)))
-  const steps: { label: string; date: string; main?: boolean; soft?: boolean }[] = [
+  // The three dates of the table and the conference itself, with every other collected date (rebuttal,
+  // early notification…) slotted in by date. Those extras are shown as the source names them.
+  const fixed: { label: string; date: string; end?: string; main?: boolean; soft?: boolean; extra?: boolean }[] = [
     { label: 'Abstract', date: live.abstract },
     { label: 'Submission', date: live.deadline, main: true },
     { label: 'Notification', date: live.noti, soft: live.notiEstimated },
     { label: 'Conference', date: live.event },
   ]
+  const taken = new Set(fixed.map((s) => s.date))
+  const extras: typeof fixed = (live.more ?? []).filter((m) => !taken.has(m.date)).map((m) => ({ label: m.label, date: m.date, end: m.end, extra: true }))
+  const order = (s: { label: string; date: string }) => s.date || (s.label === 'Abstract' ? '0' : s.label === 'Notification' ? '9998' : '9999')
+  const steps = [...fixed, ...extras].map((s, i) => ({ s, i })).sort((a, b) => order(a.s).localeCompare(order(b.s)) || a.i - b.i).map((x) => x.s)
   // Filled dot = already passed, blue dot = the next date coming up, hollow = later or unknown.
   const nextStep = steps.find((s) => s.date && s.date >= today)
   return (
@@ -762,9 +768,10 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
 
         <ol className="steps">
           {steps.map((s) => (
-            <li key={s.label} className={s === nextStep ? 'upnext' : s.date && s.date < today ? 'done' : ''} title={s === nextStep ? 'Next date coming up' : s.date && s.date < today ? 'Passed' : ''}>
+            <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : s.date && s.date < today ? 'done' : '') + (s.extra ? ' extra' : '')} title={s === nextStep ? 'Next date coming up' : s.date && s.date < today ? 'Passed' : ''}>
               <span>{s.label}</span>
-              <b className={live.status === 'estimated' || s.soft ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
+              <b className={!s.extra && (live.status === 'estimated' || s.soft) ? 'est' : ''} title={s.date && !s.extra && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}{s.end && s.end !== s.date ? ` to ${fmt(s.end)}` : ''}</b>
+              {s.extra && s.date >= today && <small className="muted">{countdown(s.date, today)}</small>}
               {s.main && <Countdown deadline={live.deadline} today={today} at={live.at} assumed={!live.exact} />}
               {s.main && !live.exact && live.at > Date.now() && <small className="muted when">Closing time not stated. 23:59 AoE assumed.</small>}
               {s.main && live.time && live.tz && (
@@ -775,6 +782,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             </li>
           ))}
         </ol>
+        {extras.length > 0 && <p className="muted steps-note">The smaller dates are collected automatically and are not part of the verified dates.</p>}
 
         <section className="trust">
           <div className="trust-head">

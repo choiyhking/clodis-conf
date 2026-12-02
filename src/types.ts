@@ -34,12 +34,20 @@ export interface Deadline {
   autoSig?: string // the collected value at the time a person confirmed; a later change raises "Changed"
 }
 
+/** Any other date a source gives for a round (rebuttal, early notification, camera-ready…), named as the source names it. */
+export interface Milestone {
+  label: string
+  date: string
+  end?: string // for a period: its last day
+}
 export interface Round {
   abstract: string
   deadline: string
   noti: string
   comment?: string
   time?: string // "23:59" — time of day of the deadline, when the source states it
+  tz?: string // zone of that time when the round itself states one ("AoE", "UTC-5")
+  more?: Milestone[]
 }
 
 /** What the UI renders: stored deadlines merged with collected data and last-year estimates. */
@@ -50,6 +58,7 @@ export interface Row extends Deadline {
   autoDiff?: Round & { link?: string; source: string; sig: string } // collected value disagrees with the confirmed one
   sources?: string[] // which collectors reported this deadline: 'ccfddl' | 'site'
   evidence?: string[] // lines of the conference page the dates were read from
+  more?: Milestone[] // every other collected date of this round; shown in the detail panel, never stored
   time?: string // deadline time of day, e.g. "23:59"
   tz?: string // timezone that time is in, e.g. "AoE" or "UTC-8"
   at: number // the exact moment submissions close, as a UTC timestamp (see closesAt)
@@ -71,6 +80,12 @@ export interface CrawlEdition {
   evidence: string[]
   fetchedAt: string
   firstSeen?: string
+  by?: 'agent' // read by the scheduled research agent instead of the pattern crawler
+}
+/** public/data/research.json: what the scheduled research agent read off conference sites. */
+export interface ResearchData {
+  updatedAt: string
+  confs: Record<string, { year: number; url: string; rounds: Round[]; evidence: string[]; checkedAt: string; result: 'complete' | 'incomplete' | 'not_found' }[]>
 }
 export interface AutoData {
   generatedAt: string

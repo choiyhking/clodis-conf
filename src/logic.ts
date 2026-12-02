@@ -1,4 +1,4 @@
-import { ROLES, type AutoData, type Coll, type Conf, type Data, type Deadline, type Member, type Paper, type PaperStatus, type Round, type Row } from './types'
+import { ROLES, type AutoData, type Coll, type Conf, type Data, type Deadline, type Member, type Paper, type PaperStatus, type Round, type Row, Milestone, ResearchData } from './types'
 
 export const APP_NAME = 'CLODIS Conf'
 export const LAB_NAME = 'Cloud & Distributed Systems Lab'
@@ -299,7 +299,39 @@ export function syncTargets(papers: Paper[], rows: Row[]): Paper[] {
   return touched ? out : papers
 }
 const MATCH_WINDOW = 21 // days: a collected round and a stored row this close are the same round
-const MAX_SITE_ROUNDS = 2 // a page yielding more "rounds" than this was almost certainly misread
+const MAX_SITE_ROUNDS = 2 // a page yielding more "rounds" than this was almost certainly misread (pattern crawler only)
+
+/** Extra dates from two sources as one list: by date, and the same day is listed once. */
+function mergeMore(a: Milestone[] = [], b: Milestone[] = []): Milestone[] | undefined {
+  const out = [...a, ...b.filter((m) => !a.some((x) => x.date === m.date))].filter((m) => isDate(m.date) && m.label)
+  return out.length ? out.sort((x, y) => x.date.localeCompare(y.date)) : undefined
+}
+
+/**
+ * What the research agent read replaces the pattern crawler's reading of the same edition: both are "the
+ * conference site", and the agent reads pages the patterns cannot. Entries that are not well-formed are dropped.
+ */
+export function withResearch(auto: AutoData, research: ResearchData | null): AutoData {
+  if (!research?.confs) return auto
+  const crawl = { ...auto.crawl }
+  const web = (u: unknown) => typeof u === 'string' && /^https?:\/\//i.test(u)
+  for (const [confId, editions] of Object.entries(research.confs)) {
+    for (const e of Array.isArray(editions) ? editions : []) {
+      const rounds = (Array.isArray(e.rounds) ? e.rounds : []).filter((r) => isDate(r.deadline)).map((r) => ({
+        abstract: isDate(r.abstract) ? r.abstract : '',
+        deadline: r.deadline,
+        noti: isDate(r.noti) ? r.noti : '',
+        time: /^\d\d:\d\d$/.test(r.time ?? '') ? r.time : undefined,
+        tz: typeof r.tz === 'string' ? r.tz.slice(0, 12) : undefined,
+        more: mergeMore((Array.isArray(r.more) ? r.more : []).map((m) => ({ label: String(m.label ?? '').slice(0, 60), date: m.date, ...(isDate(m.end ?? '') ? { end: m.end } : {}) }))),
+      }))
+      if (!rounds.length || !Number.isInteger(e.year) || !web(e.url)) continue
+      const mine = (crawl[confId] ?? []).filter((x) => x.year !== e.year)
+      crawl[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 12), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', by: 'agent' as const }].sort((a, b) => a.year - b.year)
+    }
+  }
+  return { ...auto, crawl }
+}
 
 interface Collected {
   year: number
@@ -332,11 +364,11 @@ export function collected(conf: Conf, auto: AutoData): Collected[] {
         date: c!.date,
         rounds: cRounds.map((r) => {
           const same = sRounds.find((x) => x.deadline === r.deadline)
-          return { ...r, noti: r.noti || same?.noti || '', sources: same ? ['ccfddl', 'site'] : ['ccfddl'], evidence: same ? s!.evidence : [], tz: c!.timezone ?? '' }
+          return { ...r, noti: r.noti || same?.noti || '', more: mergeMore(r.more, same?.more), sources: same ? ['ccfddl', 'site'] : ['ccfddl'], evidence: same ? s!.evidence : [], tz: c!.timezone ?? '' }
         }),
       })
-    } else if (sRounds.length && sRounds.length <= MAX_SITE_ROUNDS) {
-      out.push({ year, link: s!.url, place: '', date: '', rounds: sRounds.map((r) => ({ ...r, sources: ['site'], evidence: s!.evidence, tz: '' })) })
+    } else if (sRounds.length && (s!.by === 'agent' || sRounds.length <= MAX_SITE_ROUNDS)) {
+      out.push({ year, link: s!.url, place: '', date: '', rounds: sRounds.map((r) => ({ ...r, sources: ['site'], evidence: s!.evidence, tz: r.tz ?? '' })) })
     }
   }
   return out
@@ -388,6 +420,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
             if (differs && best.autoSig !== autoSig(a)) best.autoDiff = { ...shown, sig: autoSig(a), link: ed.link, source }
             best.sources = a.sources
             best.evidence = a.evidence
+            best.more = a.more
             // A row saved without a round (e.g. imported from the sheet) takes the collected round's label,
             // so it reads the same as its sibling rounds.
             // Likewise a saved "2/2" gives way when the collector now knows this entry is a named side track.
@@ -412,6 +445,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
               checkedBy: '',
               sources: a.sources,
               evidence: a.evidence,
+              more: a.more,
               time: a.time,
               tz: a.tz,
             })
@@ -438,6 +472,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
               exact: false,
               sources: a.sources,
               evidence: a.evidence,
+              more: a.more,
               time: a.time,
               tz: a.tz,
             }
