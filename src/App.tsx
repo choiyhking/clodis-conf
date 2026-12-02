@@ -5,7 +5,7 @@ import Lab from './pages/Lab'
 import Papers from './pages/Papers'
 import Schedule from './pages/Schedule'
 import Timeline from './pages/Timeline'
-import { MODE, supabase, useStore } from './store'
+import { MODE, signInGoogle, supabase, useStore } from './store'
 import { Avatar, Icon, Modal } from './ui'
 
 const TABS = [
@@ -18,7 +18,7 @@ const TABS = [
 type Tab = (typeof TABS)[number]['key']
 const isTab = (h: string): h is Tab => TABS.some((t) => t.key === h)
 
-/** Lab members come in by invite link; this form is for the admin (and anyone the admin made an account for). */
+/** Lab members sign in with Google; this form is for the admin (and anyone the admin made an account for). */
 function Login({ onBack }: { onBack: () => void }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -42,7 +42,7 @@ function Login({ onBack }: { onBack: () => void }) {
   return (
     <form className="login" onSubmit={(e) => { e.preventDefault(); void signIn() }}>
       <div className="brand"><b>{APP_NAME}</b></div>
-      <p className="muted">For the lab admin. Lab members do not sign in: open the invite link you were given.</p>
+      <p className="muted">For the lab admin. Lab members: go back and use Sign in with Google.</p>
       <input type="email" placeholder="Email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} autoFocus />
       <input type="password" placeholder="Password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
       <button className="primary" disabled={busy}>Sign in</button>
@@ -70,7 +70,7 @@ function NameModal({ onClose }: { onClose: () => void }) {
 }
 
 export default function App() {
-  const { ready, error, rows, data, today, me, session, guest, locked, joined } = useStore()
+  const { ready, error, rows, data, today, me, session, guest, google, locked, joined } = useStore()
   const [askedName, setAskedName] = useState(false)
   const [pickName, setPickName] = useState(false)
   // The admin's sign-in is out of the way: the "#admin" address, or the button at the bottom of the Lab page.
@@ -117,12 +117,22 @@ export default function App() {
         <div className="side-foot">
           {guest && (
             <div className="guest-box">
-              <p className="muted">Public view: conference deadlines only.</p>
-              {MODE === 'supabase' && <p className="muted">Lab members: open your invite link.</p>}
+              {session ? (
+                <>
+                  <p className="muted">Signed in as {session}. This address is not on the lab list: ask the lab admin to add it.</p>
+                  <button onClick={() => supabase!.auth.signOut()}>Sign out</button>
+                </>
+              ) : (
+                <>
+                  <p className="muted">Public view: conference deadlines only.</p>
+                  {google && <button className="primary" onClick={signInGoogle}>Sign in with Google</button>}
+                  {MODE === 'supabase' && !google && <p className="muted">Lab members: open your invite link.</p>}
+                </>
+              )}
             </div>
           )}
           {!guest && (
-            <button className={locked ? 'me fixed' : 'me'} onClick={() => !locked && setPickName(true)} title={locked ? 'You came in by your personal link' : me ? 'Switch to another name' : 'Pick your name'}>
+            <button className={locked ? 'me fixed' : 'me'} onClick={() => !locked && setPickName(true)} title={locked ? 'Signed in with Google as this member' : me ? 'Switch to another name' : 'Pick your name'}>
               <Avatar name={me || '?'} dot />
               <span className="me-text">
                 <b>{me || 'Pick your name'}</b>
@@ -136,14 +146,14 @@ export default function App() {
       </aside>
       <main>
         {error && <p className="error">Something went wrong: {error}</p>}
-        {joined === 'bad' && guest && <p className="error">That invite link no longer works. Ask the lab admin for a new one.</p>}
+        {joined === 'bad' && guest && <p className="error">That invite link no longer works. Sign in with Google instead, or ask the lab admin.</p>}
         {shownTab === 'deadlines' && <Schedule />}
         {shownTab === 'timeline' && <Timeline />}
         {shownTab === 'papers' && <Papers />}
         {shownTab === 'inbox' && <Inbox />}
         {shownTab === 'lab' && <Lab />}
       </main>
-      {/* Nobody picked yet (first visit by invite link, or the admin on a new browser): ask once per page load. */}
+      {/* Nobody picked yet (came in by the shared link, or the admin on a new browser): ask once per page load. */}
       {!guest && data.members.length > 0 && !locked && (pickName || (MODE === 'supabase' && !me && !askedName)) && <NameModal onClose={() => { setPickName(false); setAskedName(true) }} />}
     </div>
   )
