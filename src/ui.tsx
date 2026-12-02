@@ -21,6 +21,7 @@ const ICONS: Record<string, string> = {
   left: 'M15 18l-6-6 6-6',
   down: 'M6 9l6 6 6-6',
   right: 'M9 18l6-6-6-6',
+  out: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
 }
 export function Icon({ name, size = 16 }: { name: keyof typeof ICONS | string; size?: number }) {
   return (

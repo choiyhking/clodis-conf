@@ -21,16 +21,6 @@ const COLLS = Object.keys(EMPTY) as Coll[]
 
 /** Local mode has no accounts; "?guest" in the address previews what a signed-out visitor sees. */
 const PREVIEW_GUEST = !supabase && new URLSearchParams(location.search).has('guest')
-/**
- * A lab member's invite link ends in "#join=<code>". The code is taken out of the address bar straight away
- * (so it is not left in a screenshot or a shared screen) and spent on the first load below.
- */
-const INVITE = /^#join=([\w-]{16,})$/.exec(location.hash)?.[1] ?? ''
-if (INVITE) history.replaceState(null, '', location.pathname + location.search + '#deadlines')
-let pendingInvite = supabase ? INVITE : ''
-// An invite link pasted into a tab that already has the site open only changes the hash: start over with it.
-window.addEventListener('hashchange', () => { if (/^#join=/.test(location.hash)) location.reload() })
-export const inviteUrl = (code: string) => `${location.origin}${location.pathname}#join=${code}`
 export type Access = 'admin' | 'member' | null
 /** Lab members sign in with Google; the database lets in the addresses the admin listed. */
 export const signInGoogle = () =>
@@ -65,8 +55,8 @@ interface Ctx {
   error: string
   me: string
   setMe: (name: string) => void
-  session: string | null // signed-in email (supabase mode); null for a browser that joined by invite link
-  /** Shared mode: 'admin' (may issue the invite link), 'member' (joined by link or has an account), or null. */
+  session: string | null // signed-in email (supabase mode)
+  /** Shared mode: 'admin' (keeps the list of who signs in), 'member' (on that list, or has an account), or null. */
   access: Access
   /** No access: deadlines only, read-only, and no names. */
   guest: boolean
@@ -74,8 +64,6 @@ interface Ctx {
   google: boolean
   /** Signed in with a Google address the admin listed for a member: "me" is that member and cannot be switched. */
   locked: boolean
-  /** This page load used the shared invite link: 'ok' or 'bad' (wrong link, or it was turned off). */
-  joined: '' | 'ok' | 'bad'
   save: <K extends Coll>(coll: K, doc: Data[K][number]) => Promise<void>
   remove: (coll: Coll, id: string) => Promise<void>
   replaceAll: (data: Data) => Promise<void>
@@ -92,7 +80,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [localMe, setLocalMe] = useState(() => localStorage.getItem(LS_ME) ?? '')
   const [session, setSession] = useState<string | null>(null)
   const [access, setAccess] = useState<Access>(null)
-  const [joined, setJoined] = useState<Ctx['joined']>('')
   const [linked, setLinked] = useState('') // member id this Google sign-in belongs to
   const [google, setGoogle] = useState(false)
   useEffect(() => {
@@ -115,21 +102,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (!raw) persistLocal(d)
         setData(PREVIEW_GUEST ? { ...EMPTY, conferences: d.conferences.map(publicConf), deadlines: d.deadlines.map(publicDeadline) } : d)
       } else {
-        let user = (await supabase.auth.getSession()).data.session?.user ?? null
-        if (pendingInvite) {
-          // Opened by invite link: this browser gets a nameless session of its own, and the database
-          // lets it in if the code is the current one.
-          const code = pendingInvite
-          pendingInvite = ''
-          if (!user) user = (await supabase.auth.signInAnonymously()).data.user
-          const ok = user ? (await supabase.rpc('join_lab', { p_code: code })).data === true : false
-          setJoined(ok ? 'ok' : 'bad')
-        }
+        const user = (await supabase.auth.getSession()).data.session?.user ?? null
         let role: Access = null
         if (user) {
           const { data: r, error } = await supabase.rpc('my_access')
-          // Before invite-link.sql is installed there is no such function: every account is a member, as before.
-          role = error ? (user.is_anonymous ? null : 'member') : ((r as Access) ?? null)
+          // Before access.sql is installed there is no such function: every account is a member, as before.
+          role = error ? 'member' : ((r as Access) ?? null)
         }
         // A listed Google address belongs to one member.
         const mine = role ? (await supabase.rpc('my_member')).data : null
@@ -163,7 +141,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setReady(true)
     }
   }, [])
-  // One load at a time: signing in fires a reload of its own, which must not overtake the load that joined.
+  // One load at a time: signing in fires a reload of its own, which must not overtake the load already running.
   const reload = useCallback(() => (queue.current = queue.current.then(load)), [load])
 
   useEffect(() => {
@@ -180,7 +158,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [reload])
 
   // Who "me" is: a name picked from the member list and remembered by this browser, for everyone
-  // (invite link, admin, local mode). A name that is no longer on the list counts as not picked.
+  // (admin, password accounts, local mode). A name that is no longer on the list counts as not picked.
   // Someone signed in with a listed Google address is that member, whatever was picked before.
   const linkedName = data.members.find((m) => m.id === linked)?.name
   const locked = !!linkedName
@@ -270,7 +248,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [data, rows])
 
   return (
-    <StoreCtx.Provider value={{ data: view, rows, auto, today, ready, error, me, setMe, session, access, guest, google, locked, joined, save, remove, replaceAll, reload }}>
+    <StoreCtx.Provider value={{ data: view, rows, auto, today, ready, error, me, setMe, session, access, guest, google, locked, save, remove, replaceAll, reload }}>
       {children}
     </StoreCtx.Provider>
   )

@@ -1,28 +1,21 @@
 -- CLODIS Conf: who gets in.
 -- Lab members sign in with Google; the admin lists each member's Google address in the Lab tab.
--- There is also one shared invite link (no sign-in), which the admin can turn off.
 -- Run after schema.sql and public-view-and-accounts.sql. Safe to run again.
 --
 -- BEFORE running: put the admin's sign-in email in the one marked line near the bottom.
 -- AFTER running, in Authentication → Sign In / Providers:
---   1. turn ON  "Allow new users to sign up"   (a first Google sign-in, or a browser joining by link, is a new user)
---   2. turn ON  "Allow anonymous sign-ins"     (only needed for the shared link)
---   3. turn ON  Google, with the client ID and secret from Google Cloud
+--   1. turn ON  "Allow new users to sign up"   (a first Google sign-in is a new user)
+--   2. turn ON  Google, with the client ID and secret from Google Cloud
+--   3. leave "Allow anonymous sign-ins" OFF
 -- That is safe only because of the rules below: being signed in grants nothing by itself.
--- A browser reads or writes lab data only if it is the admin, a Google address on the list,
--- or it joined with the shared invite code.
+-- A browser reads or writes lab data only if it is the admin, a password account the admin made,
+-- or a Google address on the list.
 
--- Admin and password accounts, plus one row per browser that opened the shared link.
+-- The admin, and password accounts the admin made.
 create table if not exists public.app_access (
   uid        uuid primary key references auth.users (id) on delete cascade,
   role       text not null default 'member' check (role in ('admin', 'member')),
   joined_at  timestamptz not null default now()
-);
--- The current shared invite code (a single row, or none when the shared link is turned off).
-create table if not exists public.app_invite (
-  id          int primary key default 1 check (id = 1),
-  code        text not null,
-  created_at  timestamptz not null default now()
 );
 -- The Google address of each member (member_id is the id of the member's document in docs).
 create table if not exists public.app_member_email (
@@ -31,10 +24,9 @@ create table if not exists public.app_member_email (
   created_at  timestamptz not null default now()
 );
 alter table public.app_access enable row level security;
-alter table public.app_invite enable row level security;
 alter table public.app_member_email enable row level security;
 -- No policies and no grants: nobody reaches these tables through the API, only the functions below do.
-revoke all on public.app_access, public.app_invite, public.app_member_email from anon, authenticated;
+revoke all on public.app_access, public.app_member_email from anon, authenticated;
 
 -- The caller's Google address, as Google vouched for it; null for any other kind of sign-in.
 -- (An address typed into an email sign-up does not count: only a Google identity does.)
@@ -102,50 +94,11 @@ language sql stable security definer set search_path = public as $$
   from app_member_email e where public.is_admin();
 $$;
 
--- Called by a browser that opened the shared invite link.
-create or replace function public.join_lab(p_code text) returns boolean
-language plpgsql security definer set search_path = public as $$
-begin
-  if auth.uid() is null or p_code is null or length(p_code) < 16 then return false; end if;
-  if not exists (select 1 from app_invite where code = p_code) then return false; end if;
-  insert into app_access (uid, role) values (auth.uid(), 'member') on conflict (uid) do nothing;
-  return true;
-end $$;
-
--- Admin: the current shared code (made on first use, and again after it was turned off).
-create or replace function public.invite_code() returns text
-language plpgsql security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only the admin can see the invite link'; end if;
-  insert into app_invite (id, code)
-    values (1, left(replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''), 40))
-    on conflict (id) do nothing;
-  return (select code from app_invite where id = 1);
-end $$;
-
--- Admin: is the shared link on?
-create or replace function public.invite_on() returns boolean
-language sql stable security definer set search_path = public as $$
-  select public.is_admin() and exists (select 1 from app_invite);
-$$;
-
--- Admin: turn the shared link off. It stops working and every browser that joined with it is removed.
-create or replace function public.close_invite() returns void
-language plpgsql security definer set search_path = public as $$
-begin
-  if not public.is_admin() then raise exception 'Only the admin can turn off the invite link'; end if;
-  delete from app_access a using auth.users u
-    where u.id = a.uid and a.role = 'member' and coalesce(u.is_anonymous, false);
-  delete from app_invite where id = 1;
-end $$;
-
 revoke all on function public.my_google_email() from public, anon, authenticated;
 revoke all on function public.has_access(), public.my_access(), public.my_member(), public.is_admin(),
-  public.set_member_email(text, text), public.member_emails(),
-  public.join_lab(text), public.invite_code(), public.invite_on(), public.close_invite() from public, anon;
+  public.set_member_email(text, text), public.member_emails() from public, anon;
 grant execute on function public.has_access(), public.my_access(), public.my_member(), public.is_admin(),
-  public.set_member_email(text, text), public.member_emails(),
-  public.join_lab(text), public.invite_code(), public.invite_on(), public.close_invite() to authenticated;
+  public.set_member_email(text, text), public.member_emails() to authenticated;
 
 -- Lab data: only for those let in above (this replaces "any signed-in account").
 -- The check is wrapped in a select so it runs once per query, not once per row.

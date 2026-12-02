@@ -680,8 +680,7 @@ html { scrollbar-gutter: stable; }
 .sched .cd:not(.hot):not(.warm):not(.urgent):not(.closed) { background: var(--line); color: color-mix(in srgb, var(--muted) 65%, var(--text)); }
 .sched .area { background: var(--line); }
 
-/* invite link (Lab) and the name picker shown after joining by link */
-.invite-url { width: 100%; margin-top: 10px; font-family: ui-monospace, monospace; font-size: 12px; }
+/* the name picker */
 .name-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
 .guest-box .link { padding: 0; }
 
@@ -707,7 +706,6 @@ html { scrollbar-gutter: stable; }
 .set-text p { margin: 2px 0 0; font-size: 13px; }
 .set-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .set-msg { color: var(--accent-ink); font-weight: 500; }
-.settings .invite-url { margin: 0; }
 .settings.admin { border-color: color-mix(in srgb, var(--hot) 35%, var(--line)); }
 button.danger-btn { color: var(--hot); border-color: color-mix(in srgb, var(--hot) 45%, var(--line)); }
 button.danger-btn:hover { background: var(--hot-soft); color: var(--hot); }
@@ -1017,4 +1015,6 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 @media (max-width: 700px) { .plinks li { grid-template-columns: 1fr; } }
 .guest-box button:not(.link) { width: 100%; }
 .lab-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 12.5px; }
-button.me.fixed, button.me.fixed:hover { cursor: default; background: var(--surface); border-color: var(--line); }
+div.me { padding: 7px 6px 7px 10px; background: var(--surface); }
+div.me .ghost { flex: none; width: 28px; height: 28px; padding: 0; color: var(--faint); }
+div.me .ghost:hover { color: var(--text); }

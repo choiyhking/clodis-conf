@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { demoData, isDemo, withSampleRoles } from '../demo'
 import { fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
-import { MODE, inviteUrl, loadSeed, signInGoogle, supabase, useStore } from '../store'
+import { MODE, loadSeed, signInGoogle, supabase, useStore } from '../store'
 import { ROLES, type Data, type Member, type Role } from '../types'
 import { Avatar, Field, Icon, Modal } from '../ui'
 
@@ -43,37 +43,13 @@ const Row = ({ title, children, actions }: { title: string; children: ReactNode;
 
 export default function Lab() {
   const { data, rows, today, save, remove, replaceAll, session, access, google, me, setMe } = useStore()
-  const [invite, setInvite] = useState('')
-  const [inviteMsg, setInviteMsg] = useState('')
-  /** Put a link on the clipboard; false when the browser refuses, so the link is shown to copy by hand. */
-  const copy = async (url: string) => {
-    try { await navigator.clipboard.writeText(url); return true } catch { return false }
-  }
-  /** The shared link for everybody: fetch it (made anew if it was turned off) and copy it. */
-  const getInvite = async () => {
-    const { data: code, error } = await supabase!.rpc('invite_code')
-    if (error || !code) return setInviteMsg(error?.message ?? 'Could not get the link.')
-    const url = inviteUrl(code as string)
-    setInvite(url)
-    setInviteOn(true)
-    setInviteMsg((await copy(url)) ? 'Copied.' : 'Copy the link below.')
-  }
-  const closeInvite = async () => {
-    if (!confirm('Turn off the shared link? It stops working, and every browser that joined with it loses access. Google sign-in keeps working.')) return
-    const { error } = await supabase!.rpc('close_invite')
-    setInvite('')
-    setInviteMsg(error ? error.message : 'Turned off.')
-    void loadAdmin()
-  }
   // Who may sign in with Google: member id → the address the admin listed, and whether it has signed in yet.
   const [emails, setEmails] = useState<Record<string, { email: string; seen: boolean }>>({})
   const [emailMsg, setEmailMsg] = useState<{ id: string; text: string } | null>(null)
-  const [inviteOn, setInviteOn] = useState(false)
   const loadAdmin = async () => {
     if (!supabase || access !== 'admin') return
-    const [{ data: list }, { data: on }] = await Promise.all([supabase.rpc('member_emails'), supabase.rpc('invite_on')])
+    const { data: list } = await supabase.rpc('member_emails')
     setEmails(Object.fromEntries(((list ?? []) as { member_id: string; email: string; seen: boolean }[]).map((x) => [x.member_id, { email: x.email, seen: x.seen }])))
-    setInviteOn(on === true)
   }
   useEffect(() => { void loadAdmin() }, [access])
   /** Save a member's Google address; an empty box takes them off the list, which signs them out for good. */
@@ -273,14 +249,6 @@ export default function Lab() {
                 </li>
               ))}
             </ul>
-            <Row title="Shared link" actions={<>
-              <button onClick={getInvite}>Copy link</button>
-              <button className="danger-btn" onClick={closeInvite} disabled={!inviteOn}>Turn off</button>
-            </>}>
-              One link for everybody, with no sign-in. It cannot be cut off for one person, and whoever has it gets in. It is {inviteOn ? 'on' : 'off'} now. Keep it off once everyone signs in with Google.
-              {inviteMsg && <span className="set-msg" role="status"> {inviteMsg}</span>}
-            </Row>
-            {invite && <div className="set-row"><input className="invite-url" readOnly value={invite} onFocus={(e) => e.target.select()} aria-label="Invite link" /></div>}
             {session && (
               <Row title="Admin account" actions={<>
                 <button onClick={() => setChangePw(true)}>Change password</button>
@@ -297,9 +265,6 @@ export default function Lab() {
           {google && <button className="link" onClick={signInGoogle}>Sign in with Google</button>}
           <button className="link" onClick={() => (location.hash = 'admin')}>Admin sign in</button>
         </p>
-      )}
-      {supabase && session && access !== 'admin' && (
-        <p className="lab-foot muted">Signed in as {session}. <button className="link" onClick={() => confirm('Sign out?') && supabase!.auth.signOut()}>Sign out</button></p>
       )}
       {showOld && obsolete.length > 0 && (
         <Modal title={`Old deadlines (${obsolete.length})`} onClose={() => setShowOld(false)}>

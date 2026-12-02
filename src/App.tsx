@@ -70,7 +70,7 @@ function NameModal({ onClose }: { onClose: () => void }) {
 }
 
 export default function App() {
-  const { ready, error, rows, data, today, me, session, guest, google, locked, joined } = useStore()
+  const { ready, error, rows, data, today, me, session, guest, google, locked } = useStore()
   const [askedName, setAskedName] = useState(false)
   const [pickName, setPickName] = useState(false)
   // The admin's sign-in is out of the way: the "#admin" address, or the button at the bottom of the Lab page.
@@ -126,19 +126,28 @@ export default function App() {
                 <>
                   <p className="muted">Public view: conference deadlines only.</p>
                   {google && <button className="primary" onClick={signInGoogle}>Sign in with Google</button>}
-                  {MODE === 'supabase' && !google && <p className="muted">Lab members: open your invite link.</p>}
                 </>
               )}
             </div>
           )}
-          {!guest && (
-            <button className={locked ? 'me fixed' : 'me'} onClick={() => !locked && setPickName(true)} title={locked ? 'Signed in with Google as this member' : me ? 'Switch to another name' : 'Pick your name'}>
+          {!guest && locked && (
+            <div className="me">
+              <Avatar name={me} dot />
+              <span className="me-text">
+                <b>{me}</b>
+                <small className="muted">{meRole || 'Role not set'}</small>
+              </span>
+              <button className="ghost" title={`Sign out (${session})`} aria-label="Sign out" onClick={() => confirm('Sign out?') && supabase!.auth.signOut()}><Icon name="out" size={15} /></button>
+            </div>
+          )}
+          {!guest && !locked && (
+            <button className="me" onClick={() => setPickName(true)} title={me ? 'Switch to another name' : 'Pick your name'}>
               <Avatar name={me || '?'} dot />
               <span className="me-text">
                 <b>{me || 'Pick your name'}</b>
                 <small className="muted">{me ? meRole || 'Role not set' : 'Not picked yet'}</small>
               </span>
-              {!locked && <Icon name="down" size={14} />}
+              <Icon name="down" size={14} />
             </button>
           )}
           {MODE === 'local' && <p className="sync muted"><i className="dot warn" /> Local mode, not shared</p>}
@@ -146,14 +155,13 @@ export default function App() {
       </aside>
       <main>
         {error && <p className="error">Something went wrong: {error}</p>}
-        {joined === 'bad' && guest && <p className="error">That invite link no longer works. Sign in with Google instead, or ask the lab admin.</p>}
         {shownTab === 'deadlines' && <Schedule />}
         {shownTab === 'timeline' && <Timeline />}
         {shownTab === 'papers' && <Papers />}
         {shownTab === 'inbox' && <Inbox />}
         {shownTab === 'lab' && <Lab />}
       </main>
-      {/* Nobody picked yet (came in by the shared link, or the admin on a new browser): ask once per page load. */}
+      {/* Nobody picked yet (the admin or a password account on a new browser): ask once per page load. */}
       {!guest && data.members.length > 0 && !locked && (pickName || (MODE === 'supabase' && !me && !askedName)) && <NameModal onClose={() => { setPickName(false); setAskedName(true) }} />}
     </div>
   )
