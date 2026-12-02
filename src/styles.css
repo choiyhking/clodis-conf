@@ -923,3 +923,21 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
   .tl { overflow: visible; }
   .tl-head { position: sticky; top: var(--tl-top, 56px); z-index: 3; background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; }
 }
+
+/* timeline: thinner bars, centred on the same line as before */
+.tl-paper .bar, .tl-paper .todo { top: 12px; height: 16px; }
+.bar span, .todo span { font-size: 11px; }
+/* a rejected attempt looks the same whether it is the latest one or an earlier one */
+.bar.ps-rejected { background: color-mix(in srgb, var(--rejected) 26%, var(--surface)); box-shadow: inset -3px 0 0 color-mix(in srgb, var(--rejected) 70%, var(--surface)); }
+.bar.ps-rejected span { color: color-mix(in srgb, var(--rejected) 75%, var(--text)); }
+/* after acceptance: the label stands clear of its dot, the venue name sits level with the line */
+.aft-dot span { bottom: calc(100% + 4px); }
+.tl-paper .bar-out.aft-name { top: 12px; }
+/* the Deadlines row sticks under the month row */
+@media (min-width: 1340px) {
+  .tl-keys { position: sticky; top: calc(var(--tl-top, 56px) + 35px); z-index: 3; }
+  .tl-today { z-index: 4; }
+}
+/* no sideways scroll at this width, so the left cells need not float above the pinned rows */
+@media (min-width: 1340px) { .tl-left { position: static; z-index: auto; } }
+.tl-keys { background: var(--sunken); }
