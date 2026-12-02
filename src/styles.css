@@ -941,3 +941,16 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* no sideways scroll at this width, so the left cells need not float above the pinned rows */
 @media (min-width: 1340px) { .tl-left { position: static; z-index: auto; } }
 .tl-keys { background: var(--sunken); }
+
+/* timeline: text inside a bar is dark, tinted with the bar's own colour */
+.bar span, .bar.try span, .bar.try.res-accepted span { color: color-mix(in srgb, var(--rejected) 55%, var(--text)); }
+.bar.ps-submitted span { color: color-mix(in srgb, var(--submitted) 45%, var(--text)); }
+.bar.ps-accepted span, .bar.try.res-accepted span { color: color-mix(in srgb, var(--accepted) 45%, var(--text)); }
+.bar.ps-writing span, .bar.ps-research span { color: color-mix(in srgb, var(--writing) 45%, var(--text)); }
+/* a bar that has not started yet is all "remaining", so it takes the pale fill dark text can sit on */
+.bar.ps-writing:not(.sofar) { background: color-mix(in srgb, var(--writing) 22%, var(--surface)); box-shadow: inset -3px 0 0 var(--writing); }
+/* a venue that does not fit in its bar is written right after the bar's end */
+.tl-paper .bar-out.end-name { padding: 0 5px; border-radius: 4px; background: var(--surface); z-index: 1; }
+.tl-paper .bar-out.end-name.ps-submitted { color: color-mix(in srgb, var(--submitted) 45%, var(--text)); }
+.tl-paper .bar-out.end-name.ps-rejected, .tl-paper .bar-out.end-name.res-rejected, .tl-paper .bar-out.end-name.res-withdrawn { color: color-mix(in srgb, var(--rejected) 55%, var(--text)); }
+.tl-paper .bar-out.end-name.ps-accepted, .tl-paper .bar-out.end-name.res-accepted { color: color-mix(in srgb, var(--accepted) 45%, var(--text)); }

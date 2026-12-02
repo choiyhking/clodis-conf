@@ -152,9 +152,9 @@ export default function Timeline() {
                 </div>
               )}
               {back > wait && back > start && wait < end && <div className="rev" style={{ left: `${x(wait)}%`, width: `${x(back) - x(wait)}%` }} title={`${h.label}: under review until ${fmt(back)}`} />}
-              {/* A bar too short (or off screen) to carry the venue: the name goes on the review stripe after it. */}
-              {!(h.deadline > start && a < end && a < h.deadline && fits(wide, h.label)) && back > wait && back > start && wait < end && fits(x(back) - x(wait), h.label) && (
-                <span className={`bar-out rev-name try-name res-${h.result}`} style={{ left: `${(x(wait) + x(back)) / 2}%` }}>{h.label}</span>
+              {/* The venue is written in the bar. A bar too short for it (or off screen) has it right after its end. */}
+              {!(h.deadline > start && a < end && a < h.deadline && fits(wide, h.label)) && wait < end && back > start && (
+                <span className={`bar-out end-name res-${h.result}`} style={{ left: `calc(${x(wait)}% + 5px)` }}>{h.label}</span>
               )}
               {inWin(back) && (
                 <i className={`result res-${h.result}`} style={{ left: `${x(back)}%` }} title={`${h.result === 'accepted' ? 'Accepted' : h.result === 'rejected' ? 'Rejected' : 'Withdrawn'} at ${h.label} · ${fmt(back)}`}>
@@ -180,14 +180,9 @@ export default function Timeline() {
         {reviewing && (
           <div className="rev" style={{ left: `${x(t.deadline)}%`, width: `${x(t.noti) - x(t.deadline)}%` }} title={`Under review until ${fmt(t.noti)}`} />
         )}
-        {reviewing && p.status === 'submitted' && !(show && fits(w, t.label)) && (() => {
-          // The bar that would carry the name is off screen or too short, so the review stretch names the venue.
-          const a = x(t.deadline), b = x(t.noti)
-          // Right of the result circle; only a result beyond the right edge puts the name on the stripe instead.
-          return inWin(t.noti)
-            ? <span className="bar-out rev-after" style={{ left: `calc(${b}% + 14px)` }}>{t.label}</span>
-            : <span className="bar-out rev-name" style={{ left: `${(a + b) / 2}%` }}>{t.label}</span>
-        })()}
+        {t && !working && !(show && fits(w, t.label)) && !(p.status === 'accepted' && afterOf(p).length) && t.deadline < end && (t.noti || t.deadline) > start && (
+          <span className={`bar-out end-name ps-${p.status}`} style={{ left: `calc(${x(t.deadline)}% + 5px)` }}>{t.label}</span>
+        )}
         {(() => {
           // After acceptance: a line from the result to the last date left, with a dot for each one.
           const pts = afterOf(p)
