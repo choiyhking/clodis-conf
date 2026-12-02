@@ -113,7 +113,15 @@ export default function Timeline() {
   const bar = (p: Paper) => {
     const t = p.target
     const working = p.status === 'research' || p.status === 'writing'
-    const fits = (pct: number, label: string) => (pct / 100) * width > label.length * 6.5 + 20
+    // The venue is always written inside its bar. Whether it fits is judged on the bar's real length, not on
+    // the part the window happens to show, so moving the window never changes what a bar says. A bar too short
+    // for "EDBT R2/3" says "EDBT"; one too short even for that says nothing (the tooltip still does).
+    const inBar = (a: string, b: string, label: string) => {
+      const px = ((toMs(b) - toMs(a)) / span) * width
+      const room = (text: string) => px > text.length * 6.2 + 16
+      const short = label.replace(/\s+(20\d\d|R?\d+\/\d+).*$/, '')
+      return room(label) ? label : room(short) ? short : ''
+    }
 
     // Earlier attempts, oldest first. Each one runs from where the previous ended to its own submission,
     // then waits for its result; the current attempt only starts once the last result came back. (The
@@ -132,6 +140,7 @@ export default function Timeline() {
 
     const from = cursor > start ? cursor : start
     const to = t?.deadline ?? today
+    const lab = t ? inBar(cursor, to, t.label) : ''
     const show = to > start && from < end && from < to
     const w = x(to) - x(from)
     const reviewing = t && !working && t.noti && t.noti > t.deadline && t.noti > start && t.deadline < end
@@ -148,14 +157,10 @@ export default function Timeline() {
             <span key={i}>
               {h.deadline > start && a < end && a < h.deadline && (
                 <div className={`bar try res-${h.result}`} style={{ left: `${x(a)}%`, width: `${wide}%` }} title={`Earlier attempt: ${h.label}, submitted ${fmt(h.deadline)}`}>
-                  {fits(wide, h.label) && <span>{h.label}</span>}
+                  {inBar(f, h.deadline, h.label) && <span>{inBar(f, h.deadline, h.label)}</span>}
                 </div>
               )}
               {back > wait && back > start && wait < end && <div className="rev" style={{ left: `${x(wait)}%`, width: `${x(back) - x(wait)}%` }} title={`${h.label}: under review until ${fmt(back)}`} />}
-              {/* The venue is written in the bar. A bar too short for it (or off screen) has it right after its end. */}
-              {!(h.deadline > start && a < end && a < h.deadline && fits(wide, h.label)) && wait < end && back > start && (
-                <span className={`bar-out end-name res-${h.result}`} style={{ left: `calc(${x(wait)}% + 5px)` }}>{h.label}</span>
-              )}
               {inWin(back) && (
                 <i className={`result res-${h.result}`} style={{ left: `${x(back)}%` }} title={`${h.result === 'accepted' ? 'Accepted' : h.result === 'rejected' ? 'Rejected' : 'Withdrawn'} at ${h.label} · ${fmt(back)}`}>
                   {h.result === 'accepted' ? '✓' : '✕'}
@@ -166,7 +171,7 @@ export default function Timeline() {
         })}
         {show && !split && (
           <div className={`bar ps-${p.status}` + (t ? '' : ' open')} style={{ left: `${x(from)}%`, width: `${w}%` }}>
-            {t && fits(w, t.label) && <span>{t.label}</span>}
+            {lab && <span>{lab}</span>}
           </div>
         )}
         {show && split && (
@@ -176,12 +181,9 @@ export default function Timeline() {
             </div>
           </>
         )}
-        {t && show && working && (split || !fits(w, t.label)) && <span className="bar-out" style={{ left: `calc(${x(to)}% + 8px)` }}>{t.label}</span>}
+        {t && show && working && (split || !lab) && <span className="bar-out" style={{ left: `calc(${x(to)}% + 8px)` }}>{t.label}</span>}
         {reviewing && (
           <div className="rev" style={{ left: `${x(t.deadline)}%`, width: `${x(t.noti) - x(t.deadline)}%` }} title={`Under review until ${fmt(t.noti)}`} />
-        )}
-        {t && !working && !(show && fits(w, t.label)) && !(p.status === 'accepted' && afterOf(p).length) && t.deadline < end && (t.noti || t.deadline) > start && (
-          <span className={`bar-out end-name ps-${p.status}`} style={{ left: `calc(${x(t.deadline)}% + 5px)` }}>{t.label}</span>
         )}
         {(() => {
           // After acceptance: a line from the result to the last date left, with a dot for each one.
@@ -195,7 +197,7 @@ export default function Timeline() {
               {pts.filter((a) => inWin(a.date)).map((a, i) => (
                 <i key={i} className={'aft-dot' + (a.date < today ? ' past' : '')} style={{ left: `${x(a.date)}%` }} title={`${a.label} · ${fmt(a.date)}`}><span>{a.label}</span></i>
               ))}
-              {inWin(z) && !(show && fits(w, t!.label)) && <span className="bar-out aft-name" style={{ left: `calc(${x(z)}% + 16px)` }}>{t!.label}</span>}
+              {inWin(z) && !(show && lab) && <span className="bar-out aft-name" style={{ left: `calc(${x(z)}% + 16px)` }}>{t!.label}</span>}
             </>
           )
         })()}

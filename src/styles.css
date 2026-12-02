@@ -954,3 +954,8 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .tl-paper .bar-out.end-name.ps-submitted { color: color-mix(in srgb, var(--submitted) 45%, var(--text)); }
 .tl-paper .bar-out.end-name.ps-rejected, .tl-paper .bar-out.end-name.res-rejected, .tl-paper .bar-out.end-name.res-withdrawn { color: color-mix(in srgb, var(--rejected) 55%, var(--text)); }
 .tl-paper .bar-out.end-name.ps-accepted, .tl-paper .bar-out.end-name.res-accepted { color: color-mix(in srgb, var(--accepted) 45%, var(--text)); }
+
+/* timeline: the venue stays inside its bar; a bar cut by the window edge cuts its text rather than pushing it out */
+.bar { overflow: hidden; }
+.bar span { flex: none; }
+.tl-paper .bar { padding: 0 7px; }
