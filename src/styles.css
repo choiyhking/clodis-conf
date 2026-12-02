@@ -988,3 +988,9 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .plain .ppl-name:hover small { text-decoration: underline; text-underline-offset: 3px; }
 .plain .ppl-name:focus-visible, .plain .ppl-n:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .plain .ppl-name:hover .avatar { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Research, People table: no underlines at all; a hovered name or number just turns blue */
+.plain .ppl-n, .plain .ppl-n:hover, .plain .ppl-name:hover small, .plain .ppl-name:hover .avatar { text-decoration: none; }
+.plain .ppl-n { font-weight: 500; }
+.plain .ppl-n:hover { font-weight: 500; color: var(--accent); }
+.plain .ppl-name:hover small { color: var(--accent); }
