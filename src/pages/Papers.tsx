@@ -120,7 +120,7 @@ export default function Papers() {
               <tbody>
                 {people.map(({ m, ...n }) => (
                   <tr key={m.id}>
-                    <td><button className="ppl-name" onClick={() => setList({ name: m.name, kind: '' })} title={`All papers of ${m.name}`}><span className="person"><Avatar name={m.name} whole /> {m.role && <small className="muted">{m.role}</small>}</span></button></td>
+                    <td><span className="person"><button className="ppl-name" onClick={() => setList({ name: m.name, kind: '' })} title={`All papers of ${m.name}`}><Avatar name={m.name} whole /></button> {m.role && <small className="muted">{m.role}</small>}</span></td>
                     {KINDS.map((k) => (
                       <td key={k.key}>
                         {n[k.key] ? <button className="ppl-n" onClick={() => setList({ name: m.name, kind: k.key })} title={`${k.label}: show the list`}>{n[k.key]}</button> : <span className="muted">–</span>}
