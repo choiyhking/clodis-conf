@@ -85,10 +85,21 @@ export default function Timeline() {
     const last = [p.target?.noti, p.target?.deadline, ...afterOf(p).map((a) => a.date), ...p.history.map((h) => h.date)].filter(Boolean).sort().pop() || today
     return p.status === 'research' || p.status === 'writing' || p.status === 'submitted' || last >= start
   }
-  const groups: { key: string; head: ReactNode; papers: Paper[] }[] =
+  // Groups fold. The professor is on nearly every paper, so that group starts folded; what a viewer folds or
+  // opens is remembered in their own browser.
+  const [fold, setFold] = useState<Record<string, boolean>>(() => {
+    try { return JSON.parse(localStorage.getItem('labconf:tl-fold') || '{}') } catch { return {} }
+  })
+  const toggle = (key: string, now: boolean) => setFold((p) => {
+    const next = { ...p, [key]: !now }
+    try { localStorage.setItem('labconf:tl-fold', JSON.stringify(next)) } catch { /* private window: not remembered */ }
+    return next
+  })
+  const groups: { key: string; head: ReactNode; papers: Paper[]; folded?: boolean }[] =
     by === 'person'
       ? sortMembers(data.members).map((m) => ({
           key: m.id,
+          folded: m.role === 'Professor',
           head: <><b>{m.name}</b> {m.role && <span className="tag">{m.role}</span>}</>,
           papers: papers.filter((p) => p.members.includes(m.name) && visible(p)),
         }))
@@ -266,13 +277,16 @@ export default function Timeline() {
             </div>
           </div>
 
-          {groups.map((g) => (
-            <div className="tl-group" key={g.key}>
-              <div className="tl-row tl-ghead">
-                <div className="tl-left">{g.head}</div>
+          {groups.map((g) => {
+            const shut = fold[g.key] ?? !!g.folded
+            return (
+            <div className={'tl-group' + (shut ? ' shut' : '')} key={g.key}>
+              <div className="tl-row tl-ghead" role="button" tabIndex={0} aria-expanded={!shut} title={shut ? 'Show papers' : 'Hide papers'}
+                onClick={() => toggle(g.key, shut)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle(g.key, shut))}>
+                <div className="tl-left"><span className="tl-chev"><Icon name="right" size={13} /></span>{g.head}{shut && <small className="muted tl-count">{g.papers.length} {g.papers.length === 1 ? 'paper' : 'papers'}</small>}</div>
                 <div className="tl-track"><Grid /></div>
               </div>
-              {g.papers.map((p) => (
+              {!shut && g.papers.map((p) => (
                 <div className="tl-row tl-paper" key={p.id} title={tip(p)} onClick={() => setPaper(p)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setPaper(p)}>
                   <div className="tl-left">
                     <span className="p-title">{p.title}</span>
@@ -281,14 +295,15 @@ export default function Timeline() {
                   <div className="tl-track"><Grid />{bar(p)}</div>
                 </div>
               ))}
-              {g.papers.length === 0 && (
+              {!shut && g.papers.length === 0 && (
                 <div className="tl-row tl-paper idle">
                   <div className="tl-left"><small className="muted">No active paper</small></div>
                   <div className="tl-track"><Grid /></div>
                 </div>
               )}
             </div>
-          ))}
+            )
+          })}
 
           {inWin(today) && (
             <div className="tl-today" aria-hidden>
