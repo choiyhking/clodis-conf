@@ -85,8 +85,11 @@ export default function Timeline() {
     const last = [p.target?.noti, p.target?.deadline, ...afterOf(p).map((a) => a.date), ...p.history.map((h) => h.date)].filter(Boolean).sort().pop() || today
     return p.status === 'research' || p.status === 'writing' || p.status === 'submitted' || last >= start
   }
-  // Groups fold. The professor is on nearly every paper, so that group starts folded; what a viewer folds or
-  // opens is remembered in their own browser.
+  // Groups fold; what a viewer folds or opens is remembered in their own browser.
+  // The professor is on nearly every paper, and each of those is already listed under a student. So the
+  // professor's group lists only the papers no one else is on.
+  const profs = new Set(data.members.filter((m) => m.role === 'Professor').map((m) => m.name))
+  const mineOnly = (p: Paper) => p.members.every((n) => profs.has(n))
   const [fold, setFold] = useState<Record<string, boolean>>(() => {
     try { return JSON.parse(localStorage.getItem('labconf:tl-fold') || '{}') } catch { return {} }
   })
@@ -99,9 +102,8 @@ export default function Timeline() {
     by === 'person'
       ? sortMembers(data.members).map((m) => ({
           key: m.id,
-          folded: m.role === 'Professor',
           head: <><b>{m.name}</b> {m.role && <span className="tag">{m.role}</span>}</>,
-          papers: papers.filter((p) => p.members.includes(m.name) && visible(p)),
+          papers: papers.filter((p) => p.members.includes(m.name) && visible(p) && (m.role !== 'Professor' || mineOnly(p))),
         }))
       : [...new Set(papers.map((p) => p.group || 'No topic'))].map((g) => ({
           key: g,
