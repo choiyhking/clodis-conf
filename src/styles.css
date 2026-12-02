@@ -1005,3 +1005,6 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* Research, People table: only the name chip is the button; hovering it darkens the chip a little */
 .plain .ppl-name { display: inline-flex; }
 .plain .ppl-name:hover .avatar { filter: brightness(0.93); }
+
+/* timeline: the role next to a name has no patch of its own, so a hovered heading row is one even colour */
+.tl-ghead .tag { background: none; padding: 0; }
