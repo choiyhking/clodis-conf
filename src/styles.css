@@ -1008,3 +1008,10 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 
 /* timeline: the role next to a name has no patch of its own, so a hovered heading row is one even colour */
 .tl-ghead .tag { background: none; padding: 0; }
+
+/* personal invite links (Lab, admin) */
+.plinks { list-style: none; margin: 0; padding: 0 16px 6px; }
+.plinks li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.plinks .grow { flex: 1; }
+.plinks .invite-url { flex: 1 1 260px; width: auto; }
+button.me.fixed, button.me.fixed:hover { cursor: default; background: var(--surface); border-color: var(--line); }

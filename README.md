@@ -7,7 +7,7 @@ Conference deadlines and paper planning for the CLODIS lab (Cloud & Distributed 
 ## What you see
 
 - **Without signing in** — the Deadlines table, read-only: rank, abstract / submission / notification dates, days left, location, and how far each date can be trusted.
-- **Lab members** — also who is targeting what, plus Timeline, Research, Inbox and Lab. They open the invite link once per browser; there is no sign-in. The admin copies or replaces the link in the Lab tab, and signs in at `#admin` (or from the bottom of the Lab page).
+- **Lab members** — also who is targeting what, plus Timeline, Research, Inbox and Lab. Each member opens a personal invite link once per browser; there is no sign-in. The admin copies a member's link, or cuts one member off, in the Lab tab (a shared link for everybody is there too and can be turned off), and signs in at `#admin` (or from the bottom of the Lab page).
 
 ## Date status
 

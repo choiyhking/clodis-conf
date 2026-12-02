@@ -70,7 +70,7 @@ function NameModal({ onClose }: { onClose: () => void }) {
 }
 
 export default function App() {
-  const { ready, error, rows, data, today, me, session, guest, joined } = useStore()
+  const { ready, error, rows, data, today, me, session, guest, locked, joined } = useStore()
   const [askedName, setAskedName] = useState(false)
   const [pickName, setPickName] = useState(false)
   // The admin's sign-in is out of the way: the "#admin" address, or the button at the bottom of the Lab page.
@@ -122,13 +122,13 @@ export default function App() {
             </div>
           )}
           {!guest && (
-            <button className="me" onClick={() => setPickName(true)} title={me ? 'Switch to another name' : 'Pick your name'}>
+            <button className={locked ? 'me fixed' : 'me'} onClick={() => !locked && setPickName(true)} title={locked ? 'You came in by your personal link' : me ? 'Switch to another name' : 'Pick your name'}>
               <Avatar name={me || '?'} dot />
               <span className="me-text">
                 <b>{me || 'Pick your name'}</b>
                 <small className="muted">{me ? meRole || 'Role not set' : 'Not picked yet'}</small>
               </span>
-              <Icon name="down" size={14} />
+              {!locked && <Icon name="down" size={14} />}
             </button>
           )}
           {MODE === 'local' && <p className="sync muted"><i className="dot warn" /> Local mode, not shared</p>}
@@ -136,7 +136,7 @@ export default function App() {
       </aside>
       <main>
         {error && <p className="error">Something went wrong: {error}</p>}
-        {joined === 'bad' && guest && <p className="error">That invite link no longer works. Ask the lab admin for the current one.</p>}
+        {joined === 'bad' && guest && <p className="error">That invite link no longer works. Ask the lab admin for a new one.</p>}
         {shownTab === 'deadlines' && <Schedule />}
         {shownTab === 'timeline' && <Timeline />}
         {shownTab === 'papers' && <Papers />}
@@ -144,7 +144,7 @@ export default function App() {
         {shownTab === 'lab' && <Lab />}
       </main>
       {/* Nobody picked yet (first visit by invite link, or the admin on a new browser): ask once per page load. */}
-      {!guest && data.members.length > 0 && (pickName || (MODE === 'supabase' && !me && !askedName)) && <NameModal onClose={() => { setPickName(false); setAskedName(true) }} />}
+      {!guest && data.members.length > 0 && !locked && (pickName || (MODE === 'supabase' && !me && !askedName)) && <NameModal onClose={() => { setPickName(false); setAskedName(true) }} />}
     </div>
   )
 }

@@ -67,7 +67,9 @@ interface Ctx {
   access: Access
   /** No access: deadlines only, read-only, and no names. */
   guest: boolean
-  /** This page load used an invite link: 'ok' or 'bad' (wrong or replaced link). */
+  /** This browser came in by a member's personal link: "me" is that member and cannot be switched. */
+  locked: boolean
+  /** This page load used an invite link: 'ok' or 'bad' (wrong or cut-off link). */
   joined: '' | 'ok' | 'bad'
   save: <K extends Coll>(coll: K, doc: Data[K][number]) => Promise<void>
   remove: (coll: Coll, id: string) => Promise<void>
@@ -86,6 +88,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<string | null>(null)
   const [access, setAccess] = useState<Access>(null)
   const [joined, setJoined] = useState<Ctx['joined']>('')
+  const [linked, setLinked] = useState('') // member id this browser's personal link belongs to
   const queue = useRef<Promise<void>>(Promise.resolve())
   const today = todayStr()
 
@@ -117,6 +120,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           // Before invite-link.sql is installed there is no such function: every account is a member, as before.
           role = error ? (user.is_anonymous ? null : 'member') : ((r as Access) ?? null)
         }
+        // A personal link ties this browser to one member (no such function before personal links are installed).
+        const mine = role === 'member' ? (await supabase.rpc('my_member')).data : null
+        setLinked(typeof mine === 'string' ? mine : '')
         setSession(user?.email || null)
         setAccess(role)
         if (!role) {
@@ -164,9 +170,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   // Who "me" is: a name picked from the member list and remembered by this browser, for everyone
   // (invite link, admin, local mode). A name that is no longer on the list counts as not picked.
-  const me = data.members.some((m) => m.name === localMe) || !supabase ? localMe : ''
+  // A browser that came in by personal link is that member, whatever was picked before.
+  const linkedName = data.members.find((m) => m.id === linked)?.name
+  const locked = !!linkedName
+  const me = linkedName ?? (data.members.some((m) => m.name === localMe) || !supabase ? localMe : '')
 
   const setMe = (name: string) => {
+    if (locked) return
     localStorage.setItem(LS_ME, name)
     setLocalMe(name)
   }
@@ -249,7 +259,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [data, rows])
 
   return (
-    <StoreCtx.Provider value={{ data: view, rows, auto, today, ready, error, me, setMe, session, access, guest, joined, save, remove, replaceAll, reload }}>
+    <StoreCtx.Provider value={{ data: view, rows, auto, today, ready, error, me, setMe, session, access, guest, locked, joined, save, remove, replaceAll, reload }}>
       {children}
     </StoreCtx.Provider>
   )

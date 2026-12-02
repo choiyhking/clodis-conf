@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { demoData, isDemo, withSampleRoles } from '../demo'
 import { fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
 import { MODE, inviteUrl, loadSeed, supabase, useStore } from '../store'
@@ -45,20 +45,53 @@ export default function Lab() {
   const { data, rows, today, save, remove, replaceAll, session, access, me, setMe } = useStore()
   const [invite, setInvite] = useState('')
   const [inviteMsg, setInviteMsg] = useState('')
-  /** Fetch the current link (or replace it) and put it on the clipboard. */
-  const getInvite = async (replace: boolean) => {
-    if (replace && !confirm('Replace the invite link? The old link stops working, and everyone who joined with it must open the new one.')) return
-    const { data: code, error } = await supabase!.rpc(replace ? 'rotate_invite' : 'invite_code')
+  /** Put a link on the clipboard; false when the browser refuses, so the link is shown to copy by hand. */
+  const copy = async (url: string) => {
+    try { await navigator.clipboard.writeText(url); return true } catch { return false }
+  }
+  /** The shared link for everybody: fetch it (made anew if it was turned off) and copy it. */
+  const getInvite = async () => {
+    const { data: code, error } = await supabase!.rpc('invite_code')
     if (error || !code) return setInviteMsg(error?.message ?? 'Could not get the link.')
     const url = inviteUrl(code as string)
     setInvite(url)
-    try {
-      await navigator.clipboard.writeText(url)
-      setInviteMsg(replace ? 'New link copied. The old one no longer works.' : 'Copied.')
-    } catch {
-      setInviteMsg('Copy the link below.')
-    }
+    setInviteMsg((await copy(url)) ? 'Copied.' : 'Copy the link below.')
   }
+  const closeInvite = async () => {
+    if (!confirm('Turn off the shared link? It stops working, and every browser that joined with it loses access. Personal links keep working.')) return
+    const { error } = await supabase!.rpc('close_invite')
+    setInvite('')
+    setInviteMsg(error ? error.message : 'Turned off.')
+  }
+  // Personal links: member id → number of browsers that opened that member's link.
+  const [links, setLinks] = useState<Record<string, number>>({})
+  const [linkMsg, setLinkMsg] = useState<{ id: string; text: string; url?: string } | null>(null)
+  const loadLinks = async () => {
+    if (!supabase || access !== 'admin') return
+    const { data: list } = await supabase.rpc('member_invites')
+    setLinks(Object.fromEntries(((list ?? []) as { member_id: string; browsers: number }[]).map((x) => [x.member_id, x.browsers])))
+  }
+  useEffect(() => { void loadLinks() }, [access])
+  const copyLink = async (m: Member) => {
+    const { data: code, error } = await supabase!.rpc('member_invite', { p_member: m.id })
+    if (error || !code) return setLinkMsg({ id: m.id, text: error?.message ?? 'Could not get the link.' })
+    const url = inviteUrl(code as string)
+    setLinkMsg((await copy(url)) ? { id: m.id, text: 'Copied.' } : { id: m.id, text: 'Copy this:', url })
+    void loadLinks()
+  }
+  const cutOff = async (m: Member) => {
+    if (!confirm(`Cut off ${m.name}? Their link stops working and their browsers lose access. Nobody else is affected.`)) return
+    const { error } = await supabase!.rpc('revoke_member', { p_member: m.id })
+    setLinkMsg({ id: m.id, text: error ? error.message : 'Cut off.' })
+    void loadLinks()
+  }
+  /** Removing a member also ends their personal link (the database refuses it anyway once the member is gone). */
+  const removeMember = async (m: Member) => {
+    if (!confirm(`Remove ${m.name}? Their conferences and papers keep the name.${supabase ? ' Their personal link stops working.' : ''}`)) return
+    await remove('members', m.id)
+    if (supabase && access === 'admin') { await supabase.rpc('revoke_member', { p_member: m.id }); void loadLinks() }
+  }
+  const linkState = (m: Member) => !(m.id in links) ? 'No link yet' : links[m.id] === 0 ? 'Link made, not opened yet' : `Opened in ${links[m.id]} browser${links[m.id] > 1 ? 's' : ''}`
   const [name, setName] = useState('')
   const [changePw, setChangePw] = useState(false)
   const [showOld, setShowOld] = useState(false)
@@ -156,7 +189,7 @@ export default function Lab() {
                     <select value={m.role} onChange={(e) => save('members', { ...m, role: e.target.value as Role })} aria-label="Role">
                       <option value="">Role not set</option>{ROLES.map((r) => <option key={r}>{r}</option>)}
                     </select>
-                    <button className="ghost" aria-label={`Remove ${m.name}`} title="Remove" onClick={() => confirm(`Remove ${m.name}? Their conferences and papers keep the name.`) && remove('members', m.id)}><Icon name="close" size={14} /></button>
+                    <button className="ghost" aria-label={`Remove ${m.name}`} title="Remove" onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>
                   </div>
                 ))}
               </div>
@@ -224,14 +257,30 @@ export default function Lab() {
         <>
           <h2>Admin</h2>
           <div className="card settings admin">
-            <Row title="Invite link" actions={<button className="primary" onClick={() => getInvite(false)}>Copy link</button>}>
-              Anyone who opens this link sees and edits everything, with no sign-in. Share it with lab members only.
+            <Row title="Personal links">
+              One link per member, with no sign-in. Whoever opens it sees and edits everything under that member's name, on as many devices as they like. Cut off one member (a graduate, a link that got out) and nobody else is affected.
+            </Row>
+            <ul className="plinks">
+              {members.map((m) => (
+                <li key={m.id}>
+                  <Avatar name={m.name} whole />
+                  <span className="muted">{linkState(m)}</span>
+                  {linkMsg?.id === m.id && <span className="set-msg" role="status">{linkMsg.text}</span>}
+                  {linkMsg?.id === m.id && linkMsg.url && <input className="invite-url" readOnly value={linkMsg.url} onFocus={(e) => e.target.select()} aria-label={`Link for ${m.name}`} />}
+                  <span className="grow" />
+                  <button onClick={() => copyLink(m)}>Copy link</button>
+                  <button className="danger-btn" disabled={!(m.id in links)} onClick={() => cutOff(m)}>Cut off</button>
+                </li>
+              ))}
+            </ul>
+            <Row title="Shared link" actions={<>
+              <button onClick={getInvite}>Copy link</button>
+              <button className="danger-btn" onClick={closeInvite}>Turn off</button>
+            </>}>
+              One link for everybody. It cannot be cut off for one person, only turned off for all who joined with it. Turn it off once everyone has a personal link.
               {inviteMsg && <span className="set-msg" role="status"> {inviteMsg}</span>}
             </Row>
             {invite && <div className="set-row"><input className="invite-url" readOnly value={invite} onFocus={(e) => e.target.select()} aria-label="Invite link" /></div>}
-            <Row title="Replace the invite link" actions={<button className="danger-btn" onClick={() => getInvite(true)}>Replace</button>}>
-              The current link stops working and everyone who joined with it is signed out. Do this if the link got out.
-            </Row>
             {session && (
               <Row title="Admin account" actions={<>
                 <button onClick={() => setChangePw(true)}>Change password</button>
