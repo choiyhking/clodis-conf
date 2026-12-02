@@ -917,3 +917,9 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* a short earlier attempt is named on its review stripe */
 .tl-paper .bar-out.try-name { color: var(--muted); }
 .tl-paper .bar-out.try-name.res-rejected { color: var(--rejected); }
+
+/* timeline: on screens wide enough to need no sideways scroll, the month row sticks under the controls */
+@media (min-width: 1340px) {
+  .tl { overflow: visible; }
+  .tl-head { position: sticky; top: var(--tl-top, 56px); z-index: 3; background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; }
+}

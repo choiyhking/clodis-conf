@@ -15,6 +15,16 @@ export default function Timeline() {
   const [paper, setPaper] = useState<Paper | null>(null)
   const [open, setOpen] = useState<Row | null>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  // The month row sticks right under the controls, whose height changes when they wrap.
+  const barRef = useRef<HTMLDivElement>(null)
+  const [barH, setBarH] = useState(56)
+  useEffect(() => {
+    const el = barRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setBarH(el.offsetHeight))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   const [width, setWidth] = useState(900)
   useEffect(() => {
     const el = trackRef.current
@@ -204,14 +214,14 @@ export default function Timeline() {
   }
 
   return (
-    <section>
+    <section style={{ ['--tl-top' as string]: `${barH}px` }}>
       <header className="page-head">
         <div>
           <h1>Timeline</h1>
         </div>
       </header>
 
-      <div className="filters tl-filters">
+      <div className="filters tl-filters" ref={barRef}>
         <div className="seg">
           <button onClick={() => setOffset(offset - 3)} aria-label="Earlier"><Icon name="left" size={14} /></button>
           <button onClick={() => setOffset(0)}>Today</button>
