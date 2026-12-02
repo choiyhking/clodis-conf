@@ -959,3 +959,18 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .bar { overflow: hidden; }
 .bar span { flex: none; }
 .tl-paper .bar { padding: 0 7px; }
+
+/* Research, People table: a name or a number opens the list behind it */
+.ppl-name, .ppl-n { border: none; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.ppl-n { min-width: 26px; height: 24px; padding: 0 7px; border-radius: 6px; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); }
+.ppl-n:hover { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.ppl-name:hover b, .ppl-name:hover .person { text-decoration: underline; }
+.ppl-sec + .ppl-sec { margin-top: 14px; }
+.ppl-sec h4 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.ppl-item { display: grid; gap: 2px; width: 100%; text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; }
+.ppl-item + .ppl-item { margin-top: 6px; }
+.ppl-item:hover { background: var(--sunken); }
+.ppl-item b { font-weight: 600; }
+.ppl-item { height: auto; min-height: 0; line-height: 1.35; white-space: normal; }
+.ppl-item small { font-size: 12.5px; }
+.ppl-sec h4 { margin-top: 0; }

@@ -2,12 +2,35 @@ import { useMemo, useState } from 'react'
 import { PAPER_STATUS, countdown, diffDays, fmt, sortMembers } from '../logic'
 import { useStore } from '../store'
 import type { Paper } from '../types'
-import { Avatar, Avatars, Icon, PaperModal, RESULT_LABEL, newPaper } from '../ui'
+import { Avatar, Avatars, Icon, Modal, PaperModal, RESULT_LABEL, newPaper } from '../ui'
+
+type Kind = 'research' | 'writing' | 'review' | 'rej' | 'acc'
+const KINDS: { key: Kind; label: string }[] = [
+  { key: 'research', label: 'Researching' }, { key: 'writing', label: 'Writing' }, { key: 'review', label: 'In review' },
+  { key: 'rej', label: 'Rejected' }, { key: 'acc', label: 'Accepted' },
+]
 
 export default function Papers() {
   const { data, rows, today, me } = useStore()
   const [paper, setPaper] = useState<Paper | null>(null)
   const [who, setWho] = useState('')
+  // The People table opens a list: one column's papers for a member, or all of them from the member's name.
+  const [list, setList] = useState<{ name: string; kind: Kind | '' } | null>(null)
+  /** What a number in the People table counts: papers by status, or results from the submission history. */
+  const listed = (name: string, kind: Kind) => {
+    const mine = data.papers.filter((p) => p.members.includes(name))
+    if (kind === 'rej' || kind === 'acc') {
+      return mine.flatMap((p) => p.history.filter((h) => h.result === (kind === 'acc' ? 'accepted' : 'rejected')).map((h) => ({ p, note: `${h.label}, submitted ${fmt(h.deadline)}` })))
+        .sort((a, b) => b.note.localeCompare(a.note))
+    }
+    return mine.filter((p) => p.status === (kind === 'review' ? 'submitted' : kind)).map((p) => ({
+      p,
+      note: !p.target ? p.group || 'No target yet'
+        : kind === 'writing' ? `${p.target.label}, due ${fmt(p.target.deadline)} (${countdown(p.target.deadline, today)})`
+        : kind === 'review' ? `${p.target.label}, result ${p.target.noti ? fmt(p.target.noti) : 'TBD'}`
+        : p.target.label,
+    }))
+  }
   const papers = data.papers.filter((p) => !who || p.members.includes(who))
   // Accepted is the last column: the board reads left to right towards it.
   const cols = [...PAPER_STATUS.filter((s) => s.key !== 'accepted'), ...PAPER_STATUS.filter((s) => s.key === 'accepted')]
@@ -95,14 +118,14 @@ export default function Papers() {
             <table className="plain">
               <thead><tr><th>Member</th><th>Researching</th><th>Writing</th><th>In review</th><th>Rejected</th><th>Accepted</th></tr></thead>
               <tbody>
-                {people.map(({ m, research, writing, review, acc, rej }) => (
+                {people.map(({ m, ...n }) => (
                   <tr key={m.id}>
-                    <td><span className="person"><Avatar name={m.name} whole /> {m.role && <small className="muted">{m.role}</small>}</span></td>
-                    <td>{research || <span className="muted">–</span>}</td>
-                    <td>{writing || <span className="muted">–</span>}</td>
-                    <td>{review || <span className="muted">–</span>}</td>
-                    <td>{rej || <span className="muted">–</span>}</td>
-                    <td>{acc || <span className="muted">–</span>}</td>
+                    <td><button className="ppl-name" onClick={() => setList({ name: m.name, kind: '' })} title={`All papers of ${m.name}`}><span className="person"><Avatar name={m.name} whole /> {m.role && <small className="muted">{m.role}</small>}</span></button></td>
+                    {KINDS.map((k) => (
+                      <td key={k.key}>
+                        {n[k.key] ? <button className="ppl-n" onClick={() => setList({ name: m.name, kind: k.key })} title={`${k.label}: show the list`}>{n[k.key]}</button> : <span className="muted">–</span>}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
@@ -130,6 +153,26 @@ export default function Papers() {
           </div>
         </div>
       </div>
+      {list && (
+        <Modal title={list.kind ? `${list.name}: ${KINDS.find((k) => k.key === list.kind)!.label}` : list.name} onClose={() => setList(null)}>
+          {KINDS.filter((k) => !list.kind || k.key === list.kind).map((k) => {
+            const items = listed(list.name, k.key)
+            if (!items.length && !list.kind) return null
+            return (
+              <div className="ppl-sec" key={k.key}>
+                {!list.kind && <h4>{k.label} <span className="muted">{items.length}</span></h4>}
+                {items.map(({ p, note }, i) => (
+                  <button className="ppl-item" key={p.id + i} onClick={() => { setList(null); setPaper(p) }}>
+                    <b>{p.title}</b>
+                    <small className="muted">{note}</small>
+                  </button>
+                ))}
+              </div>
+            )
+          })}
+          {!list.kind && KINDS.every((k) => !listed(list.name, k.key).length) && <p className="muted">No papers yet.</p>}
+        </Modal>
+      )}
       {paper && <PaperModal paper={paper} isNew={!data.papers.some((p) => p.id === paper.id)} onClose={() => setPaper(null)} />}
     </section>
   )
