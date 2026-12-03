@@ -326,7 +326,9 @@ const MAX_SITE_ROUNDS = 2 // a page yielding more "rounds" than this was almost 
 
 /** Extra dates from two sources as one list: by date, and the same day is listed once. */
 function mergeMore(a: Milestone[] = [], b: Milestone[] = []): Milestone[] | undefined {
-  const out = [...a, ...b.filter((m) => !a.some((x) => x.date === m.date))].filter((m) => isDate(m.date) && m.label)
+  const all = [...a, ...b.filter((m) => !a.some((x) => x.date === m.date))].filter((m) => isDate(m.date) && m.label)
+  // One source gives a step as a period and the other as its last day: the period says both.
+  const out = all.filter((m) => m.end || !all.some((o) => o !== m && o.end === m.date))
   return out.length ? out.sort((x, y) => x.date.localeCompare(y.date)) : undefined
 }
 
