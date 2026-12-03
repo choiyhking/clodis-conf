@@ -281,11 +281,9 @@ export default function Lab() {
                 {adminMsg && <span className="set-msg" role="status"> {adminMsg}</span>}
               </Row>
             )}
-            {session && access === 'admin' && (
-              <Row title="Admin account" actions={<>
-                {!locked && <button onClick={() => setChangePw(true)}>Change password</button>}
-                <button onClick={() => confirm('Sign out?') && supabase!.auth.signOut()}>Sign out</button>
-              </>}>
+            {/* Only the password account has something to do here; signing out is in the sidebar for everyone. */}
+            {session && access === 'admin' && !locked && (
+              <Row title="Admin account" actions={<button onClick={() => setChangePw(true)}>Change password</button>}>
                 Signed in as {session}.
               </Row>
             )}
