@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MONTHS, PAPER_STATUS, countdown, fmt, fmtShort, fromMs, paperStatusLabel, rowLabel, sortMembers, toMs } from '../logic'
+import { MONTHS, PAPER_STATUS, countdown, fmt, fmtShort, fromMs, paperOwnDates, paperStatusLabel, rowLabel, sortMembers, toMs } from '../logic'
 import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
@@ -72,14 +72,25 @@ export default function Timeline() {
   const confStart = (p: Paper) => {
     const t = p.target
     if (!t) return ''
-    const y = Number(t.label.match(/20dd/)?.[0])
+    const y = Number(t.label.match(/20\d\d/)?.[0])
     return (rows.find((r) => r.confId === t.confId && r.deadline === t.deadline) ?? rows.find((r) => r.confId === t.confId && r.year === y))?.event ?? ''
   }
-  /** What is left once a paper is accepted: the dates its authors added, then the conference itself. */
+  const rowOf = (p: Paper) => (p.target ? rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) : undefined)
+  /**
+   * The dates a paper still has from submission on. Under review: early reject, rebuttal, revision.
+   * Accepted: camera-ready and the like, then the conference itself.
+   */
   const afterOf = (p: Paper) => {
-    if (p.status !== 'accepted' || !p.target) return []
-    const ev = confStart(p)
-    return [...(p.after ?? []), ...(ev ? [{ label: 'Conference', date: ev }] : [])].filter((a) => a.date).sort((a, b) => a.date.localeCompare(b.date))
+    if ((p.status !== 'accepted' && p.status !== 'submitted') || !p.target) return []
+    const ev = p.status === 'accepted' ? confStart(p) : ''
+    return [...paperOwnDates(p, rowOf(p)), ...(ev ? [{ label: 'Conference', date: ev }] : [])].filter((a) => a.date).sort((a, b) => a.date.localeCompare(b.date))
+  }
+  /** The day the result of the current attempt arrived, when it differs from the notification date (an early reject, a decision on a revision). */
+  const decidedOn = (p: Paper) => {
+    const t = p.target
+    if (!t || (p.status !== 'accepted' && p.status !== 'rejected')) return t?.noti ?? ''
+    const h = p.history.find((x) => x.label === t.label && x.deadline === t.deadline)
+    return h?.date && h.date > t.deadline ? h.date : t.noti
   }
   const visible = (p: Paper) => {
     const last = [p.target?.noti, p.target?.deadline, ...afterOf(p).map((a) => a.date), ...p.history.map((h) => h.date)].filter(Boolean).sort().pop() || today
@@ -117,7 +128,8 @@ export default function Timeline() {
   const tip = (p: Paper) => {
     const t = p.target
     if (!t) return `${p.title}: no target yet`
-    if (p.status === 'submitted') return `${p.title}: under review at ${t.label}, result ${t.noti ? fmt(t.noti) : 'TBD'}`
+    const next = p.status === 'submitted' ? afterOf(p).find((a) => a.date >= today) : undefined
+    if (p.status === 'submitted') return `${p.title}: under review at ${t.label}${next ? `, next ${next.label} ${fmt(next.date)}` : ''}, result ${t.noti ? fmt(t.noti) : 'TBD'}`
     if (p.status === 'accepted') return `${p.title}: accepted at ${t.label}`
     if (p.status === 'rejected') return `${p.title}: rejected at ${t.label}`
     return `${p.title}: ${t.label}, due ${fmt(t.deadline)} (${countdown(t.deadline, today)})`
@@ -156,7 +168,8 @@ export default function Timeline() {
     const lab = t ? inBar(cursor, to, t.label) : ''
     const show = to > start && from < end && from < to
     const w = x(to) - x(from)
-    const reviewing = t && !working && t.noti && t.noti > t.deadline && t.noti > start && t.deadline < end
+    const back = decidedOn(p) // end of the review: the notification date, or the day the result really came
+    const reviewing = t && !working && back && back > t.deadline && back > start && t.deadline < end
     // While a paper is being written, only the time already spent is filled in; the stretch from today to the
     // deadline is drawn as an outline, so the bar reads as "this far, this much to go".
     const split = working && !!t && today > from && today < to
@@ -196,12 +209,22 @@ export default function Timeline() {
         )}
         {t && show && working && (split || !lab) && <span className="bar-out" style={{ left: `calc(${x(to)}% + 8px)` }}>{t.label}</span>}
         {reviewing && (
-          <div className="rev" style={{ left: `${x(t.deadline)}%`, width: `${x(t.noti) - x(t.deadline)}%` }} title={`Under review until ${fmt(t.noti)}`} />
+          <div className="rev" style={{ left: `${x(t.deadline)}%`, width: `${x(back) - x(t.deadline)}%` }} title={`Under review until ${fmt(back)}`} />
         )}
         {(() => {
-          // After acceptance: a line from the result to the last date left, with a dot for each one.
+          // Under review: a dot on the review stretch for each date on the way; only the next one is named.
+          if (p.status !== 'submitted') return null
           const pts = afterOf(p)
-          const a0 = t?.noti || t?.deadline || ''
+          const next = pts.find((a) => a.date >= today)
+          return pts.filter((a) => inWin(a.date)).map((a, i) => (
+            <i key={i} className={'aft-dot rev-dot' + (a.date < today ? ' past' : '')} style={{ left: `${x(a.date)}%` }} title={`${a.label} · ${fmt(a.date)}`}>{a === next && <span>{a.label}</span>}</i>
+          ))
+        })()}
+        {(() => {
+          // After acceptance: a line from the result to the last date left, with a dot for each one.
+          if (p.status !== 'accepted') return null
+          const pts = afterOf(p)
+          const a0 = back || t?.deadline || ''
           const z = pts.length ? pts[pts.length - 1].date : ''
           if (!z || !a0 || z <= a0 || z < start || a0 >= end) return null
           return (
@@ -214,8 +237,8 @@ export default function Timeline() {
             </>
           )
         })()}
-        {t && !working && t.noti && inWin(t.noti) && (
-          <i className={`result ps-${p.status}`} style={{ left: `${x(t.noti)}%` }} title={`${paperStatusLabel(p.status)} · ${t.label} · ${fmt(t.noti)}`}>
+        {t && !working && back && inWin(back) && (
+          <i className={`result ps-${p.status}`} style={{ left: `${x(back)}%` }} title={`${paperStatusLabel(p.status)} · ${t.label} · ${fmt(back)}`}>
             {p.status === 'accepted' ? '✓' : p.status === 'rejected' ? '✕' : ''}
           </i>
         )}

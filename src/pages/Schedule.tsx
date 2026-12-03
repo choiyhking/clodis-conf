@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
-import { diffDays, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
+import { diffDays, fmt, rebuttalOf, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
 import { useStore } from '../store'
 import type { Paper, Row } from '../types'
 import { AreaTag, ConfDrawer, ConfModal, Countdown, Icon, MultiFilter, PaperModal, Place, Rank, StatusBadge, TargetModal, type FilterOption } from '../ui'
@@ -21,7 +21,7 @@ const PAST_DAYS = 365 // "Show past" goes back one year; older rows stay in the 
 
 export default function Schedule() {
   const { rows, data, today, guest } = useStore()
-  const COLS = guest ? 9 : 11
+  const COLS = guest ? 10 : 12
   const [q, setQ] = useState('')
   // Each filter holds any number of values; an empty list means that filter is off.
   const [area, setArea] = useState<string[]>([])
@@ -144,7 +144,7 @@ export default function Schedule() {
           {/* Fixed column widths: the layout must not shift when a filter changes which rows are shown. */}
           <colgroup>
             <col className="c-rank" /><col className="c-conf" /><col className="c-date" /><col className="c-date" /><col className="c-left" />
-            <col className="c-date" /><col className="c-review" /><col className="c-loc" />{!guest && <col className="c-target" />}{!guest && <col className="c-owner" />}<col className="c-status" />
+            <col className="c-date" /><col className="c-date" /><col className="c-review" /><col className="c-loc" />{!guest && <col className="c-target" />}{!guest && <col className="c-owner" />}<col className="c-status" />
           </colgroup>
           <thead>
             <tr>
@@ -153,6 +153,7 @@ export default function Schedule() {
               <th className="c">Abstract</th>
               <th className="c">Deadline</th>
               <th className="c">Left</th>
+              <th className="c" title="When the author response (rebuttal) is due, for conferences that have one">Rebuttal</th>
               <th className="c">Notification</th>
               <th className="c" title="Days from submission to notification">Review</th>
               <th>Location</th>
@@ -189,6 +190,7 @@ export default function Schedule() {
                     <td className={'date c' + est}>{fmt(r.abstract) || <span className="faint">–</span>}</td>
                     <td className={'date strong c' + est}>{fmt(r.deadline)}</td>
                     <td className="c"><Countdown deadline={r.deadline} today={today} at={r.at} assumed={!r.exact && r.status !== 'estimated'} /></td>
+                    <td className="date c">{fmt(rebuttalOf(r.more)) || <span className="faint">–</span>}</td>
                     <td className={'date c emph' + (est || r.notiEstimated ? ' est' : '')}
                       title={r.noti && (est || r.notiEstimated) ? 'Estimated: the notification date has not been announced, so this is projected from the previous edition' : undefined}>{fmt(r.noti) || <span className="faint">TBD</span>}</td>
                     <td className="date c emph days">{r.noti ? `${diffDays(r.noti, r.deadline)}d` : <span className="faint">–</span>}</td>

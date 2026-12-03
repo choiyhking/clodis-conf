@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { PAPER_STATUS, countdown, diffDays, fmt, sortMembers } from '../logic'
+import { PAPER_STATUS, countdown, diffDays, fmt, paperOwnDates, sortMembers } from '../logic'
 import { useStore } from '../store'
 import type { Paper } from '../types'
 import { Avatar, Avatars, Icon, Modal, PaperModal, RESULT_LABEL, newPaper } from '../ui'
@@ -95,6 +95,12 @@ export default function Papers() {
                         : <b>{p.target.label}</b>}
                       {/* the one date that matters at this stage, always with its label */}
                       {s.key === 'writing' && <small><i>Deadline</i> {fmt(p.target.deadline)} ({countdown(p.target.deadline, today)})</small>}
+                      {/* under review: the next date on the way (early reject, rebuttal, revision), then the result */}
+                      {s.key === 'submitted' && (() => {
+                        const row = rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline)
+                        const next = paperOwnDates(p, row).filter((a) => a.date >= today && (!p.target!.noti || a.date <= p.target!.noti)).sort((a, b) => a.date.localeCompare(b.date))[0]
+                        return next ? <small><i>{next.label}</i> {fmt(next.date)} ({countdown(next.date, today)})</small> : null
+                      })()}
                       {s.key === 'submitted' && (
                         <small><i>Result</i> {p.target.noti ? <>{fmt(p.target.noti)} ({countdown(p.target.noti, today)})</> : 'TBD'}</small>
                       )}

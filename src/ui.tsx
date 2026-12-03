@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
-  PAPER_STATUS, STATUS_LABEL, autoSig, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, rowLabel,
+  PAPER_STATUS, STATUS_LABEL, autoSig, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel,
   settleStatus, sortMembers, timeLeft, toKST, uid,
 } from './logic'
 import { useStore } from './store'
@@ -547,17 +547,33 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const sameAttempt = (x: Paper) => x.history.some((h) => h.label === x.target!.label && h.deadline === x.target!.deadline)
   const links = paperLinks(p)
   const setLinks = (v: string[]) => setP((x) => ({ ...x, links: v, link: '' }))
-  // Dates after acceptance. An accepted paper starts with an empty Camera-ready line; lines without a date are not saved.
-  const after = p.after ?? (p.status === 'accepted' ? [{ label: 'Camera-ready', date: '' }] : [])
-  const setAfter = (v: { label: string; date: string }[]) => setP((x) => ({ ...x, after: v }))
-  const confStart = p.target ? (rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) ?? rows.find((r) => r.confId === p.target!.confId && r.year === Number(p.target!.label.match(/20dd/)?.[0])))?.event ?? '' : ''
+  // The paper's own dates, from submission on: early reject, rebuttal, revision, camera-ready, anything the
+  // authors add. Until someone edits them they are the conference's collected dates for that round (a paper
+  // under review gets all of them, an accepted one those after the result, or an empty Camera-ready line).
+  // Lines without a date are not saved.
+  const targetRow = p.target ? rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) : undefined
+  const [afterTouched, setAfterTouched] = useState(false)
+  const fromConf = paperOwnDates({ ...p, after: undefined }, targetRow)
+  const suggested = fromConf.length || p.status !== 'accepted' ? fromConf : [{ label: 'Camera-ready', date: '' }]
+  const own = afterTouched || !!p.after?.length // the authors keep their own list; otherwise it follows the conference
+  const after = own ? p.after ?? [] : suggested
+  const setAfter = (v: { label: string; date: string }[]) => { setAfterTouched(true); setP((x) => ({ ...x, after: v })) }
+  // The day the result actually arrived: an early reject comes before the notification date, a decision on a
+  // revision after it. Kept on the attempt's history entry.
+  const attempt = p.target ? p.history.find((h) => h.label === p.target!.label && h.deadline === p.target!.deadline) : undefined
+  const [resultOn, setResultOn] = useState(attempt?.date ?? '')
+  const decided = p.status === 'accepted' || p.status === 'rejected'
+  const confStart = p.target ? (rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) ?? rows.find((r) => r.confId === p.target!.confId && r.year === Number(p.target!.label.match(/20\d\d/)?.[0])))?.event ?? '' : ''
   const submit = async () => {
     if (!p.title.trim()) return alert('Give the paper a working title.')
     let history = p.history
-    if ((p.status === 'accepted' || p.status === 'rejected') && p.target && !sameAttempt(p)) {
-      history = [...history, { label: p.target.label, deadline: p.target.deadline, result: p.status, date: today }]
+    if (decided && p.target) {
+      const on = isDate(resultOn) ? resultOn : today
+      history = sameAttempt(p)
+        ? history.map((h) => (h.label === p.target!.label && h.deadline === p.target!.deadline ? { ...h, result: p.status as 'accepted' | 'rejected', date: on } : h))
+        : [...history, { label: p.target.label, deadline: p.target.deadline, result: p.status as 'accepted' | 'rejected', date: on }]
     }
-    await save('papers', { ...p, history, links: links.map((l) => l.trim()).filter(Boolean), link: '', after: after.filter((a) => a.label.trim() && isDate(a.date)).map((a) => ({ label: a.label.trim(), date: a.date })) })
+    await save('papers', { ...p, history, links: links.map((l) => l.trim()).filter(Boolean), link: '', after: (own ? after : []).filter((a) => a.label.trim() && isDate(a.date)).map((a) => ({ label: a.label.trim(), date: a.date })) })
     onClose()
   }
   return (
@@ -604,20 +620,30 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           <span>Target deadline</span>
           <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r ? toTarget(r) : null)} />
         </div>
-        {p.status === 'accepted' && (
+        {decided && p.target && (
+          <Field label="Result received" span>
+            <span className="after-foot">
+              <DateInput value={resultOn || today} onChange={setResultOn} />
+              <small className="muted">The day the decision arrived. Notification is {p.target.noti ? fmt(p.target.noti) : 'TBD'}; an early reject comes sooner.</small>
+            </span>
+          </Field>
+        )}
+        {(p.status === 'accepted' || p.status === 'submitted') && p.target && (
           <div className="field span">
-            <span>After acceptance</span>
+            <span>{p.status === 'accepted' ? 'After acceptance' : 'Dates during review'}</span>
             <div className="after">
               {after.map((a, i) => (
                 <span className="after-row" key={i}>
-                  <input value={a.label} placeholder="e.g., Camera-ready, Registration, Slides" onChange={(e) => setAfter(after.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
+                  <input value={a.label} placeholder={p.status === 'accepted' ? 'e.g., Camera-ready, Registration, Slides' : 'e.g., Early reject, Rebuttal, Revision due'} onChange={(e) => setAfter(after.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
                   <DateInput value={a.date} onChange={(v) => setAfter(after.map((x, j) => (j === i ? { ...x, date: v } : x)))} />
                   <button className="ghost" onClick={() => setAfter(after.filter((_, j) => j !== i))} aria-label="Remove date"><Icon name="close" size={14} /></button>
                 </span>
               ))}
               <span className="after-foot">
                 <button className="ghost add-link" onClick={() => setAfter([...after, { label: '', date: '' }])}><Icon name="plus" size={14} /> Add date</button>
-                <small className="muted">Conference starts {confStart ? fmt(confStart) : 'TBD'}, taken from the conference.</small>
+                {p.status === 'accepted'
+                  ? <small className="muted">Conference starts {confStart ? fmt(confStart) : 'TBD'}, taken from the conference.</small>
+                  : <small className="muted">{!own && after.length ? 'Taken from the conference schedule. Change them to fit this paper.' : 'For this paper only, e.g. a revision deadline.'}</small>}
               </span>
             </div>
           </div>

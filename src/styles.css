@@ -1023,3 +1023,10 @@ div.me .ghost:hover { color: var(--text); }
 .steps li.extra b { font-size: 13.5px; font-weight: 500; }
 .steps li.extra::before { width: 8px; height: 8px; left: -5px; top: 6px; }
 .steps-note { margin: -8px 0 16px 23px; font-size: 12px; }
+
+/* dates on the way while a paper is under review: dots on the review stretch, in the review colour */
+.aft-dot.rev-dot { border-color: var(--submitted); top: 14px; width: 10px; height: 10px; margin-left: -5px; }
+.aft-dot.rev-dot.past { background: var(--submitted); }
+.aft-dot.rev-dot span { color: var(--submitted); }
+/* five date columns now (Rebuttal joined them): each a little narrower, so Location keeps its room */
+.sched col.c-date { width: 94px; }

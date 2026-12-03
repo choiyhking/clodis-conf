@@ -32,6 +32,29 @@ const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 /** Every date in the UI is shown as ISO 2026-11-17; this only blanks out missing values. */
 export const fmt = (d: string) => (isDate(d) ? d : '')
 export const fmtShort = fmt
+/**
+ * A paper's own dates from submission on. Until its authors edit them these are the collected dates of the
+ * round it targets: all of them while under review, those after the result once accepted.
+ */
+export const paperOwnDates = (p: Paper, row?: { more?: Milestone[] }) => {
+  if (p.after?.length) return p.after
+  if (!p.target) return []
+  // Under review, only what comes before the result: camera-ready and revision dates wait for the decision.
+  if (p.status === 'submitted') return paperDates(row?.more, p.target.deadline).filter((a) => !p.target!.noti || a.date <= p.target!.noti)
+  if (p.status === 'accepted') return paperDates(row?.more, p.target.noti || p.target.deadline)
+  return []
+}
+/** A round's rebuttal (author response) date, when a source gave one: the day the response is due. */
+export const rebuttalOf = (more?: Milestone[]) => {
+  const m = more?.find((x) => /rebuttal|author.{0,3}(response|feedback)/i.test(x.label))
+  return m ? m.end || m.date : ''
+}
+/** Collected dates of a round that fall after `from`, as lines a paper can keep and edit. A period keeps its last day in the name. */
+export const paperDates = (more: Milestone[] | undefined, from: string) =>
+  (more ?? [])
+    // two sources often give the same step, one as a period and one as its last day: the period says both
+    .filter((m) => m.date > from && !(!m.end && more!.some((o) => o !== m && o.end === m.date)))
+    .map((m) => ({ label: m.end && m.end !== m.date ? `${m.label} (until ${m.end})` : m.label, date: m.date }))
 export const monthTitle = (ym: string) => `${MONTHS_LONG[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`
 export function countdown(deadline: string, today: string) {
   const n = diffDays(deadline, today)
