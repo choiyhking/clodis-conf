@@ -1046,3 +1046,7 @@ div.me .ghost:hover { color: var(--text); }
 /* the current venue beside the end of its row, in the row's colour */
 .tl-paper .bar-out.end-name.ps-writing { color: color-mix(in srgb, var(--writing) 60%, var(--text)); }
 .tl-paper .bar-out.end-name.revising { color: color-mix(in srgb, var(--revision) 60%, var(--text)); }
+
+/* Deadlines: the area has a column of its own, right of the rank */
+.sched col.c-area { width: 100px; }
+.sched td.areacol { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

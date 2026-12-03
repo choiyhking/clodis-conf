@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react'
 import { diffDays, fmt, rebuttalOf, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
 import { useStore } from '../store'
 import type { Paper, Row } from '../types'
-import { AreaTag, ConfDrawer, ConfModal, Countdown, Icon, MultiFilter, PaperModal, Place, Rank, StatusBadge, TargetModal, type FilterOption } from '../ui'
+import { ConfDrawer, ConfModal, Countdown, Icon, MultiFilter, PaperModal, Place, Rank, StatusBadge, TargetModal, type FilterOption } from '../ui'
 
 const RANK_OPTIONS: FilterOption[] = [
   { group: 'KIISE', value: 'k:S', label: 'KIISE S' },
@@ -21,7 +21,7 @@ const PAST_DAYS = 365 // "Show past" goes back one year; older rows stay in the 
 
 export default function Schedule() {
   const { rows, data, today, guest } = useStore()
-  const COLS = guest ? 10 : 12
+  const COLS = guest ? 11 : 13
   const [q, setQ] = useState('')
   // Each filter holds any number of values; an empty list means that filter is off.
   const [area, setArea] = useState<string[]>([])
@@ -143,12 +143,13 @@ export default function Schedule() {
         <table className="sched">
           {/* Fixed column widths: the layout must not shift when a filter changes which rows are shown. */}
           <colgroup>
-            <col className="c-rank" /><col className="c-conf" /><col className="c-date" /><col className="c-date" /><col className="c-left" />
+            <col className="c-rank" /><col className="c-area" /><col className="c-conf" /><col className="c-date" /><col className="c-date" /><col className="c-left" />
             <col className="c-date" /><col className="c-date" /><col className="c-review" /><col className="c-loc" />{!guest && <col className="c-target" />}{!guest && <col className="c-owner" />}<col className="c-status" />
           </colgroup>
           <thead>
             <tr>
               <th title="KIISE rank (S, A) and BK21 IF (1–4, 4 is highest)">Rank</th>
+              <th>Area</th>
               <th>Conference</th>
               <th className="c">Abstract</th>
               <th className="c">Deadline</th>
@@ -171,19 +172,19 @@ export default function Schedule() {
                 <Fragment key={r.id}>
                   {i === firstFuture && (
                     <tr className={'todayrow' + (i === 0 ? ' first' : '')} aria-label={`Today, ${today}`}>
-                      <td colSpan={4} />
+                      <td colSpan={5} />
                       <td><span title={today}>Today</span></td>
-                      <td colSpan={COLS - 5} />
+                      <td colSpan={COLS - 6} />
                     </tr>
                   )}
                   <tr className={[tone, r.at <= now ? 'past' : ''].join(' ')} onClick={() => setOpen(r)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setOpen(r)}>
                     <td><Rank conf={r.conf} /></td>
+                    <td className="areacol" title={r.conf.area}>{r.conf.area || <span className="faint">–</span>}</td>
                     <td className="conf">
                       <div className="conf-top">
                         <b>{venueOf(r.conf.acronym).name}</b>
                         {rowTrack(r) && <span className="track">({rowTrack(r)})</span>}
                         {rowRound(r) && <span className="round">{rowRound(r)}</span>}
-                        <AreaTag area={r.conf.area} />
                       </div>
                     </td>
                     <td className={'date c' + est}>{fmt(r.abstract) || <span className="faint">–</span>}</td>
