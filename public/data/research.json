@@ -711,6 +711,58 @@
     "evidence": [],
     "rounds": []
    }
+  ],
+  "hpdc": [
+   {
+    "year": 2027,
+    "url": "https://hpdc.sci.utah.edu/2027/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "January 11, 2027 Abstract registration",
+     "January 18, 2027 Paper submission (firm)",
+     "March 30, 2027 Notification of acceptance"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-01-11",
+      "deadline": "2027-01-18",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-03-30"
+     }
+    ]
+   }
+  ],
+  "sosp": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "srds": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "systor": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
   ]
  }
 }
