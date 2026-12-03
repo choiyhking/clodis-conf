@@ -152,7 +152,7 @@ export default function Schedule() {
               <th>Area</th>
               <th>Conference</th>
               <th className="c">Abstract</th>
-              <th className="c">Deadline</th>
+              <th className="c" title="Full paper submission deadline">Submission</th>
               <th className="c">Left</th>
               <th className="c">Notification</th>
               <th className="c" title="Days from submission to notification">Review</th>

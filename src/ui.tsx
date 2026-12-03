@@ -210,8 +210,10 @@ export function useVerify() {
 
 // ---------- deadline editor ----------
 export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void }) {
-  const { save, remove, me, today } = useStore()
+  const { save, remove, me, today, data } = useStore()
   const [d, setD] = useState<Deadline>(() => toDeadline(row))
+  const [editConf, setEditConf] = useState(false) // the conference itself (name, rank, area, owner) is rarely changed: one link away
+  const conf = data.conferences.find((x) => x.id === row.confId) ?? row.conf
   const set = (k: keyof Deadline, v: string | number) => setD((p) => ({ ...p, [k]: v }))
   // The round's other dates. They start as what was collected (or what a person saved before) and are
   // stored only once someone changes them here; until then the list keeps following the collection.
@@ -310,6 +312,8 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
         <button onClick={onClose}>Cancel</button>
         <button className="primary" onClick={submit}>Save as verified</button>
       </footer>
+      <p className="muted conf-link">Name, rank, area or owner of {conf.acronym}: <button type="button" className="link" onClick={() => setEditConf(true)}>Edit conference</button></p>
+      {editConf && <ConfModal conf={conf} onClose={() => setEditConf(false)} />}
     </Modal>
   )
 }
@@ -455,7 +459,7 @@ export interface FilterOption { value: string; label: string; group?: string }
  * A filter dropdown where several values can be ticked. Nothing ticked means "no filter".
  * Options may be grouped (e.g. KIISE / BK21); the caller decides how groups combine.
  */
-export function MultiFilter({ label, noun, options, value, onChange }: { label: string; noun: string; options: FilterOption[]; value: string[]; onChange: (v: string[]) => void }) {
+export function MultiFilter({ label, noun, options, value, onChange, names }: { label: string; noun: string; options: FilterOption[]; value: string[]; onChange: (v: string[]) => void; names?: boolean }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -467,10 +471,11 @@ export function MultiFilter({ label, noun, options, value, onChange }: { label: 
   const toggle = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v])
   const chosen = options.filter((o) => value.includes(o.value))
   // Just the count: which values are ticked is spelled out in the chips above the table.
-  const summary = chosen.length === 0 ? label : `${noun} · ${chosen.length}`
+  // In a form (`names`) the button is the field itself, so it lists what is ticked.
+  const summary = chosen.length === 0 ? label : names ? chosen.map((o) => o.label).join(', ') : `${noun} · ${chosen.length}`
   const groups = [...new Set(options.map((o) => o.group ?? ''))]
   return (
-    <div className="mf" ref={ref} onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false) } }}>
+    <div className={'mf' + (names ? ' block' : '')} ref={ref} onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false) } }}>
       <button type="button" className={'mf-btn' + (chosen.length ? ' on' : '')} onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open} aria-label={label}>
         <span>{summary}</span> <Icon name="down" size={14} />
       </button>
@@ -602,6 +607,9 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
         ? history.map((h) => (h.label === p.target!.label && h.deadline === p.target!.deadline ? { ...h, result: p.status as 'accepted' | 'rejected', date: on } : h))
         : [...history, { label: p.target.label, deadline: p.target.deadline, result: p.status as 'accepted' | 'rejected', date: on }]
     }
+    // The record of results is not edited by hand. Only a result marked by mistake goes: putting the paper back
+    // to writing or under review at the same venue takes that attempt's entry with it.
+    if (!decided && p.target) history = history.filter((h) => !(h.label === p.target!.label && h.deadline === p.target!.deadline))
     // What belongs to a review in progress is kept only while the paper is under review.
     const reviewing = p.status === 'submitted' && !!p.target
     const due = reviewing && isDate(p.resultDue ?? '') && p.resultDue !== p.target!.noti ? p.resultDue : undefined
@@ -640,17 +648,12 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           </select>
         </Field>
         <Field label="Started on"><DateInput value={p.start} onChange={(v) => set('start', v)} /></Field>
-        <Field label="People" span>
-          <div className="chips">
-            {sortMembers(data.members).map((m) => (
-              <label key={m.id} className={'chip pick' + (p.members.includes(m.name) ? ' on' : '')}>
-                <input type="checkbox" checked={p.members.includes(m.name)}
-                  onChange={(e) => set('members', e.target.checked ? [...p.members, m.name] : p.members.filter((x) => x !== m.name))} />
-                <Avatar name={m.name} dot /> {m.name}
-              </label>
-            ))}
-          </div>
-        </Field>
+        {/* Not a <label>, for the same reason as the target below. */}
+        <div className="field span">
+          <span>People</span>
+          <MultiFilter names label="Nobody yet" noun="People" value={p.members} onChange={(v) => set('members', v)}
+            options={[...sortMembers(data.members).map((m) => m.name), ...p.members.filter((n) => !data.members.some((m) => m.name === n))].map((n) => ({ value: n, label: n }))} />
+        </div>
         {/* Not a <label>: a label would forward stray clicks inside the open list to the toggle button and close it. */}
         <div className="field span">
           <span>Target deadline</span>
@@ -741,7 +744,6 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
             {p.history.map((h, i) => (
               <li key={i}>
                 <span className={`tag res-${h.result}`}>{RESULT_LABEL[h.result]}</span> {h.label} · submitted {fmt(h.deadline)}
-                <button className="ghost" onClick={() => set('history', p.history.filter((_, j) => j !== i))} aria-label="Remove entry"><Icon name="close" size={13} /></button>
               </li>
             ))}
           </ul>
@@ -819,14 +821,13 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
   const { rows, data, today, guest } = useStore()
   const verify = useVerify()
   const [edit, setEdit] = useState(false)
-  const [editConf, setEditConf] = useState(false)
   const [paper, setPaper] = useState<Paper | null>(null)
   const [pick, setPick] = useState(false)
   useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && !edit && !editConf && !paper && !pick && onClose()
+    const h = (e: KeyboardEvent) => e.key === 'Escape' && !edit && !paper && !pick && onClose()
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [onClose, edit, editConf, paper, pick])
+  }, [onClose, edit, paper, pick])
 
   // Re-read the row from the store so the drawer reflects edits made from inside it.
   const live = rows.find((r) => r.confId === row.confId && r.deadline === row.deadline) ?? rows.find((r) => r.id === row.id) ?? row
@@ -883,7 +884,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             </li>
           ))}
         </ol>
-        {extras.length > 0 && !live.extra && <p className="muted steps-note">Dates other than the main four are collected automatically. Correct them with Edit dates.</p>}
+        {extras.length > 0 && !live.extra && <p className="muted steps-note">Dates other than the main four are collected automatically. Correct them with Edit.</p>}
 
         <section className="trust">
           <div className="trust-head">
@@ -903,14 +904,13 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           <div className="acts">
             {live.url && <a className="btn" href={live.url} target="_blank" rel="noreferrer">Open site <Icon name="link" size={13} /></a>}
             {!guest && live.status !== 'verified' && live.status !== 'estimated' && <button className="primary" onClick={() => verify(live)}><Icon name="check" size={14} /> Looks right</button>}
-            {!guest && <button onClick={() => setEdit(true)}><Icon name="edit" size={14} /> {live.status === 'estimated' ? 'Enter real dates' : 'Edit dates'}</button>}
+            {!guest && <button onClick={() => setEdit(true)}><Icon name="edit" size={14} /> {live.status === 'estimated' ? 'Enter real dates' : 'Edit'}</button>}
           </div>
         </section>
 
         {!guest && <section>
           <h3>Owner</h3>
-          <p className="owner">{conf.owner ? <Avatar name={conf.owner} whole /> : <span className="muted">Unassigned</span>}
-            <button className="ghost" onClick={() => setEditConf(true)}>Edit conference</button></p>
+          <p className="owner">{conf.owner ? <Avatar name={conf.owner} whole /> : <span className="muted">Unassigned</span>}</p>
         </section>}
 
         {!guest && <section>
@@ -942,7 +942,6 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
         {live.note && <section><h3>Note</h3><p>{live.note}</p></section>}
       </aside>
       {edit && <DeadlineModal row={live} onClose={() => setEdit(false)} />}
-      {editConf && <ConfModal conf={conf} onClose={() => setEditConf(false)} />}
       {paper && <PaperModal paper={paper} isNew={!data.papers.some((p) => p.id === paper.id)} onClose={() => setPaper(null)} />}
       {pick && <TargetModal row={live} onClose={() => setPick(false)} />}
     </div>

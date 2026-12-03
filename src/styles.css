@@ -1061,3 +1061,13 @@ div.me .ghost:hover { color: var(--text); }
 
 /* Paper editor: a venue that is not tracked is a name and two dates */
 .other-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 140px auto 140px; gap: 8px; align-items: center; }
+
+/* Form fields: what is typed or chosen is always in the text colour (a field inside a label used to inherit its grey) */
+input, select, textarea { color: var(--text); }
+/* A multi-select used as a form field: full width, showing what is ticked */
+.mf.block { display: block; position: relative; }
+.mf.block .mf-btn { width: 100%; height: 32px; justify-content: space-between; font-weight: 400; color: var(--text); background: var(--surface); border-color: var(--line-strong); }
+.mf.block .mf-btn > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mf.block .mf-pop { left: 0; right: 0; width: auto; max-height: 260px; overflow: auto; }
+.conf-link { margin: 12px 0 0; font-size: 12.5px; text-align: right; }
+.mf.block .mf-btn, .mf.block .mf-btn.on { max-width: none; font-weight: 400; color: var(--text); background: var(--surface); border-color: var(--line-strong); }
