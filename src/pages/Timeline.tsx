@@ -75,7 +75,6 @@ export default function Timeline() {
     const y = Number(t.label.match(/20\d\d/)?.[0])
     return (rows.find((r) => r.confId === t.confId && r.deadline === t.deadline) ?? rows.find((r) => r.confId === t.confId && r.year === y))?.event ?? ''
   }
-  const rowOf = (p: Paper) => (p.target ? rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) : undefined)
   /** What is left once a paper is accepted: camera-ready and the like, then the conference itself. */
   const afterOf = (p: Paper) => {
     if (p.status !== 'accepted' || !p.target) return []
@@ -126,7 +125,7 @@ export default function Timeline() {
     const t = p.target
     if (!t) return `${p.title}: no target yet`
     if (p.status === 'submitted') {
-      const next = nextStepOf(p, rowOf(p), today)
+      const next = nextStepOf(p, today)
       const due = resultDueOf(p)
       return `${p.title}: ${p.revision ? 'in revision' : 'under review'} at ${t.label}${next ? `, ${next.label.toLowerCase()} ${fmt(next.date)}` : ''}, result ${due ? fmt(due) : 'TBD'}`
     }

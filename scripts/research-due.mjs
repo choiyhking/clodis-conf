@@ -60,7 +60,6 @@ for (const c of confs) {
     else if (sources.length === 1 && sources[0] !== 'verified') (missing.push(`deadline known from ${sources[0]} only`), (score += 25))
     if (!same.some((r) => isDate(r.noti))) (missing.push('notification date'), (score += 22))
     if (!same.some((r) => r.time)) (missing.push('closing time and zone'), (score += 10))
-    if (!same.some((r) => r.more?.length)) (missing.push('other dates (rebuttal, early notification, camera-ready…)'), (score += 6))
     const left = days(next.deadline, today)
     score += left <= 45 ? 25 : left <= 120 ? 12 : 0
   }
@@ -74,7 +73,7 @@ for (const c of confs) {
     missing,
     // Where to start reading: the newest edition pages on record, newest first.
     urls: [...new Set(known.sort((a, b) => b.year - a.year).map((r) => r.url).filter(Boolean))].slice(0, 3),
-    comingRounds: coming.slice(0, 6).map(({ from, year, abstract, deadline, time, noti, more }) => ({ from, year, abstract, deadline, time, noti, more })),
+    comingRounds: coming.slice(0, 6).map(({ from, year, abstract, deadline, time, noti }) => ({ from, year, abstract, deadline, time, noti })),
     lastClosedDeadline: lastClosed ?? '',
     lastCheck: last ? { on: last.checkedAt, result: last.result } : null,
   })

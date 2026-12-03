@@ -167,7 +167,6 @@ function collectCcfddl() {
               noti: dateOnly(t.decision_deadline ?? t.notification ?? t.notification_date),
               comment: t.comment ?? '',
               // Everything else the list knows about this round, shown in the detail panel only.
-              ...(dateOnly(t.rebuttal_deadline) ? { more: [{ label: 'Rebuttal', date: dateOnly(t.rebuttal_deadline) }] } : {}),
             })),
           }))
           .sort((a, b) => a.year - b.year)

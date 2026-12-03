@@ -189,7 +189,7 @@ export function DateInput({ value, onChange }: { value: string; onChange: (v: st
 }
 
 export function toDeadline(r: Row): Deadline {
-  const { conf: _c, virtual: _v, derivedFrom: _d, autoDiff: _a, sources: _s, evidence: _e, at: _at, exact: _x, more: _m, ...d } = r
+  const { conf: _c, virtual: _v, derivedFrom: _d, autoDiff: _a, sources: _s, evidence: _e, at: _at, exact: _x, ...d } = r
   return d
 }
 
@@ -215,11 +215,6 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
   const [editConf, setEditConf] = useState(false) // the conference itself (name, rank, area, owner) is rarely changed: one link away
   const conf = data.conferences.find((x) => x.id === row.confId) ?? row.conf
   const set = (k: keyof Deadline, v: string | number) => setD((p) => ({ ...p, [k]: v }))
-  // The round's other dates. They start as what was collected (or what a person saved before) and are
-  // stored only once someone changes them here; until then the list keeps following the collection.
-  const [others, setOthers] = useState<{ label: string; date: string; end: string }[]>(() => (row.more ?? []).map((m) => ({ label: m.label, date: m.date, end: m.end ?? '' })))
-  const [othersTouched, setOthersTouched] = useState(false)
-  const editOthers = (next: typeof others) => { setOthers(next); setOthersTouched(true) }
   const date = (k: 'abstract' | 'deadline' | 'noti' | 'event', label: string) => (
     <Field label={label}>
       <DateInput value={d[k]} onChange={(v) => set(k, v)} />
@@ -244,9 +239,6 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
       checkedBy: me || d.checkedBy,
       source: row.status === 'verified' ? d.source : 'manual',
       autoSig: row.autoDiff ? row.autoDiff.sig : d.autoSig,
-      extra: othersTouched
-        ? others.filter((m) => m.label.trim() && isDate(m.date)).map((m) => ({ label: m.label.trim(), date: m.date, ...(isDate(m.end) && m.end > m.date ? { end: m.end } : {}) })).sort((a, b) => a.date.localeCompare(b.date))
-        : d.extra,
       time: d.time || '',
       tz: d.time ? d.tz || 'AoE' : '',
     })
@@ -285,23 +277,6 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
         <Field label="Location"><input value={d.location} onChange={(e) => set('location', e.target.value)} placeholder="City, Country" /></Field>
         <Field label="URL"><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
         <Field label="Note" span><input value={d.note} onChange={(e) => set('note', e.target.value)} /></Field>
-        <div className="field span">
-          <span>Other dates (rebuttal, early notification, camera-ready)</span>
-          <div className="after">
-            {others.map((m, i) => (
-              <span className="after-row period" key={i}>
-                <input value={m.label} placeholder="e.g., Rebuttal" aria-label="Name" onChange={(e) => editOthers(others.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
-                <DateInput value={m.date} onChange={(v) => editOthers(others.map((x, j) => (j === i ? { ...x, date: v } : x)))} />
-                <DateInput value={m.end} onChange={(v) => editOthers(others.map((x, j) => (j === i ? { ...x, end: v } : x)))} />
-                <button className="ghost" onClick={() => editOthers(others.filter((_, j) => j !== i))} aria-label="Remove date"><Icon name="close" size={14} /></button>
-              </span>
-            ))}
-            <span className="after-foot">
-              <button className="ghost add-link" onClick={() => editOthers([...others, { label: '', date: '', end: '' }])}><Icon name="plus" size={14} /> Add date</button>
-              <small className="muted">The second date is the last day of a period. Leave it empty for a single day.</small>
-            </span>
-          </div>
-        </div>
       </div>
       {odd.length > 0 && <p className="form-warn">{odd.join(' ')} Check the dates.</p>}
       <footer>
@@ -834,20 +809,17 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
   const conf = data.conferences.find((c) => c.id === live.confId) ?? live.conf
   const others = rows.filter((r) => r.confId === conf.id && r.id !== live.id && diffDays(r.deadline, today) > -200)
   const papers = data.papers.filter((p) => p.target?.confId === conf.id || p.history.some((h) => h.label.startsWith(conf.acronym)))
-  // The three dates of the table and the conference itself, with every other collected date (rebuttal,
-  // early notification…) slotted in by date. Those extras are shown as the source names them.
-  const fixed: { label: string; date: string; end?: string; main?: boolean; soft?: boolean; extra?: boolean }[] = [
+  // The four dates this site tracks. Anything finer (rebuttal, camera-ready) is on the conference's own page.
+  const fixed: { label: string; date: string; main?: boolean; soft?: boolean }[] = [
     { label: 'Abstract', date: live.abstract },
     { label: 'Submission', date: live.deadline, main: true },
     { label: 'Notification', date: live.noti, soft: live.notiEstimated },
     { label: 'Conference', date: live.event },
   ]
-  const taken = new Set(fixed.map((s) => s.date))
-  const extras: typeof fixed = (live.more ?? []).filter((m) => !taken.has(m.date)).map((m) => ({ label: m.label, date: m.date, end: m.end, extra: true }))
   // A notification that is not announced yet still comes before the conference, never after it.
   const order = (s: { label: string; date: string }) =>
     s.date ? s.date + '|1' : s.label === 'Abstract' ? '0' : s.label === 'Notification' ? (live.event || '9998') + '|0' : '9999'
-  const steps = [...fixed, ...extras].map((s, i) => ({ s, i })).sort((a, b) => order(a.s).localeCompare(order(b.s)) || a.i - b.i).map((x) => x.s)
+  const steps = fixed.map((s, i) => ({ s, i })).sort((a, b) => order(a.s).localeCompare(order(b.s)) || a.i - b.i).map((x) => x.s)
   // Filled dot = already passed, blue dot = the next date coming up, hollow = later or unknown.
   const nextStep = steps.find((s) => s.date && s.date >= today)
   return (
@@ -870,10 +842,9 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
 
         <ol className="steps">
           {steps.map((s) => (
-            <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : s.date && s.date < today ? 'done' : '') + (s.extra ? ' extra' : '')} title={s === nextStep ? 'Next date coming up' : s.date && s.date < today ? 'Passed' : ''}>
+            <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : s.date && s.date < today ? 'done' : '')} title={s === nextStep ? 'Next date coming up' : s.date && s.date < today ? 'Passed' : ''}>
               <span>{s.label}</span>
-              <b className={!s.extra && (live.status === 'estimated' || s.soft) ? 'est' : ''} title={s.date && !s.extra && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}{s.end && s.end !== s.date ? ` to ${fmt(s.end)}` : ''}</b>
-              {s.extra && s.date >= today && <small className="muted">{countdown(s.date, today)}</small>}
+              <b className={live.status === 'estimated' || s.soft ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
               {s.main && <Countdown deadline={live.deadline} today={today} at={live.at} assumed={!live.exact} />}
               {s.main && !live.exact && live.at > Date.now() && <small className="muted when">Closing time not stated. 23:59 AoE assumed.</small>}
               {s.main && live.time && live.tz && (
@@ -884,7 +855,6 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             </li>
           ))}
         </ol>
-        {extras.length > 0 && !live.extra && <p className="muted steps-note">Dates other than the main four are collected automatically. Correct them with Edit.</p>}
 
         <section className="trust">
           <div className="trust-head">

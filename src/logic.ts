@@ -1,4 +1,4 @@
-import { ROLES, type AutoData, type Coll, type Conf, type Data, type Deadline, type Member, type Paper, type PaperStatus, type Round, type Row, Milestone, ResearchData } from './types'
+import { ROLES, type AutoData, type Coll, type Conf, type Data, type Deadline, type Member, type Paper, type PaperStatus, type Round, type Row, ResearchData } from './types'
 
 export const APP_NAME = 'CLODIS Conf'
 export const LAB_NAME = 'Cloud & Distributed Systems Lab'
@@ -42,19 +42,9 @@ export const paperOwnDates = (p: Paper) => {
  * own (a revision is decided later than everyone else's notification).
  */
 export const resultDueOf = (p: Paper) => (p.status === 'submitted' && isDate(p.resultDue ?? '') ? p.resultDue! : p.target?.noti ?? '')
-/** The next thing a paper under review is waiting for before its result: its revision deadline, else the round's next collected date. */
-export const nextStepOf = (p: Paper, row: { more?: Milestone[] } | undefined, today: string) => {
-  if (p.status !== 'submitted' || !p.target) return undefined
-  if (p.revision) return isDate(p.revisionDue ?? '') && p.revisionDue! >= today ? { label: 'Revision due', date: p.revisionDue! } : undefined
-  const due = resultDueOf(p)
-  return paperDates(row?.more, p.target.deadline).filter((a) => a.date >= today && (!due || a.date < due)).sort((a, b) => a.date.localeCompare(b.date))[0]
-}
-/** Collected dates of a round that fall after `from`, as lines a paper can keep and edit. A period keeps its last day in the name. */
-export const paperDates = (more: Milestone[] | undefined, from: string) =>
-  (more ?? [])
-    // two sources often give the same step, one as a period and one as its last day: the period says both
-    .filter((m) => m.date > from && !(!m.end && more!.some((o) => o !== m && o.end === m.date)))
-    .map((m) => ({ label: m.end && m.end !== m.date ? `${m.label} (until ${m.end})` : m.label, date: m.date }))
+/** What a paper in revision still has to do before its result: hand in the revision. */
+export const nextStepOf = (p: Paper, today: string) =>
+  p.status === 'submitted' && p.target && p.revision && isDate(p.revisionDue ?? '') && p.revisionDue! >= today ? { label: 'Revision due', date: p.revisionDue! } : undefined
 export const monthTitle = (ym: string) => `${MONTHS_LONG[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`
 export function countdown(deadline: string, today: string) {
   const n = diffDays(deadline, today)
@@ -324,14 +314,6 @@ export function syncTargets(papers: Paper[], rows: Row[]): Paper[] {
 const MATCH_WINDOW = 21 // days: a collected round and a stored row this close are the same round
 const MAX_SITE_ROUNDS = 2 // a page yielding more "rounds" than this was almost certainly misread (pattern crawler only)
 
-/** Extra dates from two sources as one list: by date, and the same day is listed once. */
-function mergeMore(a: Milestone[] = [], b: Milestone[] = []): Milestone[] | undefined {
-  const all = [...a, ...b.filter((m) => !a.some((x) => x.date === m.date))].filter((m) => isDate(m.date) && m.label)
-  // One source gives a step as a period and the other as its last day: the period says both.
-  const out = all.filter((m) => m.end || !all.some((o) => o !== m && o.end === m.date))
-  return out.length ? out.sort((x, y) => x.date.localeCompare(y.date)) : undefined
-}
-
 /**
  * What the research agent read replaces the pattern crawler's reading of the same edition: both are "the
  * conference site", and the agent reads pages the patterns cannot. Entries that are not well-formed are dropped.
@@ -348,7 +330,6 @@ export function withResearch(auto: AutoData, research: ResearchData | null): Aut
         noti: isDate(r.noti) ? r.noti : '',
         time: /^\d\d:\d\d$/.test(r.time ?? '') ? r.time : undefined,
         tz: typeof r.tz === 'string' ? r.tz.slice(0, 12) : undefined,
-        more: mergeMore((Array.isArray(r.more) ? r.more : []).map((m) => ({ label: String(m.label ?? '').slice(0, 60), date: m.date, ...(isDate(m.end ?? '') ? { end: m.end } : {}) }))),
       }))
       if (!rounds.length || !Number.isInteger(e.year) || !web(e.url)) continue
       const mine = (crawl[confId] ?? []).filter((x) => x.year !== e.year)
@@ -389,7 +370,7 @@ export function collected(conf: Conf, auto: AutoData): Collected[] {
         date: c!.date,
         rounds: cRounds.map((r) => {
           const same = sRounds.find((x) => x.deadline === r.deadline)
-          return { ...r, noti: r.noti || same?.noti || '', more: mergeMore(r.more, same?.more), sources: same ? ['ccfddl', 'site'] : ['ccfddl'], evidence: same ? s!.evidence : [], tz: c!.timezone ?? '' }
+          return { ...r, noti: r.noti || same?.noti || '', sources: same ? ['ccfddl', 'site'] : ['ccfddl'], evidence: same ? s!.evidence : [], tz: c!.timezone ?? '' }
         }),
       })
     } else if (sRounds.length && (s!.by === 'agent' || sRounds.length <= MAX_SITE_ROUNDS)) {
@@ -417,7 +398,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
   const rows: Row[] = []
   for (const d of deadlines) {
     const conf = confById.get(d.confId)
-    if (conf) rows.push({ ...d, conf, virtual: false, at: 0, exact: false, more: d.extra })
+    if (conf) rows.push({ ...d, conf, virtual: false, at: 0, exact: false })
   }
 
   // 1) collected values
@@ -445,7 +426,6 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
             if (differs && best.autoSig !== autoSig(a)) best.autoDiff = { ...shown, sig: autoSig(a), link: ed.link, source }
             best.sources = a.sources
             best.evidence = a.evidence
-            if (!best.extra) best.more = a.more // a list a person corrected stays as they left it
             // A row saved without a round (e.g. imported from the sheet) takes the collected round's label,
             // so it reads the same as its sibling rounds.
             // Likewise a saved "2/2" gives way when the collector now knows this entry is a named side track.
@@ -470,7 +450,6 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
               checkedBy: '',
               sources: a.sources,
               evidence: a.evidence,
-              more: a.more,
               time: a.time,
               tz: a.tz,
             })
@@ -497,7 +476,6 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
               exact: false,
               sources: a.sources,
               evidence: a.evidence,
-              more: a.more,
               time: a.time,
               tz: a.tz,
             }
@@ -549,8 +527,6 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
         autoSig: undefined,
         sources: undefined,
         evidence: undefined,
-        // Last year's rebuttal and camera-ready dates belong to last year's round; a guess does not carry them.
-        more: undefined,
         time: undefined,
         tz: undefined,
       }

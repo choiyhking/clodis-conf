@@ -49,7 +49,7 @@ else {
         e.rounds.forEach((r, j) => {
           const rat = `${at}.rounds[${j}]`
           if (typeof r !== 'object' || !r) return bad(rat, 'must be an object')
-          only(r, ['abstract', 'deadline', 'time', 'tz', 'noti', 'more'], rat)
+          only(r, ['abstract', 'deadline', 'time', 'tz', 'noti'], rat)
           if (!isDate(r.deadline)) return bad(rat, 'deadline must be YYYY-MM-DD')
           if (r.deadline < `${e.year - 2}-06-01` || r.deadline > `${e.year}-12-31`) bad(rat, `deadline ${r.deadline} does not belong to the ${e.year} edition`)
           if (r.abstract && (!isDate(r.abstract) || r.abstract > r.deadline)) bad(rat, 'abstract must be a date on or before the deadline')
@@ -57,16 +57,6 @@ else {
           if ((r.time === undefined) !== (r.tz === undefined)) bad(rat, 'time and tz go together')
           if (r.time !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)) bad(rat, 'time must be HH:MM')
           if (r.tz !== undefined && !ZONE.test(r.tz)) bad(rat, `tz "${r.tz}" is not one the site understands (AoE, UTC, UTC-5, PT, ET, CET, KST…)`)
-          if (r.more !== undefined) {
-            if (!Array.isArray(r.more) || r.more.length > 10) return bad(rat, 'more must be a list of at most 10')
-            r.more.forEach((m) => {
-              if (typeof m !== 'object' || !m) return bad(rat, 'each extra date must be an object')
-              only(m, ['label', 'date', 'end'], `${rat}.more`)
-              if (typeof m.label !== 'string' || m.label.length < 3 || m.label.length > 60 || /[<>{}]|https?:/i.test(m.label)) bad(rat, `extra date label "${m.label}" must be 3 to 60 plain characters`)
-              if (!isDate(m.date)) bad(rat, 'extra date must be YYYY-MM-DD')
-              if (m.end !== undefined && (!isDate(m.end) || m.end < m.date)) bad(rat, 'end must be a date on or after date')
-            })
-          }
         })
       })
     }

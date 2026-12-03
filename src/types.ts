@@ -31,16 +31,9 @@ export interface Deadline {
   note: string
   time?: string // closing time of day a person entered, e.g. "23:59". Empty: the collected one, else 23:59 AoE
   tz?: string // the zone that time is in, e.g. "AoE", "UTC", "PT"
-  extra?: Milestone[] // the round's other dates (rebuttal, early notification, camera-ready…) as a person corrected them; replaces the collected list
   autoSig?: string // the collected value at the time a person confirmed; a later change raises "Changed"
 }
 
-/** Any other date a source gives for a round (rebuttal, early notification, camera-ready…), named as the source names it. */
-export interface Milestone {
-  label: string
-  date: string
-  end?: string // for a period: its last day
-}
 export interface Round {
   abstract: string
   deadline: string
@@ -48,7 +41,6 @@ export interface Round {
   comment?: string
   time?: string // "23:59" — time of day of the deadline, when the source states it
   tz?: string // zone of that time when the round itself states one ("AoE", "UTC-5")
-  more?: Milestone[]
 }
 
 /** What the UI renders: stored deadlines merged with collected data and last-year estimates. */
@@ -59,7 +51,6 @@ export interface Row extends Deadline {
   autoDiff?: Round & { link?: string; source: string; sig: string } // collected value disagrees with the confirmed one
   sources?: string[] // which collectors reported this deadline: 'ccfddl' | 'site'
   evidence?: string[] // lines of the conference page the dates were read from
-  more?: Milestone[] // every other collected date of this round; shown in the detail panel, never stored
   time?: string // deadline time of day, e.g. "23:59"
   tz?: string // timezone that time is in, e.g. "AoE" or "UTC-8"
   at: number // the exact moment submissions close, as a UTC timestamp (see closesAt)

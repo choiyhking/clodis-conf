@@ -19,13 +19,7 @@
       "deadline": "2027-01-22",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-05-03",
-      "more": [
-       {
-        "label": "First-stage rejection notification",
-        "date": "2027-02-23"
-       }
-      ]
+      "noti": "2027-05-03"
      }
     ]
    }
@@ -48,37 +42,12 @@
      {
       "abstract": "2026-11-10",
       "deadline": "2026-11-17",
-      "noti": "2027-02-25",
-      "more": [
-       {
-        "label": "Early reject notification",
-        "date": "2027-01-05"
-       },
-       {
-        "label": "Rebuttal period",
-        "date": "2027-01-26",
-        "end": "2027-02-02"
-       },
-       {
-        "label": "Camera ready",
-        "date": "2027-04-14"
-       }
-      ]
+      "noti": "2027-02-25"
      },
      {
       "abstract": "2027-03-31",
       "deadline": "2027-04-07",
-      "noti": "2027-07-22",
-      "more": [
-       {
-        "label": "Early reject notification",
-        "date": "2027-05-19"
-       },
-       {
-        "label": "Camera ready",
-        "date": "2027-09-02"
-       }
-      ]
+      "noti": "2027-07-22"
      }
     ]
    }
@@ -104,22 +73,7 @@
       "deadline": "2026-10-25",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-01-04",
-      "more": [
-       {
-        "label": "Result Release",
-        "date": "2026-12-15"
-       },
-       {
-        "label": "Rebuttal Period",
-        "date": "2026-12-15",
-        "end": "2026-12-20"
-       },
-       {
-        "label": "Final Version Deadline",
-        "date": "2027-01-31"
-       }
-      ]
+      "noti": "2027-01-04"
      }
     ]
    }
@@ -158,13 +112,7 @@
     "rounds": [
      {
       "deadline": "2026-10-12",
-      "noti": "2027-02-10",
-      "more": [
-       {
-        "label": "Commitment after meta-reviews",
-        "date": "2026-12-23"
-       }
-      ]
+      "noti": "2027-02-10"
      }
     ]
    }
@@ -210,42 +158,14 @@
       "deadline": "2026-06-11",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2026-09-11",
-      "more": [
-       {
-        "label": "Early-reject notification",
-        "date": "2026-07-27"
-       },
-       {
-        "label": "Rebuttal text due",
-        "date": "2026-08-27"
-       },
-       {
-        "label": "Camera-ready deadline",
-        "date": "2026-10-16"
-       }
-      ]
+      "noti": "2026-09-11"
      },
      {
       "abstract": "2026-11-10",
       "deadline": "2026-11-17",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-03-05",
-      "more": [
-       {
-        "label": "Early-reject notification",
-        "date": "2027-01-18"
-       },
-       {
-        "label": "Rebuttal text due",
-        "date": "2027-02-16"
-       },
-       {
-        "label": "Camera-ready deadline",
-        "date": "2027-04-08"
-       }
-      ]
+      "noti": "2027-03-05"
      }
     ]
    }
@@ -267,88 +187,28 @@
       "deadline": "2027-01-17",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-06-18",
-      "more": [
-       {
-        "label": "Author feedback phase",
-        "date": "2027-03-16",
-        "end": "2027-03-23"
-       },
-       {
-        "label": "Notification of accept/reject/revision",
-        "date": "2027-04-25"
-       },
-       {
-        "label": "Revised paper submission",
-        "date": "2027-05-25"
-       }
-      ]
+      "noti": "2027-06-18"
      },
      {
       "abstract": "2027-04-10",
       "deadline": "2027-04-17",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-09-20",
-      "more": [
-       {
-        "label": "Author feedback phase",
-        "date": "2027-06-14",
-        "end": "2027-06-25"
-       },
-       {
-        "label": "Notification of accept/reject/revision",
-        "date": "2027-07-28"
-       },
-       {
-        "label": "Revised paper submission",
-        "date": "2027-08-27"
-       }
-      ]
+      "noti": "2027-09-20"
      },
      {
       "abstract": "2027-07-10",
       "deadline": "2027-07-17",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-12-16",
-      "more": [
-       {
-        "label": "Author feedback phase",
-        "date": "2027-09-13",
-        "end": "2027-09-20"
-       },
-       {
-        "label": "Notification of accept/reject/revision",
-        "date": "2027-10-23"
-       },
-       {
-        "label": "Revised paper submission",
-        "date": "2027-11-22"
-       }
-      ]
+      "noti": "2027-12-16"
      },
      {
       "abstract": "2027-10-10",
       "deadline": "2027-10-17",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2028-03-17",
-      "more": [
-       {
-        "label": "Author feedback phase",
-        "date": "2027-12-14",
-        "end": "2027-12-21"
-       },
-       {
-        "label": "Notification of accept/reject/revision",
-        "date": "2028-01-23"
-       },
-       {
-        "label": "Revised paper submission",
-        "date": "2028-02-22"
-       }
-      ]
+      "noti": "2028-03-17"
      }
     ]
    }
@@ -378,42 +238,14 @@
       "deadline": "2026-12-04",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-03-31",
-      "more": [
-       {
-        "label": "Camera ready for accepted papers",
-        "date": "2027-04-30"
-       },
-       {
-        "label": "Major revision due",
-        "date": "2027-05-28"
-       },
-       {
-        "label": "Final decision notification (major revision)",
-        "date": "2027-06-21"
-       }
-      ]
+      "noti": "2027-03-31"
      },
      {
       "abstract": "2027-05-28",
       "deadline": "2027-06-04",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-09-10",
-      "more": [
-       {
-        "label": "Camera ready for accepted papers",
-        "date": "2027-10-11"
-       },
-       {
-        "label": "Major revision due",
-        "date": "2027-11-12"
-       },
-       {
-        "label": "Final decision notification (major revision)",
-        "date": "2027-12-14"
-       }
-      ]
+      "noti": "2027-09-10"
      }
     ]
    }
@@ -435,18 +267,7 @@
      {
       "abstract": "2026-10-01",
       "deadline": "2026-10-08",
-      "noti": "2026-12-21",
-      "more": [
-       {
-        "label": "Rebuttal Period",
-        "date": "2026-11-20",
-        "end": "2026-11-24"
-       },
-       {
-        "label": "Camera-Ready Paper",
-        "date": "2027-01-25"
-       }
-      ]
+      "noti": "2026-12-21"
      }
     ]
    }
@@ -468,18 +289,7 @@
      {
       "abstract": "2026-12-01",
       "deadline": "2026-12-07",
-      "noti": "2027-03-12",
-      "more": [
-       {
-        "label": "Early reject decisions notification",
-        "date": "2027-02-11"
-       },
-       {
-        "label": "Author revision window",
-        "date": "2027-02-11",
-        "end": "2027-02-23"
-       }
-      ]
+      "noti": "2027-03-12"
      }
     ]
    }
@@ -504,30 +314,7 @@
      {
       "abstract": "2027-03-04",
       "deadline": "2027-03-10",
-      "noti": "2027-07-27",
-      "more": [
-       {
-        "label": "Early rejection notification",
-        "date": "2027-05-19"
-       },
-       {
-        "label": "Author response period",
-        "date": "2027-05-19",
-        "end": "2027-05-24"
-       },
-       {
-        "label": "Initial notification",
-        "date": "2027-06-10"
-       },
-       {
-        "label": "Major revision submission",
-        "date": "2027-07-08"
-       },
-       {
-        "label": "Camera ready",
-        "date": "2027-08-11"
-       }
-      ]
+      "noti": "2027-07-27"
      }
     ]
    }
@@ -553,35 +340,13 @@
       "deadline": "2027-03-16",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-06-03",
-      "more": [
-       {
-        "label": "Author response period",
-        "date": "2027-05-17",
-        "end": "2027-05-19"
-       },
-       {
-        "label": "Final paper files due",
-        "date": "2027-07-27"
-       }
-      ]
+      "noti": "2027-06-03"
      },
      {
       "deadline": "2027-09-07",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-12-07",
-      "more": [
-       {
-        "label": "Author response period",
-        "date": "2027-11-15",
-        "end": "2027-11-17"
-       },
-       {
-        "label": "Final paper files due",
-        "date": "2028-01-25"
-       }
-      ]
+      "noti": "2027-12-07"
      }
     ]
    }
@@ -602,22 +367,7 @@
     "rounds": [
      {
       "deadline": "2026-10-02",
-      "noti": "2027-03-31",
-      "more": [
-       {
-        "label": "Author response period",
-        "date": "2026-12-14",
-        "end": "2026-12-18"
-       },
-       {
-        "label": "Initial notification",
-        "date": "2027-01-22"
-       },
-       {
-        "label": "Major revision submission",
-        "date": "2027-03-05"
-       }
-      ]
+      "noti": "2027-03-31"
      }
     ]
    }
@@ -638,14 +388,7 @@
      {
       "abstract": "2026-12-11",
       "deadline": "2026-12-18",
-      "noti": "2027-03-08",
-      "more": [
-       {
-        "label": "Author rebuttal period",
-        "date": "2027-02-15",
-        "end": "2027-02-19"
-       }
-      ]
+      "noti": "2027-03-08"
      }
     ]
    }

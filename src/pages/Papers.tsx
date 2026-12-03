@@ -95,12 +95,8 @@ export default function Papers() {
                         : <b>{p.target.label}</b>}
                       {/* the one date that matters at this stage, always with its label */}
                       {s.key === 'writing' && <small><i>Deadline</i> {fmt(p.target.deadline)} ({countdown(p.target.deadline, today)})</small>}
-                      {/* under review: the next date on the way (early reject, rebuttal, revision), then the result */}
-                      {s.key === 'submitted' && (() => {
-                        const row = rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline)
-                        const next = nextStepOf(p, row, today)
-                        return next ? <small><i>{next.label}</i> {fmt(next.date)} ({countdown(next.date, today)})</small> : null
-                      })()}
+                      {/* in revision: the revision's own deadline comes before the result */}
+                      {s.key === 'submitted' && nextStepOf(p, today) && <small><i>{nextStepOf(p, today)!.label}</i> {fmt(nextStepOf(p, today)!.date)} ({countdown(nextStepOf(p, today)!.date, today)})</small>}
                       {s.key === 'submitted' && (
                         <small><i>Result</i> {resultDueOf(p) ? <>{fmt(resultDueOf(p))} ({countdown(resultDueOf(p), today)})</> : 'TBD'}{p.revision && <span className="tag rev-tag">In revision</span>}</small>
                       )}
