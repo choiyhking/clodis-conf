@@ -185,7 +185,6 @@ export default function Schedule() {
                         {rowRound(r) && <span className="round">{rowRound(r)}</span>}
                         <AreaTag area={r.conf.area} />
                       </div>
-                      <div className="conf-name" title={r.conf.name}>{r.conf.name}</div>
                     </td>
                     <td className={'date c' + est}>{fmt(r.abstract) || <span className="faint">–</span>}</td>
                     <td className={'date strong c' + est}>{fmt(r.deadline)}</td>
