@@ -764,7 +764,7 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
   return (
     <Modal title={`Target ${target.label}`} onClose={onClose}>
       <div className="tm-when">
-        <span>Deadline</span>
+        <span>Submission</span>
         <b className={row.status === 'estimated' ? 'est' : ''}>{fmt(row.deadline)}</b>
         <Countdown deadline={row.deadline} today={today} at={row.at} />
         {row.noti && <span className="muted">Notification <b>{fmt(row.noti)}</b></span>}

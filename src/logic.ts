@@ -283,7 +283,7 @@ export function flagOf(location: string): string {
 export const autoSig = (a: Round) => [a.abstract, a.deadline, a.noti].join('|')
 /** Which of a row's three dates the collector now reads differently, with the collected values. */
 export const diffParts = (r: Row) =>
-  !r.autoDiff ? [] : ([['Deadline', r.deadline, r.autoDiff.deadline], ['Abstract', r.abstract, r.autoDiff.abstract], ['Notification', r.noti, r.autoDiff.noti]] as const)
+  !r.autoDiff ? [] : ([['Abstract', r.abstract, r.autoDiff.abstract], ['Submission', r.deadline, r.autoDiff.deadline], ['Notification', r.noti, r.autoDiff.noti]] as const)
     .filter(([, mine, theirs]) => theirs && theirs !== mine)
     .map(([label, , value]) => ({ label, value: value as string }))
 const TARGET_WINDOW = 45 // days: how far a deadline may move and still be the one a paper was aimed at

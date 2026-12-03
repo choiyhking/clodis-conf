@@ -1064,3 +1064,12 @@ input, select, textarea { color: var(--text); }
 .mf.block .mf-pop { left: 0; right: 0; width: auto; max-height: 260px; overflow: auto; }
 .conf-link { margin: 12px 0 0; font-size: 12.5px; text-align: right; }
 .mf.block .mf-btn, .mf.block .mf-btn.on { max-width: none; font-weight: 400; color: var(--text); background: var(--surface); border-color: var(--line-strong); }
+
+/* Deadlines: area and conference are centred in their columns */
+.sched th:nth-child(2), .sched th:nth-child(3), .sched td.areacol, .sched td.conf { text-align: center; }
+.sched td.conf .conf-top { justify-content: center; }
+/* The conference column is as wide as its longest name, so no empty stretch is left before Abstract */
+.sched col.c-conf { width: 176px; }
+@media (min-width: 1500px) { .sched col.c-conf { width: 176px; } }
+@media (min-width: 1740px) { .sched col.c-conf { width: 176px; } .sched col.c-target { width: auto; } }
+.sched { min-width: 1290px; }

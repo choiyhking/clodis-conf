@@ -94,7 +94,7 @@ export default function Papers() {
                             onKeyDown={(e) => { if (e.key === 'Enter') open(e, siteOf(p.target!)) }}>{p.target.label}</b>
                         : <b>{p.target.label}</b>}
                       {/* the one date that matters at this stage, always with its label */}
-                      {s.key === 'writing' && <small><i>Deadline</i> {fmt(p.target.deadline)} ({countdown(p.target.deadline, today)})</small>}
+                      {s.key === 'writing' && <small><i>Submission</i> {fmt(p.target.deadline)} ({countdown(p.target.deadline, today)})</small>}
                       {/* in revision: the revision's own deadline comes before the result */}
                       {s.key === 'submitted' && nextStepOf(p, today) && <small><i>{nextStepOf(p, today)!.label}</i> {fmt(nextStepOf(p, today)!.date)} ({countdown(nextStepOf(p, today)!.date, today)})</small>}
                       {s.key === 'submitted' && (

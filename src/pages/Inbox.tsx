@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { diffParts, fmt, rowLabel } from '../logic'
 import { useStore } from '../store'
 import type { Row } from '../types'
-import { ConfDrawer, Countdown, DeadlineModal, Icon, useVerify } from '../ui'
+import { ConfDrawer, DeadlineModal, Icon, useVerify } from '../ui'
 
 /** What waits for a person: collected dates to confirm, and verified dates that changed. */
 export default function Inbox() {
@@ -28,8 +28,8 @@ export default function Inbox() {
           {!(mine && me) && r.conf.owner && <small className="muted it-owner">{r.conf.owner}</small>}
         </div>
         <div className="it-dates">
-          <span className="kv"><i>Deadline</i> <b className={r.status === 'estimated' ? 'est' : ''}>{fmt(r.deadline)}</b></span> <Countdown deadline={r.deadline} today={today} />
           {r.abstract && <span className="kv"><i>Abstract</i> {fmt(r.abstract)}</span>}
+          <span className="kv"><i>Submission</i> <b className={r.status === 'estimated' ? 'est' : ''}>{fmt(r.deadline)}</b></span>
           <span className="kv"><i>Notification</i> {fmt(r.noti) || 'TBD'}</span>
         </div>
         {extra}

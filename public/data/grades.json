@@ -4,352 +4,6 @@
   "kiise": "S",
   "bk": 4
  },
- "acl": {
-  "acronym": "ACL",
-  "kiise": "S",
-  "bk": 4
- },
- "ase": {
-  "acronym": "ASE",
-  "kiise": "S",
-  "bk": 3
- },
- "asplos": {
-  "acronym": "ASPLOS",
-  "kiise": "S",
-  "bk": 4
- },
- "cav": {
-  "acronym": "CAV",
-  "kiise": "S",
-  "bk": 4
- },
- "ccs": {
-  "acronym": "CCS",
-  "kiise": "S",
-  "bk": 4
- },
- "chi": {
-  "acronym": "CHI",
-  "kiise": "S",
-  "bk": 4
- },
- "cikm": {
-  "acronym": "CIKM",
-  "kiise": "S",
-  "bk": 3
- },
- "conext": {
-  "acronym": "CoNEXT",
-  "kiise": "S",
-  "bk": 3
- },
- "crypto": {
-  "acronym": "CRYPTO",
-  "kiise": "S",
-  "bk": 4
- },
- "cvpr": {
-  "acronym": "CVPR",
-  "kiise": "S",
-  "bk": 4
- },
- "dac": {
-  "acronym": "DAC",
-  "kiise": "S",
-  "bk": 3
- },
- "eccv": {
-  "acronym": "ECCV",
-  "kiise": "S",
-  "bk": 2
- },
- "emnlp": {
-  "acronym": "EMNLP",
-  "kiise": "S",
-  "bk": 3
- },
- "eurocrypt": {
-  "acronym": "EUROCRYPT",
-  "kiise": "S",
-  "bk": 4
- },
- "eurosys": {
-  "acronym": "EuroSys",
-  "kiise": "S",
-  "bk": 2
- },
- "focs": {
-  "acronym": "FOCS",
-  "kiise": "S",
-  "bk": 4
- },
- "fse": {
-  "acronym": "FSE",
-  "kiise": "A",
-  "bk": 4
- },
- "hpca": {
-  "acronym": "HPCA",
-  "kiise": "S",
-  "bk": 4
- },
- "iccv": {
-  "acronym": "ICCV",
-  "kiise": "S",
-  "bk": 4
- },
- "icde": {
-  "acronym": "ICDE",
-  "kiise": "S",
-  "bk": 3
- },
- "icdm": {
-  "acronym": "ICDM",
-  "kiise": "S",
-  "bk": 3
- },
- "icfp": {
-  "acronym": "ICFP",
-  "kiise": "S",
-  "bk": 2
- },
- "iclr": {
-  "acronym": "ICLR",
-  "kiise": "S"
- },
- "icml": {
-  "acronym": "ICML",
-  "kiise": "S",
-  "bk": 4
- },
- "icse": {
-  "acronym": "ICSE",
-  "kiise": "S",
-  "bk": 4
- },
- "infocom": {
-  "acronym": "INFOCOM",
-  "kiise": "S",
-  "bk": 4
- },
- "isca": {
-  "acronym": "ISCA",
-  "kiise": "S",
-  "bk": 4
- },
- "ismar": {
-  "acronym": "ISMAR",
-  "kiise": "S",
-  "bk": 1
- },
- "ismb": {
-  "acronym": "ISMB",
-  "kiise": "S",
-  "bk": 1
- },
- "issta": {
-  "acronym": "ISSTA",
-  "kiise": "S",
-  "bk": 2
- },
- "kdd": {
-  "acronym": "KDD",
-  "kiise": "S",
-  "bk": 4
- },
- "lics": {
-  "acronym": "LICS",
-  "kiise": "S",
-  "bk": 3
- },
- "miccai": {
-  "acronym": "MICCAI",
-  "kiise": "S",
-  "bk": 1
- },
- "micro": {
-  "acronym": "MICRO",
-  "kiise": "S",
-  "bk": 4
- },
- "mobicom": {
-  "acronym": "MobiCom",
-  "kiise": "S",
-  "bk": 4
- },
- "mobisys": {
-  "acronym": "MobiSys",
-  "kiise": "S",
-  "bk": 3
- },
- "naacl": {
-  "acronym": "NAACL",
-  "kiise": "S"
- },
- "ndss": {
-  "acronym": "NDSS",
-  "kiise": "S",
-  "bk": 2
- },
- "neurips": {
-  "acronym": "NeurIPS",
-  "kiise": "S"
- },
- "oopsla": {
-  "acronym": "OOPSLA",
-  "kiise": "S",
-  "bk": 4
- },
- "pact": {
-  "acronym": "PACT",
-  "kiise": "S",
-  "bk": 3
- },
- "pldi": {
-  "acronym": "PLDI",
-  "kiise": "S",
-  "bk": 4
- },
- "podc": {
-  "acronym": "PODC",
-  "kiise": "S",
-  "bk": 3
- },
- "pods": {
-  "acronym": "PODS",
-  "kiise": "S",
-  "bk": 3
- },
- "popl": {
-  "acronym": "POPL",
-  "kiise": "S",
-  "bk": 4
- },
- "ppopp": {
-  "acronym": "PPoPP",
-  "kiise": "S",
-  "bk": 3
- },
- "rtas": {
-  "acronym": "RTAS",
-  "kiise": "S",
-  "bk": 2
- },
- "rtss": {
-  "acronym": "RTSS",
-  "kiise": "S",
-  "bk": 4
- },
- "snp": {
-  "acronym": "S&P",
-  "kiise": "S",
-  "bk": 4
- },
- "sc": {
-  "acronym": "SC",
-  "kiise": "S",
-  "bk": 3
- },
- "sigcomm": {
-  "acronym": "SIGCOMM",
-  "kiise": "S",
-  "bk": 4
- },
- "siggraph": {
-  "acronym": "SIGGRAPH",
-  "kiise": "S",
-  "bk": 4
- },
- "siggraph-asia": {
-  "acronym": "SIGGRAPH ASIA",
-  "kiise": "S"
- },
- "sigir": {
-  "acronym": "SIGIR",
-  "kiise": "S",
-  "bk": 4
- },
- "sigmetrics": {
-  "acronym": "SIGMETRICS",
-  "kiise": "S",
-  "bk": 3
- },
- "sigmod": {
-  "acronym": "SIGMOD",
-  "kiise": "S",
-  "bk": 4
- },
- "socg": {
-  "acronym": "SOCG",
-  "kiise": "S",
-  "bk": 2
- },
- "soda": {
-  "acronym": "SODA",
-  "kiise": "S",
-  "bk": 3
- },
- "sosp": {
-  "acronym": "SOSP",
-  "kiise": "S",
-  "bk": 4
- },
- "stoc": {
-  "acronym": "STOC",
-  "kiise": "S",
-  "bk": 4
- },
- "ubicomp": {
-  "acronym": "UBICOMP",
-  "kiise": "S",
-  "bk": 3
- },
- "uist": {
-  "acronym": "UIST",
-  "kiise": "S",
-  "bk": 2
- },
- "usenix-atc": {
-  "acronym": "USENIX ATC",
-  "kiise": "S"
- },
- "usenix-fast": {
-  "acronym": "USENIX FAST",
-  "kiise": "S"
- },
- "usenix-nsdi": {
-  "acronym": "USENIX NSDI",
-  "kiise": "S"
- },
- "usenix-osdi": {
-  "acronym": "USENIX OSDI",
-  "kiise": "S"
- },
- "vis": {
-  "acronym": "VIS",
-  "kiise": "S",
-  "bk": 4
- },
- "vldb": {
-  "acronym": "VLDB",
-  "kiise": "S"
- },
- "vr": {
-  "acronym": "VR",
-  "kiise": "S",
-  "bk": 2
- },
- "wsdm": {
-  "acronym": "WSDM",
-  "kiise": "S",
-  "bk": 3
- },
- "www": {
-  "acronym": "WWW",
-  "kiise": "S",
-  "bk": 4
- },
  "aamas": {
   "acronym": "AAMAS",
   "kiise": "A",
@@ -359,6 +13,11 @@
   "acronym": "ACCV",
   "kiise": "A",
   "bk": 1
+ },
+ "acl": {
+  "acronym": "ACL",
+  "kiise": "S",
+  "bk": 4
  },
  "acl-findings": {
   "acronym": "ACL Findings",
@@ -383,6 +42,11 @@
   "kiise": "A",
   "bk": 1
  },
+ "ase": {
+  "acronym": "ASE",
+  "kiise": "S",
+  "bk": 3
+ },
  "asiaccs": {
   "acronym": "ASIACCS",
   "kiise": "A",
@@ -396,6 +60,15 @@
  "asonam": {
   "acronym": "ASONAM",
   "kiise": "A"
+ },
+ "asplos": {
+  "acronym": "ASPLOS",
+  "kiise": "S",
+  "bk": 4
+ },
+ "avss": {
+  "acronym": "AVSS",
+  "bk": 1
  },
  "bcb": {
   "acronym": "BCB",
@@ -419,6 +92,11 @@
   "kiise": "A",
   "bk": 2
  },
+ "cav": {
+  "acronym": "CAV",
+  "kiise": "S",
+  "bk": 4
+ },
  "cc": {
   "acronym": "CC",
   "kiise": "A",
@@ -434,6 +112,11 @@
   "kiise": "A",
   "bk": 1
  },
+ "ccs": {
+  "acronym": "CCS",
+  "kiise": "S",
+  "bk": 4
+ },
  "cgo": {
   "acronym": "CGO",
   "kiise": "A",
@@ -443,9 +126,19 @@
   "acronym": "CHES",
   "kiise": "A"
  },
+ "chi": {
+  "acronym": "CHI",
+  "kiise": "S",
+  "bk": 4
+ },
  "cidr": {
   "acronym": "CIDR",
   "kiise": "A"
+ },
+ "cikm": {
+  "acronym": "CIKM",
+  "kiise": "S",
+  "bk": 3
  },
  "cloud": {
   "acronym": "CLOUD",
@@ -463,7 +156,12 @@
  },
  "codes-isss": {
   "acronym": "CODES+ISSS",
-  "kiise": "A"
+  "kiise": "A",
+  "bk": 2
+ },
+ "cogsci": {
+  "acronym": "CogSci",
+  "bk": 2
  },
  "coling": {
   "acronym": "COLING",
@@ -480,6 +178,11 @@
   "kiise": "A",
   "bk": 1
  },
+ "conext": {
+  "acronym": "CoNEXT",
+  "kiise": "S",
+  "bk": 3
+ },
  "conll": {
   "acronym": "CoNLL",
   "kiise": "A"
@@ -492,15 +195,34 @@
   "acronym": "CPM",
   "kiise": "A"
  },
+ "crypto": {
+  "acronym": "CRYPTO",
+  "kiise": "S",
+  "bk": 4
+ },
  "cscw": {
   "acronym": "CSCW",
   "kiise": "A",
   "bk": 3
  },
+ "cseet": {
+  "acronym": "CSEET",
+  "bk": 1
+ },
  "csf": {
   "acronym": "CSF",
   "kiise": "A",
   "bk": 1
+ },
+ "cvpr": {
+  "acronym": "CVPR",
+  "kiise": "S",
+  "bk": 4
+ },
+ "dac": {
+  "acronym": "DAC",
+  "kiise": "S",
+  "bk": 3
  },
  "dasfaa": {
   "acronym": "DASFAA",
@@ -531,9 +253,18 @@
   "kiise": "A",
   "bk": 2
  },
+ "ecai": {
+  "acronym": "ECAI",
+  "bk": 1
+ },
  "eccb": {
   "acronym": "ECCB",
   "kiise": "A"
+ },
+ "eccv": {
+  "acronym": "ECCV",
+  "kiise": "S",
+  "bk": 2
  },
  "ecoop": {
   "acronym": "ECOOP",
@@ -549,6 +280,15 @@
   "acronym": "EDBT",
   "kiise": "A",
   "bk": 2
+ },
+ "eg": {
+  "acronym": "EG",
+  "kiise": "A"
+ },
+ "emnlp": {
+  "acronym": "EMNLP",
+  "kiise": "S",
+  "bk": 3
  },
  "emsoft": {
   "acronym": "EMSOFT",
@@ -570,17 +310,28 @@
   "kiise": "A",
   "bk": 2
  },
- "eg": {
-  "acronym": "EG",
-  "kiise": "A"
+ "eurocrypt": {
+  "acronym": "EUROCRYPT",
+  "kiise": "S",
+  "bk": 4
  },
- "euro-par": {
-  "acronym": "EURO-PAR",
+ "eurographics": {
+  "acronym": "Eurographics",
+  "bk": 2
+ },
+ "europar": {
+  "acronym": "Europar",
+  "bk": 1,
   "kiise": "A"
  },
  "eurosnp": {
   "acronym": "EuroS&P",
   "kiise": "A"
+ },
+ "eurosys": {
+  "acronym": "EuroSys",
+  "kiise": "S",
+  "bk": 2
  },
  "eurovis": {
   "acronym": "EuroVis",
@@ -590,6 +341,11 @@
   "acronym": "FASE",
   "kiise": "A",
   "bk": 1
+ },
+ "fast": {
+  "acronym": "FAST",
+  "bk": 3,
+  "kiise": "S"
  },
  "fc": {
   "acronym": "FC",
@@ -604,6 +360,11 @@
   "acronym": "FM",
   "kiise": "A"
  },
+ "focs": {
+  "acronym": "FOCS",
+  "kiise": "S",
+  "bk": 4
+ },
  "fpga": {
   "acronym": "FPGA",
   "kiise": "A"
@@ -612,6 +373,32 @@
   "acronym": "FPL",
   "kiise": "A"
  },
+ "fse": {
+  "acronym": "FSE",
+  "kiise": "A",
+  "bk": 4
+ },
+ "fseicsme": {
+  "acronym": "FSEICSME",
+  "kiise": "A"
+ },
+ "gecco": {
+  "acronym": "GECCO",
+  "bk": 1
+ },
+ "hipc": {
+  "acronym": "HiPC",
+  "bk": 1
+ },
+ "hipeac": {
+  "acronym": "HiPEAC",
+  "bk": 1
+ },
+ "hpca": {
+  "acronym": "HPCA",
+  "kiise": "S",
+  "bk": 4
+ },
  "hpdc": {
   "acronym": "HPDC",
   "kiise": "A",
@@ -619,12 +406,17 @@
  },
  "i3d": {
   "acronym": "i3D",
-  "kiise": "A"
+  "kiise": "A",
+  "bk": 1
  },
  "icalp": {
   "acronym": "ICALP",
   "kiise": "A",
   "bk": 2
+ },
+ "icaps": {
+  "acronym": "ICAPS",
+  "bk": 1
  },
  "icassp": {
   "acronym": "ICASSP",
@@ -644,10 +436,47 @@
   "acronym": "ICCPS",
   "kiise": "A"
  },
+ "iccv": {
+  "acronym": "ICCV",
+  "kiise": "S",
+  "bk": 4
+ },
  "icdcs": {
   "acronym": "ICDCS",
   "kiise": "A",
   "bk": 3
+ },
+ "icde": {
+  "acronym": "ICDE",
+  "kiise": "S",
+  "bk": 3
+ },
+ "icdm": {
+  "acronym": "ICDM",
+  "kiise": "S",
+  "bk": 3
+ },
+ "icfp": {
+  "acronym": "ICFP",
+  "kiise": "S",
+  "bk": 2
+ },
+ "iclp": {
+  "acronym": "ICLP",
+  "bk": 1
+ },
+ "iclr": {
+  "acronym": "ICLR",
+  "kiise": "S"
+ },
+ "icml": {
+  "acronym": "ICML",
+  "kiise": "S",
+  "bk": 4
+ },
+ "icmr": {
+  "acronym": "ICMR",
+  "bk": 1
  },
  "icn": {
   "acronym": "ICN",
@@ -663,6 +492,10 @@
   "kiise": "A",
   "bk": 2
  },
+ "icpr": {
+  "acronym": "ICPR",
+  "bk": 1
+ },
  "icra": {
   "acronym": "ICRA",
   "kiise": "A",
@@ -673,9 +506,14 @@
   "kiise": "A",
   "bk": 2
  },
- "fseicsme": {
-  "acronym": "FSEICSME",
-  "kiise": "A"
+ "icse": {
+  "acronym": "ICSE",
+  "kiise": "S",
+  "bk": 4
+ },
+ "icsme": {
+  "acronym": "ICSME",
+  "bk": 2
  },
  "icsoc": {
   "acronym": "ICSOC",
@@ -696,6 +534,10 @@
   "acronym": "ICWSM",
   "kiise": "A"
  },
+ "ifip-sec": {
+  "acronym": "IFIP-SEC",
+  "bk": 1
+ },
  "iiswc": {
   "acronym": "IISWC",
   "kiise": "A",
@@ -706,6 +548,10 @@
   "kiise": "A",
   "bk": 4
  },
+ "ijcar": {
+  "acronym": "IJCAR",
+  "bk": 1
+ },
  "ijcnlp": {
   "acronym": "IJCNLP",
   "kiise": "A"
@@ -714,6 +560,15 @@
   "acronym": "IMC",
   "kiise": "A",
   "bk": 2
+ },
+ "infocom": {
+  "acronym": "INFOCOM",
+  "kiise": "S",
+  "bk": 4
+ },
+ "infovis": {
+  "acronym": "InfoVis",
+  "bk": 1
  },
  "interspeech": {
   "acronym": "InterSpeech",
@@ -742,9 +597,24 @@
   "kiise": "A",
   "bk": 1
  },
+ "isca": {
+  "acronym": "ISCA",
+  "kiise": "S",
+  "bk": 4
+ },
  "islped": {
   "acronym": "ISLPED",
   "kiise": "A",
+  "bk": 1
+ },
+ "ismar": {
+  "acronym": "ISMAR",
+  "kiise": "S",
+  "bk": 1
+ },
+ "ismb": {
+  "acronym": "ISMB",
+  "kiise": "S",
   "bk": 1
  },
  "ispass": {
@@ -757,20 +627,43 @@
   "kiise": "A",
   "bk": 1
  },
+ "issta": {
+  "acronym": "ISSTA",
+  "kiise": "S",
+  "bk": 2
+ },
  "iswc": {
   "acronym": "ISWC",
   "kiise": "A",
   "bk": 2
+ },
+ "its": {
+  "acronym": "ITS",
+  "bk": 1
  },
  "iui": {
   "acronym": "IUI",
   "kiise": "A",
   "bk": 2
  },
+ "kdd": {
+  "acronym": "KDD",
+  "kiise": "S",
+  "bk": 4
+ },
+ "kr": {
+  "acronym": "KR",
+  "bk": 3
+ },
  "lctes": {
   "acronym": "LCTES",
   "kiise": "A",
   "bk": 2
+ },
+ "lics": {
+  "acronym": "LICS",
+  "kiise": "S",
+  "bk": 3
  },
  "mascots": {
   "acronym": "MASCOTS",
@@ -786,9 +679,20 @@
   "acronym": "MFCS",
   "kiise": "A"
  },
+ "miccai": {
+  "acronym": "MICCAI",
+  "kiise": "S",
+  "bk": 1
+ },
+ "micro": {
+  "acronym": "MICRO",
+  "kiise": "S",
+  "bk": 4
+ },
  "middleware": {
-  "acronym": "MIDDLEWARE",
-  "kiise": "A"
+  "acronym": "Middleware",
+  "kiise": "A",
+  "bk": 2
  },
  "mlsys": {
   "acronym": "MLSys",
@@ -803,9 +707,19 @@
   "acronym": "MMsys",
   "kiise": "A"
  },
+ "mobicom": {
+  "acronym": "MobiCom",
+  "kiise": "S",
+  "bk": 4
+ },
  "mobihoc": {
   "acronym": "MobiHoc",
   "kiise": "A",
+  "bk": 3
+ },
+ "mobisys": {
+  "acronym": "MobiSys",
+  "kiise": "S",
   "bk": 3
  },
  "models": {
@@ -822,14 +736,53 @@
   "kiise": "A",
   "bk": 1
  },
+ "naacl": {
+  "acronym": "NAACL",
+  "kiise": "S",
+  "bk": 2
+ },
  "naacl-findings": {
   "acronym": "NAACL Findings",
   "kiise": "A"
+ },
+ "ndss": {
+  "acronym": "NDSS",
+  "kiise": "S",
+  "bk": 2
+ },
+ "neurips": {
+  "acronym": "NeurIPS",
+  "kiise": "S",
+  "bk": 4
  },
  "noms": {
   "acronym": "NOMS",
   "kiise": "A",
   "bk": 1
+ },
+ "nossdav": {
+  "acronym": "NOSSDAV",
+  "bk": 1
+ },
+ "nsdi": {
+  "acronym": "NSDI",
+  "bk": 4,
+  "kiise": "S"
+ },
+ "oopsla": {
+  "acronym": "OOPSLA",
+  "kiise": "S",
+  "bk": 4
+ },
+ "osdi": {
+  "acronym": "OSDI",
+  "bk": 4,
+  "kiise": "S"
+ },
+ "pact": {
+  "acronym": "PACT",
+  "kiise": "S",
+  "bk": 3
  },
  "pakdd": {
   "acronym": "PAKDD",
@@ -844,6 +797,10 @@
   "acronym": "PERCOM",
   "kiise": "A",
   "bk": 3
+ },
+ "performance": {
+  "acronym": "Performance",
+  "bk": 2
  },
  "pets": {
   "acronym": "PETS",
@@ -861,6 +818,31 @@
  "pkdd": {
   "acronym": "PKDD",
   "kiise": "A"
+ },
+ "pldi": {
+  "acronym": "PLDI",
+  "kiise": "S",
+  "bk": 4
+ },
+ "podc": {
+  "acronym": "PODC",
+  "kiise": "S",
+  "bk": 3
+ },
+ "pods": {
+  "acronym": "PODS",
+  "kiise": "S",
+  "bk": 3
+ },
+ "popl": {
+  "acronym": "POPL",
+  "kiise": "S",
+  "bk": 4
+ },
+ "ppopp": {
+  "acronym": "PPoPP",
+  "kiise": "S",
+  "bk": 3
  },
  "psb": {
   "acronym": "PSB",
@@ -891,6 +873,20 @@
   "kiise": "A",
   "bk": 2
  },
+ "rtas": {
+  "acronym": "RTAS",
+  "kiise": "S",
+  "bk": 2
+ },
+ "rtss": {
+  "acronym": "RTSS",
+  "kiise": "S",
+  "bk": 4
+ },
+ "sac": {
+  "acronym": "SAC",
+  "bk": 1
+ },
  "saner": {
   "acronym": "SANER",
   "kiise": "A"
@@ -899,6 +895,11 @@
   "acronym": "SAS",
   "kiise": "A",
   "bk": 1
+ },
+ "sc": {
+  "acronym": "SC",
+  "kiise": "S",
+  "bk": 3
  },
  "sca": {
   "acronym": "SCA",
@@ -924,10 +925,59 @@
   "kiise": "A",
   "bk": 1
  },
+ "sigcomm": {
+  "acronym": "SIGCOMM",
+  "kiise": "S",
+  "bk": 4
+ },
+ "siggraph": {
+  "acronym": "SIGGRAPH",
+  "kiise": "S",
+  "bk": 4
+ },
+ "siggraph-asia": {
+  "acronym": "SIGGRAPH ASIA",
+  "kiise": "S"
+ },
+ "sigir": {
+  "acronym": "SIGIR",
+  "kiise": "S",
+  "bk": 4
+ },
+ "sigmetrics": {
+  "acronym": "SIGMETRICS",
+  "kiise": "S",
+  "bk": 3
+ },
+ "sigmod": {
+  "acronym": "SIGMOD",
+  "kiise": "S",
+  "bk": 4
+ },
+ "snp": {
+  "acronym": "S&P",
+  "kiise": "S",
+  "bk": 4
+ },
  "socc": {
   "acronym": "SOCC",
   "kiise": "A",
   "bk": 1
+ },
+ "socg": {
+  "acronym": "SOCG",
+  "kiise": "S",
+  "bk": 2
+ },
+ "soda": {
+  "acronym": "SODA",
+  "kiise": "S",
+  "bk": 3
+ },
+ "sosp": {
+  "acronym": "SOSP",
+  "kiise": "S",
+  "bk": 4
  },
  "soups": {
   "acronym": "SOUPS",
@@ -949,6 +999,11 @@
   "kiise": "A",
   "bk": 1
  },
+ "stoc": {
+  "acronym": "STOC",
+  "kiise": "S",
+  "bk": 4
+ },
  "swat": {
   "acronym": "SWAT",
   "kiise": "A"
@@ -962,14 +1017,56 @@
   "kiise": "A",
   "bk": 2
  },
+ "tcc": {
+  "acronym": "TCC",
+  "bk": 1
+ },
  "uai": {
   "acronym": "UAI",
   "kiise": "A",
   "bk": 3
  },
+ "ubicomp": {
+  "acronym": "UBICOMP",
+  "kiise": "S",
+  "bk": 3
+ },
+ "uist": {
+  "acronym": "UIST",
+  "kiise": "S",
+  "bk": 2
+ },
+ "usenix-atc": {
+  "acronym": "USENIX ATC",
+  "kiise": "S",
+  "bk": 3
+ },
+ "usenix-security": {
+  "acronym": "USENIX Security",
+  "bk": 3
+ },
+ "vee": {
+  "acronym": "VEE",
+  "bk": 1
+ },
+ "vis": {
+  "acronym": "VIS",
+  "kiise": "S",
+  "bk": 4
+ },
+ "vldb": {
+  "acronym": "VLDB",
+  "kiise": "S",
+  "bk": 4
+ },
  "vmcai": {
   "acronym": "VMCAI",
   "kiise": "A"
+ },
+ "vr": {
+  "acronym": "VR",
+  "kiise": "S",
+  "bk": 2
  },
  "vrst": {
   "acronym": "VRST",
@@ -1000,124 +1097,14 @@
   "acronym": "WoWMoM",
   "kiise": "A"
  },
- "nips": {
-  "acronym": "NIPS",
-  "bk": 4
- },
- "vldb-pvldb": {
-  "acronym": "VLDB/PVLDB",
-  "bk": 4
- },
- "nsdi": {
-  "acronym": "NSDI",
-  "bk": 4
- },
- "osdi": {
-  "acronym": "OSDI",
-  "bk": 4
- },
- "kr": {
-  "acronym": "KR",
+ "wsdm": {
+  "acronym": "WSDM",
+  "kiise": "S",
   "bk": 3
  },
- "atc": {
-  "acronym": "ATC",
-  "bk": 3
- },
- "fast": {
-  "acronym": "FAST",
-  "bk": 3
- },
- "security": {
-  "acronym": "Security",
-  "bk": 3
- },
- "cogsci": {
-  "acronym": "CogSci",
-  "bk": 2
- },
- "naacl-hlt": {
-  "acronym": "NAACL/HLT",
-  "bk": 2
- },
- "codes": {
-  "acronym": "CODES",
-  "bk": 2
- },
- "icmr": {
-  "acronym": "ICMR",
-  "bk": 1
- },
- "nossdav": {
-  "acronym": "NOSSDAV",
-  "bk": 1
- },
- "sac": {
-  "acronym": "SAC",
-  "bk": 1
- },
- "i3dg": {
-  "acronym": "i3DG",
-  "bk": 1
- },
- "vee": {
-  "acronym": "VEE",
-  "bk": 1
- },
- "cseet": {
-  "acronym": "CSEET",
-  "bk": 1
- },
- "ecai": {
-  "acronym": "ECAI",
-  "bk": 1
- },
- "gecco": {
-  "acronym": "GECCO",
-  "bk": 1
- },
- "infovis": {
-  "acronym": "InfoVis",
-  "bk": 1
- },
- "avss": {
-  "acronym": "AVSS",
-  "bk": 1
- },
- "hipc": {
-  "acronym": "HiPC",
-  "bk": 1
- },
- "icpr": {
-  "acronym": "ICPR",
-  "bk": 1
- },
- "icaps": {
-  "acronym": "ICAPS",
-  "bk": 1
- },
- "hipeac": {
-  "acronym": "HiPEAC",
-  "bk": 1
- },
- "its": {
-  "acronym": "ITS",
-  "bk": 1
- },
- "iclp": {
-  "acronym": "ICLP",
-  "bk": 1
- },
- "europar": {
-  "acronym": "Europar",
-  "bk": 1
- },
- "ijcar": {
-  "acronym": "IJCAR",
-  "bk": 1
- },
- "tcc": {
-  "acronym": "TCC",
-  "bk": 1
+ "www": {
+  "acronym": "WWW",
+  "kiise": "S",
+  "bk": 4
  }
 }
