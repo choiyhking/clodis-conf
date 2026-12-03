@@ -846,6 +846,98 @@
      }
     ]
    }
+  ],
+  "oopsla": [
+   {
+    "year": 2027,
+    "url": "https://2027.splashcon.org/track/splashoopsla2027",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Submission (Round 1): Wed 14 Oct 2026",
+     "Author Notification (Round 1): Fri 18 Dec 2026",
+     "Submission (Round 2): Wed 7 Apr 2027",
+     "Author Notification (Round 2): Fri 2 Jul 2027",
+     "All dates are AoE (UTC-12h)"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-10-14",
+      "noti": "2026-12-18"
+     },
+     {
+      "deadline": "2027-04-07",
+      "noti": "2027-07-02"
+     }
+    ]
+   }
+  ],
+  "aaai": [
+   {
+    "year": 2027,
+    "url": "https://aaai.org/conference/aaai/aaai-27/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstracts: July 21, 2026, due at 11:59 PM UTC-12",
+     "Full papers: July 28, 2026, due at 11:59 PM UTC-12",
+     "Notification of final acceptance or rejection (Main Technical Track): November 30, 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-07-21",
+      "deadline": "2026-07-28",
+      "time": "23:59",
+      "tz": "UTC-12",
+      "noti": "2026-11-30"
+     }
+    ]
+   }
+  ],
+  "aistats": [
+   {
+    "year": 2027,
+    "url": "https://virtual.aistats.org/Conferences/2027",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract deadline: Sep 29 '26 (Anywhere on Earth)",
+     "Full paper deadline: Oct 06 '26 (Anywhere on Earth)",
+     "Paper decision notifications: Jan 20 '27"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-09-29",
+      "deadline": "2026-10-06",
+      "noti": "2027-01-20"
+     }
+    ]
+   }
+  ],
+  "asplos": [
+   {
+    "year": 2027,
+    "url": "https://www.asplos-conference.org/asplos2027/cfp/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Full paper submission - April 15, 2026",
+     "Notification - July 27, 2026",
+     "Full paper submission - September 9, 2026",
+     "Notification - December 21, 2026",
+     "All dates are expressed as AoE (Anywhere on Earth)."
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-04-15",
+      "noti": "2026-07-27"
+     },
+     {
+      "deadline": "2026-09-09",
+      "noti": "2026-12-21"
+     }
+    ]
+   }
   ]
  }
 }
