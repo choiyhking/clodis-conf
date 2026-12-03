@@ -834,7 +834,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
 
         <ol className="steps">
           {steps.map((s) => (
-            <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : s.date && s.date < today ? 'done' : '')} title={s === nextStep ? 'Next date coming up' : s.date && s.date < today ? 'Passed' : ''}>
+            <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : s.date && s.date < today ? 'done' : '')}>
               <span>{s.label}</span>
               <b className={live.status === 'estimated' || s.soft ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
               {s.main && <Countdown deadline={live.deadline} today={today} at={live.at} assumed={!live.exact} />}
