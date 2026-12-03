@@ -1236,3 +1236,6 @@ input, select, textarea { color: var(--text); }
 .rev3 .rev-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .rev3 .rev-label .link { font-size: 11.5px; font-weight: 400; }
 .rev3 .rev-label { white-space: nowrap; }
+/* A date box is a span inside its field, so it took the small bold type meant for the field's label: same type as every other box */
+.field > span.date-in { font-size: inherit; color: var(--text); font-weight: 400; }
+.date-in input[type='text'] { font-variant-numeric: normal; }
