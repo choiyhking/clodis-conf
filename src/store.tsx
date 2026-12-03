@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { buildRows, describeChange, syncTargets, todayStr, uid, withResearch } from './logic'
+import { buildRows, describeChange, shareOwners, syncTargets, todayStr, uid, withResearch } from './logic'
 import type { AutoData, Coll, Conf, Data, Deadline, LogEntry, Member, ResearchData, Row } from './types'
 
 /**
@@ -233,6 +233,31 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
     await reload()
   }
+
+  // Owners: the conferences are shared out evenly among the MS and PhD students, and shared out again whenever
+  // a conference or a student is added or removed. A short wait lets a change made of several saves (a rename) finish first.
+  useEffect(() => {
+    if (!ready || guest) return
+    const t = setTimeout(async () => {
+      const moved = shareOwners(data.conferences, data.members)
+      if (!moved.length) return
+      const who = [...new Set(moved.map((c) => c.owner))]
+      const entry: LogEntry = { id: uid(), at: new Date().toISOString(), by: me || session || 'unknown',
+        text: `Owners shared out again: ${moved.length} conference${moved.length > 1 ? 's' : ''} to ${who.join(', ')}` }
+      const byId = new Map(moved.map((c) => [c.id, c]))
+      setData((prev) => {
+        const d = { ...prev, conferences: prev.conferences.map((c) => (byId.has(c.id) ? { ...c, owner: byId.get(c.id)!.owner } : c)), log: [...prev.log, entry] }
+        if (!supabase) persistLocal(d)
+        return d
+      })
+      if (supabase) {
+        const stamp = { updated_at: entry.at, updated_by: session ?? me }
+        const { error } = await supabase.from('docs').upsert([...moved.map((c) => ({ coll: 'conferences', id: c.id, data: c, ...stamp })), { coll: 'log', id: entry.id, data: entry, ...stamp }])
+        if (error) setError(error.message)
+      }
+    }, 1500)
+    return () => clearTimeout(t)
+  }, [ready, guest, data.conferences, data.members])
 
   // Older data may still carry the retired 'idea' / 'dropped' statuses; show those papers as researching.
   useEffect(() => {

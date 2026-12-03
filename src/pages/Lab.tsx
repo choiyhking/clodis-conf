@@ -97,10 +97,13 @@ export default function Lab() {
     next = next.trim()
     if (!next || next === m.name) return
     if (data.members.some((x) => x.name === next)) return alert('Someone with that name already exists.')
-    await save('members', { ...m, name: next })
-    for (const c of data.conferences.filter((c) => c.owner === m.name)) await save('conferences', { ...c, owner: next })
-    for (const d of data.deadlines.filter((d) => d.checkedBy === m.name)) await save('deadlines', { ...d, checkedBy: next })
-    for (const p of data.papers.filter((p) => p.members.includes(m.name))) await save('papers', { ...p, members: p.members.map((x) => (x === m.name ? next : x)) })
+    // All at once: the owners are shared out again a moment after any change, and must not see the rename half done.
+    await Promise.all([
+      save('members', { ...m, name: next }),
+      ...data.conferences.filter((c) => c.owner === m.name).map((c) => save('conferences', { ...c, owner: next })),
+      ...data.deadlines.filter((d) => d.checkedBy === m.name).map((d) => save('deadlines', { ...d, checkedBy: next })),
+      ...data.papers.filter((p) => p.members.includes(m.name)).map((p) => save('papers', { ...p, members: p.members.map((x) => (x === m.name ? next : x)) })),
+    ])
     if (me === m.name) setMe(next)
   }
   const exportJson = () => {

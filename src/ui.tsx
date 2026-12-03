@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   PAPER_STATUS, STATUS_LABEL, autoSig, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel,
   settleStatus, sortMembers, timeLeft, toKST, uid,
- AREAS, areaName } from './logic'
+ AREAS, areaName, ownsConfs } from './logic'
 import { useStore } from './store'
 import type { Conf, Deadline, Paper, PaperStatus, PaperTarget, Row } from './types'
 
@@ -392,9 +392,9 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
             </span>
           )}
         </Field>
-        <Field label="Owner">
-          <select value={c.owner} onChange={(e) => set('owner', e.target.value)}>
-            <option value="">Unassigned</option>
+        <Field label={data.members.some(ownsConfs) ? 'Owner (automatic)' : 'Owner'}>
+          <select value={c.owner} disabled={data.members.some(ownsConfs)} onChange={(e) => set('owner', e.target.value)}>
+            <option value="">{data.members.some(ownsConfs) ? 'Assigned automatically' : 'Unassigned'}</option>
             {sortMembers(data.members).map((m) => <option key={m.id}>{m.name}</option>)}
           </select>
         </Field>

@@ -571,3 +571,28 @@ export function obsoleteDeadlines(deadlines: Deadline[], today: string): Deadlin
   return deadlines.filter((d) => d.deadline < cutoff && deadlines.some((o) => o.confId === d.confId && diffDays(o.deadline, d.deadline) > 300))
 }
 
+// ---------- owners ----------
+/** Who takes a share of the conferences: the students. Professors, postdocs, undergraduates and alumni do not. */
+export const ownsConfs = (m: Member) => m.role === 'MS' || m.role === 'PhD'
+/**
+ * Conferences shared out evenly among the MS and PhD students; returns only the ones whose owner changes.
+ * Everyone keeps what they already have where the numbers allow, so adding one conference or one person
+ * moves as few as possible. When the count does not divide, the extra ones go to MS students first, then PhD.
+ * With no student on the list nothing is touched.
+ */
+export function shareOwners(confs: Conf[], members: Member[]): Conf[] {
+  const people = members.filter(ownsConfs).sort((a, b) => (a.role === 'MS' ? 0 : 1) - (b.role === 'MS' ? 0 : 1) || a.name.localeCompare(b.name))
+  if (!people.length || !confs.length) return []
+  const base = Math.floor(confs.length / people.length), extra = confs.length % people.length
+  const sorted = [...confs].sort((a, b) => a.acronym.localeCompare(b.acronym) || a.id.localeCompare(b.id))
+  const room = new Map(people.map((p, i) => [p.name, base + (i < extra ? 1 : 0)]))
+  const pool: Conf[] = []
+  for (const c of sorted) {
+    const left = room.get(c.owner)
+    if (left) room.set(c.owner, left - 1) // stays where it is
+    else pool.push(c) // no owner, an owner who takes no share, or one who already has a full share
+  }
+  const out: Conf[] = []
+  for (const p of people) for (let n = room.get(p.name)!; n > 0 && pool.length; n--) out.push({ ...pool.shift()!, owner: p.name })
+  return out
+}
