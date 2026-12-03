@@ -131,7 +131,8 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
 
     // Decided
     { title: 'Sandbox policy synthesis', group: 'Container security', members: withProf(who(2)), start: addDays(today, -280), status: 'accepted', target: won1 ? target(won1) : null, history: past(won1, 'accepted'),
-      after: [{ label: 'Camera-ready', date: addDays(today, 12) }, { label: 'Registration', date: addDays(today, 30) }, { label: 'Slides', date: addDays(today, 55) }],
+      // Dates to keep after the result: between the notification and the conference itself, as they really fall
+      after: won1?.noti ? [{ label: 'Camera-ready', date: addDays(won1.noti, 21) }, { label: 'Registration', date: addDays(won1.noti, 35) }].filter((x) => !won1.event || x.date < won1.event) : [],
       links: [link('overleaf', 'sandbox-policy'), link('github', 'sandbox-policy')] },
     { title: 'Log template drift', group: 'Log analysis', members: who(3, 4), start: addDays(today, -400), status: 'accepted', target: won2 ? target(won2) : null, history: [...past(driftTry, 'rejected'), ...past(won2, 'accepted')] },
     { title: 'Power capping on shared GPUs', group: 'Resource monitoring', members: gone ? [gone, ...who(5)] : who(5), start: addDays(today, -260), status: 'accepted',

@@ -651,27 +651,23 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           </Field>
         )}
         {p.status === 'submitted' && p.target && <>
-          {!other && (
-            <Field label="Result expected" span>
-              <span className="after-foot">
-                <DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} />
-                {p.resultDue && p.resultDue !== p.target.noti && (
-                  <small className="muted">For this paper only. The conference's notification stays {p.target.noti ? fmt(p.target.noti) : 'TBD'}. <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button></small>
-                )}
-              </span>
-            </Field>
-          )}
-          <div className="span revision">
+          {/* Three equal columns on both lines, and the revision dates are always there (greyed until ticked),
+              so ticking the box changes neither the width of a field nor the height of the dialog */}
+          <div className="span rev3">
+            {!other && <>
+              <Field label="Result expected"><DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} /></Field>
+              <small className="muted rev-note">{p.resultDue && p.resultDue !== p.target.noti && (
+                <>For this paper only. The conference's notification stays {p.target.noti ? fmt(p.target.noti) : 'TBD'}. <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button></>
+              )}</small>
+            </>}
             <label className="check">
               <input type="checkbox" checked={!!p.revision} onChange={(e) => setP((x) => ({ ...x, revision: e.target.checked, revisionOn: e.target.checked ? x.revisionOn || today : undefined }))} />
               In revision
             </label>
-            {p.revision && (
-              <div className="grid">
-                <Field label="Revision since"><DateInput value={p.revisionOn ?? ''} onChange={(v) => set('revisionOn', v)} /></Field>
-                <Field label="Revision due"><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} /></Field>
-              </div>
-            )}
+            <fieldset className="rev-dates" disabled={!p.revision}>
+              <Field label="Revision since"><DateInput value={p.revisionOn ?? ''} onChange={(v) => set('revisionOn', v)} /></Field>
+              <Field label="Revision due"><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} /></Field>
+            </fieldset>
           </div>
         </>}
         {accepted && p.target && (

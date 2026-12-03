@@ -1219,4 +1219,13 @@ input, select, textarea { color: var(--text); }
   .adm-members li.new > button { justify-self: start; }
   .adm-members.no-email li.new { grid-template-columns: minmax(110px, 1fr) 160px auto; }
 }
-.adm-members li.changed input, .adm-members li.changed select { border-color: var(--accent); }
+/* (a tint, not a blue border: with the focus ring a blue border read as two lines) */
+.adm-members li.changed input, .adm-members li.changed select { background: var(--accent-soft); }
+/* Under review: result date, then the revision tick with its two dates, all on one three-column grid */
+.rev3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; align-items: end; }
+.rev3 .rev-note { grid-column: span 2; align-self: end; padding-bottom: 9px; font-size: 12px; }
+.rev3 .check { font-size: 14px; font-weight: 500; color: var(--text); height: 36px; }
+.rev3 .check input { width: 18px; height: 18px; }
+.rev3 .rev-dates { display: contents; }
+.rev3 .rev-dates:disabled .field { opacity: 0.45; }
+@media (max-width: 640px) { .rev3 { grid-template-columns: 1fr; } .rev3 .rev-note { grid-column: auto; padding: 0; } }
