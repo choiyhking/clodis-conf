@@ -508,7 +508,7 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
         <div className="tp-pop">
           <input autoFocus type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)} />
           <ul role="listbox">
-            <li><button type="button" className={'tp-item' + (value && !value.confId ? ' on' : '')} onClick={() => choose('other')}><span>Other venue <span className="muted">(journal, domestic conference)</span></span></button></li>
+            <li><button type="button" className={'tp-item' + (value && !value.confId ? ' on' : '')} onClick={() => choose('other')}><span><b>Other venue</b> <span className="muted">(journal, domestic conference)</span></span></button></li>
             {list.map((r) => (
               <li key={r.id}>
                 <button type="button" className={'tp-item' + (same(r) ? ' on' : '')} role="option" aria-selected={same(r)} onClick={() => choose(r)}>
