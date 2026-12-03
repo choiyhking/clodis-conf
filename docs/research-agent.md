@@ -107,7 +107,7 @@ For each submission round of the main track:
 | --- | --- |
 | `deadline` | Full paper submission deadline. Required. |
 | `abstract` | Abstract or paper registration deadline, if there is one. |
-| `time`, `tz` | Closing time of the deadline, only when the page states it. `"23:59"` + `"AoE"` for Anywhere on Earth; otherwise the time as printed and its zone (`UTC`, `UTC-5`, `PT`, `ET`, `CET`…). Both or neither. |
+| `time`, `tz` | Closing time of the deadline, only when the page states it. `"23:59"` + `"AoE"` for Anywhere on Earth, also when the page only says the dates are AoE and prints no clock time ("All dates refer to AoE time", "December 2, 2026 (AoE)"): that means the end of the day; otherwise the time as printed and its zone (`UTC`, `UTC-5`, `PT`, `ET`, `CET`…). Both or neither. |
 | `noti` | The round's decision date: one date per round. See "Which date is the notification" below. |
 
 ### Which date is the notification

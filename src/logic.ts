@@ -347,13 +347,18 @@ export function withResearch(auto: AutoData, research: ResearchData | null): Aut
   const web = (u: unknown) => typeof u === 'string' && /^https?:\/\//i.test(u)
   for (const [confId, editions] of Object.entries(research.confs)) {
     for (const e of Array.isArray(editions) ? editions : []) {
-      const rounds = (Array.isArray(e.rounds) ? e.rounds : []).filter((r) => isDate(r.deadline)).map((r) => ({
-        abstract: isDate(r.abstract) ? r.abstract : '',
-        deadline: r.deadline,
-        noti: isDate(r.noti) ? r.noti : '',
-        time: /^\d\d:\d\d$/.test(r.time ?? '') ? r.time : undefined,
-        tz: typeof r.tz === 'string' ? r.tz.slice(0, 12) : undefined,
-      }))
+      // A page that says its dates are "AoE" without a clock time means the end of that day anywhere on Earth.
+      const aoe = (Array.isArray(e.evidence) ? e.evidence : []).some((l) => /AoE|anywhere on earth/i.test(String(l)))
+      const rounds = (Array.isArray(e.rounds) ? e.rounds : []).filter((r) => isDate(r.deadline)).map((r) => {
+        const time = /^\d\d:\d\d$/.test(r.time ?? '') ? r.time : undefined
+        return {
+          abstract: isDate(r.abstract) ? r.abstract : '',
+          deadline: r.deadline,
+          noti: isDate(r.noti) ? r.noti : '',
+          time: time ?? (aoe ? '23:59' : undefined),
+          tz: time ? (typeof r.tz === 'string' ? r.tz.slice(0, 12) : undefined) : aoe ? 'AoE' : undefined,
+        }
+      })
       if (!rounds.length || !Number.isInteger(e.year) || !web(e.url)) continue
       const mine = (crawl[confId] ?? []).filter((x) => x.year !== e.year)
       crawl[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 12), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', by: 'agent' as const, complete: e.result === 'complete' }].sort((a, b) => a.year - b.year)
