@@ -1108,6 +1108,321 @@
      }
     ]
    }
+  ],
+  "icpr": [
+   {
+    "year": 2027,
+    "url": "https://www.icpr2027.com/web/dates",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper Registration deadline: March 1, 2027 (Anywhere on Earth)",
+     "Paper submission deadline: March 8, 2027 (Anywhere on Earth)",
+     "Author notification: June 14, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-03-01",
+      "deadline": "2027-03-08",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-06-14"
+     }
+    ]
+   }
+  ],
+  "ipdps": [
+   {
+    "year": 2027,
+    "url": "https://www.ipdps.org/ipdps2027/2027-call-for-papers.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Authors must register their paper and submit an abstract by Thursday, October 1, 2026.",
+     "Authors must then submit full versions of registered papers by Thursday, October 8, 2026 (firm deadline).",
+     "All deadlines are end of day ANYWHERE ON EARTH.",
+     "Notification of final decisions will be sent by February 2, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-10-01",
+      "deadline": "2026-10-08",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-02-02"
+     }
+    ]
+   }
+  ],
+  "kdd": [
+   {
+    "year": 2027,
+    "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract Deadline: July 19, 2026",
+     "Paper Deadline: July 26, 2026",
+     "Notification: November 14, 2026",
+     "All deadlines are end-of-day in the Anywhere on Earth (AoE) time zone."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-07-19",
+      "deadline": "2026-07-26",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-11-14"
+     }
+    ]
+   }
+  ],
+  "mobicom": [
+   {
+    "year": 2027,
+    "url": "https://www.sigmobile.org/mobicom/2027/cfp.html",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract Registration  August 26, 2026 23:59 AoE",
+     "Paper Submission  September 2, 2026 23:59 AoE",
+     "Acceptance Notification  November 19, 2026",
+     "Winter deadline: TBD"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-08-26",
+      "deadline": "2026-09-02",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-11-19"
+     }
+    ]
+   }
+  ],
+  "msr": [
+   {
+    "year": 2027,
+    "url": "https://conf.researchr.org/dates/msr-2027",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Tue 20 Oct 2026 Technical Papers Abstract",
+     "Fri 23 Oct 2026 Technical Papers Paper Deadline",
+     "Fri 8 Jan 2027 Technical Papers Author Notification"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-10-20",
+      "deadline": "2026-10-23",
+      "noti": "2027-01-08"
+     }
+    ]
+   }
+  ],
+  "ndss": [
+   {
+    "year": 2027,
+    "url": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "All deadlines are 11:59 PM AoE (UTC-12).",
+     "Wed, 6 May 2026: Paper submission deadline",
+     "Wed, 16 September 2026: Author notification for Major Revision",
+     "Wed, 19 August 2026: Paper submission deadline",
+     "Mon, 25 January 2027: Major Revision notification"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-05-06",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-09-16"
+     },
+     {
+      "deadline": "2026-08-19",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-01-25"
+     }
+    ]
+   }
+  ],
+  "nsdi": [
+   {
+    "year": 2027,
+    "url": "https://www.usenix.org/conference/nsdi27/call-for-papers",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper titles and abstracts due: Thursday, April 16, 2026, 11:59 pm US EDT",
+     "Full paper submissions due: Thursday, April 23, 2026, 11:59 pm US EDT",
+     "Notification to authors: Thursday, July 23, 2026",
+     "Paper titles and abstracts due: Thursday, September 10, 2026, 11:59 pm US EDT",
+     "Full paper submissions due: Thursday, September 17, 2026, 11:59 pm US EDT",
+     "Notification to authors: Tuesday, December 8, 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-04-16",
+      "deadline": "2026-04-23",
+      "time": "23:59",
+      "tz": "EDT",
+      "noti": "2026-07-23"
+     },
+     {
+      "abstract": "2026-09-10",
+      "deadline": "2026-09-17",
+      "time": "23:59",
+      "tz": "EDT",
+      "noti": "2026-12-08"
+     }
+    ]
+   }
+  ],
+  "ppopp": [
+   {
+    "year": 2027,
+    "url": "https://ppopp27.sigplan.org/track/PPoPP-2027-papers",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "All deadlines are Anywhere on Earth (AoE) timezone.",
+     "Paper submission due  Monday, August 3, 2026",
+     "Author notification  Monday, October 26, 2026"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-08-03",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-10-26"
+     }
+    ]
+   }
+  ],
+  "rtas": [
+   {
+    "year": 2027,
+    "url": "https://2027.rtas.org/cfp/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Submission deadline: Nov 5, 2026",
+     "Notification: Jan 28, 2027 (tenative)"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-11-05",
+      "noti": "2027-01-28"
+     }
+    ]
+   }
+  ],
+  "sac": [
+   {
+    "year": 2027,
+    "url": "https://www.sigapp.org/sac/sac2027/index.php",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "[September 30, 2026] The paper submission deadline has been extended to October 16.",
+     "Submission of regular papers and SRC research abstracts  October 2, 2026 (EST)  October 16, 2026 (EST)",
+     "Notification of paper acceptance/rejection  November 13, 2026  November 20, 2026"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-10-16",
+      "noti": "2026-11-20"
+     }
+    ]
+   }
+  ],
+  "saner": [
+   {
+    "year": 2027,
+    "url": "https://conf.researchr.org/dates/saner-2027",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Mon 21 Sep 2026 Research Track Abstract submission (mandatory)",
+     "Fri 25 Sep 2026 Research Track Paper submission",
+     "Tue 1 Dec 2026 Research Track Notification"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-09-21",
+      "deadline": "2026-09-25",
+      "noti": "2026-12-01"
+     }
+    ]
+   }
+  ],
+  "sensys": [
+   {
+    "year": 2027,
+    "url": "https://sensys.acm.org/2027/cfp.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract registration deadline: Friday, May 29, 2026 (AoE)",
+     "Paper submission deadline: Friday, June 5, 2026 (AoE)",
+     "Review results notification: Monday, August 31, 2026",
+     "Abstract registration deadline: Thursday, October 29, 2026 (AoE)",
+     "Paper submission deadline: Thursday, November 5, 2026 (AoE)",
+     "Review results notification: Thursday, January 28, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-29",
+      "deadline": "2026-06-05",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-08-31"
+     },
+     {
+      "abstract": "2026-10-29",
+      "deadline": "2026-11-05",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-01-28"
+     }
+    ]
+   }
+  ],
+  "wsdm": [
+   {
+    "year": 2027,
+    "url": "https://wsdm-conference.org/2027/cffp.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "All deadlines are 11:59 pm Anywhere on Earth (AoE).",
+     "Abstract deadline* Aug 17, 2026",
+     "Paper submission deadline Aug 24, 2026",
+     "Notification Nov 2, 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-08-17",
+      "deadline": "2026-08-24",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-11-02"
+     }
+    ]
+   }
+  ],
+  "socc": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
   ]
  }
 }
