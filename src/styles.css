@@ -1078,3 +1078,14 @@ input, select, textarea { color: var(--text); }
 /* Area is a short code now */
 .sched col.c-area { width: 62px; }
 .sched td.areacol { cursor: help; }
+
+/* Dates dialog: three columns, the round on top, each date next to what belongs with it */
+.grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.g3 .field.cols2 { grid-column: span 2; }
+.grid.g3 .time-tz { grid-template-columns: minmax(0, 1fr) 76px; gap: 6px; }
+@media (max-width: 640px) { .grid.g3 { grid-template-columns: 1fr 1fr; } .grid.g3 .field.cols2 { grid-column: 1 / -1; } }
+/* Inbox: a missing date's dash sits in the middle of where the date would be */
+.it-dates .kv .none { display: inline-block; width: 84px; text-align: center; }
+/* Delete in a dialog footer is a button like the others, in red */
+.modal footer button.danger { border-color: color-mix(in srgb, var(--hot) 45%, var(--line)); background: var(--surface); }
+.modal footer button.danger:hover { background: var(--hot-soft); }

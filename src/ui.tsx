@@ -156,9 +156,9 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
   )
 }
 
-export function Field({ label, children, span }: { label: string; children: ReactNode; span?: boolean }) {
+export function Field({ label, children, span, two }: { label: string; children: ReactNode; span?: boolean; two?: boolean }) {
   return (
-    <label className={'field' + (span ? ' span' : '')}>
+    <label className={'field' + (span ? ' span' : '') + (two ? ' cols2' : '')}>
       <span>{label}</span>
       {children}
     </label>
@@ -245,7 +245,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
     onClose()
   }
   return (
-    <Modal title={`Dates for ${rowLabel(row)}`} onClose={onClose}>
+    <Modal title={`Dates for ${rowLabel(row)}`} onClose={onClose} wide>
       <p className="muted">
         Saving marks these dates as <b>Verified</b>{me ? ` by ${me}` : ''}. Check them against the conference site first.
       </p>
@@ -258,7 +258,10 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
         </div>
       )}
       {d.url && <p><a href={d.url} target="_blank" rel="noreferrer">Open conference site <Icon name="link" size={13} /></a></p>}
-      <div className="grid">
+      {/* Which round this is, then its dates in the order they happen, then where and when the conference is. */}
+      <div className="grid g3">
+        <Field label="Edition (year)"><input type="number" value={d.year} onChange={(e) => set('year', Number(e.target.value))} /></Field>
+        <Field label="Round or track (e.g., 1/2, Short Paper)" two><input value={d.round} onChange={(e) => set('round', e.target.value)} /></Field>
         {date('abstract', 'Abstract')}
         {date('deadline', 'Submission *')}
         <Field label="Closing time (empty: 23:59 AoE)">
@@ -272,10 +275,8 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
         </Field>
         {date('noti', 'Notification')}
         {date('event', 'Conference starts')}
-        <Field label="Edition (year)"><input type="number" value={d.year} onChange={(e) => set('year', Number(e.target.value))} /></Field>
-        <Field label="Round or track (e.g., 1/2, Short Paper)"><input value={d.round} onChange={(e) => set('round', e.target.value)} /></Field>
         <Field label="Location"><input value={d.location} onChange={(e) => set('location', e.target.value)} placeholder="City, Country" /></Field>
-        <Field label="URL"><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
+        <Field label="URL" span><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
         <Field label="Note" span><input value={d.note} onChange={(e) => set('note', e.target.value)} /></Field>
       </div>
       {odd.length > 0 && <p className="form-warn">{odd.join(' ')} Check the dates.</p>}

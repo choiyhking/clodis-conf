@@ -28,7 +28,7 @@ export default function Inbox() {
           {!(mine && me) && r.conf.owner && <small className="muted it-owner">{r.conf.owner}</small>}
         </div>
         <div className="it-dates">
-          <span className="kv"><i>Abstract</i> {fmt(r.abstract) || <span className="faint">–</span>}</span>
+          <span className="kv"><i>Abstract</i> {fmt(r.abstract) || <span className="faint none">–</span>}</span>
           <span className="kv"><i>Submission</i> <b className={r.status === 'estimated' ? 'est' : ''}>{fmt(r.deadline)}</b></span>
           <span className="kv"><i>Notification</i> {fmt(r.noti) || 'TBD'}</span>
         </div>
