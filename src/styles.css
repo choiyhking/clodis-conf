@@ -1231,3 +1231,8 @@ input, select, textarea { color: var(--text); }
 @media (max-width: 640px) { .rev3 { grid-template-columns: 1fr; } .rev3 .rev-note { grid-column: auto; padding: 0; } }
 /* Member boxes: no blue ring while typing; the box in use only gets a darker edge */
 .adm-members input:focus-visible, .adm-members select:focus-visible { outline: none; border-color: var(--muted); }
+/* Under review: the tick on a line of its own, then revision since, revision due and the result date in one row */
+.rev3 .check { grid-column: 1 / -1; height: auto; }
+.rev3 .rev-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.rev3 .rev-label .link { font-size: 11.5px; font-weight: 400; }
+.rev3 .rev-label { white-space: nowrap; }

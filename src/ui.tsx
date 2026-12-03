@@ -654,12 +654,6 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           {/* Three equal columns on both lines, and the revision dates are always there (greyed until ticked),
               so ticking the box changes neither the width of a field nor the height of the dialog */}
           <div className="span rev3">
-            {!other && <>
-              <Field label="Result expected"><DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} /></Field>
-              <small className="muted rev-note">{p.resultDue && p.resultDue !== p.target.noti && (
-                <>For this paper only. The conference's notification stays {p.target.noti ? fmt(p.target.noti) : 'TBD'}. <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button></>
-              )}</small>
-            </>}
             <label className="check">
               <input type="checkbox" checked={!!p.revision} onChange={(e) => setP((x) => ({ ...x, revision: e.target.checked, revisionOn: e.target.checked ? x.revisionOn || today : undefined }))} />
               In revision
@@ -668,6 +662,14 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
               <Field label="Revision since"><DateInput value={p.revisionOn ?? ''} onChange={(v) => set('revisionOn', v)} /></Field>
               <Field label="Revision due"><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} /></Field>
             </fieldset>
+            {!other && (
+              <div className="field">
+                <span className="rev-label">Result expected
+                  {p.resultDue && p.resultDue !== p.target.noti && <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button>}
+                </span>
+                <DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} />
+              </div>
+            )}
           </div>
         </>}
         {accepted && p.target && (
