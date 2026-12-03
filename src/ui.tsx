@@ -744,7 +744,9 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
   ]
   const taken = new Set(fixed.map((s) => s.date))
   const extras: typeof fixed = (live.more ?? []).filter((m) => !taken.has(m.date)).map((m) => ({ label: m.label, date: m.date, end: m.end, extra: true }))
-  const order = (s: { label: string; date: string }) => s.date || (s.label === 'Abstract' ? '0' : s.label === 'Notification' ? '9998' : '9999')
+  // A notification that is not announced yet still comes before the conference, never after it.
+  const order = (s: { label: string; date: string }) =>
+    s.date ? s.date + '|1' : s.label === 'Abstract' ? '0' : s.label === 'Notification' ? (live.event || '9998') + '|0' : '9999'
   const steps = [...fixed, ...extras].map((s, i) => ({ s, i })).sort((a, b) => order(a.s).localeCompare(order(b.s)) || a.i - b.i).map((x) => x.s)
   // Filled dot = already passed, blue dot = the next date coming up, hollow = later or unknown.
   const nextStep = steps.find((s) => s.date && s.date >= today)
