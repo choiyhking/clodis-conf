@@ -1,4 +1,377 @@
 {
- "updatedAt": "",
- "confs": {}
+ "updatedAt": "2026-12-03",
+ "confs": {
+  "icml": [
+   {
+    "year": 2027,
+    "url": "https://icml.cc/Conferences/2027/CallForPapers",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract submission deadline: January 14, 2027 11:59 PM AOE",
+     "Full paper submission deadline: January 22, 2027 11:59 PM AOE",
+     "Authors of papers that receive a first-stage rejection will be notified by February 23, 2027",
+     "final decisions will be announced on May 3, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-01-14",
+      "deadline": "2027-01-22",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-05-03",
+      "more": [
+       {
+        "label": "First-stage rejection notification",
+        "date": "2027-02-23"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imc": [
+   {
+    "year": 2027,
+    "url": "https://conferences.sigcomm.org/imc/2027/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper registration (with abstract) | November 10, 2026 |",
+     "Paper submission | November 17, 2026 |",
+     "Notification | February 25, 2027 |",
+     "Paper registration (with abstract, including invited papers to Replicability Track) | March 31, 2027 |",
+     "Paper submission (including invited papers to Replicability Track) | April 7, 2027 |",
+     "Notification | July 22, 2027 |"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-11-10",
+      "deadline": "2026-11-17",
+      "noti": "2027-02-25",
+      "more": [
+       {
+        "label": "Early reject notification",
+        "date": "2027-01-05"
+       },
+       {
+        "label": "Rebuttal period",
+        "date": "2027-01-26",
+        "end": "2027-02-02"
+       },
+       {
+        "label": "Camera ready",
+        "date": "2027-04-14"
+       }
+      ]
+     },
+     {
+      "abstract": "2027-03-31",
+      "deadline": "2027-04-07",
+      "noti": "2027-07-22",
+      "more": [
+       {
+        "label": "Early reject notification",
+        "date": "2027-05-19"
+       },
+       {
+        "label": "Camera ready",
+        "date": "2027-09-02"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "www": [
+   {
+    "year": 2027,
+    "url": "https://www2027.thewebconf.org/important-dates/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "All deadlines are 11:59 PM Anywhere on Earth (AoE) unless otherwise specified",
+     "Abstract Submission | 18 October 2026 |",
+     "Paper Submission | 25 October 2026 |",
+     "Result Release | 15 December 2026 |",
+     "Rebuttal Period | 15-20 December 2026 |",
+     "Notification | 04 January 2027 |",
+     "Final Version Deadline | 31 January 2027 |"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-10-18",
+      "deadline": "2026-10-25",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-01-04",
+      "more": [
+       {
+        "label": "Result Release",
+        "date": "2026-12-15"
+       },
+       {
+        "label": "Rebuttal Period",
+        "date": "2026-12-15",
+        "end": "2026-12-20"
+       },
+       {
+        "label": "Final Version Deadline",
+        "date": "2027-01-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "acl": [
+   {
+    "year": 2027,
+    "url": "https://2027.aclweb.org/calls/main/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "ARR submission deadline (long & short papers) Jan 4, 2027",
+     "Note: All deadlines are 11:59PM UTC-12:00 (\"anywhere on earth\").",
+     "Notification of acceptance TBA"
+    ],
+    "rounds": [
+     {
+      "deadline": "2027-01-04",
+      "time": "23:59",
+      "tz": "AoE"
+     }
+    ]
+   }
+  ],
+  "coling": [
+   {
+    "year": 2027,
+    "url": "https://2027.coling-iccl.org/calls/main_conference_papers/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "ARR submission deadline (long & short papers): October 12, 2026",
+     "Commitment after meta-reviews: December 23, 2026",
+     "Notification of acceptance: February 10, 2027"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-10-12",
+      "noti": "2027-02-10",
+      "more": [
+       {
+        "label": "Commitment after meta-reviews",
+        "date": "2026-12-23"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "conext": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "vldb": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "podc": [
+   {
+    "year": 2027,
+    "url": "https://www.podc.org/podc2027/call-for-papers/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "(all deadlines are at 23:59 AoE)",
+     "Abstract submission: February 2, 2027",
+     "Full paper submission: February 8, 2027",
+     "Notification: TBD"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-02-02",
+      "deadline": "2027-02-08",
+      "time": "23:59",
+      "tz": "AoE"
+     }
+    ]
+   }
+  ],
+  "snp": [
+   {
+    "year": 2027,
+    "url": "https://www.ieee-security.org/TC/SP2027/cfpapers.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "All deadlines are 23:59:59 AoE (UTC-12).",
+     "Paper submission deadline: June 11, 2026",
+     "Acceptance notification: September 11, 2026",
+     "Paper submission deadline: November 17, 2026",
+     "Acceptance notification: March 5, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-06-04",
+      "deadline": "2026-06-11",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-09-11",
+      "more": [
+       {
+        "label": "Early-reject notification",
+        "date": "2026-07-27"
+       },
+       {
+        "label": "Rebuttal text due",
+        "date": "2026-08-27"
+       },
+       {
+        "label": "Camera-ready deadline",
+        "date": "2026-10-16"
+       }
+      ]
+     },
+     {
+      "abstract": "2026-11-10",
+      "deadline": "2026-11-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-03-05",
+      "more": [
+       {
+        "label": "Early-reject notification",
+        "date": "2027-01-18"
+       },
+       {
+        "label": "Rebuttal text due",
+        "date": "2027-02-16"
+       },
+       {
+        "label": "Camera-ready deadline",
+        "date": "2027-04-08"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "sigmod": [
+   {
+    "year": 2028,
+    "url": "https://2028.sigmod.org/calls/dates/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "All deadlines are 11:59 PM AoE (Anywhere on Earth).",
+     "Paper submission | Jan 17, 2027 | Apr 17, 2027 | Jul 17, 2027 | Oct 17, 2027 |",
+     "Final notification of accept/reject | Jun 18, 2027 | Sep 20, 2027 | Dec 16, 2027 | Mar 17, 2028 |"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-01-10",
+      "deadline": "2027-01-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-06-18",
+      "more": [
+       {
+        "label": "Author feedback phase",
+        "date": "2027-03-16",
+        "end": "2027-03-23"
+       },
+       {
+        "label": "Notification of accept/reject/revision",
+        "date": "2027-04-25"
+       },
+       {
+        "label": "Revised paper submission",
+        "date": "2027-05-25"
+       }
+      ]
+     },
+     {
+      "abstract": "2027-04-10",
+      "deadline": "2027-04-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-09-20",
+      "more": [
+       {
+        "label": "Author feedback phase",
+        "date": "2027-06-14",
+        "end": "2027-06-25"
+       },
+       {
+        "label": "Notification of accept/reject/revision",
+        "date": "2027-07-28"
+       },
+       {
+        "label": "Revised paper submission",
+        "date": "2027-08-27"
+       }
+      ]
+     },
+     {
+      "abstract": "2027-07-10",
+      "deadline": "2027-07-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-12-16",
+      "more": [
+       {
+        "label": "Author feedback phase",
+        "date": "2027-09-13",
+        "end": "2027-09-20"
+       },
+       {
+        "label": "Notification of accept/reject/revision",
+        "date": "2027-10-23"
+       },
+       {
+        "label": "Revised paper submission",
+        "date": "2027-11-22"
+       }
+      ]
+     },
+     {
+      "abstract": "2027-10-10",
+      "deadline": "2027-10-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2028-03-17",
+      "more": [
+       {
+        "label": "Author feedback phase",
+        "date": "2027-12-14",
+        "end": "2027-12-21"
+       },
+       {
+        "label": "Notification of accept/reject/revision",
+        "date": "2028-01-23"
+       },
+       {
+        "label": "Revised paper submission",
+        "date": "2028-02-22"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
 }
