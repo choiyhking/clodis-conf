@@ -352,6 +352,337 @@
      }
     ]
    }
+  ],
+  "conext": [
+   {
+    "year": 2027,
+    "url": "https://conferences.sigcomm.org/co-next/2027/#!/cfp",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper Registration: November 27, 2026",
+     "Paper Submission: December 4, 2026",
+     "Notification of Acceptance: March 31, 2027",
+     "Camera Ready for accepted papers: April 30, 2027",
+     "Major revision due: May 28, 2027",
+     "Final decision notification: June 21, 2027",
+     "Paper Registration: May 28, 2027",
+     "Paper Submission: June 4, 2027",
+     "Notification of Acceptance: September 10, 2027",
+     "Camera Ready for accepted papers: October 11, 2027",
+     "All deadline times are at 23:59 Anywhere on Earth (AoE)."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-11-27",
+      "deadline": "2026-12-04",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-03-31",
+      "more": [
+       {
+        "label": "Camera ready for accepted papers",
+        "date": "2027-04-30"
+       },
+       {
+        "label": "Major revision due",
+        "date": "2027-05-28"
+       },
+       {
+        "label": "Final decision notification (major revision)",
+        "date": "2027-06-21"
+       }
+      ]
+     },
+     {
+      "abstract": "2027-05-28",
+      "deadline": "2027-06-04",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-09-10",
+      "more": [
+       {
+        "label": "Camera ready for accepted papers",
+        "date": "2027-10-11"
+       },
+       {
+        "label": "Major revision due",
+        "date": "2027-11-12"
+       },
+       {
+        "label": "Final decision notification (major revision)",
+        "date": "2027-12-14"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "aamas": [
+   {
+    "year": 2027,
+    "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract Submission: 1 Oct 2026",
+     "Paper Submission: 8 Oct 2026",
+     "Rebuttal Period: 20 - 24 Nov 2026",
+     "Author Notification: 21 Dec 2026",
+     "Camera-Ready Paper: 25 Jan 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-10-01",
+      "deadline": "2026-10-08",
+      "noti": "2026-12-21",
+      "more": [
+       {
+        "label": "Rebuttal Period",
+        "date": "2026-11-20",
+        "end": "2026-11-24"
+       },
+       {
+        "label": "Camera-Ready Paper",
+        "date": "2027-01-25"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ics": [
+   {
+    "year": 2027,
+    "url": "https://klab-ai3.github.io/ics2027/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "December 1, 2026 Abstract Submission Deadline",
+     "December 7, 2026 Paper Submission Deadline",
+     "February 11, 2027 Early Reject Decisions Notification",
+     "February 11-23, 2027 Author Revision Window",
+     "March 12, 2027 Final Decisions Notification"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-12-01",
+      "deadline": "2026-12-07",
+      "noti": "2027-03-12",
+      "more": [
+       {
+        "label": "Early reject decisions notification",
+        "date": "2027-02-11"
+       },
+       {
+        "label": "Author revision window",
+        "date": "2027-02-11",
+        "end": "2027-02-23"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ase": [
+   {
+    "year": 2027,
+    "url": "https://conf.researchr.org/dates/ase-2027",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Thu 4 Mar 2027 | Research Papers | Abstract submission",
+     "Wed 10 Mar 2027 | Research Papers | Paper submission",
+     "Wed 19 May 2027 | Research Papers | Early rejection notification",
+     "Wed 19 - Mon 24 May 2027 | Research Papers | Author response period",
+     "Thu 10 Jun 2027 | Research Papers | Initial notification",
+     "Thu 8 Jul 2027 | Research Papers | Major revision submission",
+     "Tue 27 Jul 2027 | Research Papers | Major revision final notification",
+     "Wed 11 Aug 2027 | Research Papers | Camera Ready"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-03-04",
+      "deadline": "2027-03-10",
+      "noti": "2027-07-27",
+      "more": [
+       {
+        "label": "Early rejection notification",
+        "date": "2027-05-19"
+       },
+       {
+        "label": "Author response period",
+        "date": "2027-05-19",
+        "end": "2027-05-24"
+       },
+       {
+        "label": "Initial notification",
+        "date": "2027-06-10"
+       },
+       {
+        "label": "Major revision submission",
+        "date": "2027-07-08"
+       },
+       {
+        "label": "Camera ready",
+        "date": "2027-08-11"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fast": [
+   {
+    "year": 2028,
+    "url": "https://www.usenix.org/conference/fast28/call-for-papers",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper submissions due: Tuesday, March 16, 2027, 23:59 AoE",
+     "Author response period: May 17 - May 19, 2027",
+     "Notification to authors: Thursday, June 3, 2027",
+     "Final paper files due: Tuesday, July 27, 2027, 23:59 AoE",
+     "Paper submissions due: Tuesday, September 7, 2027, 23:59 AoE",
+     "Author response period: November 15 - November 17, 2027",
+     "Notification to authors: Tuesday, December 7, 2027",
+     "Final paper files due: Tuesday, January 25, 2028, 23:59 AoE"
+    ],
+    "rounds": [
+     {
+      "deadline": "2027-03-16",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-06-03",
+      "more": [
+       {
+        "label": "Author response period",
+        "date": "2027-05-17",
+        "end": "2027-05-19"
+       },
+       {
+        "label": "Final paper files due",
+        "date": "2027-07-27"
+       }
+      ]
+     },
+     {
+      "deadline": "2027-09-07",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-12-07",
+      "more": [
+       {
+        "label": "Author response period",
+        "date": "2027-11-15",
+        "end": "2027-11-17"
+       },
+       {
+        "label": "Final paper files due",
+        "date": "2028-01-25"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "fse": [
+   {
+    "year": 2027,
+    "url": "https://conf.researchr.org/dates/fse-2027",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Fri 2 Oct 2026 | Research Papers | Full paper submission",
+     "Mon 14 - Fri 18 Dec 2026 | Research Papers | Author response period",
+     "Fri 22 Jan 2027 | Research Papers | Initial notification",
+     "Fri 5 Mar 2027 | Research Papers | Major revision submission",
+     "Wed 31 Mar 2027 | Research Papers | Final notification"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-10-02",
+      "noti": "2027-03-31",
+      "more": [
+       {
+        "label": "Author response period",
+        "date": "2026-12-14",
+        "end": "2026-12-18"
+       },
+       {
+        "label": "Initial notification",
+        "date": "2027-01-22"
+       },
+       {
+        "label": "Major revision submission",
+        "date": "2027-03-05"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ispass": [
+   {
+    "year": 2027,
+    "url": "https://ispass.org/2027/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper abstract submission: December 11, 2026",
+     "Full paper submission: December 18, 2026",
+     "Author rebuttal period: February 15-19, 2027",
+     "Paper notification: March 8, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-12-11",
+      "deadline": "2026-12-18",
+      "noti": "2027-03-08",
+      "more": [
+       {
+        "label": "Author rebuttal period",
+        "date": "2027-02-15",
+        "end": "2027-02-19"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "middleware": [
+   {
+    "year": 2027,
+    "url": "https://middleware-conf.github.io/2027/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper abstract registration: November 27, 2026",
+     "Full paper submission: December 4, 2026 (firm deadline)",
+     "Paper abstract registration: May 28, 2027",
+     "Full paper submission: June 4, 2027 (firm deadline)"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-11-27",
+      "deadline": "2026-12-04"
+     },
+     {
+      "abstract": "2027-05-28",
+      "deadline": "2027-06-04"
+     }
+    ]
+   }
+  ],
+  "acsac": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
   ]
  }
 }
