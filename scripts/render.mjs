@@ -2,7 +2,9 @@
 // For the research agent, when a plain fetch returns a page whose dates are drawn by JavaScript.
 // Prints the status, the final address, the title and the visible text. Exit codes:
 //   0 read   2 the site refused or asked to prove we are not a robot (treat as unreadable)   1 anything else
-// Setup, once per run:  npm i --no-save playwright-core && npx playwright-core install chromium
+// Setup, once per run:  npm i --no-save playwright-core
+// and, only if launching then fails for lack of a browser:  npx playwright-core install chromium
+import { existsSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 
 const url = process.argv[2] ?? ''
@@ -13,8 +15,16 @@ if (!/^https?:\/\/[^\s]+$/i.test(url)) {
   process.exit(1)
 }
 
-// RENDER_CHANNEL=chrome or msedge uses a browser already on the machine instead of the downloaded one.
-const browser = await chromium.launch({ headless: true, ...(process.env.RENDER_CHANNEL ? { channel: process.env.RENDER_CHANNEL } : {}) })
+// Which browser: RENDER_CHANNEL=chrome or msedge uses one already on the machine, RENDER_EXECUTABLE names a
+// binary, and the cloud sandbox ships its own Chromium at a fixed path (it needs --no-sandbox there).
+// Otherwise the one `npx playwright-core install chromium` downloaded.
+const SANDBOX_CHROMIUM = '/opt/pw-browsers/chromium'
+const exe = process.env.RENDER_EXECUTABLE || (!process.env.RENDER_CHANNEL && existsSync(SANDBOX_CHROMIUM) ? SANDBOX_CHROMIUM : '')
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.RENDER_CHANNEL ? { channel: process.env.RENDER_CHANNEL } : {}),
+  ...(exe ? { executablePath: exe, args: ['--no-sandbox'] } : {}),
+})
 let code = 0
 try {
   const context = await browser.newContext({ acceptDownloads: false, locale: 'en-US' })

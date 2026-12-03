@@ -21,7 +21,7 @@ like the dates the daily script collects. This file is the task's instructions.
 
 ## Each run
 
-1. `git pull`, then `npm ci`.
+1. `git fetch origin main && git checkout -B main origin/main` (the checkout may start detached), then `npm ci`.
 2. `node scripts/research-due.mjs --limit 10` lists the conferences to read, most useful first, with what is
    already known, what is missing, and the page addresses on record. Read at most those 10, then stop.
 3. For each conference, find the coming edition's official page and read its dates (see below).
@@ -54,12 +54,13 @@ Some sites draw their dates with JavaScript (a plain fetch returns an empty fram
 that do not come from a browser. For those, and only those, read the page with a real browser:
 
 ```
-npm i --no-save playwright-core && npx playwright-core install chromium     # once per run, on first need
-node scripts/render.mjs "https://conferences.sigcomm.org/co-next/2027/#!/cfp"
+npm i --no-save playwright-core     # once per run, on first need
+node scripts/render.mjs "https://conferences.sigcomm.org/co-next/2027/#!/cfp" --max 20000
 ```
 
-It prints the status, the final address, the title and the visible text. If the browser cannot be installed,
-carry on without it. Exit code 2 means the site refused or asked to prove you are not a robot: stop there for
+It prints the status, the final address, the title and the visible text, and uses the Chromium the cloud
+sandbox ships. If it reports that no browser exists, run `npx playwright-core install chromium` once and try
+again; if that fails too, carry on without it. Exit code 2 means the site refused or asked to prove you are not a robot: stop there for
 that site, do not retry with other headers, proxies, caches or mirrors.
 
 A page you could not read is **unreadable**, which is not the same as `not_found`. Record nothing for that
@@ -79,7 +80,9 @@ For each submission round of the main track:
 | `noti` | The date authors get the final accept/reject decision. |
 | `more` | Every other dated step of this round, each as `{ "label", "date", "end"? }`: rebuttal or author response, early or first-round notification, revision due, camera-ready. Use the page's own wording for `label` (3 to 60 characters); give `end` for a period. |
 
-If a deadline was extended, record the new date. Dates are calendar dates as printed, `YYYY-MM-DD`, with no
+A deadline the page states as a rule ("the 1st of every month until March 2027", with notification "the 15th
+of the following month") counts as stated: record the rounds still ahead, up to 12, and quote the rule in
+`evidence`. If a deadline was extended, record the new date. Dates are calendar dates as printed, `YYYY-MM-DD`, with no
 timezone conversion. A conference with several rounds (cycles) gets one object per round, in date order.
 
 `evidence` is up to 12 short lines copied from the page, each the line a date was read from
