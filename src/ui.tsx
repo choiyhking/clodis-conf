@@ -741,8 +741,7 @@ export { RESULT_LABEL }
 // ---------- pick which paper targets a deadline ----------
 /** From a deadline: choose one of our papers to aim at it, or start a new one. */
 export function TargetModal({ row, onClose }: { row: Row; onClose: () => void }) {
-  const { data, save, me, today } = useStore()
-  const [fresh, setFresh] = useState<Paper | null>(null)
+  const { data, save, today } = useStore()
   const target = { confId: row.confId, label: rowLabel(row), deadline: row.deadline, noti: row.noti }
   // Anything not currently under review or accepted can be pointed at this deadline.
   // Papers already aimed at this very deadline are left out: there is nothing to choose for them.
@@ -758,10 +757,9 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
     })
     onClose()
   }
-  if (fresh) return <PaperModal paper={fresh} isNew onClose={onClose} />
   const groups = [
     { title: 'No target yet', hint: 'Free to take this deadline', tone: 'free', papers: candidates.filter((p) => !p.target && p.status !== 'rejected') },
-    { title: 'Rejected', hint: 'Needs a new venue', tone: 'free', papers: candidates.filter((p) => p.status === 'rejected') },
+    { title: 'Rejected', hint: 'Needs a new venue', tone: 'rej', papers: candidates.filter((p) => p.status === 'rejected') },
     { title: 'Aimed at another deadline', hint: 'Choosing one moves it here', tone: 'busy', papers: candidates.filter((p) => !!p.target && p.status !== 'rejected') },
   ].filter((g) => g.papers.length)
   return (
@@ -779,14 +777,15 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
           {g.papers.map((p) => (
             <button key={p.id} className="mini" onClick={() => assign(p)}>
               <b title={p.members.join(', ')}>{p.title}</b>
-              {p.target && <span className="muted">{p.status === 'rejected' ? <>was <b>{p.target.label}</b></> : <>now <b>{p.target.label}</b> · {fmt(p.target.deadline)}</>}</span>}
+              {p.target && (p.status === 'rejected'
+                ? <span className="tm-from"><i>Rejected at</i><span className="tag">{p.target.label}</span></span>
+                : <span className="tm-from"><i>Now at</i><span className="tag">{p.target.label}</span><span className="tm-date">{fmt(p.target.deadline)}</span></span>)}
             </button>
           ))}
         </div>
       ))}
-      {candidates.length === 0 && <p className="muted">No other papers to choose from. Add ongoing work on the Research page, or start one here.</p>}
+      {candidates.length === 0 && <p className="muted">No papers to choose from. Add one on the Research page first.</p>}
       <footer>
-        <button onClick={() => setFresh(newPaper(me, today, row))}><Icon name="plus" size={14} /> New paper</button>
         <span className="grow" />
         <button onClick={onClose}>Cancel</button>
       </footer>
