@@ -1193,3 +1193,5 @@ input, select, textarea { color: var(--text); }
 .links .combo > input { padding-right: 34px; }
 .links .combo > .ghost { position: relative; width: 26px; height: 26px; padding: 0; margin-left: -35px; align-self: center; justify-content: center; border-radius: 6px; color: var(--faint); }
 .links .combo > .ghost:hover { color: var(--text); background: var(--sunken); }
+/* Inbox: the owner follows the dates, in a column of its own */
+.it-dates .kv:nth-child(3) { min-width: 176px; }

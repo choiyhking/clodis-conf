@@ -25,12 +25,12 @@ export default function Inbox() {
         <div className="it-head">
           <button className="link it-title" onClick={() => setOpen(r)}>{rowLabel(r)} <small className="muted">{r.year}</small></button>
           {r.url && <a className="it-site" href={r.url} target="_blank" rel="noreferrer" title="Open conference site" aria-label="Open conference site"><Icon name="link" size={13} /></a>}
-          {!(mine && me) && r.conf.owner && <small className="muted it-owner">{r.conf.owner}</small>}
         </div>
         <div className="it-dates">
           <span className="kv"><i>Abstract</i> {fmt(r.abstract) || <span className="faint none">–</span>}</span>
           <span className="kv"><i>Submission</i> <b className={r.status === 'estimated' ? 'est' : ''}>{fmt(r.deadline)}</b></span>
           <span className="kv"><i>Notification</i> {fmt(r.noti) || 'TBD'}</span>
+          {!(mine && me) && r.conf.owner && <span className="kv"><i>Owner</i> {r.conf.owner}</span>}
         </div>
         {extra}
       </div>
