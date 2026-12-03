@@ -362,7 +362,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
             <ul className="suggest">
               {matches.map((x) => (
                 <li key={x.key}>
-                  <button type="button" onClick={() => link(x)}><b>{x.title}</b> <span className="muted">{x.key.split('/')[0]}</span> <small className="muted">dates collected automatically</small></button>
+                  <button type="button" onClick={() => link(x)}><b>{x.title}</b> <small className="muted">dates collected automatically</small></button>
                 </li>
               ))}
             </ul>
