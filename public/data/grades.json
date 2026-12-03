@@ -290,6 +290,10 @@
   "kiise": "S",
   "bk": 3
  },
+ "emnlp-findings": {
+  "acronym": "EMNLP Findings",
+  "kiise": "A"
+ },
  "emsoft": {
   "acronym": "EMSOFT",
   "kiise": "A",
@@ -347,6 +351,10 @@
   "bk": 3,
   "kiise": "S"
  },
+ "fast-software-encryption": {
+  "acronym": "FSE (Fast Software Encryption)",
+  "kiise": "A"
+ },
  "fc": {
   "acronym": "FC",
   "kiise": "A",
@@ -375,12 +383,8 @@
  },
  "fse": {
   "acronym": "FSE",
-  "kiise": "A",
+  "kiise": "S",
   "bk": 4
- },
- "fseicsme": {
-  "acronym": "FSEICSME",
-  "kiise": "A"
  },
  "gecco": {
   "acronym": "GECCO",
@@ -513,6 +517,7 @@
  },
  "icsme": {
   "acronym": "ICSME",
+  "kiise": "A",
   "bk": 2
  },
  "icsoc": {
@@ -1043,6 +1048,7 @@
  },
  "usenix-security": {
   "acronym": "USENIX Security",
+  "kiise": "S",
   "bk": 3
  },
  "vee": {
