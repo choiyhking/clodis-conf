@@ -1031,6 +1031,83 @@
      }
     ]
    }
+  ],
+  "eurosys": [
+   {
+    "year": 2027,
+    "url": "https://2027.eurosys.org/cfp.html",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Full paper submissions due: Thursday, May 14, 2026",
+     "Notification to authors: Friday, August 21, 2026",
+     "Full paper submissions due: Thursday, September 24, 2026",
+     "Notification to authors: Friday, January 29, 2027",
+     "All deadlines are anywhere on earth (AoE)."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-07",
+      "deadline": "2026-05-14",
+      "noti": "2026-08-21"
+     },
+     {
+      "abstract": "2026-09-17",
+      "deadline": "2026-09-24",
+      "noti": "2027-01-29"
+     }
+    ]
+   }
+  ],
+  "hpca": [
+   {
+    "year": 2027,
+    "url": "https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper Registration and Abstract Submission: 11:59 pm July 24 2026 AoE",
+     "Paper Submission: 11:59 pm July 31 2026 AoE",
+     "Notification: November 6 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-07-24",
+      "deadline": "2026-07-31",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-11-06"
+     }
+    ]
+   }
+  ],
+  "icde": [
+   {
+    "year": 2027,
+    "url": "https://icde2027.github.io/cf-research-papers.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "All deadlines are 5:00PM Pacific Time.",
+     "Submission due: June 11, 2026 (first round), November 11, 2026 (second round)",
+     "Notification to authors (Accept/Reject): September 10, 2026; February 10, 2027",
+     "Notification dates are approximate."
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-06-11",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-09-10"
+     },
+     {
+      "deadline": "2026-11-11",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2027-02-10"
+     }
+    ]
+   }
   ]
  }
 }
