@@ -322,6 +322,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   // The KIISE sub-fields, then anything else already in use.
   const areas = useMemo(() => [...new Set([...Object.keys(AREAS), ...data.conferences.map((x) => x.area).filter(Boolean).sort()])], [data.conferences])
   const [newArea, setNewArea] = useState(false)
+  const [areaOpen, setAreaOpen] = useState(false) // the list spells each code out; the closed field shows the code alone
 
   // Conferences the collector already knows. Picking one links it, so its dates arrive on their own.
   const catalog = useMemo(() => Object.entries(auto?.ccfddl ?? {}).map(([key, v]) => ({ key, title: v.title })), [auto])
@@ -385,9 +386,9 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
             </span>
           ) : (
             <span className="combo">
-              <select value={c.area} onChange={(e) => set('area', e.target.value)}>
+              <select value={c.area} title={areaName(c.area)} onMouseDown={() => setAreaOpen(true)} onKeyDown={(e) => setAreaOpen(e.key !== 'Escape' && e.key !== 'Tab')} onBlur={() => setAreaOpen(false)} onChange={(e) => { set('area', e.target.value); setAreaOpen(false) }}>
                 <option value="">Not set</option>
-                {areas.map((a) => <option key={a} value={a}>{AREAS[a] ? `${a} · ${AREAS[a]}` : a}</option>)}
+                {areas.map((a) => <option key={a} value={a}>{areaOpen && AREAS[a] ? `${a} · ${AREAS[a]}` : a}</option>)}
               </select>
               <button type="button" onClick={() => { setNewArea(true); set('area', '') }}><Icon name="plus" size={14} /> New</button>
             </span>
