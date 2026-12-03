@@ -356,7 +356,7 @@ export function withResearch(auto: AutoData, research: ResearchData | null): Aut
       }))
       if (!rounds.length || !Number.isInteger(e.year) || !web(e.url)) continue
       const mine = (crawl[confId] ?? []).filter((x) => x.year !== e.year)
-      crawl[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 12), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', by: 'agent' as const }].sort((a, b) => a.year - b.year)
+      crawl[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 12), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', by: 'agent' as const, complete: e.result === 'complete' }].sort((a, b) => a.year - b.year)
     }
   }
   return { ...auto, crawl }
@@ -371,9 +371,11 @@ interface Collected {
 }
 
 /**
- * One list of editions per conference from both collectors.
- * ccfddl (hand-curated, ~90% exact against our verified dates) is the primary source; the site crawler
- * fills editions ccfddl doesn't have yet and acts as a second opinion on the ones it does.
+ * One list of editions per conference from the collectors.
+ * What the research agent read on the official page comes first: its rounds are the edition's rounds, and
+ * ccfddl only fills a date the page did not state (and gives the place and the conference dates). ccfddl
+ * rounds the agent did not report are kept only while the agent's reading is not complete.
+ * Where the agent read nothing, ccfddl is the source and the pattern crawler fills what ccfddl lacks.
  */
 export function collected(conf: Conf, auto: AutoData): Collected[] {
   const ccf = (conf.ccfddl && auto.ccfddl[conf.ccfddl]?.editions) || []
@@ -385,7 +387,24 @@ export function collected(conf: Conf, auto: AutoData): Collected[] {
     const s = crawl.find((e) => e.year === year)
     const cRounds = (c?.rounds ?? []).filter((r) => isDate(r.deadline) && !NOT_A_SUBMISSION.test(r.comment ?? '') && !OTHER_TRACK.test(r.comment ?? ''))
     const sRounds = (s?.rounds ?? []).filter((r) => isDate(r.deadline))
-    if (cRounds.length) {
+    if (s?.by === 'agent' && sRounds.length) {
+      const near = (d: string, list: Round[]) => list
+        .map((x) => [Math.abs(diffDays(x.deadline, d)), x] as const)
+        .filter(([gap]) => gap <= MATCH_WINDOW)
+        .sort((a, b) => a[0] - b[0])[0]?.[1]
+      const rounds: Collected['rounds'] = sRounds.map((r) => {
+        const same = near(r.deadline, cRounds)
+        return {
+          ...r, abstract: r.abstract || (same?.deadline === r.deadline ? same.abstract : '') || '', noti: r.noti || same?.noti || '',
+          sources: same?.deadline === r.deadline ? ['site', 'ccfddl'] : ['site'], evidence: s.evidence, tz: r.tz ?? (r.time ? '' : c?.timezone ?? ''),
+        }
+      })
+      if (!s.complete) {
+        for (const r of cRounds) if (!near(r.deadline, sRounds)) rounds.push({ ...r, sources: ['ccfddl'], evidence: [], tz: c!.timezone ?? '' })
+        rounds.sort((a, b) => a.deadline.localeCompare(b.deadline))
+      }
+      out.push({ year, link: s.url || c?.link || '', place: c?.place ?? '', date: c?.date ?? '', rounds })
+    } else if (cRounds.length) {
       out.push({
         year,
         link: c!.link || s?.url || '',

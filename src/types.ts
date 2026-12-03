@@ -73,6 +73,7 @@ export interface CrawlEdition {
   fetchedAt: string
   firstSeen?: string
   by?: 'agent' // read by the scheduled research agent instead of the pattern crawler
+  complete?: boolean // the agent found every date of the edition on the page
 }
 /** public/data/research.json: what the scheduled research agent read off conference sites. */
 export interface ResearchData {

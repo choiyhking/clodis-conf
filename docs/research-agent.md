@@ -178,5 +178,7 @@ timezone conversion. A conference with several rounds (cycles) gets one object p
 ## How the site uses it
 
 `withResearch` in `src/logic.ts` lays these readings over the daily script's reading of the same edition, as
-"the conference site". ccfddl stays the first source where it has the edition; this file fills what ccfddl
-lacks and gives a second opinion where it does not. Entries the site cannot parse are ignored.
+"the conference site". Where this file has rounds for an edition they are the ones shown (`collected`):
+ccfddl only fills a date the page did not state, gives the place and the conference dates, and adds rounds
+this file lacks while the reading is not `complete`. Where this file has nothing, ccfddl is the source.
+Entries the site cannot parse are ignored.
