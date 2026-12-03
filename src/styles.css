@@ -1229,3 +1229,5 @@ input, select, textarea { color: var(--text); }
 .rev3 .rev-dates { display: contents; }
 .rev3 .rev-dates:disabled .field { opacity: 0.45; }
 @media (max-width: 640px) { .rev3 { grid-template-columns: 1fr; } .rev3 .rev-note { grid-column: auto; padding: 0; } }
+/* Member boxes: no blue ring while typing; the box in use only gets a darker edge */
+.adm-members input:focus-visible, .adm-members select:focus-visible { outline: none; border-color: var(--muted); }
