@@ -1102,20 +1102,20 @@ input, select, textarea { color: var(--text); }
 /* Side panel tags in two lines: what the conference is (rank, area, review), then where it is and who keeps it */
 .tags .tags-break { flex-basis: 100%; height: 0; }
 .tags:has(.tags-break) { row-gap: 3px; }
-/* Target dialog: each group is one framed list with a coloured edge, so the three kinds of paper read apart at a glance */
+/* Target dialog: each group is one framed list, so the three kinds of paper read apart at a glance */
 .tm-group.tm-group { margin-top: 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
-.tm-group.tm-group h3 { margin: 0; padding: 8px 12px; background: var(--sunken); border-left: 3px solid var(--accent); color: var(--text); }
-.tm-group.tm-group.rej h3 { border-left-color: var(--hot); }
-.tm-group.tm-group.busy h3 { border-left-color: var(--faint); }
+.tm-group.tm-group h3 { margin: 0; padding: 8px 12px; background: var(--sunken); color: var(--text); }
 .tm-group.tm-group .mini { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; height: auto; margin: 0; padding: 6px 12px; border: none; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); text-align: left; }
 .tm-group.tm-group .mini > b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tm-group.tm-group .mini:hover { background: var(--accent-soft); }
+.tm-group.tm-group .mini:hover { background: var(--accent-soft); border-color: var(--line); }
 .tm-from { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 12px; color: var(--muted); }
 .tm-from i { font-style: normal; }
 .tm-from .tag { height: 22px; padding: 0 8px; font-size: 12px; font-weight: 600; color: var(--text); }
-.tm-group.rej .tm-from .tag { color: var(--hot); }
 .tm-from .tm-date { font-variant-numeric: tabular-nums; color: var(--text); }
 /* Other venue: three labelled fields in a row with room for each; the note for a paper with no venue yet */
 .other-venue { display: grid; gap: 6px; }
 .other-row.other-row { display: grid; grid-template-columns: minmax(0, 1fr) 170px 170px; gap: 12px; align-items: end; }
 .no-target { margin: 0; padding: 7px 0; }
+/* Target dialog header: the notification date reads as large as the submission date */
+.tm-when .muted b { font-size: 15px; font-weight: 700; }
+.tm-when .muted { display: inline-flex; align-items: baseline; gap: 10px; }
