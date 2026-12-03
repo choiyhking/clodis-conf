@@ -107,7 +107,7 @@ export default function Schedule() {
 
       <div className="filters">
         <input type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)} />
-        <MultiFilter label="All areas" noun="Area" value={area} onChange={setArea} options={areas.map((a) => ({ value: a, label: AREAS[a] ? `${a} · ${AREAS[a]}` : a }))} />
+        <MultiFilter label="All areas" noun="Area" value={area} onChange={setArea} options={areas.map((a) => ({ value: a, label: AREAS[a] ? `${a} (${AREAS[a]})` : a }))} />
         <MultiFilter label="Any rank" noun="Rank" value={rank} onChange={setRank} options={RANK_OPTIONS} />
         {!guest && <MultiFilter label="Any owner" noun="Owner" value={owner} onChange={setOwner} options={[...sortMembers(data.members).map((m) => ({ value: m.name, label: m.name })), { value: '', label: 'Unassigned' }]} />}
         <MultiFilter label="Any status" noun="Status" value={status} onChange={setStatus} options={guest ? STATUS_OPTIONS.filter((o) => o.value !== 'changed') : STATUS_OPTIONS} />

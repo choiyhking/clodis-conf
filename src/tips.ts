@@ -13,7 +13,15 @@ export function installTips() {
     box.classList.remove('show')
   }
 
-  const textOf = (el: Element) => {
+  // Is the element's text cut short (an ellipsis in a narrow column)? Then the hint is the only way to read it all
+  const cut = (el: Element) => {
+    for (let p: Element | null = el, i = 0; p && i < 4; p = p.parentElement, i++) {
+      if (p.scrollWidth > p.clientWidth + 1 && getComputedStyle(p).overflowX !== 'visible') return true
+    }
+    return false
+  }
+
+  const textOf =(el: Element) => {
     const t = el.getAttribute('title')
     if (t !== null) {
       // Keep it readable to screen readers, which used the title as the element's name
@@ -29,7 +37,7 @@ export function installTips() {
     if (el === on) return
     if (!el) return hide()
     const text = textOf(el)
-    if (!text) return hide()
+    if (!text || (el.textContent?.includes(text) && !cut(el))) return hide() // nothing to add: the same words are already on screen in full
     on = el
     box.textContent = text
     box.classList.add('show')

@@ -388,7 +388,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
             <span className="combo">
               <select value={c.area} title={areaName(c.area)} onMouseDown={() => setAreaOpen(true)} onKeyDown={(e) => setAreaOpen(e.key !== 'Escape' && e.key !== 'Tab')} onBlur={() => setAreaOpen(false)} onChange={(e) => { set('area', e.target.value); setAreaOpen(false) }}>
                 <option value="">Not set</option>
-                {areas.map((a) => <option key={a} value={a}>{areaOpen && AREAS[a] ? `${a} · ${AREAS[a]}` : a}</option>)}
+                {areas.map((a) => <option key={a} value={a}>{areaOpen && AREAS[a] ? `${a} (${AREAS[a]})` : a}</option>)}
               </select>
               <button type="button" onClick={() => { setNewArea(true); set('area', '') }}><Icon name="plus" size={14} /> New</button>
             </span>
