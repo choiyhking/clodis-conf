@@ -1058,3 +1058,6 @@ div.me .ghost:hover { color: var(--text); }
 
 /* Deadlines: room between the date columns */
 .sched col.c-date { width: 114px; }
+
+/* Paper editor: a venue that is not tracked is a name and two dates */
+.other-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 140px auto 140px; gap: 8px; align-items: center; }

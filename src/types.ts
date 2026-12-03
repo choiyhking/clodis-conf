@@ -98,7 +98,7 @@ export interface AutoData {
 export type PaperStatus = 'research' | 'writing' | 'submitted' | 'accepted' | 'rejected'
 
 export interface PaperTarget {
-  confId: string
+  confId: string // '' for a venue that is not tracked here (a journal, a domestic conference): its name and dates are typed in
   label: string // "SIGMOD R2/4"
   deadline: string
   noti: string

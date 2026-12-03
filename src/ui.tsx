@@ -495,7 +495,7 @@ export function MultiFilter({ label, noun, options, value, onChange }: { label: 
 
 // ---------- target picker ----------
 /** Dropdown for a paper's target: venue, deadline and time left side by side, with a search box. */
-function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | null; rows: Row[]; today: string; onPick: (r: Row | null) => void }) {
+function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | null; rows: Row[]; today: string; onPick: (r: Row | null | 'other') => void }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const ref = useRef<HTMLDivElement>(null)
@@ -508,15 +508,15 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
   const same = (r: Row) => !!value && r.confId === value.confId && r.deadline === value.deadline
   const current = rows.find(same)
   const list = rows.filter((r) => !q || `${rowLabel(r)} ${r.conf.name}`.toLowerCase().includes(q.toLowerCase()))
-  const choose = (r: Row | null) => { onPick(r); setOpen(false); setQ('') }
+  const choose = (r: Row | null | 'other') => { onPick(r); setOpen(false); setQ('') }
   return (
     <div className="tp" ref={ref} onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false) } }}>
       <button type="button" className="tp-btn" onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open}>
         {value ? (
           <>
-            <b>{value.label}</b>
+            <b>{value.label || (value.confId ? '' : 'Other venue')}</b>
             <span className={'tp-date' + (current?.status === 'estimated' ? ' est' : '')}>{value.deadline}</span>
-            {current ? <Countdown deadline={current.deadline} today={today} at={current.at} /> : <span className="cd closed">Closed</span>}
+            {current ? <Countdown deadline={current.deadline} today={today} at={current.at} /> : value.confId ? <span className="cd closed">Closed</span> : <span className="muted">Not tracked</span>}
           </>
         ) : <span className="muted">Not decided</span>}
         <Icon name="down" size={14} />
@@ -526,6 +526,7 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
           <input autoFocus type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)} />
           <ul role="listbox">
             <li><button type="button" className="tp-item" onClick={() => choose(null)}><span className="muted">Not decided</span></button></li>
+            <li><button type="button" className={'tp-item' + (value && !value.confId ? ' on' : '')} onClick={() => choose('other')}><span>Other venue <span className="muted">(journal, domestic conference: type the name and dates)</span></span></button></li>
             {list.map((r) => (
               <li key={r.id}>
                 <button type="button" className={'tp-item' + (same(r) ? ' on' : '')} role="option" aria-selected={same(r)} onClick={() => choose(r)}>
@@ -570,6 +571,9 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const keyOf = (r: { confId: string; deadline: string }) => `${r.confId}|${r.deadline}`
   const targetKey = p.target ? keyOf(p.target) : ''
   const toTarget = (r: Row) => ({ confId: r.confId, label: rowLabel(r), deadline: r.deadline, noti: r.noti })
+  // A venue that is not tracked: its name and dates are typed here. Editing them is not a new attempt.
+  const other = !!p.target && !p.target.confId
+  const setOther = (v: Partial<PaperTarget>) => setP((x) => ({ ...x, target: { ...x.target!, ...v } }))
   const sameAttempt = (x: Paper) => x.history.some((h) => h.label === x.target!.label && h.deadline === x.target!.deadline)
   const links = paperLinks(p)
   const setLinks = (v: string[]) => setP((x) => ({ ...x, links: v, link: '' }))
@@ -590,6 +594,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const confStart = p.target ? (rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) ?? rows.find((r) => r.confId === p.target!.confId && r.year === Number(p.target!.label.match(/20\d\d/)?.[0])))?.event ?? '' : ''
   const submit = async () => {
     if (!p.title.trim()) return alert('Give the paper a working title.')
+    if (other && (!p.target!.label.trim() || !isDate(p.target!.deadline))) return alert('The other venue needs a name and a submission date.')
     let history = p.history
     if (decided && p.target) {
       const on = isDate(resultOn) ? resultOn : today
@@ -649,8 +654,21 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
         {/* Not a <label>: a label would forward stray clicks inside the open list to the toggle button and close it. */}
         <div className="field span">
           <span>Target deadline</span>
-          <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r ? toTarget(r) : null)} />
+          <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r === 'other' ? { confId: '', label: '', deadline: '', noti: '' } : r ? toTarget(r) : null)} />
         </div>
+        {other && (
+          <div className="field span">
+            <span>Other venue</span>
+            <div className="after">
+              <span className="other-row">
+                <input value={p.target!.label} placeholder="e.g., KCC 2027, IEEE TPDS" aria-label="Venue name" autoFocus={!p.target!.label} onChange={(e) => setOther({ label: e.target.value })} />
+                <small className="muted">submission</small><DateInput value={p.target!.deadline} onChange={(v) => setOther({ deadline: v })} />
+                <small className="muted">result</small><DateInput value={p.target!.noti} onChange={(v) => setOther({ noti: v })} />
+              </span>
+              <small className="muted">Not tracked: it appears on the Timeline and in Research only. Submission is the day it is or was sent; leave the result empty if unknown.</small>
+            </div>
+          </div>
+        )}
         {decided && p.target && (
           <Field label="Result received" span>
             <span className="after-foot">
@@ -672,7 +690,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
                   <small className="muted">due</small><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} />
                 </>}
               </span>
-              <span className="after-foot">
+              {!other && <span className="after-foot">
                 <small className="muted">Result expected</small>
                 <DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} />
                 <small className="muted">
@@ -680,7 +698,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
                     ? <>For this paper only. The conference's notification stays {p.target.noti ? fmt(p.target.noti) : 'TBD'}. <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button></>
                     : 'The conference\'s notification. Change it for this paper only, e.g. the final decision on a revision.'}
                 </small>
-              </span>
+              </span>}
             </div>
           </div>
         )}

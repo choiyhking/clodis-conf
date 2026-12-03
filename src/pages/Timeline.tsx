@@ -175,6 +175,8 @@ export default function Timeline() {
     const revDue = revising && t && p.revisionDue && p.revisionDue > t.deadline && p.revisionDue < back ? p.revisionDue : ''
     const revA = revising && t ? [p.revisionOn ?? '', t.noti].find((d) => d > t.deadline && d < (revDue || back)) ?? '' : ''
     const reviewing = t && !working && back && back > t.deadline && back > start && t.deadline < end
+    // Under review with no result date known (a journal, a notification not announced): waiting runs up to today.
+    const openWait = p.status === 'submitted' && !!t && !back && today > t.deadline && today > start && t.deadline < end
     // While a paper is being written, only the time already spent is filled in; the stretch from today to the
     // deadline is drawn as an outline, so the bar reads as "this far, this much to go".
     const split = working && !!t && today > from && today < to
@@ -223,6 +225,7 @@ export default function Timeline() {
             {revising && (revA || revDue) && <div className="rev revising" style={{ left: `${x(revDue || revA)}%`, width: `${x(back) - x(revDue || revA)}%` }} title={`${revDue ? 'Revision in' : 'In revision'}: result ${fmt(back)}`} />}
           </>
         )}
+        {openWait && <div className={'rev' + (revising ? ' revising' : '')} style={{ left: `${x(t!.deadline)}%`, width: `${x(today) - x(t!.deadline)}%` }} title="Under review. The result date is not known yet" />}
         {(() => {
           // After acceptance: a line from the result to the last date left, with a dot for each one.
           if (p.status !== 'accepted') return null
@@ -250,9 +253,9 @@ export default function Timeline() {
           if (!t) return null
           const pts = afterOf(p)
           const last = pts.length ? pts[pts.length - 1].date : ''
-          const endAt = working ? to : [last, back, t.deadline].filter(Boolean).sort().pop()!
+          const endAt = working ? to : [last, back, t.deadline, openWait ? today : ''].filter(Boolean).sort().pop()!
           if (!inWin(endAt)) return null
-          return <span className={`bar-out end-name ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `calc(${x(endAt)}% + ${working ? 8 : 16}px)` }}>{t.label}</span>
+          return <span className={`bar-out end-name ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `calc(${x(endAt)}% + ${working || (openWait && endAt === today) ? 8 : 16}px)` }}>{t.label}</span>
         })()}
       </>
     )
