@@ -658,25 +658,30 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
             </span>
           </Field>
         )}
-        {p.status === 'submitted' && p.target && (
-          <div className="span review">
-            <h4>Review</h4>
+        {p.status === 'submitted' && p.target && <>
+          {!other && (
+            <Field label="Result expected" span>
+              <span className="after-foot">
+                <DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} />
+                {p.resultDue && p.resultDue !== p.target.noti && (
+                  <small className="muted">For this paper only. The conference's notification stays {p.target.noti ? fmt(p.target.noti) : 'TBD'}. <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button></small>
+                )}
+              </span>
+            </Field>
+          )}
+          <div className="span revision">
             <label className="check">
               <input type="checkbox" checked={!!p.revision} onChange={(e) => setP((x) => ({ ...x, revision: e.target.checked, revisionOn: e.target.checked ? x.revisionOn || today : undefined }))} />
-              The reviewers asked for a revision
+              In revision
             </label>
-            <div className="grid g3">
-              {!other && <Field label="Result expected"><DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} /></Field>}
-              {p.revision && <>
+            {p.revision && (
+              <div className="grid">
                 <Field label="Revision since"><DateInput value={p.revisionOn ?? ''} onChange={(v) => set('revisionOn', v)} /></Field>
                 <Field label="Revision due"><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} /></Field>
-              </>}
-            </div>
-            {!other && p.resultDue && p.resultDue !== p.target.noti && (
-              <small className="muted">Result expected is for this paper only. The conference's notification stays {p.target.noti ? fmt(p.target.noti) : 'TBD'}. <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button></small>
+              </div>
             )}
           </div>
-        )}
+        </>}
         {accepted && p.target && (
           <div className="field span">
             <span>After acceptance</span>
