@@ -178,7 +178,7 @@ export default function Schedule() {
                   )}
                   <tr className={[tone, r.at <= now ? 'past' : ''].join(' ')} onClick={() => setOpen(r)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setOpen(r)}>
                     <td><Rank conf={r.conf} /></td>
-                    <td className="areacol">{r.conf.area ? <span className="tip" data-tip={areaName(r.conf.area)} tabIndex={-1}>{r.conf.area}</span> : <span className="faint">–</span>}</td>
+                    <td className="areacol">{r.conf.area ? <span title={areaName(r.conf.area)}>{r.conf.area}</span> : <span className="faint">–</span>}</td>
                     <td className="conf">
                       <div className="conf-top">
                         <b>{venueOf(r.conf.acronym).name}</b>

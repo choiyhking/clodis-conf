@@ -263,7 +263,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
         <Field label="Edition (year)"><input type="number" value={d.year} onChange={(e) => set('year', Number(e.target.value))} /></Field>
         <Field label="Round or track (e.g., 1/2, Short Paper)" two><input value={d.round} onChange={(e) => set('round', e.target.value)} /></Field>
         {date('abstract', 'Abstract')}
-        {date('deadline', 'Submission *')}
+        {date('deadline', 'Submission*')}
         <Field label="Closing time (empty: 23:59 AoE)">
           <div className="time-tz">
             <input type="time" value={d.time ?? ''} onChange={(e) => set('time', e.target.value)} />
@@ -356,7 +356,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
     <Modal title={conf ? `Edit ${conf.acronym}` : 'Track a conference'} onClose={onClose}>
       <div className="grid conf-form">
         <div className="field span">
-          <span>Acronym *</span>
+          <span>Acronym*</span>
           <input value={c.acronym} onChange={(e) => setC((p) => ({ ...p, acronym: e.target.value, ccfddl: conf ? p.ccfddl : '' }))} autoFocus={!conf} placeholder="e.g., SIGMOD, or SIGMOD (short) for a side track" />
           {matches.length > 0 && (
             <ul className="suggest">
@@ -600,7 +600,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   return (
     <Modal title={isNew ? 'New paper' : 'Edit paper'} onClose={onClose} wide>
       <div className="grid">
-        <Field label="Working title *" span>
+        <Field label="Working title*" span>
           <input value={p.title} onChange={(e) => set('title', e.target.value)} autoFocus={isNew} placeholder="e.g., LLM-seccomp" />
         </Field>
         <Field label="Research topic" span>
@@ -837,7 +837,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
 
         <div className="tags">
           <Rank conf={conf} />
-          {conf.area && <span className="tag tip below" data-tip={areaName(conf.area)}>{conf.area}</span>}
+          {conf.area && <span className="tag" title={areaName(conf.area)}>{conf.area}</span>}
           {conf.blind && <span className="tag">{conf.blind}-blind</span>}
           <span className="tag"><Place location={live.location} /></span>
         </div>
