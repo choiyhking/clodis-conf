@@ -1210,3 +1210,13 @@ input, select, textarea { color: var(--text); }
   .adm-members li.new { grid-template-columns: 190px 130px 280px auto; }
   .adm-members.no-email li.new { grid-template-columns: 190px 130px auto; }
 }
+/* Member list: full width again, one Save for all lines (in the heading); a changed line is marked until saved */
+@media (min-width: 761px) {
+  .adm-members { width: auto; max-width: none; }
+  .adm-members li:not(.new) { grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 124px 66px 30px; justify-content: stretch; }
+  .adm-members.no-email li:not(.new) { grid-template-columns: minmax(110px, 1fr) 160px 30px; }
+  .adm-members li.new { grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 230px; justify-content: stretch; }
+  .adm-members li.new > button { justify-self: start; }
+  .adm-members.no-email li.new { grid-template-columns: minmax(110px, 1fr) 160px auto; }
+}
+.adm-members li.changed input, .adm-members li.changed select { border-color: var(--accent); }

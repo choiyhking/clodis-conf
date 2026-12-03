@@ -41,25 +41,18 @@ const Row = ({ title, children, actions }: { title: string; children: ReactNode;
   </div>
 )
 
-/**
- * One member's line in the Admin area. What is typed stays on the line until Save is pressed;
- * Save lights up only when something differs from what is stored.
- */
-function MemberRow({ m, email, onSave, children }: { m: Member; email: string | null; onSave: (d: { name: string; role: Role; email: string }) => Promise<void>; children: ReactNode }) {
-  const [d, setD] = useState({ name: m.name, role: m.role, email: email ?? '' })
-  useEffect(() => setD({ name: m.name, role: m.role, email: email ?? '' }), [m.name, m.role, email])
-  const dirty = !!d.name.trim() && (d.name.trim() !== m.name || d.role !== m.role || (email !== null && d.email.trim().toLowerCase() !== email))
-  const go = () => { if (dirty) void onSave(d) }
-  const enter = (e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') go() }
+type Draft = { name: string; role: Role; email: string }
+/** One member's line in the Admin area. What is typed stays on the page until the one Save button is pressed. */
+function MemberRow({ m, d, withEmail, changed, onChange, onEnter, children }: { m: Member; d: Draft; withEmail: boolean; changed: boolean; onChange: (d: Draft) => void; onEnter: () => void; children: ReactNode }) {
+  const enter = (e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') onEnter() }
   return (
-    <li>
-      <input className="m-name" value={d.name} aria-label="Name" onChange={(e) => setD({ ...d, name: e.target.value })} onKeyDown={enter} />
-      <select value={d.role} onChange={(e) => setD({ ...d, role: e.target.value as Role })} aria-label="Role">
+    <li className={changed ? 'changed' : ''}>
+      <input className="m-name" value={d.name} aria-label="Name" onChange={(e) => onChange({ ...d, name: e.target.value })} onKeyDown={enter} />
+      <select value={d.role} onChange={(e) => onChange({ ...d, role: e.target.value as Role })} aria-label="Role">
         {ROLES.map((r) => <option key={r}>{r}</option>)}<option value="">Role not set</option>
       </select>
-      {email !== null && <input type="email" value={d.email} aria-label={`Google address of ${m.name}`} onChange={(e) => setD({ ...d, email: e.target.value })} onKeyDown={enter} />}
+      {withEmail && <input type="email" value={d.email} aria-label={`Google address of ${m.name}`} onChange={(e) => onChange({ ...d, email: e.target.value })} onKeyDown={enter} />}
       {children}
-      <button className={dirty ? 'primary m-save' : 'm-save'} disabled={!dirty} onClick={go}>Save</button>
     </li>
   )
 }
@@ -140,12 +133,25 @@ export default function Lab() {
     if (me === m.name) setMe(next)
   }
   /** Save on a member's line: name, role and Google address together, only when pressed. */
-  const saveRow = async (m: Member, d: { name: string; role: Role; email: string }) => {
+  const saveRow = async (m: Member, d: Draft) => {
     const next = d.name.trim()
     if (!next) return
     if (next !== m.name) await rename({ ...m, role: d.role }, next)
     else if (d.role !== m.role) await save('members', { ...m, role: d.role })
     if (withEmail) await setEmail(m, d.email)
+  }
+  // Edits to the member lines wait here, by member id, until Save.
+  const [drafts, setDrafts] = useState<Record<string, Draft>>({})
+  const stored = (m: Member): Draft => ({ name: m.name, role: m.role, email: emails[m.id]?.email ?? '' })
+  const isChanged = (m: Member) => {
+    const d = drafts[m.id], was = stored(m)
+    return !!d && !!d.name.trim() && (d.name.trim() !== was.name || d.role !== was.role || (withEmail && d.email.trim().toLowerCase() !== was.email))
+  }
+  const changedMembers = data.members.filter(isChanged)
+  const saveAll = async () => {
+    const todo = changedMembers.map((m) => [m, drafts[m.id]] as const)
+    setDrafts({})
+    for (const [m, d] of todo) await saveRow(m, d)
   }
   const exportJson = () => {
     const a = document.createElement('a')
@@ -282,14 +288,17 @@ export default function Lab() {
         <>
           <h2>Admin</h2>
           <div className="card settings admin">
-            <Row title="Members">
+            <Row title="Members" actions={<>
+              {changedMembers.length > 0 && <button onClick={() => setDrafts({})}>Cancel</button>}
+              <button className="primary" disabled={!changedMembers.length} onClick={saveAll}>Save{changedMembers.length > 1 ? ` (${changedMembers.length})` : ''}</button>
+            </>}>
               Add, rename or remove members and set their role.
               {withEmail && <> A member signs in with the Google address typed here, under their own name, on any device. Empty the box (a graduate) and only that person is cut off. Press Admin to give a member the same rights as you.</>}
               {withEmail && !google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
             </Row>
             <ul className={'adm-members' + (withEmail ? '' : ' no-email')}>
               {members.map((m) => (
-                <MemberRow key={m.id} m={m} email={withEmail ? emails[m.id]?.email ?? '' : null} onSave={(d) => saveRow(m, d)}>
+                <MemberRow key={m.id} m={m} d={drafts[m.id] ?? stored(m)} withEmail={withEmail} changed={isChanged(m)} onChange={(d) => setDrafts({ ...drafts, [m.id]: d })} onEnter={saveAll}>
                   {withEmail && <>
                     {emailMsg?.id === m.id ? <span className="set-msg" role="status">{emailMsg.text}</span> : <span className={'sign ' + (!emails[m.id] ? 'none' : emails[m.id].seen ? 'in' : 'wait')}>{emailState(m)}</span>}
                     <button className={'adm-toggle' + (emails[m.id]?.admin || own(m) ? ' on' : '') + (own(m) ? ' self' : '')} aria-pressed={!!emails[m.id]?.admin || own(m)} disabled={!emails[m.id] || own(m)}
