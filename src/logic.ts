@@ -45,6 +45,29 @@ export const resultDueOf = (p: Paper) => (p.status === 'submitted' && isDate(p.r
 /** What a paper in revision still has to do before its result: hand in the revision. */
 export const nextStepOf = (p: Paper, today: string) =>
   p.status === 'submitted' && p.target && p.revision && isDate(p.revisionDue ?? '') && p.revisionDue! >= today ? { label: 'Revision due', date: p.revisionDue! } : undefined
+/**
+ * Research areas: the sub-field codes of the KIISE list of recognised conferences (2024), with what each
+ * stands for. The list itself gives only the codes; the names are ours.
+ */
+export const AREAS: Record<string, string> = {
+  ML: 'Machine Learning and AI',
+  NLP: 'Natural Language and Speech Processing',
+  CV: 'Computer Vision',
+  Robot: 'Robotics',
+  Bio: 'Bioinformatics',
+  OS: 'Operating Systems, Storage and Real-Time Systems',
+  HPC: 'High-Performance, Parallel and Distributed Computing',
+  Net: 'Networking and Mobile Systems',
+  Arch: 'Computer Architecture and Design Automation',
+  Sec: 'Security and Privacy',
+  DB: 'Databases',
+  DM: 'Data Mining, Information Retrieval and Web',
+  SE: 'Software Engineering and Services',
+  PL: 'Programming Languages and Verification',
+  Alg: 'Algorithms and Theory',
+  CGI: 'Graphics, Visualization and Human-Computer Interaction',
+}
+export const areaName = (a: string) => AREAS[a] ?? a
 export const monthTitle = (ym: string) => `${MONTHS_LONG[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`
 export function countdown(deadline: string, today: string) {
   const n = diffDays(deadline, today)

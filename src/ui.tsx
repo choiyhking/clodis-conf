@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   PAPER_STATUS, STATUS_LABEL, autoSig, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel,
   settleStatus, sortMembers, timeLeft, toKST, uid,
-} from './logic'
+ AREAS, areaName } from './logic'
 import { useStore } from './store'
 import type { Conf, Deadline, Paper, PaperStatus, PaperTarget, Row } from './types'
 
@@ -311,14 +311,15 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   const { save, remove, data, auto, today } = useStore()
   const [first, setFirst] = useState<Row | null>(null)
   const [c, setC] = useState<Conf>(() => conf ?? { id: '', acronym: '', name: '', area: '', kiise: '', bk: null, blind: 'Double', owner: '', ccfddl: '' })
-  const [grades, setGrades] = useState<Record<string, { kiise?: string; bk?: number }>>({})
+  const [grades, setGrades] = useState<Record<string, { kiise?: string; bk?: number; area?: string }>>({})
   useEffect(() => {
     fetch('./data/grades.json').then((r) => r.json()).then(setGrades).catch(() => {})
   }, [])
   const set = <K extends keyof Conf>(k: K, v: Conf[K]) => setC((p) => ({ ...p, [k]: v }))
   const slug = (s: string) => s.toLowerCase().replace(/&/g, 'n').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-  const areas = useMemo(() => [...new Set(data.conferences.map((x) => x.area).filter(Boolean))].sort(), [data.conferences])
+  // The KIISE sub-fields, then anything else already in use.
+  const areas = useMemo(() => [...new Set([...Object.keys(AREAS), ...data.conferences.map((x) => x.area).filter(Boolean).sort()])], [data.conferences])
   const [newArea, setNewArea] = useState(false)
 
   // Conferences the collector already knows. Picking one links it, so its dates arrive on their own.
@@ -329,7 +330,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   const dup = !conf && !!q && data.conferences.some((x) => x.id === slug(c.acronym))
   const link = (x: { key: string; title: string }) => {
     const g = grades[slug(x.title)]
-    setC((p) => ({ ...p, acronym: x.title, ccfddl: x.key, kiise: g?.kiise ?? p.kiise, bk: g?.bk ?? p.bk }))
+    setC((p) => ({ ...p, acronym: x.title, ccfddl: x.key, kiise: g?.kiise ?? p.kiise, bk: g?.bk ?? p.bk, area: g?.area ?? p.area }))
   }
 
   const submit = async () => {
@@ -385,7 +386,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
             <span className="combo">
               <select value={c.area} onChange={(e) => set('area', e.target.value)}>
                 <option value="">Not set</option>
-                {areas.map((a) => <option key={a}>{a}</option>)}
+                {areas.map((a) => <option key={a} value={a}>{AREAS[a] ? `${a} · ${AREAS[a]}` : a}</option>)}
               </select>
               <button type="button" onClick={() => { setNewArea(true); set('area', '') }}><Icon name="plus" size={14} /> New</button>
             </span>
@@ -835,7 +836,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
 
         <div className="tags">
           <Rank conf={conf} />
-          {conf.area && <span className="tag">{conf.area}</span>}
+          {conf.area && <span className="tag" title={areaName(conf.area)}>{conf.area}</span>}
           {conf.blind && <span className="tag">{conf.blind}-blind</span>}
           <span className="tag"><Place location={live.location} /></span>
         </div>

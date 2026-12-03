@@ -1074,3 +1074,7 @@ input, select, textarea { color: var(--text); }
 /* Inbox: the three dates sit in fixed columns, so rows line up even when one is missing */
 .it-dates .kv { display: inline-block; min-width: 142px; }
 .it-dates .kv:nth-child(2) { min-width: 162px; }
+
+/* Area is a short code now */
+.sched col.c-area { width: 62px; }
+.sched td.areacol { cursor: help; }

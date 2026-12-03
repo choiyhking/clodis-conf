@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
-import { diffDays, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
+import { AREAS, areaName, diffDays, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
 import { useStore } from '../store'
 import type { Paper, Row } from '../types'
 import { ConfDrawer, ConfModal, Countdown, Icon, MultiFilter, PaperModal, Place, Rank, StatusBadge, TargetModal, type FilterOption } from '../ui'
@@ -107,7 +107,7 @@ export default function Schedule() {
 
       <div className="filters">
         <input type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)} />
-        <MultiFilter label="All areas" noun="Area" value={area} onChange={setArea} options={areas.map((a) => ({ value: a, label: a }))} />
+        <MultiFilter label="All areas" noun="Area" value={area} onChange={setArea} options={areas.map((a) => ({ value: a, label: AREAS[a] ? `${a} · ${AREAS[a]}` : a }))} />
         <MultiFilter label="Any rank" noun="Rank" value={rank} onChange={setRank} options={RANK_OPTIONS} />
         {!guest && <MultiFilter label="Any owner" noun="Owner" value={owner} onChange={setOwner} options={[...sortMembers(data.members).map((m) => ({ value: m.name, label: m.name })), { value: '', label: 'Unassigned' }]} />}
         <MultiFilter label="Any status" noun="Status" value={status} onChange={setStatus} options={guest ? STATUS_OPTIONS.filter((o) => o.value !== 'changed') : STATUS_OPTIONS} />
@@ -149,7 +149,7 @@ export default function Schedule() {
           <thead>
             <tr>
               <th title="KIISE rank (S, A) and BK21 IF (1–4, 4 is highest)">Rank</th>
-              <th>Area</th>
+              <th title="Research area: the sub-field codes of the KIISE conference list. Hover a code to see what it stands for">Area</th>
               <th>Conference</th>
               <th className="c">Abstract</th>
               <th className="c" title="Full paper submission deadline">Submission</th>
@@ -178,7 +178,7 @@ export default function Schedule() {
                   )}
                   <tr className={[tone, r.at <= now ? 'past' : ''].join(' ')} onClick={() => setOpen(r)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setOpen(r)}>
                     <td><Rank conf={r.conf} /></td>
-                    <td className="areacol" title={r.conf.area}>{r.conf.area || <span className="faint">–</span>}</td>
+                    <td className="areacol" title={areaName(r.conf.area)}>{r.conf.area || <span className="faint">–</span>}</td>
                     <td className="conf">
                       <div className="conf-top">
                         <b>{venueOf(r.conf.acronym).name}</b>
