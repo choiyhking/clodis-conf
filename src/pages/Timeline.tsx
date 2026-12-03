@@ -298,7 +298,7 @@ export default function Timeline() {
               {keys.map(({ r, lane, isTarget }) => (
                 <button key={r.id} className={`key st-${r.status}` + (isTarget ? ' target' : '')} style={{ left: `${x(r.deadline)}%`, top: 7 + lane * LANE_H }}
                   onClick={() => setOpen(r)} title={`${rowLabel(r)} · ${fmt(r.deadline)}${r.status === 'estimated' ? ' (estimated)' : ''}`}>
-                  <i /><span>{rowLabel(r)}{r.status === 'estimated' && <sup title="Date not announced yet">?</sup>}</span><small>{Number(r.deadline.slice(8))}</small>
+                  <i /><span>{rowLabel(r)}{r.status === 'estimated' && <sup title="Date not announced yet">?</sup>}</span>
                 </button>
               ))}
               {keys.length === 0 && <span className="tl-empty muted">Target a deadline from a paper to see it here.</span>}
