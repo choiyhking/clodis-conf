@@ -426,6 +426,138 @@
     "evidence": [],
     "rounds": []
    }
+  ],
+  "vldb": [
+   {
+    "year": 2027,
+    "url": "https://www.vldb.org/2027/important-dates.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "All deadlines below are 5 p.m. PT, unless otherwise noted.",
+     "Paper submission: 1st of every month until March 2027",
+     "Abstract submission: 25th of the previous month",
+     "Notifications: 15th of the next month following the deadline"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-12-25",
+      "deadline": "2027-01-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2027-02-15"
+     },
+     {
+      "abstract": "2027-01-25",
+      "deadline": "2027-02-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2027-03-15"
+     },
+     {
+      "abstract": "2027-02-25",
+      "deadline": "2027-03-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2027-04-15"
+     }
+    ]
+   }
+  ],
+  "ccs": [
+   {
+    "year": 2027,
+    "url": "https://www.sigsac.org/ccs/CCS2027/",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Coming Soon"
+    ],
+    "rounds": []
+   }
+  ],
+  "cloud": [
+   {
+    "year": 2027,
+    "url": "https://services.conferences.computer.org/2027/cloud/",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Our site is coming soon"
+    ],
+    "rounds": []
+   }
+  ],
+  "cluster": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "disc": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "europar": [
+   {
+    "year": 2027,
+    "url": "https://2027.euro-par.org/",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "23 - 27 August 2027"
+    ],
+    "rounds": []
+   }
+  ],
+  "fase": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "esorics": [
+   {
+    "year": 2027,
+    "url": "https://www.esorics2027.org/call-for/papers",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Winter Cycle: Full Paper Submission Deadline: January 08, 2027 (firm)",
+     "Notification of Acceptance: March 10, 2027",
+     "Spring Cycle: Full Paper Submission Deadline: April 20, 2027 (firm)",
+     "Notification of Acceptance: June 12, 2027",
+     "All submissions must be received by 11:59 p.m. anywhere on earth time"
+    ],
+    "rounds": [
+     {
+      "deadline": "2027-01-08",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-03-10"
+     },
+     {
+      "deadline": "2027-04-20",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-06-12"
+     }
+    ]
+   }
   ]
  }
 }
