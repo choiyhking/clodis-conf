@@ -17,8 +17,9 @@ like the dates the daily script collects. This file is the task's instructions.
 - **One file.** The only file you change is `public/data/research.json`. Do not touch code, workflows,
   `auto.json`, `deadlines.json` or `conferences.json`.
 - **Four dates only.** The site tracks the abstract deadline, the submission deadline (with its closing time),
-  the notification and nothing finer. Do not record rebuttal periods, early or first-round notifications,
-  revision deadlines or camera-ready dates: authors read those on the conference's own page.
+  the notification (one date per round, defined under "What to record") and nothing finer. Do not record
+  rebuttal periods, early-reject notices, revision deadlines, decisions on revised papers or camera-ready
+  dates: authors read those on the conference's own page.
 - Do not sign in anywhere, do not solve or get around bot checks, and do not download files other than the
   pages (and PDFs of the call for papers) you are reading. A page behind a check counts as unreadable.
 
@@ -80,7 +81,36 @@ For each submission round of the main track:
 | `deadline` | Full paper submission deadline. Required. |
 | `abstract` | Abstract or paper registration deadline, if there is one. |
 | `time`, `tz` | Closing time of the deadline, only when the page states it. `"23:59"` + `"AoE"` for Anywhere on Earth; otherwise the time as printed and its zone (`UTC`, `UTC-5`, `PT`, `ET`, `CET`…). Both or neither. |
-| `noti` | The date authors get the final accept/reject decision of this round. Not an early or first-round notification, and not the decision on revised papers. |
+| `noti` | The round's decision date: one date per round. See "Which date is the notification" below. |
+
+### Which date is the notification
+
+`noti` is the first date on which **every paper still under review** is told its outcome: accept, reject, or
+revise. It is the last date that is the same for all authors of the round.
+
+| The page lists | Record |
+| --- | --- |
+| One notification only ("Notification", "Author notification", "Final decisions", "Notification of final acceptance or rejection") | That date, whatever it is called. |
+| An early-reject notice, then a notification ("Early reject notification" / "First-stage rejection", then "Author notification") | The later one. An early reject reaches only some papers. |
+| A decision that may ask for a revision, then a decision on the revised papers ("Initial notification" then "Final notification"; "First round decisions: accept, revise or reject" then "Final decisions"; "Notification of accept/reject/revision" then "Final notification of accept/reject"; "Notification Acc/Rej/Rev" then "Notification Acc/Rej"; "Author notification" then "Major revision notification") | The first of the two. The decision on a revised paper comes on a date of that paper's own; the site lets authors keep it on their paper. |
+| All three (early reject, initial notification, final notification after revision) | The middle one. |
+
+So the word "final" on the page does not decide it. "Final decisions" is the notification when it is the only
+one; "Final notification" after a revision step is not. If you cannot tell which line is the decision that
+may ask for a revision, leave `noti` out, set `result` to `incomplete`, and say so in the report.
+
+Examples, as real pages print them:
+
+- ASE: "Early rejection notification 19 May", "Initial notification 10 Jun", "Major revision final
+  notification 27 Jul" → `noti` is 10 Jun.
+- SIGMOD: "Notification of accept/reject/revision Apr 25", "Final notification of accept/reject Jun 18" →
+  `noti` is Apr 25.
+- NDSS: "Early reject/Round 2 notification 18 June", "Author notification 29 July", "Author notification for
+  Major Revision 16 September" → `noti` is 29 July.
+- ICML: "first-stage rejection … by February 23", "final decisions … on May 3" → `noti` is May 3.
+- CVPR: "Final Decisions: Feb 25" and nothing else → `noti` is Feb 25.
+
+Copy into `evidence` the line `noti` was read from, exactly as printed.
 
 A deadline the page states as a rule ("the 1st of every month until March 2027", with notification "the 15th
 of the following month") counts as stated: record the rounds still ahead, up to 12, and quote the rule in

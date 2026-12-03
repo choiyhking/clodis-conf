@@ -179,7 +179,7 @@
     "evidence": [
      "All deadlines are 11:59 PM AoE (Anywhere on Earth).",
      "Paper submission | Jan 17, 2027 | Apr 17, 2027 | Jul 17, 2027 | Oct 17, 2027 |",
-     "Final notification of accept/reject | Jun 18, 2027 | Sep 20, 2027 | Dec 16, 2027 | Mar 17, 2028 |"
+     "Notification of accept/reject/revision | Apr 25, 2027 | Jul 28, 2027 | Oct 23, 2027 | Jan 23, 2028 |"
     ],
     "rounds": [
      {
@@ -187,28 +187,28 @@
       "deadline": "2027-01-17",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-06-18"
+      "noti": "2027-04-25"
      },
      {
       "abstract": "2027-04-10",
       "deadline": "2027-04-17",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-09-20"
+      "noti": "2027-07-28"
      },
      {
       "abstract": "2027-07-10",
       "deadline": "2027-07-17",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-12-16"
+      "noti": "2027-10-23"
      },
      {
       "abstract": "2027-10-10",
       "deadline": "2027-10-17",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2028-03-17"
+      "noti": "2028-01-23"
      }
     ]
    }
@@ -314,7 +314,7 @@
      {
       "abstract": "2027-03-04",
       "deadline": "2027-03-10",
-      "noti": "2027-07-27"
+      "noti": "2027-06-10"
      }
     ]
    }
@@ -367,7 +367,7 @@
     "rounds": [
      {
       "deadline": "2026-10-02",
-      "noti": "2027-03-31"
+      "noti": "2027-01-22"
      }
     ]
    }
@@ -1005,29 +1005,35 @@
    {
     "year": 2027,
     "url": "https://edbticdt2027.github.io/?contents=important_dates.html",
-    "result": "incomplete",
+    "result": "complete",
     "checkedAt": "2026-12-03",
     "evidence": [
      "All deadlines are at 5 pm PT (Pacific Time)",
      "Research track - 1st cycle Paper submission: 4-Feb-2026",
      "Research track - 2nd cycle Paper submission: 10-Jun-2026",
-     "Research track - 3rd cycle Paper submission: 7-Oct-2026"
+     "Research track - 3rd cycle Paper submission: 7-Oct-2026",
+     "Notification Acc/Rej/Rev: 4-Apr-2026",
+     "Notification Acc/Rej/Rev: 8-Aug-2026",
+     "Notification Acc/Rej/Rev: 5-Dec-2026"
     ],
     "rounds": [
      {
       "deadline": "2026-02-04",
       "time": "17:00",
-      "tz": "PT"
+      "tz": "PT",
+      "noti": "2026-04-04"
      },
      {
       "deadline": "2026-06-10",
       "time": "17:00",
-      "tz": "PT"
+      "tz": "PT",
+      "noti": "2026-08-08"
      },
      {
       "deadline": "2026-10-07",
       "time": "17:00",
-      "tz": "PT"
+      "tz": "PT",
+      "noti": "2026-12-05"
      }
     ]
    }
@@ -1141,7 +1147,7 @@
      "Authors must register their paper and submit an abstract by Thursday, October 1, 2026.",
      "Authors must then submit full versions of registered papers by Thursday, October 8, 2026 (firm deadline).",
      "All deadlines are end of day ANYWHERE ON EARTH.",
-     "Notification of final decisions will be sent by February 2, 2027"
+     "First round decisions: December 18, 2026"
     ],
     "rounds": [
      {
@@ -1149,7 +1155,7 @@
       "deadline": "2026-10-08",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-02-02"
+      "noti": "2026-12-18"
      }
     ]
    }
@@ -1229,22 +1235,22 @@
     "evidence": [
      "All deadlines are 11:59 PM AoE (UTC-12).",
      "Wed, 6 May 2026: Paper submission deadline",
-     "Wed, 16 September 2026: Author notification for Major Revision",
      "Wed, 19 August 2026: Paper submission deadline",
-     "Mon, 25 January 2027: Major Revision notification"
+     "Wed, 29 July 2026 (tentative): Author notification",
+     "Wed, 2 December: Final author notification"
     ],
     "rounds": [
      {
       "deadline": "2026-05-06",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2026-09-16"
+      "noti": "2026-07-29"
      },
      {
       "deadline": "2026-08-19",
       "time": "23:59",
       "tz": "AoE",
-      "noti": "2027-01-25"
+      "noti": "2026-12-02"
      }
     ]
    }
