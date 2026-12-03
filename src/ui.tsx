@@ -509,7 +509,7 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
           <input autoFocus type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)} />
           <ul role="listbox">
             <li><button type="button" className="tp-item" onClick={() => choose(null)}><span className="muted">Not decided</span></button></li>
-            <li><button type="button" className={'tp-item' + (value && !value.confId ? ' on' : '')} onClick={() => choose('other')}><span>Other venue <span className="muted">(journal, domestic conference: type the name and dates)</span></span></button></li>
+            <li><button type="button" className={'tp-item' + (value && !value.confId ? ' on' : '')} onClick={() => choose('other')}><span>Other venue <span className="muted">(journal, domestic conference)</span></span></button></li>
             {list.map((r) => (
               <li key={r.id}>
                 <button type="button" className={'tp-item' + (same(r) ? ' on' : '')} role="option" aria-selected={same(r)} onClick={() => choose(r)}>
@@ -555,7 +555,8 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const targetKey = p.target ? keyOf(p.target) : ''
   const toTarget = (r: Row) => ({ confId: r.confId, label: rowLabel(r), deadline: r.deadline, noti: r.noti })
   // A venue that is not tracked: its name and dates are typed here. Editing them is not a new attempt.
-  const other = !!p.target && !p.target.confId
+  const researching = p.status === 'research' // still being worked on: no venue is chosen yet
+  const other = !researching && !!p.target && !p.target.confId
   const setOther = (v: Partial<PaperTarget>) => setP((x) => ({ ...x, target: { ...x.target!, ...v } }))
   const sameAttempt = (x: Paper) => x.history.some((h) => h.label === x.target!.label && h.deadline === x.target!.deadline)
   const links = paperLinks(p)
@@ -592,7 +593,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
     const reviewing = p.status === 'submitted' && !!p.target
     const due = reviewing && isDate(p.resultDue ?? '') && p.resultDue !== p.target!.noti ? p.resultDue : undefined
     await save('papers', {
-      ...p, history, links: links.map((l) => l.trim()).filter(Boolean), link: '',
+      ...p, target: researching ? null : p.target, history, links: links.map((l) => l.trim()).filter(Boolean), link: '',
       after: (own ? after : []).filter((a) => a.label.trim() && isDate(a.date)).map((a) => ({ label: a.label.trim(), date: a.date })),
       resultDue: due, revision: reviewing && !!p.revision, revisionDue: reviewing && p.revision && isDate(p.revisionDue ?? '') ? p.revisionDue : undefined, revisionOn: reviewing && p.revision && isDate(p.revisionOn ?? '') ? p.revisionOn : undefined,
     })
@@ -635,19 +636,18 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
         {/* Not a <label>: a label would forward stray clicks inside the open list to the toggle button and close it. */}
         <div className="field span">
           <span>Target deadline</span>
-          <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r === 'other' ? { confId: '', label: '', deadline: '', noti: '' } : r ? toTarget(r) : null)} />
+          {researching
+            ? <p className="muted no-target">None while researching. Set the status to Writing to choose one.</p>
+            : <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r === 'other' ? { confId: '', label: '', deadline: '', noti: '' } : r ? toTarget(r) : null)} />}
         </div>
         {other && (
-          <div className="field span">
-            <span>Other venue</span>
-            <div className="after">
-              <span className="other-row">
-                <input value={p.target!.label} placeholder="e.g., KCC 2027, IEEE TPDS" aria-label="Venue name" autoFocus={!p.target!.label} onChange={(e) => setOther({ label: e.target.value })} />
-                <small className="muted">submission</small><DateInput value={p.target!.deadline} onChange={(v) => setOther({ deadline: v })} />
-                <small className="muted">result</small><DateInput value={p.target!.noti} onChange={(v) => setOther({ noti: v })} />
-              </span>
-              <small className="muted">Not tracked: it appears on the Timeline and in Research only. Submission is the day it is or was sent; leave the result empty if unknown.</small>
+          <div className="span other-venue">
+            <div className="other-row">
+              <Field label="Other venue*"><input value={p.target!.label} placeholder="e.g., KCC 2027, IEEE TPDS" autoFocus={!p.target!.label} onChange={(e) => setOther({ label: e.target.value })} /></Field>
+              <Field label="Submission*"><DateInput value={p.target!.deadline} onChange={(v) => setOther({ deadline: v })} /></Field>
+              <Field label="Result"><DateInput value={p.target!.noti} onChange={(v) => setOther({ noti: v })} /></Field>
             </div>
+            <small className="muted">Not tracked: shown on the Timeline and in Research only.</small>
           </div>
         )}
         {decided && p.target && (
