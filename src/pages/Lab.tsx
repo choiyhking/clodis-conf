@@ -57,6 +57,7 @@ export default function Lab() {
     const value = box.value.trim().toLowerCase()
     const before = emails[m.id]?.email ?? ''
     if (value === before) return
+    if (!value && own(m)) { box.value = before; return setEmailMsg({ id: m.id, text: 'You cannot take yourself off the list.' }) }
     if (!value && !confirm(`Take ${m.name} off the list? They can no longer sign in. Nobody else is affected.`)) return void (box.value = before)
     const { error } = await supabase!.rpc('set_member_email', { p_member: m.id, p_email: value })
     setEmailMsg({ id: m.id, text: error ? error.message : value ? 'Saved.' : 'Removed.' })
@@ -70,7 +71,10 @@ export default function Lab() {
     void loadAdmin()
   }
   /** Removing a member also takes their address off the list (the database refuses it anyway once the member is gone). */
+  // The line of the member who is signed in: removing it, or its address, would shut them out of their own site.
+  const own = (m: Member) => locked && m.name === me
   const removeMember = async (m: Member) => {
+    if (own(m)) return
     if (!confirm(`Remove ${m.name}? Their conferences and papers keep the name.${supabase ? ' They can no longer sign in.' : ''}`)) return
     await remove('members', m.id)
     if (supabase && access === 'admin') { await supabase.rpc('set_member_email', { p_member: m.id, p_email: '' }); void loadAdmin() }
@@ -254,7 +258,7 @@ export default function Lab() {
                       title={!emails[m.id] ? 'Needs a Google address first' : emails[m.id].admin ? 'Has the same rights as you. Click to take them back' : 'Give this member the same rights as you'}
                       onClick={() => setAdmin(m, !emails[m.id]?.admin)}>Admin</button>
                   </>}
-                  <button className="ghost" aria-label={`Remove ${m.name}`} onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>
+                  {own(m) ? <span /> : <button className="ghost" aria-label={`Remove ${m.name}`} onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>}
                 </li>
               ))}
               <li className="new">
