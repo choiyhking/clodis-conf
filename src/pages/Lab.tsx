@@ -59,6 +59,9 @@ function MemberRow({ m, d, withEmail, changed, onChange, onEnter, children }: { 
 
 export default function Lab() {
   const { data, rows, today, save, remove, replaceAll, session, access, google, locked, me, setMe } = useStore()
+  // Read by what follows (the member lines' drafts), so these come first.
+  const manage = MODE === 'local' || access === 'admin'
+  const withEmail = !!supabase && access === 'admin' // the Google addresses exist only in shared mode
   // Who may sign in with Google: member id → the address the admin listed, and whether it has signed in yet.
   const [emails, setEmails] = useState<Record<string, { email: string; seen: boolean; admin: boolean }>>({})
   const [emailMsg, setEmailMsg] = useState<{ id: string; text: string } | null>(null)
@@ -204,8 +207,6 @@ export default function Lab() {
 
   const members = sortMembers(data.members)
   // Who is in the lab is the admin's to change (the database refuses anyone else); a browser-only copy has no admin.
-  const manage = MODE === 'local' || access === 'admin'
-  const withEmail = !!supabase && access === 'admin' // the Google addresses exist only in shared mode
   const groups = [...new Set(members.map((m) => m.role))].sort((a, b) => roleRank(a) - roleRank(b))
 
   return (
