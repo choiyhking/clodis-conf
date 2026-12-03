@@ -63,13 +63,10 @@ export default function Lab() {
     void loadAdmin()
   }
   /** Give a member the admin's rights (they use them with their Google sign-in), or take them back. */
-  const [newAdmin, setNewAdmin] = useState('')
-  const [adminMsg, setAdminMsg] = useState('')
   const setAdmin = async (m: Member, on: boolean) => {
     if (on ? !confirm(`Make ${m.name} an admin? They can then add and remove members and admins.`) : !confirm(`Take admin rights from ${m.name}?`)) return
     const { error } = await supabase!.rpc('set_member_admin', { p_member: m.id, p_admin: on })
-    setAdminMsg(error ? error.message : '')
-    setNewAdmin('')
+    if (error) setEmailMsg({ id: m.id, text: error.message })
     void loadAdmin()
   }
   /** Removing a member also takes their address off the list (the database refuses it anyway once the member is gone). */
@@ -239,7 +236,7 @@ export default function Lab() {
           <div className="card settings admin">
             <Row title="Members">
               Add, rename or remove members and set their role.
-              {withEmail && <> A member signs in with the Google address typed here, under their own name, on any device. Empty the box (a graduate) and only that person is cut off.</>}
+              {withEmail && <> A member signs in with the Google address typed here, under their own name, on any device. Empty the box (a graduate) and only that person is cut off. Press Admin to give a member the same rights as you.</>}
               {withEmail && !google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
             </Row>
             <ul className={'adm-members' + (withEmail ? '' : ' no-email')}>
@@ -253,6 +250,9 @@ export default function Lab() {
                     <input type="email" defaultValue={emails[m.id]?.email ?? ''} key={emails[m.id]?.email ?? ''} aria-label={`Google address of ${m.name}`}
                       onBlur={(e) => setEmail(m, e.target)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
                     {emailMsg?.id === m.id ? <span className="set-msg" role="status">{emailMsg.text}</span> : <span className={'sign ' + (!emails[m.id] ? 'none' : emails[m.id].seen ? 'in' : 'wait')}>{emailState(m)}</span>}
+                    <button className={'adm-toggle' + (emails[m.id]?.admin ? ' on' : '')} aria-pressed={!!emails[m.id]?.admin} disabled={!emails[m.id]}
+                      title={!emails[m.id] ? 'Needs a Google address first' : emails[m.id].admin ? 'Has the same rights as you. Click to take them back' : 'Give this member the same rights as you'}
+                      onClick={() => setAdmin(m, !emails[m.id]?.admin)}>Admin</button>
                   </>}
                   <button className="ghost" aria-label={`Remove ${m.name}`} onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>
                 </li>
@@ -263,24 +263,6 @@ export default function Lab() {
                 <button className="primary" onClick={add} disabled={!name.trim()}>Add</button>
               </li>
             </ul>
-            {withEmail && (
-              <Row title="Admins" actions={<>
-                <select value={newAdmin} onChange={(e) => setNewAdmin(e.target.value)} aria-label="Member to make an admin">
-                  <option value="">Choose a member</option>
-                  {members.filter((m) => emails[m.id] && !emails[m.id].admin).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                </select>
-                <button disabled={!newAdmin} onClick={() => setAdmin(members.find((m) => m.id === newAdmin)!, true)}>Make admin</button>
-              </>}>
-                Members with the same rights as you. They sign in with Google, so they need an address above.
-                <span className="adm-list">
-                  {members.filter((m) => emails[m.id]?.admin).map((m) => (
-                    <span className="tag" key={m.id}>{m.name}<button className="ghost" aria-label={`Take admin rights from ${m.name}`} title="Take admin rights away" onClick={() => setAdmin(m, false)}><Icon name="close" size={12} /></button></span>
-                  ))}
-                  {!members.some((m) => emails[m.id]?.admin) && <span className="muted">None yet.</span>}
-                </span>
-                {adminMsg && <span className="set-msg" role="status"> {adminMsg}</span>}
-              </Row>
-            )}
             {/* Only the password account has something to do here; signing out is in the sidebar for everyone. */}
             {session && access === 'admin' && !locked && (
               <Row title="Admin account" actions={<button onClick={() => setChangePw(true)}>Change password</button>}>

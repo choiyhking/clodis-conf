@@ -1168,3 +1168,10 @@ input, select, textarea { color: var(--text); }
 .sign.none { color: var(--faint); }
 .sign.wait { color: var(--warm); }
 .sign.in { color: var(--accepted); font-weight: 600; }
+/* Lab, admin area: the Admin switch on each member's line */
+@media (min-width: 761px) { .adm-members li { grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 124px 66px 30px; } }
+.adm-toggle { height: 26px; padding: 0 10px; justify-content: center; border-radius: 13px; font-size: 12px; font-weight: 500; color: var(--muted); border: 1px dashed var(--line-strong); background: none; }
+.adm-toggle:not(:disabled):hover { border-style: solid; border-color: var(--accent); color: var(--accent-ink); }
+.adm-toggle.on { border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+.adm-toggle.on:hover { color: #fff; }
+.adm-toggle:disabled { opacity: 0.45; cursor: default; }
