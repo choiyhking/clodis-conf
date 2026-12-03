@@ -55,7 +55,7 @@ function MemberRow({ m, email, onSave, children }: { m: Member; email: string | 
     <li>
       <input className="m-name" value={d.name} aria-label="Name" onChange={(e) => setD({ ...d, name: e.target.value })} onKeyDown={enter} />
       <select value={d.role} onChange={(e) => setD({ ...d, role: e.target.value as Role })} aria-label="Role">
-        <option value="">Role not set</option>{ROLES.map((r) => <option key={r}>{r}</option>)}
+        {ROLES.map((r) => <option key={r}>{r}</option>)}<option value="">Role not set</option>
       </select>
       {email !== null && <input type="email" value={d.email} aria-label={`Google address of ${m.name}`} onChange={(e) => setD({ ...d, email: e.target.value })} onKeyDown={enter} />}
       {children}
@@ -104,6 +104,7 @@ export default function Lab() {
   }
   const emailState = (m: Member) => !emails[m.id] ? 'Cannot sign in' : emails[m.id].seen ? 'Has signed in' : 'Not signed in yet'
   const [name, setName] = useState('')
+  const [newEmail, setNewEmail] = useState('')
   const [changePw, setChangePw] = useState(false)
   const [showOld, setShowOld] = useState(false)
   const [role, setRole] = useState<Role>('')
@@ -112,8 +113,17 @@ export default function Lab() {
   const add = async () => {
     if (!name.trim()) return
     if (data.members.some((m) => m.name === name.trim())) return alert('Someone with that name already exists.')
-    await save('members', { id: uid(), name: name.trim(), role })
+    const id = uid(), address = newEmail.trim().toLowerCase()
+    await save('members', { id, name: name.trim(), role })
     setName('')
+    setRole('')
+    setNewEmail('')
+    // The address goes with the new member; if the database refuses it, the member is there and the reason shows on their line.
+    if (address && supabase && access === 'admin') {
+      const { error } = await supabase.rpc('set_member_email', { p_member: id, p_email: address })
+      if (error) setEmailMsg({ id, text: error.message })
+      void loadAdmin()
+    }
   }
   /** Names are how conferences and papers refer to people, so a rename has to follow them everywhere. */
   const rename = async (m: Member, next: string) => {
@@ -291,6 +301,7 @@ export default function Lab() {
               <li className="new">
                 <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="New member name" />
                 <select value={role} onChange={(e) => setRole(e.target.value as Role)} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}</select>
+                {withEmail && <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder="Google address (optional)" aria-label="Google address of the new member" />}
                 <button className="primary" onClick={add} disabled={!name.trim()}>Add</button>
               </li>
             </ul>

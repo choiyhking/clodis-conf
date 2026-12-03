@@ -1202,3 +1202,11 @@ input, select, textarea { color: var(--text); }
   .adm-members li.new, .adm-members.no-email li.new { grid-template-columns: 170px 130px auto; justify-content: start; max-width: none; }
 }
 .adm-members .m-save:disabled { visibility: hidden; }
+/* Member list: only as wide as its lines, so the rules between lines stop where the lines do */
+@media (min-width: 761px) {
+  .adm-members { width: fit-content; max-width: 100%; }
+  .adm-members li:not(.new) { grid-template-columns: 190px 130px 280px 124px 66px 30px 58px; }
+  .adm-members.no-email li:not(.new) { grid-template-columns: 190px 130px 30px 58px; }
+  .adm-members li.new { grid-template-columns: 190px 130px 280px auto; }
+  .adm-members.no-email li.new { grid-template-columns: 190px 130px auto; }
+}
