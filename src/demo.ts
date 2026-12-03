@@ -15,7 +15,7 @@ export interface DemoData {
  *  - members in every role (the students among them take a share of the conferences as owners),
  *  - papers in every status: no venue yet, due this week, two papers on one deadline, an estimated date,
  *    a venue that is not tracked (a journal, a domestic conference), under review, in revision with its own dates,
- *    a result due within days, accepted with dates to keep, rejected once and three times, a withdrawal,
+ *    a result due within days, accepted with dates to keep, rejected once and three times,
  *  - deadlines in every trust state (freshly verified, verified long ago, disagreeing with the collector).
  *
  * Everything is built from the real deadlines so the dates line up across pages, and every id starts
@@ -96,10 +96,10 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
     { title: 'Edge cache placement', group: 'IoT & edge', members: who(4, 6), start: addDays(today, -12), status: 'research', target: null, history: [] },
     { title: 'Cgroup accounting drift', group: 'Resource monitoring', members: withProf(who(5)), start: addDays(today, -60), status: 'research', target: null, history: [],
       note: 'Measurement study. Needs two more clusters before it is a paper.' },
-    // Back to researching after a withdrawal: the earlier attempt stays in the log
+    // Back to researching after a rejection: the earlier attempt stays in the log
     { title: 'Syscall graph embeddings', group: 'Container security', members: who(3), start: addDays(today, -300), status: 'research', target: null,
-      history: pulled ? [{ label: rowLabel(pulled), deadline: pulled.deadline, result: 'withdrawn', date: addDays(pulled.deadline, 30) }] : [],
-      note: 'Withdrawn after a bug in the evaluation. Redoing the experiments.' },
+      history: past(pulled, 'rejected'),
+      note: 'Rejected over a bug in the evaluation. Redoing the experiments before choosing a venue.' },
 
     // In progress: aimed at a deadline
     { title: 'Kernel patch triage', group: 'Container security', members: withProf(who(1, 4)), start: addDays(today, -110), status: 'writing', target: week ? target(week) : null, history: [],
@@ -147,7 +147,13 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
         ...past(lost3, 'rejected'),
       ], note: 'Three rejections. Decide whether to split it into two papers.' },
   ]
-  const papers: Paper[] = drafts.map((p, i) => ({ note: '', links: [], ...p, link: '', id: `${DEMO_PREFIX}p${i + 1}` }))
+  // Work starts well before the first submission, whatever the real dates turned out to be: a paper that was
+  // submitted always shows a stretch of writing first.
+  const began = (p: Draft) => {
+    const sent = [...p.history.map((h) => h.deadline), ...(p.target && p.status !== 'writing' ? [p.target.deadline] : [])].filter(Boolean).sort()[0]
+    return sent && p.start > addDays(sent, -90) ? addDays(sent, -120) : p.start
+  }
+  const papers: Paper[] = drafts.map((p, i) => ({ note: '', links: [], ...p, start: began(p), link: '', id: `${DEMO_PREFIX}p${i + 1}` }))
 
   // ---------- deadlines in each trust state ----------
   // Only collected-but-unsaved rows are used, so removing the samples simply reveals the collected values again.
