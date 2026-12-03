@@ -48,6 +48,25 @@ not quietly send you to an older edition. A plausible address that loads is not 
 
 On the edition's site, read in this order: Call for Papers / Important Dates, then the home page and news.
 
+## When a plain fetch does not show the page
+
+Some sites draw their dates with JavaScript (a plain fetch returns an empty frame), and some refuse requests
+that do not come from a browser. For those, and only those, read the page with a real browser:
+
+```
+npm i --no-save playwright-core && npx playwright-core install chromium     # once per run, on first need
+node scripts/render.mjs "https://conferences.sigcomm.org/co-next/2027/#!/cfp"
+```
+
+It prints the status, the final address, the title and the visible text. If the browser cannot be installed,
+carry on without it. Exit code 2 means the site refused or asked to prove you are not a robot: stop there for
+that site, do not retry with other headers, proxies, caches or mirrors.
+
+A page you could not read is **unreadable**, which is not the same as `not_found`. Record nothing for that
+conference (leave any earlier entry as it was) and name it in the report with the reason, so it comes up again
+next run. `not_found` is only for a page you did read, or a site you could browse, that has no edition or no
+dates yet.
+
 ## What to record
 
 For each submission round of the main track:
@@ -71,7 +90,8 @@ timezone conversion. A conference with several rounds (cycles) gets one object p
 - `complete`: deadline, notification and closing time all found (or the page clearly gives no closing time).
 - `incomplete`: the edition's page exists but some of those are not announced yet.
 - `not_found`: no page for the coming edition, or it has no dates yet. Use `"rounds": []`, and `"url": ""` if
-  there is no page. This still gets recorded, so the conference is not re-read tomorrow.
+  there is no page. This still gets recorded, so the conference is not re-read tomorrow. Never use it for a
+  page you could not read (see above).
 
 ## File format
 
