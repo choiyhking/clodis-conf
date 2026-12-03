@@ -837,7 +837,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
 
         <div className="tags">
           <Rank conf={conf} />
-          {conf.area && <span className="tag" title={areaName(conf.area)}>{conf.area}</span>}
+          {conf.area && <span className="tag tip below" data-tip={areaName(conf.area)}>{conf.area}</span>}
           {conf.blind && <span className="tag">{conf.blind}-blind</span>}
           <span className="tag"><Place location={live.location} /></span>
         </div>
