@@ -113,7 +113,7 @@ export default function Schedule() {
         <MultiFilter label="Any status" noun="Status" value={status} onChange={setStatus} options={guest ? STATUS_OPTIONS.filter((o) => o.value !== 'changed') : STATUS_OPTIONS} />
         <button className={'toggle' + (past ? ' on' : '')} onClick={() => setPast(!past)} aria-pressed={past} title="Also show deadlines that closed in the last 12 months">Show past year</button>
         <span className="grow" />
-        {!guest && <button className={'only-ours' + (onlyTarget ? ' on' : '')} onClick={() => setOnlyTarget(!onlyTarget)} aria-pressed={onlyTarget} title="Show only the deadlines our papers are aimed at or under review for">
+        {!guest && <button className={'only-ours' + (onlyTarget ? ' on' : '')} onClick={() => setOnlyTarget(!onlyTarget)} aria-pressed={onlyTarget}>
           <i className="switch" /> Our targets only
         </button>}
         {!guest && <button className="primary" onClick={() => setAddConf(true)}><Icon name="plus" size={14} /> Track a conference</button>}
@@ -129,7 +129,7 @@ export default function Schedule() {
           <span className="active-filters">
             <b>{active.length} {active.length === 1 ? 'filter' : 'filters'}</b>
             {active.map((f) => (
-              <button key={f.key} className="fchip" onClick={f.clear} title="Remove this filter">{f.label} <Icon name="close" size={11} /></button>
+              <button key={f.key} className="fchip" onClick={f.clear}>{f.label} <Icon name="close" size={11} /></button>
             ))}
             <button className="link clear-all" onClick={clearAll}>Clear all</button>
           </span>
@@ -149,17 +149,17 @@ export default function Schedule() {
           <thead>
             <tr>
               <th title="KIISE rank (S, A) and BK21 IF (1–4, 4 is highest)">Rank</th>
-              <th title="Research area: the sub-field codes of the KIISE conference list. Hover a code to see what it stands for">Area</th>
+              <th>Area</th>
               <th>Conference</th>
               <th className="c">Abstract</th>
-              <th className="c" title="Full paper submission deadline">Submission</th>
+              <th className="c">Submission</th>
               <th className="c">Left</th>
               <th className="c">Notification</th>
               <th className="c" title="Days from submission to notification">Review</th>
               <th>Location</th>
               {!guest && <th>Targeting</th>}
               {!guest && <th className="c" title="Who keeps this conference's dates correct">Owner</th>}
-              <th title="How far the dates can be trusted">Status</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
@@ -205,7 +205,7 @@ export default function Schedule() {
                           </button>
                         ))}
                         {tg.length > 1 && (
-                          <button className="more-chip" aria-haspopup="menu" title={`Show all ${tg.length} papers`}
+                          <button className="more-chip" aria-haspopup="menu"
                             onClick={(e) => {
                               const box = e.currentTarget.getBoundingClientRect()
                               setMore({ papers: tg, x: Math.max(8, Math.min(box.left, window.innerWidth - 296)), y: box.bottom + 4 })
@@ -219,7 +219,7 @@ export default function Schedule() {
                       </span>
                     </td>}
                     {!guest && <td className="c owner-cell">
-                      <span className={'owner-name' + (r.conf.owner ? '' : ' none')} title={r.conf.owner ? undefined : 'No owner assigned'}>{r.conf.owner || '–'}</span>
+                      <span className={'owner-name' + (r.conf.owner ? '' : ' none')}>{r.conf.owner || '–'}</span>
                     </td>}
                     <td className="st-cell">
                       <StatusBadge row={r} />
