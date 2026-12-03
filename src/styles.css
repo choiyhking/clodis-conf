@@ -1055,3 +1055,6 @@ div.me .ghost:hover { color: var(--text); }
 .steps li.extra::before { width: 12px; height: 12px; left: -7px; top: 4px; }
 /* Deadline editor: an other date is a name, a day and an optional last day */
 .after-row.period { grid-template-columns: minmax(0, 1fr) 132px 132px auto; }
+
+/* Deadlines: room between the date columns */
+.sched col.c-date { width: 114px; }
