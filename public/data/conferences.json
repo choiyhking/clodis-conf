@@ -960,5 +960,60 @@
   "blind": "Double",
   "owner": "",
   "ccfddl": "MX/www"
+ },
+ {
+  "id": "micro",
+  "acronym": "MICRO",
+  "name": "IEEE/ACM International Symposium on Microarchitecture",
+  "area": "Arch",
+  "kiise": "S",
+  "bk": 4,
+  "blind": "Double",
+  "owner": "",
+  "ccfddl": "DS/micro"
+ },
+ {
+  "id": "neurips",
+  "acronym": "NeurIPS",
+  "name": "Conference on Neural Information Processing Systems",
+  "area": "ML",
+  "kiise": "S",
+  "bk": 4,
+  "blind": "Double",
+  "owner": "",
+  "ccfddl": "AI/nips"
+ },
+ {
+  "id": "cvpr",
+  "acronym": "CVPR",
+  "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+  "area": "CV",
+  "kiise": "S",
+  "bk": 4,
+  "blind": "Double",
+  "owner": "",
+  "ccfddl": "AI/cvpr"
+ },
+ {
+  "id": "icpr",
+  "acronym": "ICPR",
+  "name": "International Conference on Pattern Recognition",
+  "area": "CV",
+  "kiise": "",
+  "bk": 1,
+  "blind": "",
+  "owner": "",
+  "ccfddl": "AI/icpr"
+ },
+ {
+  "id": "secon",
+  "acronym": "SECON",
+  "name": "IEEE International Conference on Sensing, Communication, and Networking",
+  "area": "Net",
+  "kiise": "A",
+  "bk": 1,
+  "blind": "Double",
+  "owner": "",
+  "ccfddl": "NW/secon"
  }
 ]
