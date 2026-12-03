@@ -763,6 +763,89 @@
     "evidence": [],
     "rounds": []
    }
+  ],
+  "sacmat": [
+   {
+    "year": 2027,
+    "url": "https://www.sacmat.org/2027/call-for-papers.php",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper Submission October 30, 2026 November 4, 2026",
+     "Author Notification December 21, 2026",
+     "Paper Submission February 12, 2027",
+     "Author Notification March 29, 2027"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-11-04",
+      "noti": "2026-12-21"
+     },
+     {
+      "deadline": "2027-02-12",
+      "noti": "2027-03-29"
+     }
+    ]
+   }
+  ],
+  "ic2e": [
+   {
+    "year": 2027,
+    "url": "https://conferences.computer.org/IC2E/2027/cfp-main.html",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract submission deadline: April 16, 2027",
+     "Full and short paper submission deadline: April 23, 2027",
+     "Author notification and start of shepherding phase: June 19, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-04-16",
+      "deadline": "2027-04-23",
+      "noti": "2027-06-19"
+     }
+    ]
+   }
+  ],
+  "ecai": [
+   {
+    "year": 2027,
+    "url": "https://ecai2027.org/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Full paper submission: Wednesday, 14 April 2027",
+     "Author notification: Thursday, 15 July 2027"
+    ],
+    "rounds": [
+     {
+      "deadline": "2027-04-14",
+      "noti": "2027-07-15"
+     }
+    ]
+   }
+  ],
+  "icdm": [
+   {
+    "year": 2027,
+    "url": "https://icdm2027-website.onrender.com/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Full Paper Submission June 6, 2027",
+     "Author Notifications August 16, 2027",
+     "All deadlines are 11:59 PM Anywhere on Earth (AoE, UTC-12)."
+    ],
+    "rounds": [
+     {
+      "deadline": "2027-06-06",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-08-16"
+     }
+    ]
+   }
   ]
  }
 }
