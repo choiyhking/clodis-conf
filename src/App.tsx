@@ -124,7 +124,7 @@ export default function App() {
                 </>
               ) : (
                 <>
-                  <p className="muted">Public view: deadlines only</p>
+                  <p className="muted">Public view<br />Deadlines only</p>
                   {google && <button className="primary" onClick={signInGoogle}>Sign in with Google</button>}
                 </>
               )}
