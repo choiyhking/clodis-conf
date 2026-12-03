@@ -1175,3 +1175,4 @@ input, select, textarea { color: var(--text); }
 .adm-toggle.on { border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
 .adm-toggle.on:hover { color: #fff; }
 .adm-toggle:disabled { opacity: 0.45; cursor: default; }
+.adm-toggle.self:disabled { opacity: 1; }
