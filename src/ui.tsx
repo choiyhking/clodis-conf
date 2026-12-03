@@ -118,17 +118,8 @@ export function Countdown({ deadline, today, at, assumed }: { deadline: string; 
 export function StatusBadge({ row }: { row: Row }) {
   const { guest } = useStore()
   const changed = !guest && !!row.autoDiff
-  const title = changed
-    ? `${row.autoDiff!.source === 'site' ? 'The conference site' : 'ccfddl'} now shows ${diffParts(row).map((p) => `${p.label.toLowerCase()} ${fmt(p.value)}`).join(', ')}. Settle it in the Inbox`
-    : row.status === 'verified'
-      ? `Verified${row.checkedBy ? ` by ${row.checkedBy}` : ''} on ${fmt(row.checkedAt) || 'unknown date'}`
-      : row.status === 'auto'
-        ? `Collected automatically from ${(row.sources ?? [row.source]).join(' + ')}. Not yet verified by the owner`
-        : row.derivedFrom
-          ? `Not announced yet. Projected from last year's deadline (${fmt(row.derivedFrom)})`
-          : 'Not announced yet. Expected date'
   return (
-    <span className={`status st-${changed ? 'changed' : row.status}`} title={title}>
+    <span className={`status st-${changed ? 'changed' : row.status}`}>
       <i />
       {changed ? 'Changed' : STATUS_LABEL[row.status]}
     </span>
@@ -838,7 +829,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           {conf.blind && <span className="tag">{conf.blind}-blind</span>}
           <span className="tags-break" />
           <span className="tag"><Place location={live.location} /></span>
-          {!guest && <span className="tag" title="Keeps this conference's dates correct"><span className="muted" style={{ marginRight: 5 }}>Owner</span>{conf.owner || 'Unassigned'}</span>}
+          {!guest && <span className="tag"><span className="muted" style={{ marginRight: 5 }}>Owner</span>{conf.owner || 'Unassigned'}</span>}
         </div>
 
         <ol className="steps">

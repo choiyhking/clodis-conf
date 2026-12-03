@@ -158,7 +158,7 @@ export default function Schedule() {
               <th className="c" title="Days from submission to notification">Review</th>
               <th>Location</th>
               {!guest && <th>Targeting</th>}
-              {!guest && <th className="c" title="Who keeps this conference's dates correct">Owner</th>}
+              {!guest && <th className="c">Owner</th>}
               <th>Status</th>
             </tr>
           </thead>
