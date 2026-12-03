@@ -142,6 +142,8 @@ export default function Lab() {
   }
 
   const members = sortMembers(data.members)
+  // Who is in the lab is the admin's to change (the database refuses anyone else); a browser-only copy has no admin.
+  const manage = MODE === 'local' || access === 'admin'
   const groups = [...new Set(members.map((m) => m.role))].sort((a, b) => roleRank(a) - roleRank(b))
 
   return (
@@ -162,22 +164,25 @@ export default function Lab() {
                 {members.filter((m) => m.role === g).map((m) => (
                   <div key={m.id} className="mrow">
                     <Avatar name={m.name} dot />
-                    <input className="m-name" defaultValue={m.name} key={m.name} aria-label="Name" onBlur={(e) => rename(m, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
-                    <select value={m.role} onChange={(e) => save('members', { ...m, role: e.target.value as Role })} aria-label="Role">
-                      <option value="">Role not set</option>{ROLES.map((r) => <option key={r}>{r}</option>)}
-                    </select>
-                    <button className="ghost" aria-label={`Remove ${m.name}`} title="Remove" onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>
+                    {manage ? <>
+                      <input className="m-name" defaultValue={m.name} key={m.name} aria-label="Name" onBlur={(e) => rename(m, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+                      <select value={m.role} onChange={(e) => save('members', { ...m, role: e.target.value as Role })} aria-label="Role">
+                        <option value="">Role not set</option>{ROLES.map((r) => <option key={r}>{r}</option>)}
+                      </select>
+                      <button className="ghost" aria-label={`Remove ${m.name}`} title="Remove" onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>
+                    </> : <b className="m-fixed">{m.name}</b>}
                   </div>
                 ))}
               </div>
             ))}
           </div>
-          <div className="mrow new card">
+          {!manage && <p className="muted m-note">Only the admin adds, renames or removes members.</p>}
+          {manage && <div className="mrow new card">
             <Icon name="plus" size={14} />
             <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="New member name" />
             <select value={role} onChange={(e) => setRole(e.target.value as Role)} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}</select>
             <button className="primary" onClick={add} disabled={!name.trim()}>Add</button>
-          </div>
+          </div>}
         </div>
 
         <div>
@@ -209,7 +214,7 @@ export default function Lab() {
         )}
         <Row title="Backup" actions={<>
           <button onClick={exportJson}>Download</button>
-          <button onClick={() => file.current?.click()}>Restore</button>
+          {manage && <button onClick={() => file.current?.click()}>Restore</button>}
           <input ref={file} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} />
         </>}>
           Save everything as one file, or load such a file back in. Restoring overwrites items with the same id.
@@ -225,9 +230,9 @@ export default function Lab() {
             Erase what this browser holds and start again from the original spreadsheet.
           </Row>
         )}
-        <Row title="Sample data" actions={hasDemo ? <button onClick={clearDemo}>Remove</button> : <button onClick={loadDemo}>Load</button>}>
+        {manage && <Row title="Sample data" actions={hasDemo ? <button onClick={clearDemo}>Remove</button> : <button onClick={loadDemo}>Load</button>}>
           Example members, papers and deadlines for trying the site out. Removing them leaves real data alone.
-        </Row>
+        </Row>}
       </div>
 
       {access === 'admin' && (

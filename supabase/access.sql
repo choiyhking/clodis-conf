@@ -105,7 +105,10 @@ grant execute on function public.has_access(), public.my_access(), public.my_mem
 drop policy if exists "lab members read"  on public.docs;
 drop policy if exists "lab members write" on public.docs;
 create policy "lab members read"  on public.docs for select to authenticated using ((select public.has_access()));
-create policy "lab members write" on public.docs for all    to authenticated using ((select public.has_access())) with check ((select public.has_access()));
+-- The list of members (the "members" collection) is the admin's to change; everything else, any member's.
+create policy "lab members write" on public.docs for all    to authenticated
+  using ((select public.has_access()) and (coll <> 'members' or (select public.is_admin())))
+  with check ((select public.has_access()) and (coll <> 'members' or (select public.is_admin())));
 
 -- First run only: accounts the admin created earlier keep working.
 insert into public.app_access (uid, role)

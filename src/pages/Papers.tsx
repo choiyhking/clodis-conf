@@ -88,17 +88,20 @@ export default function Papers() {
                   {p.group && <span className="tag">{p.group}</span>}
                   {p.target && (
                     <span className="pc-target">
+                      <span className="pc-venue">
                       {siteOf(p.target)
                         ? <b className="pc-site" role="link" tabIndex={0} title="Open conference site"
                             onClick={(e) => open(e, siteOf(p.target!))}
                             onKeyDown={(e) => { if (e.key === 'Enter') open(e, siteOf(p.target!)) }}>{p.target.label}</b>
                         : <b>{p.target.label}</b>}
+                      {s.key === 'submitted' && p.revision && <span className="tag rev-tag">In revision</span>}
+                      </span>
                       {/* the one date that matters at this stage, always with its label */}
                       {s.key === 'writing' && <small><i>Submission</i> {fmt(p.target.deadline)} ({countdown(p.target.deadline, today)})</small>}
                       {/* in revision: the revision's own deadline comes before the result */}
                       {s.key === 'submitted' && nextStepOf(p, today) && <small><i>{nextStepOf(p, today)!.label}</i> {fmt(nextStepOf(p, today)!.date)} ({countdown(nextStepOf(p, today)!.date, today)})</small>}
                       {s.key === 'submitted' && (
-                        <small><i>Result</i> {resultDueOf(p) ? <>{fmt(resultDueOf(p))} ({countdown(resultDueOf(p), today)})</> : 'TBD'}{p.revision && <span className="tag rev-tag">In revision</span>}</small>
+                        <small><i>Result</i> {resultDueOf(p) ? <>{fmt(resultDueOf(p))} ({countdown(resultDueOf(p), today)})</> : 'TBD'}</small>
                       )}
                     </span>
                   )}

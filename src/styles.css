@@ -1125,3 +1125,8 @@ input, select, textarea { color: var(--text); }
 .review .grid { margin: 0; }
 .check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; justify-self: start; }
 .check input { width: 16px; height: 16px; padding: 0; margin: 0; accent-color: var(--accent); }
+/* Paper card: the venue and, beside it, the mark of a paper in revision */
+.pc-venue { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+/* Member list as others than the admin see it: names only, nothing to edit */
+.mrow .m-fixed { grid-column: 2 / -1; padding: 6px 10px; font-weight: 600; }
+.m-note { margin: 8px 2px 0; font-size: 12.5px; }
