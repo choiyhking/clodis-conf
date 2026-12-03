@@ -840,6 +840,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           <Rank conf={conf} />
           {conf.area && <span className="tag" title={areaName(conf.area)}>{conf.area}</span>}
           {conf.blind && <span className="tag">{conf.blind}-blind</span>}
+          <span className="tags-break" />
           <span className="tag"><Place location={live.location} /></span>
           {!guest && <span className="tag" title="Keeps this conference's dates correct"><span className="muted" style={{ marginRight: 5 }}>Owner</span>{conf.owner || 'Unassigned'}</span>}
         </div>

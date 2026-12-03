@@ -1099,3 +1099,6 @@ input, select, textarea { color: var(--text); }
 .combo > input, .combo > select { flex: 1 1 0; min-width: 0; }
 /* The paper chips may use the whole Targeting column (an older rule freed them by column position, which moved when Area was added) */
 .sched .targeting { max-width: none; }
+/* Side panel tags in two lines: what the conference is (rank, area, review), then where it is and who keeps it */
+.tags .tags-break { flex-basis: 100%; height: 0; }
+.tags:has(.tags-break) { row-gap: 3px; }
