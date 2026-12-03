@@ -1195,3 +1195,10 @@ input, select, textarea { color: var(--text); }
 .links .combo > .ghost:hover { color: var(--text); background: var(--sunken); }
 /* Inbox: the owner follows the dates, in a column of its own */
 .it-dates .kv:nth-child(3) { min-width: 176px; }
+/* Member lines: boxes only as wide as what goes in them, and Save shows only on a line that was changed */
+@media (min-width: 761px) {
+  .adm-members li:not(.new) { grid-template-columns: 170px 130px 250px 124px 66px 30px 58px; justify-content: start; }
+  .adm-members.no-email li:not(.new) { grid-template-columns: 170px 130px 30px 58px; max-width: none; }
+  .adm-members li.new, .adm-members.no-email li.new { grid-template-columns: 170px 130px auto; justify-content: start; max-width: none; }
+}
+.adm-members .m-save:disabled { visibility: hidden; }
