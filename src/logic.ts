@@ -33,16 +33,25 @@ const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 export const fmt = (d: string) => (isDate(d) ? d : '')
 export const fmtShort = fmt
 /**
- * A paper's own dates from submission on. Until its authors edit them these are the collected dates of the
- * round it targets: all of them while under review, those after the result once accepted.
+ * An accepted paper's dates: camera-ready and whatever else its authors keep. Until they edit the list it is
+ * the collected dates of the round that fall after the result.
  */
 export const paperOwnDates = (p: Paper, row?: { more?: Milestone[] }) => {
+  if (p.status !== 'accepted' || !p.target) return []
   if (p.after?.length) return p.after
-  if (!p.target) return []
-  // Under review, only what comes before the result: camera-ready and revision dates wait for the decision.
-  if (p.status === 'submitted') return paperDates(row?.more, p.target.deadline).filter((a) => !p.target!.noti || a.date <= p.target!.noti)
-  if (p.status === 'accepted') return paperDates(row?.more, p.target.noti || p.target.deadline)
-  return []
+  return paperDates(row?.more, p.target.noti || p.target.deadline)
+}
+/**
+ * When a paper under review expects its result: the conference's notification date, unless this paper has its
+ * own (a revision is decided later than everyone else's notification).
+ */
+export const resultDueOf = (p: Paper) => (p.status === 'submitted' && isDate(p.resultDue ?? '') ? p.resultDue! : p.target?.noti ?? '')
+/** The next thing a paper under review is waiting for before its result: its revision deadline, else the round's next collected date. */
+export const nextStepOf = (p: Paper, row: { more?: Milestone[] } | undefined, today: string) => {
+  if (p.status !== 'submitted' || !p.target) return undefined
+  if (p.revision) return isDate(p.revisionDue ?? '') && p.revisionDue! >= today ? { label: 'Revision due', date: p.revisionDue! } : undefined
+  const due = resultDueOf(p)
+  return paperDates(row?.more, p.target.deadline).filter((a) => a.date >= today && (!due || a.date < due)).sort((a, b) => a.date.localeCompare(b.date))[0]
 }
 /** A round's rebuttal (author response) date, when a source gave one: the day the response is due. */
 export const rebuttalOf = (more?: Milestone[]) => {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MONTHS, PAPER_STATUS, countdown, fmt, fmtShort, fromMs, paperOwnDates, paperStatusLabel, rowLabel, sortMembers, toMs } from '../logic'
+import { MONTHS, PAPER_STATUS, countdown, fmt, fmtShort, fromMs, nextStepOf, paperOwnDates, paperStatusLabel, resultDueOf, rowLabel, sortMembers, toMs } from '../logic'
 import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
@@ -76,13 +76,10 @@ export default function Timeline() {
     return (rows.find((r) => r.confId === t.confId && r.deadline === t.deadline) ?? rows.find((r) => r.confId === t.confId && r.year === y))?.event ?? ''
   }
   const rowOf = (p: Paper) => (p.target ? rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) : undefined)
-  /**
-   * The dates a paper still has from submission on. Under review: early reject, rebuttal, revision.
-   * Accepted: camera-ready and the like, then the conference itself.
-   */
+  /** What is left once a paper is accepted: camera-ready and the like, then the conference itself. */
   const afterOf = (p: Paper) => {
-    if ((p.status !== 'accepted' && p.status !== 'submitted') || !p.target) return []
-    const ev = p.status === 'accepted' ? confStart(p) : ''
+    if (p.status !== 'accepted' || !p.target) return []
+    const ev = confStart(p)
     return [...paperOwnDates(p, rowOf(p)), ...(ev ? [{ label: 'Conference', date: ev }] : [])].filter((a) => a.date).sort((a, b) => a.date.localeCompare(b.date))
   }
   /** The day the result of the current attempt arrived, when it differs from the notification date (an early reject, a decision on a revision). */
@@ -93,7 +90,7 @@ export default function Timeline() {
     return h?.date && h.date > t.deadline ? h.date : t.noti
   }
   const visible = (p: Paper) => {
-    const last = [p.target?.noti, p.target?.deadline, ...afterOf(p).map((a) => a.date), ...p.history.map((h) => h.date)].filter(Boolean).sort().pop() || today
+    const last = [p.target?.noti, resultDueOf(p), p.target?.deadline, ...afterOf(p).map((a) => a.date), ...p.history.map((h) => h.date)].filter(Boolean).sort().pop() || today
     return p.status === 'research' || p.status === 'writing' || p.status === 'submitted' || last >= start
   }
   // Groups fold; what a viewer folds or opens is remembered in their own browser.
@@ -128,8 +125,11 @@ export default function Timeline() {
   const tip = (p: Paper) => {
     const t = p.target
     if (!t) return `${p.title}: no target yet`
-    const next = p.status === 'submitted' ? afterOf(p).find((a) => a.date >= today) : undefined
-    if (p.status === 'submitted') return `${p.title}: under review at ${t.label}${next ? `, next ${next.label} ${fmt(next.date)}` : ''}, result ${t.noti ? fmt(t.noti) : 'TBD'}`
+    if (p.status === 'submitted') {
+      const next = nextStepOf(p, rowOf(p), today)
+      const due = resultDueOf(p)
+      return `${p.title}: ${p.revision ? 'in revision' : 'under review'} at ${t.label}${next ? `, ${next.label.toLowerCase()} ${fmt(next.date)}` : ''}, result ${due ? fmt(due) : 'TBD'}`
+    }
     if (p.status === 'accepted') return `${p.title}: accepted at ${t.label}`
     if (p.status === 'rejected') return `${p.title}: rejected at ${t.label}`
     return `${p.title}: ${t.label}, due ${fmt(t.deadline)} (${countdown(t.deadline, today)})`
@@ -168,12 +168,13 @@ export default function Timeline() {
     const lab = t ? inBar(cursor, to, t.label) : ''
     const show = to > start && from < end && from < to
     const w = x(to) - x(from)
-    // End of the review: the notification date, or the day the result really came. A paper still under review
-    // whose authors added a date past the notification (a revision, its final decision) is under review until then.
-    const own = p.status === 'submitted' ? afterOf(p) : []
-    const lastOwn = own[own.length - 1]
-    const extended = !!t && !!lastOwn && !!t.noti && lastOwn.date > t.noti
-    const back = extended ? lastOwn.date : decidedOn(p)
+    // End of the review. Still under review: when this paper expects its result (the conference's notification
+    // unless the paper has its own date). Decided: the day the result really came.
+    const back = p.status === 'submitted' ? resultDueOf(p) : decidedOn(p)
+    // A paper in revision keeps its review stretch, drawn in the revision colour from the notification on
+    // (the whole stretch when its result date was never moved past the notification).
+    const revising = p.status === 'submitted' && !!p.revision
+    const revFrom = revising && t && t.noti > t.deadline && t.noti < back ? t.noti : ''
     const reviewing = t && !working && back && back > t.deadline && back > start && t.deadline < end
     // While a paper is being written, only the time already spent is filled in; the stretch from today to the
     // deadline is drawn as an outline, so the bar reads as "this far, this much to go".
@@ -214,19 +215,11 @@ export default function Timeline() {
         )}
         {t && show && working && (split || !lab) && <span className="bar-out" style={{ left: `calc(${x(to)}% + 8px)` }}>{t.label}</span>}
         {reviewing && (
-          <div className="rev" style={{ left: `${x(t.deadline)}%`, width: `${x(back) - x(t.deadline)}%` }} title={`Under review until ${fmt(back)}`} />
+          <>
+            {(!revising || revFrom) && <div className="rev" style={{ left: `${x(t.deadline)}%`, width: `${x(revFrom || back) - x(t.deadline)}%` }} title={`Under review until ${fmt(revFrom || back)}`} />}
+            {revising && <div className="rev revising" style={{ left: `${x(revFrom || t.deadline)}%`, width: `${x(back) - x(revFrom || t.deadline)}%` }} title={`In revision${p.revisionDue ? `, due ${fmt(p.revisionDue)}` : ''}; result ${fmt(back)}`} />}
+          </>
         )}
-        {(() => {
-          // Under review: a dot on the review stretch for each date on the way; only the next one is named.
-          if (p.status !== 'submitted') return null
-          // When a revision carries the review past the notification, that date becomes one more dot and the
-          // last date is where the result mark sits.
-          const pts = extended ? [...own.slice(0, -1), { label: 'Notification', date: t!.noti }].sort((a, b) => a.date.localeCompare(b.date)) : own
-          const next = pts.find((a) => a.date >= today)
-          return pts.filter((a) => inWin(a.date)).map((a, i) => (
-            <i key={i} className={'aft-dot rev-dot' + (a.date < today ? ' past' : '')} style={{ left: `${x(a.date)}%` }} title={`${a.label} · ${fmt(a.date)}`}>{a === next && <span>{a.label}</span>}</i>
-          ))
-        })()}
         {(() => {
           // After acceptance: a line from the result to the last date left, with a dot for each one.
           if (p.status !== 'accepted') return null
@@ -245,7 +238,7 @@ export default function Timeline() {
           )
         })()}
         {t && !working && back && inWin(back) && (
-          <i className={`result ps-${p.status}`} style={{ left: `${x(back)}%` }} title={`${extended ? lastOwn.label : paperStatusLabel(p.status)} · ${t.label} · ${fmt(back)}`}>
+          <i className={`result ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `${x(back)}%` }} title={`${revising ? 'In revision' : paperStatusLabel(p.status)} · ${t.label} · ${fmt(back)}`}>
             {p.status === 'accepted' ? '✓' : p.status === 'rejected' ? '✕' : ''}
           </i>
         )}
@@ -278,7 +271,7 @@ export default function Timeline() {
         </select>
         <span className="grow" />
         <span className="legend">
-          <i className="lg ps-research" /> Researching <i className="lg ps-writing" /> Writing <i className="lg todo" /> Remaining <i className="lg rev" /> Under review <i className="lg ps-accepted" /> Accepted <i className="lg ps-rejected" /> Rejected <i className="lg try" /> Earlier attempt
+          <i className="lg ps-research" /> Researching <i className="lg ps-writing" /> Writing <i className="lg todo" /> Remaining <i className="lg rev" /> Under review <i className="lg rev revising" /> In revision <i className="lg ps-accepted" /> Accepted <i className="lg ps-rejected" /> Rejected <i className="lg try" /> Earlier attempt
         </span>
       </div>
 

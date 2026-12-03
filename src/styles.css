@@ -1030,3 +1030,11 @@ div.me .ghost:hover { color: var(--text); }
 .aft-dot.rev-dot span { color: var(--submitted); }
 /* five date columns now (Rebuttal joined them): each a little narrower, so Location keeps its room */
 .sched col.c-date { width: 94px; }
+
+/* a paper in revision: still under review, in its own colour */
+:root { --revision: #c2670a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --revision: #f0a04b; } }
+:root[data-theme="dark"] { --revision: #f0a04b; }
+.rev.revising, .lg.rev.revising { background: repeating-linear-gradient(135deg, var(--revision) 0 4px, transparent 4px 8px); }
+.result.revising { border-color: var(--revision); }
+.tag.rev-tag { margin-left: 6px; color: var(--revision); border-color: color-mix(in srgb, var(--revision) 40%, transparent); background: color-mix(in srgb, var(--revision) 10%, transparent); }

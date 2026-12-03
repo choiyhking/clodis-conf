@@ -121,6 +121,10 @@ export interface Paper {
   link: string // legacy single link; new data uses `links`
   links?: string[]
   after?: { label: string; date: string }[] // dates to keep once accepted: camera-ready and anything else the authors add
+  // While under review, what is true of this paper only (the conference's own dates are not touched):
+  resultDue?: string // when its result is expected, if not on the conference's notification date (a revision's final decision)
+  revision?: boolean // the reviewers asked for a revision; still under review, shown with its own mark
+  revisionDue?: string // when the revised paper is due
 }
 
 export const ROLES = ['Professor', 'Postdoc', 'PhD', 'MS', 'Undergrad', 'Alumni'] as const

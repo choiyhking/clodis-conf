@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { PAPER_STATUS, countdown, diffDays, fmt, paperOwnDates, sortMembers } from '../logic'
+import { PAPER_STATUS, countdown, diffDays, fmt, nextStepOf, resultDueOf, sortMembers } from '../logic'
 import { useStore } from '../store'
 import type { Paper } from '../types'
 import { Avatar, Avatars, Icon, Modal, PaperModal, RESULT_LABEL, newPaper } from '../ui'
@@ -27,7 +27,7 @@ export default function Papers() {
       p,
       note: !p.target ? p.group || 'No target yet'
         : kind === 'writing' ? `${p.target.label}, due ${fmt(p.target.deadline)} (${countdown(p.target.deadline, today)})`
-        : kind === 'review' ? `${p.target.label}, result ${p.target.noti ? fmt(p.target.noti) : 'TBD'}`
+        : kind === 'review' ? `${p.target.label}${p.revision ? ', in revision' : ''}, result ${resultDueOf(p) ? fmt(resultDueOf(p)) : 'TBD'}`
         : p.target.label,
     }))
   }
@@ -98,11 +98,11 @@ export default function Papers() {
                       {/* under review: the next date on the way (early reject, rebuttal, revision), then the result */}
                       {s.key === 'submitted' && (() => {
                         const row = rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline)
-                        const next = paperOwnDates(p, row).filter((a) => a.date >= today && (!p.target!.noti || a.date <= p.target!.noti)).sort((a, b) => a.date.localeCompare(b.date))[0]
+                        const next = nextStepOf(p, row, today)
                         return next ? <small><i>{next.label}</i> {fmt(next.date)} ({countdown(next.date, today)})</small> : null
                       })()}
                       {s.key === 'submitted' && (
-                        <small><i>Result</i> {p.target.noti ? <>{fmt(p.target.noti)} ({countdown(p.target.noti, today)})</> : 'TBD'}</small>
+                        <small><i>Result</i> {resultDueOf(p) ? <>{fmt(resultDueOf(p))} ({countdown(resultDueOf(p), today)})</> : 'TBD'}{p.revision && <span className="tag rev-tag">In revision</span>}</small>
                       )}
                     </span>
                   )}
