@@ -1429,6 +1429,391 @@
     "evidence": [],
     "rounds": []
    }
+  ],
+  "asiaccs": [
+   {
+    "year": 2027,
+    "url": "https://asiaccs2027.cityu.edu.mo/call-for-papers/index.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Round 1 Paper Submission: 21 August 2026 (AoE)",
+     "Round 1 Author Notification: 13 November 2026 (AoE)",
+     "Round 2 Paper Submission: 11 December 2026 (AoE)",
+     "Round 2 Author Notification: 31 March 2027 (AoE)"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-08-21",
+      "noti": "2026-11-13"
+     },
+     {
+      "deadline": "2026-12-11",
+      "noti": "2027-03-31"
+     }
+    ]
+   }
+  ],
+  "icdcs": [
+   {
+    "year": 2027,
+    "url": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract registration deadline: 6 January 2027",
+     "Paper submission deadline: 13 January 2027",
+     "Early rejection notification: 11 March 2027",
+     "Acceptance notification: 18 April 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-01-06",
+      "deadline": "2027-01-13",
+      "noti": "2027-04-18"
+     }
+    ]
+   }
+  ],
+  "ifip-sec": [
+   {
+    "year": 2027,
+    "url": "https://ifipsec.org/cfp.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Submission due: December 15, 2026 (AoE)",
+     "Notification of acceptance: February 18, 2027"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-12-15",
+      "noti": "2027-02-18"
+     }
+    ]
+   }
+  ],
+  "ijcai": [
+   {
+    "year": 2027,
+    "url": "https://2027.ijcai.org/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract Submission Deadline: January 4, 2027",
+     "Full Paper Submission Deadline: January 11, 2027",
+     "All deadlines are at 23:59 AoE",
+     "Paper Notification: April 21, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-01-04",
+      "deadline": "2027-01-11",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-04-21"
+     }
+    ]
+   }
+  ],
+  "issta": [
+   {
+    "year": 2027,
+    "url": "https://conf.researchr.org/dates/issta-2027",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Mandatory Abstract submission: Fri 8 Jan 2027",
+     "Full paper submission: Mon 11 Jan 2027",
+     "Initial Notification (Including Early Reject): Tue 20 Apr 2027",
+     "Final Notification: Thu 17 Jun 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-01-08",
+      "deadline": "2027-01-11",
+      "noti": "2027-04-20"
+     }
+    ]
+   }
+  ],
+  "mobisys": [
+   {
+    "year": 2027,
+    "url": "https://www.sigmobile.org/mobisys/2027/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract registration: November 27, 2026 23:59 AoE",
+     "Paper submission: December 4, 2026 23:59 AoE",
+     "Early rejection notification: January 26, 2027",
+     "Final decision notification: March 6, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-11-27",
+      "deadline": "2026-12-04",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-03-06"
+     }
+    ]
+   }
+  ],
+  "osdi": [
+   {
+    "year": 2027,
+    "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract registrations due: Tuesday, December 1, 2026, 5:59 pm EST",
+     "Complete paper submissions due: Tuesday, December 8, 2026, 5:59 pm EST",
+     "Notification to authors: Tuesday, March 16, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-12-01",
+      "deadline": "2026-12-08",
+      "time": "17:59",
+      "tz": "EST",
+      "noti": "2027-03-16"
+     }
+    ]
+   }
+  ],
+  "pakdd": [
+   {
+    "year": 2027,
+    "url": "https://pakdd2027.org/pages/dates",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper submission deadline: Friday, 4 December 2026 (extended)",
+     "All deadlines are 23:59 AoE",
+     "Paper acceptance notification: Friday, 26 February 2027"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-12-04",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-02-26"
+     }
+    ]
+   }
+  ],
+  "pods": [
+   {
+    "year": 2027,
+    "url": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "May 30, 2026: Full paper submission deadline",
+     "August 11, 2026: Initial notification",
+     "December 3, 2026: Abstract submission deadline",
+     "December 10, 2026: Full paper submission deadline",
+     "February 8, 2027: Initial notification",
+     "All deadlines are 11:59 PM AoE"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-23",
+      "deadline": "2026-05-30",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-08-11"
+     },
+     {
+      "abstract": "2026-12-03",
+      "deadline": "2026-12-10",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-02-08"
+     }
+    ]
+   }
+  ],
+  "sigmetrics": [
+   {
+    "year": 2027,
+    "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Fall: abstract October 2, 2026, paper October 9, 2026, notification December 9, 2026",
+     "Winter: abstract January 4, 2027, paper January 11, 2027, notification March 10, 2027",
+     "Deadlines are hard and at 23:59 pm AoE"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-07-03",
+      "deadline": "2026-07-10",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-09-09"
+     },
+     {
+      "abstract": "2026-10-02",
+      "deadline": "2026-10-09",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-12-09"
+     },
+     {
+      "abstract": "2027-01-04",
+      "deadline": "2027-01-11",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-03-10"
+     }
+    ]
+   }
+  ],
+  "csf": [
+   {
+    "year": 2027,
+    "url": "https://www.ieee-security.org/TC/CSF2027/cfp.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Summer: submission August 3, 2026, author notification October 7, 2026",
+     "Fall: submission October 15, 2026, author notification December 14, 2026",
+     "Winter: submission January 28, 2027, author notification April 5, 2027"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-08-03",
+      "noti": "2026-10-07"
+     },
+     {
+      "deadline": "2026-10-15",
+      "noti": "2026-12-14"
+     },
+     {
+      "deadline": "2027-01-28",
+      "noti": "2027-04-05"
+     }
+    ]
+   }
+  ],
+  "gecco": [
+   {
+    "year": 2027,
+    "url": "https://gecco-2027.sigevo.org/Important+Dates",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract submissions for full papers: January 18, 2027",
+     "Full paper submission: January 25, 2027",
+     "Notification of paper acceptance/rejection: March 19, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-01-18",
+      "deadline": "2027-01-25",
+      "noti": "2027-03-19"
+     }
+    ]
+   }
+  ],
+  "sigir": [
+   {
+    "year": 2027,
+    "url": "https://sigir2027.org/pages/submit-full.html",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Important Dates (AoE)",
+     "Full paper abstract submission: January 14, 2027",
+     "Full paper submission: January 21, 2027",
+     "Full paper notification: April 5, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-01-14",
+      "deadline": "2027-01-21",
+      "noti": "2027-04-05"
+     }
+    ]
+   }
+  ],
+  "usenix-security": [
+   {
+    "year": 2027,
+    "url": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Cycle 1 paper submissions due: Tuesday, August 25, 2026",
+     "Cycle 1 notification to authors: Thursday, December 3, 2026",
+     "Cycle 2 paper submissions due: Tuesday, January 26, 2027",
+     "Cycle 2 notification to authors: Thursday, May 6, 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-08-18",
+      "deadline": "2026-08-25",
+      "noti": "2026-12-03"
+     },
+     {
+      "abstract": "2027-01-19",
+      "deadline": "2027-01-26",
+      "noti": "2027-05-06"
+     }
+    ]
+   }
+  ],
+  "cikm": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "mascots": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "performance": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "icsoc": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "emnlp": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
   ]
  }
 }
