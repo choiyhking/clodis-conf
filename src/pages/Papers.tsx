@@ -129,7 +129,7 @@ export default function Papers() {
                     <td><span className="person"><button className="ppl-name" onClick={() => setList({ name: m.name, kind: '' })} title={`All papers of ${m.name}`}><Avatar name={m.name} whole /></button> {m.role && <small className="muted">{m.role}</small>}</span></td>
                     {KINDS.map((k) => (
                       <td key={k.key}>
-                        {n[k.key] ? <button className="ppl-n" onClick={() => setList({ name: m.name, kind: k.key })} title={`${k.label}: show the list`}>{n[k.key]}</button> : <span className="muted">–</span>}
+                        {n[k.key] ? <button className="ppl-n" onClick={() => setList({ name: m.name, kind: k.key })}>{n[k.key]}</button> : <span className="muted">–</span>}
                       </td>
                     ))}
                   </tr>

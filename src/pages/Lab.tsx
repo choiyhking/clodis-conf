@@ -250,11 +250,11 @@ export default function Lab() {
                     <option value="">Role not set</option>{ROLES.map((r) => <option key={r}>{r}</option>)}
                   </select>
                   {withEmail && <>
-                    <input type="email" placeholder="name@gmail.com" defaultValue={emails[m.id]?.email ?? ''} key={emails[m.id]?.email ?? ''} aria-label={`Google address of ${m.name}`}
+                    <input type="email" defaultValue={emails[m.id]?.email ?? ''} key={emails[m.id]?.email ?? ''} aria-label={`Google address of ${m.name}`}
                       onBlur={(e) => setEmail(m, e.target)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
-                    {emailMsg?.id === m.id ? <span className="set-msg" role="status">{emailMsg.text}</span> : <span className="muted">{emailState(m)}</span>}
+                    {emailMsg?.id === m.id ? <span className="set-msg" role="status">{emailMsg.text}</span> : <span className={'sign ' + (!emails[m.id] ? 'none' : emails[m.id].seen ? 'in' : 'wait')}>{emailState(m)}</span>}
                   </>}
-                  <button className="ghost" aria-label={`Remove ${m.name}`} title="Remove" onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>
+                  <button className="ghost" aria-label={`Remove ${m.name}`} onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>
                 </li>
               ))}
               <li className="new">

@@ -182,7 +182,7 @@ export function DateInput({ value, onChange }: { value: string; onChange: (v: st
       <input type="text" inputMode="numeric" placeholder="YYYY-MM-DD" value={text}
         onChange={(e) => { const s = e.target.value; setText(s); if (!s.trim()) onChange(''); else if (isDate(s.trim())) onChange(s.trim()) }}
         onBlur={() => { if (!text.trim()) return; const t = tidy(text); if (t && isDate(t)) { onChange(t); setText(t) } else setText(value) }} />
-      <button type="button" aria-label="Open calendar" title="Open calendar" onClick={() => pick.current?.showPicker?.()}><Icon name="calendar" size={14} /></button>
+      <button type="button" aria-label="Open calendar" onClick={() => pick.current?.showPicker?.()}><Icon name="calendar" size={14} /></button>
       <input ref={pick} className="date-pick" type="date" tabIndex={-1} aria-hidden value={value} onChange={(e) => onChange(e.target.value)} />
     </span>
   )
@@ -609,7 +609,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           {newTopic || topics.length === 0 ? (
             <span className="combo">
               <input value={p.group} onChange={(e) => set('group', e.target.value)} placeholder="Name the new topic" autoFocus={newTopic} />
-              {topics.length > 0 && <button onClick={() => { setNewTopic(false); set('group', '') }} title="Back to the list of existing topics">Cancel</button>}
+              {topics.length > 0 && <button onClick={() => { setNewTopic(false); set('group', '') }}>Cancel</button>}
             </span>
           ) : (
             <span className="combo">
@@ -617,7 +617,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
                 <option value="">No topic</option>
                 {topics.map((g) => <option key={g}>{g}</option>)}
               </select>
-              <button onClick={() => { setNewTopic(true); set('group', '') }} title="Create a new topic"><Icon name="plus" size={14} /> New</button>
+              <button onClick={() => { setNewTopic(true); set('group', '') }}><Icon name="plus" size={14} /> New</button>
             </span>
           )}
         </Field>
@@ -706,7 +706,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
             {links.map((l, i) => (
               <span className="combo" key={i}>
                 <input value={l} placeholder="e.g., the Overleaf project, code repository or slides (https://…)" onChange={(e) => setLinks(links.map((x, j) => (j === i ? e.target.value : x)))} />
-                {/^https?:\/\//.test(l) && <a className="btn" href={l} target="_blank" rel="noreferrer" title="Open"><Icon name="link" size={14} /></a>}
+                {/^https?:\/\//.test(l) && <a className="btn" href={l} target="_blank" rel="noreferrer" aria-label="Open link"><Icon name="link" size={14} /></a>}
                 <button className="ghost" onClick={() => setLinks(links.filter((_, j) => j !== i))} aria-label="Remove link"><Icon name="close" size={14} /></button>
               </span>
             ))}

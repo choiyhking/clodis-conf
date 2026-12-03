@@ -105,7 +105,7 @@ export default function App() {
   return (
     <div className="app">
       <aside className="side">
-        <div className="brand" title={LAB_NAME}><b>{APP_NAME}</b></div>
+        <div className="brand"><b>{APP_NAME}</b></div>
         <nav>
           {tabs.map((t) => (
             <button key={t.key} className={shownTab === t.key ? 'on' : ''} onClick={() => setTab(t.key)} aria-current={shownTab === t.key ? 'page' : undefined}>
@@ -141,7 +141,7 @@ export default function App() {
             </div>
           )}
           {!guest && !locked && (
-            <button className="me" onClick={() => setPickName(true)} title={me ? 'Switch to another name' : 'Pick your name'}>
+            <button className="me" onClick={() => setPickName(true)}>
               <Avatar name={me || '?'} dot />
               <span className="me-text">
                 <b>{me || 'Pick your name'}</b>
