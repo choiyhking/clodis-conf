@@ -840,6 +840,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           {conf.area && <span className="tag" title={areaName(conf.area)}>{conf.area}</span>}
           {conf.blind && <span className="tag">{conf.blind}-blind</span>}
           <span className="tag"><Place location={live.location} /></span>
+          {!guest && <span className="tag" title="Keeps this conference's dates correct"><span className="muted" style={{ marginRight: 5 }}>Owner</span>{conf.owner || 'Unassigned'}</span>}
         </div>
 
         <ol className="steps">
@@ -879,11 +880,6 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             {!guest && <button onClick={() => setEdit(true)}><Icon name="edit" size={14} /> {live.status === 'estimated' ? 'Enter real dates' : 'Edit'}</button>}
           </div>
         </section>
-
-        {!guest && <section>
-          <h3>Owner</h3>
-          <p className="owner">{conf.owner ? <Avatar name={conf.owner} whole /> : <span className="muted">Unassigned</span>}</p>
-        </section>}
 
         {!guest && <section>
           <h3>Papers</h3>
