@@ -1180,3 +1180,5 @@ input, select, textarea { color: var(--text); }
 .revision .check input { width: 18px; height: 18px; }
 /* On: only the switch changes, the button stays as it is */
 .only-ours.only-ours.on, .only-ours.only-ours.on:hover { background: var(--surface); border-color: var(--line-strong); color: var(--text); }
+/* Deadlines row: the pale yellow of a targeted row on the Deadlines page, so the blue marks stand clear of it */
+.tl-keys.tl-keys, .tl-keys.tl-keys .tl-left, .tl-keys.tl-keys .tl-track { background: color-mix(in srgb, var(--row-target) 60%, var(--surface)); }
