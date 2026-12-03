@@ -137,9 +137,9 @@ export default function Papers() {
             </table>
           </div>
         </div>
-        <div>
+        <div className="log-col">
           <h2>Submission log</h2>
-          <div className="card">
+          <div className="card log-card">
             {log.length === 0 ? (
               <p className="empty">Results appear here when a paper is marked Accepted or Rejected.</p>
             ) : (

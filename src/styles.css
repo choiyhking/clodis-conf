@@ -1130,3 +1130,12 @@ input, select, textarea { color: var(--text); }
 /* Member list as others than the admin see it: names only, nothing to edit */
 .mrow .m-fixed { grid-column: 2 / -1; padding: 6px 10px; font-weight: 600; }
 .m-note { margin: 8px 2px 0; font-size: 12.5px; }
+/* Timeline deadline marks: no white box on hover, the name is underlined instead */
+.key:hover, .key:focus { background: none; box-shadow: none; }
+.key:hover span { text-decoration: underline; text-underline-offset: 2px; }
+/* Research: the submission log is as tall as the People table beside it and scrolls inside */
+@media (min-width: 901px) {
+  .two .log-col { display: flex; flex-direction: column; }
+  .two .log-col .log-card { flex: 1 1 0; height: 0; min-height: 180px; overflow: auto; }
+  .two .log-card thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px 0 var(--line); }
+}
