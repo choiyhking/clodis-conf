@@ -382,13 +382,16 @@
      "Paper abstract submission: December 11, 2026",
      "Full paper submission: December 18, 2026",
      "Author rebuttal period: February 15-19, 2027",
-     "Paper notification: March 8, 2027"
+     "Paper notification: March 8, 2027",
+     "December 18, 2026 AoE"
     ],
     "rounds": [
      {
       "abstract": "2026-12-11",
       "deadline": "2026-12-18",
-      "noti": "2027-03-08"
+      "noti": "2027-03-08",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -768,22 +771,27 @@
    {
     "year": 2027,
     "url": "https://www.sacmat.org/2027/call-for-papers.php",
-    "result": "incomplete",
+    "result": "complete",
     "checkedAt": "2026-12-03",
     "evidence": [
      "Paper Submission October 30, 2026 November 4, 2026",
      "Author Notification December 21, 2026",
      "Paper Submission February 12, 2027",
-     "Author Notification March 29, 2027"
+     "Author Notification March 29, 2027",
+     "All deadline times are 11:59 PM AoE (UTC-12)."
     ],
     "rounds": [
      {
       "deadline": "2026-11-04",
-      "noti": "2026-12-21"
+      "noti": "2026-12-21",
+      "time": "23:59",
+      "tz": "AoE"
      },
      {
       "deadline": "2027-02-12",
-      "noti": "2027-03-29"
+      "noti": "2027-03-29",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -851,7 +859,7 @@
    {
     "year": 2027,
     "url": "https://2027.splashcon.org/track/splashoopsla2027",
-    "result": "incomplete",
+    "result": "complete",
     "checkedAt": "2026-12-03",
     "evidence": [
      "Submission (Round 1): Wed 14 Oct 2026",
@@ -863,11 +871,15 @@
     "rounds": [
      {
       "deadline": "2026-10-14",
-      "noti": "2026-12-18"
+      "noti": "2026-12-18",
+      "time": "23:59",
+      "tz": "AoE"
      },
      {
       "deadline": "2027-04-07",
-      "noti": "2027-07-02"
+      "noti": "2027-07-02",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -898,7 +910,7 @@
    {
     "year": 2027,
     "url": "https://virtual.aistats.org/Conferences/2027",
-    "result": "incomplete",
+    "result": "complete",
     "checkedAt": "2026-12-03",
     "evidence": [
      "Abstract deadline: Sep 29 '26 (Anywhere on Earth)",
@@ -909,7 +921,9 @@
      {
       "abstract": "2026-09-29",
       "deadline": "2026-10-06",
-      "noti": "2027-01-20"
+      "noti": "2027-01-20",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -918,7 +932,7 @@
    {
     "year": 2027,
     "url": "https://www.asplos-conference.org/asplos2027/cfp/",
-    "result": "incomplete",
+    "result": "complete",
     "checkedAt": "2026-12-03",
     "evidence": [
      "Full paper submission - April 15, 2026",
@@ -930,11 +944,15 @@
     "rounds": [
      {
       "deadline": "2026-04-15",
-      "noti": "2026-07-27"
+      "noti": "2026-07-27",
+      "time": "23:59",
+      "tz": "AoE"
      },
      {
       "deadline": "2026-09-09",
-      "noti": "2026-12-21"
+      "noti": "2026-12-21",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -943,7 +961,7 @@
    {
     "year": 2027,
     "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
-    "result": "incomplete",
+    "result": "complete",
     "checkedAt": "2026-12-03",
     "evidence": [
      "Paper Registration Deadline: Nov 10 '26 (Anywhere on Earth)",
@@ -954,7 +972,9 @@
      {
       "abstract": "2026-11-10",
       "deadline": "2026-11-16",
-      "noti": "2027-02-25"
+      "noti": "2027-02-25",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -984,7 +1004,7 @@
    {
     "year": 2027,
     "url": "https://dsn2027-berlin.github.io/important-dates/",
-    "result": "incomplete",
+    "result": "complete",
     "checkedAt": "2026-12-03",
     "evidence": [
      "November 25, 2026 | Abstract Submission Deadline",
@@ -996,7 +1016,9 @@
      {
       "abstract": "2026-11-25",
       "deadline": "2026-12-02",
-      "noti": "2027-03-18"
+      "noti": "2027-03-18",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -1042,7 +1064,7 @@
    {
     "year": 2027,
     "url": "https://2027.eurosys.org/cfp.html",
-    "result": "incomplete",
+    "result": "complete",
     "checkedAt": "2026-12-03",
     "evidence": [
      "Full paper submissions due: Thursday, May 14, 2026",
@@ -1055,12 +1077,16 @@
      {
       "abstract": "2026-05-07",
       "deadline": "2026-05-14",
-      "noti": "2026-08-21"
+      "noti": "2026-08-21",
+      "time": "23:59",
+      "tz": "AoE"
      },
      {
       "abstract": "2026-09-17",
       "deadline": "2026-09-24",
-      "noti": "2027-01-29"
+      "noti": "2027-01-29",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -1316,12 +1342,15 @@
     "checkedAt": "2026-12-03",
     "evidence": [
      "Submission deadline: Nov 5, 2026",
-     "Notification: Jan 28, 2027 (tenative)"
+     "Notification: Jan 28, 2027 (tenative)",
+     "(All times UTC-12, or Anywhere on Earth.)"
     ],
     "rounds": [
      {
       "deadline": "2026-11-05",
-      "noti": "2027-01-28"
+      "noti": "2027-01-28",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -1445,11 +1474,15 @@
     "rounds": [
      {
       "deadline": "2026-08-21",
-      "noti": "2026-11-13"
+      "noti": "2026-11-13",
+      "time": "23:59",
+      "tz": "AoE"
      },
      {
       "deadline": "2026-12-11",
-      "noti": "2027-03-31"
+      "noti": "2027-03-31",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -1464,13 +1497,16 @@
      "Abstract registration deadline: 6 January 2027",
      "Paper submission deadline: 13 January 2027",
      "Early rejection notification: 11 March 2027",
-     "Acceptance notification: 18 April 2027"
+     "Acceptance notification: 18 April 2027",
+     "Important dates (AoE)"
     ],
     "rounds": [
      {
       "abstract": "2027-01-06",
       "deadline": "2027-01-13",
-      "noti": "2027-04-18"
+      "noti": "2027-04-18",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -1488,7 +1524,9 @@
     "rounds": [
      {
       "deadline": "2026-12-15",
-      "noti": "2027-02-18"
+      "noti": "2027-02-18",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -1680,20 +1718,27 @@
     "evidence": [
      "Summer: submission August 3, 2026, author notification October 7, 2026",
      "Fall: submission October 15, 2026, author notification December 14, 2026",
-     "Winter: submission January 28, 2027, author notification April 5, 2027"
+     "Winter: submission January 28, 2027, author notification April 5, 2027",
+     "Important Dates AoE (UTC-12h)"
     ],
     "rounds": [
      {
       "deadline": "2026-08-03",
-      "noti": "2026-10-07"
+      "noti": "2026-10-07",
+      "time": "23:59",
+      "tz": "AoE"
      },
      {
       "deadline": "2026-10-15",
-      "noti": "2026-12-14"
+      "noti": "2026-12-14",
+      "time": "23:59",
+      "tz": "AoE"
      },
      {
       "deadline": "2027-01-28",
-      "noti": "2027-04-05"
+      "noti": "2027-04-05",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -1734,7 +1779,9 @@
      {
       "abstract": "2027-01-14",
       "deadline": "2027-01-21",
-      "noti": "2027-04-05"
+      "noti": "2027-04-05",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -1749,18 +1796,23 @@
      "Cycle 1 paper submissions due: Tuesday, August 25, 2026",
      "Cycle 1 notification to authors: Thursday, December 3, 2026",
      "Cycle 2 paper submissions due: Tuesday, January 26, 2027",
-     "Cycle 2 notification to authors: Thursday, May 6, 2027"
+     "Cycle 2 notification to authors: Thursday, May 6, 2027",
+     "Important Information (AoE)"
     ],
     "rounds": [
      {
       "abstract": "2026-08-18",
       "deadline": "2026-08-25",
-      "noti": "2026-12-03"
+      "noti": "2026-12-03",
+      "time": "23:59",
+      "tz": "AoE"
      },
      {
       "abstract": "2027-01-19",
       "deadline": "2027-01-26",
-      "noti": "2027-05-06"
+      "noti": "2027-05-06",
+      "time": "23:59",
+      "tz": "AoE"
      }
     ]
    }
@@ -1806,6 +1858,75 @@
    }
   ],
   "emnlp": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "secon": [
+   {
+    "year": 2027,
+    "url": "https://secon2027.ieee-secon.org/",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "22 Dec 2026 Paper Submission Deadline: Extended Date",
+     "15 Feb 2027 Acceptance Notification"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-12-22",
+      "noti": "2027-02-15"
+     }
+    ]
+   }
+  ],
+  "infocom": [
+   {
+    "year": 2027,
+    "url": "https://infocom2027.ieee-infocom.org/call-papers",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract Due: Friday, 24 July 2026 (11:59 p.m. AOE)",
+     "Full Paper Due: Friday, 31 July 2026 (11:59 p.m. AOE)",
+     "Early-Reject Notification: Friday, 9 October 2026",
+     "Acceptance Notification: Tuesday, 8 December 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-07-24",
+      "deadline": "2026-07-31",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-12-08"
+     }
+    ]
+   }
+  ],
+  "noms": [
+   {
+    "year": 2027,
+    "url": "https://noms2027.ieee-noms.org/authors/call-technical-session-paper",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper registration & submission: 9 November 2026 30 November 2026 (firm)",
+     "Notification of acceptance: 15 February 2027"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-11-30",
+      "noti": "2027-02-15"
+     }
+    ]
+   }
+  ],
+  "sdm": [
    {
     "year": 2027,
     "url": "",
