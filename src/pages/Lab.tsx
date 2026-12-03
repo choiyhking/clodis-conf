@@ -255,7 +255,6 @@ export default function Lab() {
                       onBlur={(e) => setEmail(m, e.target)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
                     {emailMsg?.id === m.id ? <span className="set-msg" role="status">{emailMsg.text}</span> : <span className={'sign ' + (!emails[m.id] ? 'none' : emails[m.id].seen ? 'in' : 'wait')}>{emailState(m)}</span>}
                     <button className={'adm-toggle' + (emails[m.id]?.admin || own(m) ? ' on' : '') + (own(m) ? ' self' : '')} aria-pressed={!!emails[m.id]?.admin || own(m)} disabled={!emails[m.id] || own(m)}
-                      title={own(m) ? 'You are an admin. You cannot take your own rights away' : !emails[m.id] ? 'Needs a Google address first' : emails[m.id].admin ? 'Has the same rights as you. Click to take them back' : 'Give this member the same rights as you'}
                       onClick={() => setAdmin(m, !emails[m.id]?.admin)}>Admin</button>
                   </>}
                   {own(m) ? <span /> : <button className="ghost" aria-label={`Remove ${m.name}`} onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>}
