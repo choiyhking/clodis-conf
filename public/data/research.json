@@ -938,6 +938,99 @@
      }
     ]
    }
+  ],
+  "cvpr": [
+   {
+    "year": 2027,
+    "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper Registration Deadline: Nov 10 '26 (Anywhere on Earth)",
+     "Submission Deadline: Nov 16 '26 (Anywhere on Earth)",
+     "Final Decisions: Feb 25 '27 (Anywhere on Earth)"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-11-10",
+      "deadline": "2026-11-16",
+      "noti": "2027-02-25"
+     }
+    ]
+   }
+  ],
+  "dasfaa": [
+   {
+    "year": 2027,
+    "url": "https://dasfaa2027.github.io/CallforResearchTrack/list.htm",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper Submission: November 25, 2026",
+     "Acceptance Notification: January 25, 2027",
+     "All deadlines are 23:59 Anywhere on Earth (AoE)"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-11-25",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-01-25"
+     }
+    ]
+   }
+  ],
+  "dsn": [
+   {
+    "year": 2027,
+    "url": "https://dsn2027-berlin.github.io/important-dates/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "November 25, 2026 | Abstract Submission Deadline",
+     "December 2, 2026 | Paper Submission Deadline",
+     "March 18, 2027 | Notification to Authors",
+     "All dates refer to AoE time (Anywhere on Earth)."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-11-25",
+      "deadline": "2026-12-02",
+      "noti": "2027-03-18"
+     }
+    ]
+   }
+  ],
+  "edbt": [
+   {
+    "year": 2027,
+    "url": "https://edbticdt2027.github.io/?contents=important_dates.html",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "All deadlines are at 5 pm PT (Pacific Time)",
+     "Research track - 1st cycle Paper submission: 4-Feb-2026",
+     "Research track - 2nd cycle Paper submission: 10-Jun-2026",
+     "Research track - 3rd cycle Paper submission: 7-Oct-2026"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-02-04",
+      "time": "17:00",
+      "tz": "PT"
+     },
+     {
+      "deadline": "2026-06-10",
+      "time": "17:00",
+      "tz": "PT"
+     },
+     {
+      "deadline": "2026-10-07",
+      "time": "17:00",
+      "tz": "PT"
+     }
+    ]
+   }
   ]
  }
 }
