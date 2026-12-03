@@ -80,7 +80,7 @@ export default function Timeline() {
   const afterOf = (p: Paper) => {
     if (p.status !== 'accepted' || !p.target) return []
     const ev = confStart(p)
-    return [...paperOwnDates(p, rowOf(p)), ...(ev ? [{ label: 'Conference', date: ev }] : [])].filter((a) => a.date).sort((a, b) => a.date.localeCompare(b.date))
+    return [...paperOwnDates(p), ...(ev ? [{ label: 'Conference', date: ev }] : [])].filter((a) => a.date).sort((a, b) => a.date.localeCompare(b.date))
   }
   /** The day the result of the current attempt arrived, when it differs from the notification date (an early reject, a decision on a revision). */
   const decidedOn = (p: Paper) => {
@@ -165,17 +165,15 @@ export default function Timeline() {
 
     const from = cursor > start ? cursor : start
     const to = t?.deadline ?? today
-    const lab = t ? inBar(cursor, to, t.label) : ''
     const show = to > start && from < end && from < to
     const w = x(to) - x(from)
     // End of the review. Still under review: when this paper expects its result (the conference's notification
     // unless the paper has its own date). Decided: the day the result really came.
     const back = p.status === 'submitted' ? resultDueOf(p) : decidedOn(p)
     const revising = p.status === 'submitted' && !!p.revision
-    // The revision starts when the reviewers asked for it: the notification date or the day it was marked,
-    // whichever is earlier, and runs to its deadline. Without a deadline there is no bar, only the colour.
+    // The revision runs from the day the authors gave (else the notification date) to its deadline. Without a deadline there is no bar, only the colour.
     const revDue = revising && t && p.revisionDue && p.revisionDue > t.deadline && p.revisionDue < back ? p.revisionDue : ''
-    const revA = revising && t ? [t.noti, p.revisionOn ?? ''].filter((d) => d > t.deadline && d < (revDue || back)).sort()[0] ?? '' : ''
+    const revA = revising && t ? [p.revisionOn ?? '', t.noti].find((d) => d > t.deadline && d < (revDue || back)) ?? '' : ''
     const reviewing = t && !working && back && back > t.deadline && back > start && t.deadline < end
     // While a paper is being written, only the time already spent is filled in; the stretch from today to the
     // deadline is drawn as an outline, so the bar reads as "this far, this much to go".
@@ -204,7 +202,6 @@ export default function Timeline() {
         })}
         {show && !split && (
           <div className={`bar ps-${p.status}` + (t ? '' : ' open') + (revising ? ' revising' : '')} style={{ left: `${x(from)}%`, width: `${w}%` }}>
-            {lab && <span>{lab}</span>}
           </div>
         )}
         {show && split && (
@@ -214,7 +211,6 @@ export default function Timeline() {
             </div>
           </>
         )}
-        {t && show && working && (split || !lab) && <span className="bar-out" style={{ left: `calc(${x(to)}% + 8px)` }}>{t.label}</span>}
         {reviewing && (
           <>
             {/* In revision the whole row is in the revision colour: waiting is hatched, the revision itself is a bar of its own. */}
@@ -240,7 +236,6 @@ export default function Timeline() {
               {pts.filter((a) => inWin(a.date)).map((a, i) => (
                 <i key={i} className={'aft-dot' + (a.date < today ? ' past' : '')} style={{ left: `${x(a.date)}%` }} title={`${a.label} · ${fmt(a.date)}`}><span>{a.label}</span></i>
               ))}
-              {inWin(z) && !(show && lab) && <span className="bar-out aft-name" style={{ left: `calc(${x(z)}% + 16px)` }}>{t!.label}</span>}
             </>
           )
         })()}
@@ -249,6 +244,16 @@ export default function Timeline() {
             {p.status === 'accepted' ? '✓' : p.status === 'rejected' ? '✕' : ''}
           </i>
         )}
+        {(() => {
+          // The venue of the current attempt is written once, to the right of where the row ends, in the row's
+          // colour. Earlier attempts keep their names inside their bars.
+          if (!t) return null
+          const pts = afterOf(p)
+          const last = pts.length ? pts[pts.length - 1].date : ''
+          const endAt = working ? to : [last, back, t.deadline].filter(Boolean).sort().pop()!
+          if (!inWin(endAt)) return null
+          return <span className={`bar-out end-name ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `calc(${x(endAt)}% + ${working ? 8 : 16}px)` }}>{t.label}</span>
+        })()}
       </>
     )
   }

@@ -32,14 +32,10 @@ const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 /** Every date in the UI is shown as ISO 2026-11-17; this only blanks out missing values. */
 export const fmt = (d: string) => (isDate(d) ? d : '')
 export const fmtShort = fmt
-/**
- * An accepted paper's dates: camera-ready and whatever else its authors keep. Until they edit the list it is
- * the collected dates of the round that fall after the result.
- */
-export const paperOwnDates = (p: Paper, row?: { more?: Milestone[] }) => {
+/** An accepted paper's dates: camera-ready and whatever else its authors add. Nothing is filled in for them. */
+export const paperOwnDates = (p: Paper) => {
   if (p.status !== 'accepted' || !p.target) return []
-  if (p.after?.length) return p.after
-  return paperDates(row?.more, p.target.noti || p.target.deadline)
+  return p.after ?? []
 }
 /**
  * When a paper under review expects its result: the conference's notification date, unless this paper has its

@@ -553,8 +553,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const targetRow = p.target ? rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) : undefined
   const [afterTouched, setAfterTouched] = useState(false)
   const accepted = p.status === 'accepted'
-  const fromConf = paperOwnDates({ ...p, after: undefined }, targetRow)
-  const suggested = fromConf.length || !accepted ? fromConf : [{ label: 'Camera-ready', date: '' }]
+  const suggested = accepted ? [{ label: 'Camera-ready', date: '' }] : []
   const own = accepted && (afterTouched || !!p.after?.length) // the authors keep their own list; otherwise it follows the conference
   const after = own ? p.after ?? [] : suggested
   const setAfter = (v: { label: string; date: string }[]) => { setAfterTouched(true); setP((x) => ({ ...x, after: v })) }
@@ -579,7 +578,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
     await save('papers', {
       ...p, history, links: links.map((l) => l.trim()).filter(Boolean), link: '',
       after: (own ? after : []).filter((a) => a.label.trim() && isDate(a.date)).map((a) => ({ label: a.label.trim(), date: a.date })),
-      resultDue: due, revision: reviewing && !!p.revision, revisionDue: reviewing && p.revision && isDate(p.revisionDue ?? '') ? p.revisionDue : undefined, revisionOn: reviewing && p.revision ? p.revisionOn : undefined,
+      resultDue: due, revision: reviewing && !!p.revision, revisionDue: reviewing && p.revision && isDate(p.revisionDue ?? '') ? p.revisionDue : undefined, revisionOn: reviewing && p.revision && isDate(p.revisionOn ?? '') ? p.revisionOn : undefined,
     })
     onClose()
   }
@@ -643,7 +642,10 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
                 <label className={'chip pick' + (p.revision ? ' on' : '')}>
                   <input type="checkbox" checked={!!p.revision} onChange={(e) => setP((x) => ({ ...x, revision: e.target.checked, revisionOn: e.target.checked ? x.revisionOn || today : undefined }))} /> In revision
                 </label>
-                {p.revision && <><small className="muted">Revision due</small><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} /></>}
+                {p.revision && <>
+                  <small className="muted">from</small><DateInput value={p.revisionOn ?? ''} onChange={(v) => set('revisionOn', v)} />
+                  <small className="muted">due</small><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} />
+                </>}
               </span>
               <span className="after-foot">
                 <small className="muted">Result expected</small>
