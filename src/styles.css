@@ -1147,3 +1147,13 @@ input, select, textarea { color: var(--text); }
 /* Targeting: the + is always there (it used to appear only under the pointer), as a small dashed chip that is easy to hit */
 .sched .targeting .add { opacity: 1; width: 30px; height: 26px; padding: 0; justify-content: center; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--muted); background: none; }
 .sched .targeting .add:hover, .sched .targeting .add:focus-visible { border-style: solid; border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+/* Lab, admin area: one line per member with everything the admin changes about them */
+.adm-members { list-style: none; margin: 0; padding: 0 16px 8px; }
+.adm-members li { display: grid; grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 124px 30px; align-items: center; gap: 8px 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.adm-members.no-email li { grid-template-columns: minmax(110px, 1fr) 160px 30px; max-width: 560px; }
+.adm-members li.new, .adm-members.no-email li.new { grid-template-columns: minmax(110px, 1fr) 140px auto; max-width: 560px; }
+.adm-members input, .adm-members select { width: 100%; min-width: 0; }
+.adm-members .m-name { font-weight: 600; }
+.adm-members li.new .m-name { font-weight: 400; }
+.adm-members .ghost:hover { color: var(--hot); background: var(--hot-soft); }
+@media (max-width: 760px) { .adm-members li, .adm-members.no-email li { grid-template-columns: 1fr 1fr; } }

@@ -144,6 +144,7 @@ export default function Lab() {
   const members = sortMembers(data.members)
   // Who is in the lab is the admin's to change (the database refuses anyone else); a browser-only copy has no admin.
   const manage = MODE === 'local' || access === 'admin'
+  const withEmail = !!supabase && access === 'admin' // the Google addresses exist only in shared mode
   const groups = [...new Set(members.map((m) => m.role))].sort((a, b) => roleRank(a) - roleRank(b))
 
   return (
@@ -164,25 +165,12 @@ export default function Lab() {
                 {members.filter((m) => m.role === g).map((m) => (
                   <div key={m.id} className="mrow">
                     <Avatar name={m.name} dot />
-                    {manage ? <>
-                      <input className="m-name" defaultValue={m.name} key={m.name} aria-label="Name" onBlur={(e) => rename(m, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
-                      <select value={m.role} onChange={(e) => save('members', { ...m, role: e.target.value as Role })} aria-label="Role">
-                        <option value="">Role not set</option>{ROLES.map((r) => <option key={r}>{r}</option>)}
-                      </select>
-                      <button className="ghost" aria-label={`Remove ${m.name}`} title="Remove" onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>
-                    </> : <b className="m-fixed">{m.name}</b>}
+                    <b className="m-fixed">{m.name}</b>
                   </div>
                 ))}
               </div>
             ))}
           </div>
-          {!manage && <p className="muted m-note">Only the admin adds, renames or removes members.</p>}
-          {manage && <div className="mrow new card">
-            <Icon name="plus" size={14} />
-            <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="New member name" />
-            <select value={role} onChange={(e) => setRole(e.target.value as Role)} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}</select>
-            <button className="primary" onClick={add} disabled={!name.trim()}>Add</button>
-          </div>}
         </div>
 
         <div>
@@ -235,26 +223,37 @@ export default function Lab() {
         </Row>}
       </div>
 
-      {access === 'admin' && (
+      {manage && (
         <>
           <h2>Admin</h2>
           <div className="card settings admin">
-            <Row title="Google sign-in">
-              Type each member's Google address. They press Sign in with Google and are in under their own name, on any device. Empty the box (a graduate) and only that person is cut off.
-              {!google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
+            <Row title="Members">
+              Add, rename or remove members and set their role.
+              {withEmail && <> A member signs in with the Google address typed here, under their own name, on any device. Empty the box (a graduate) and only that person is cut off.</>}
+              {withEmail && !google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
             </Row>
-            <ul className="plinks">
+            <ul className={'adm-members' + (withEmail ? '' : ' no-email')}>
               {members.map((m) => (
                 <li key={m.id}>
-                  <Avatar name={m.name} whole />
-                  <input type="email" placeholder="name@gmail.com" defaultValue={emails[m.id]?.email ?? ''} key={emails[m.id]?.email ?? ''} aria-label={`Google address of ${m.name}`}
-                    onBlur={(e) => setEmail(m, e.target)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
-                  <span className="muted">{emailState(m)}</span>
-                  {emailMsg?.id === m.id && <span className="set-msg" role="status">{emailMsg.text}</span>}
+                  <input className="m-name" defaultValue={m.name} key={m.name} aria-label="Name" onBlur={(e) => rename(m, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+                  <select value={m.role} onChange={(e) => save('members', { ...m, role: e.target.value as Role })} aria-label="Role">
+                    <option value="">Role not set</option>{ROLES.map((r) => <option key={r}>{r}</option>)}
+                  </select>
+                  {withEmail && <>
+                    <input type="email" placeholder="name@gmail.com" defaultValue={emails[m.id]?.email ?? ''} key={emails[m.id]?.email ?? ''} aria-label={`Google address of ${m.name}`}
+                      onBlur={(e) => setEmail(m, e.target)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+                    {emailMsg?.id === m.id ? <span className="set-msg" role="status">{emailMsg.text}</span> : <span className="muted">{emailState(m)}</span>}
+                  </>}
+                  <button className="ghost" aria-label={`Remove ${m.name}`} title="Remove" onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>
                 </li>
               ))}
+              <li className="new">
+                <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="New member name" />
+                <select value={role} onChange={(e) => setRole(e.target.value as Role)} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}</select>
+                <button className="primary" onClick={add} disabled={!name.trim()}>Add</button>
+              </li>
             </ul>
-            {session && (
+            {session && access === 'admin' && (
               <Row title="Admin account" actions={<>
                 <button onClick={() => setChangePw(true)}>Change password</button>
                 <button onClick={() => confirm('Sign out?') && supabase!.auth.signOut()}>Sign out</button>
