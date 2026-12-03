@@ -54,7 +54,7 @@ else {
           if (r.deadline < `${e.year - 2}-06-01` || r.deadline > `${e.year}-12-31`) bad(rat, `deadline ${r.deadline} does not belong to the ${e.year} edition`)
           if (r.abstract && (!isDate(r.abstract) || r.abstract > r.deadline)) bad(rat, 'abstract must be a date on or before the deadline')
           if (r.noti && (!isDate(r.noti) || r.noti <= r.deadline)) bad(rat, 'noti must be a date after the deadline')
-          if ((r.time === undefined) !== (r.tz === undefined)) bad(rat, 'time and tz go together')
+          if (r.time !== undefined && r.tz === undefined) bad(rat, 'a time needs its tz (tz alone is fine: the page named a zone but no clock time)')
           if (r.time !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)) bad(rat, 'time must be HH:MM')
           if (r.tz !== undefined && !ZONE.test(r.tz)) bad(rat, `tz "${r.tz}" is not one the site understands (AoE, UTC, UTC-5, PT, ET, CET, KST…)`)
         })

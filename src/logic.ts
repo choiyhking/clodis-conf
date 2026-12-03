@@ -115,10 +115,11 @@ const HOUR = 3600000
  * shown as closed while it might still be open.
  */
 export function closesAt(date: string, time?: string, tz?: string): { at: number; exact: boolean } {
-  const off = time && tz && /^\d{2}:\d{2}$/.test(time) ? tzOffset(tz, date) : null
-  return off === null
-    ? { at: Date.parse(`${date}T23:59:00Z`) + 12 * HOUR, exact: false }
-    : { at: Date.parse(`${date}T${time}:00Z`) - off * HOUR, exact: true }
+  const stated = !!time && /^\d{2}:\d{2}$/.test(time)
+  const off = tz ? tzOffset(tz, date) : null
+  // A zone without a time of day (the page says "AoE" and nothing more): the end of that day in that zone, not exact.
+  if (off === null || !stated) return { at: Date.parse(`${date}T23:59:00Z`) - (off ?? -12) * HOUR, exact: false }
+  return { at: Date.parse(`${date}T${time}:00Z`) - off * HOUR, exact: true }
 }
 /** "Closed", hours and minutes once less than a day is left ("18h 05m"), otherwise whole days ("12d"). */
 export function timeLeft(at: number, now: number): { text: string; tone: 'closed' | 'urgent' | 'hot' | 'warm' | 'calm' } {
@@ -347,7 +348,7 @@ export function withResearch(auto: AutoData, research: ResearchData | null): Aut
   const web = (u: unknown) => typeof u === 'string' && /^https?:\/\//i.test(u)
   for (const [confId, editions] of Object.entries(research.confs)) {
     for (const e of Array.isArray(editions) ? editions : []) {
-      // A page that says its dates are "AoE" without a clock time means the end of that day anywhere on Earth.
+      // A page that says its dates are "AoE" without a clock time: the zone is known, the time of day is not.
       const aoe = (Array.isArray(e.evidence) ? e.evidence : []).some((l) => /AoE|anywhere on earth/i.test(String(l)))
       const rounds = (Array.isArray(e.rounds) ? e.rounds : []).filter((r) => isDate(r.deadline)).map((r) => {
         const time = /^\d\d:\d\d$/.test(r.time ?? '') ? r.time : undefined
@@ -355,8 +356,8 @@ export function withResearch(auto: AutoData, research: ResearchData | null): Aut
           abstract: isDate(r.abstract) ? r.abstract : '',
           deadline: r.deadline,
           noti: isDate(r.noti) ? r.noti : '',
-          time: time ?? (aoe ? '23:59' : undefined),
-          tz: time ? (typeof r.tz === 'string' ? r.tz.slice(0, 12) : undefined) : aoe ? 'AoE' : undefined,
+          time,
+          tz: typeof r.tz === 'string' && r.tz ? r.tz.slice(0, 12) : aoe ? 'AoE' : undefined,
         }
       })
       if (!rounds.length || !Number.isInteger(e.year) || !web(e.url)) continue

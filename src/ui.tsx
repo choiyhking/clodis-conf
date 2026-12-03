@@ -839,7 +839,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
               <span>{s.label}</span>
               <b className={live.status === 'estimated' || s.soft ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
               {s.main && <Countdown deadline={live.deadline} today={today} at={live.at} assumed={!live.exact} />}
-              {s.main && !live.exact && live.at > Date.now() && <small className="muted when">Closing time not stated. 23:59 AoE assumed.</small>}
+              {s.main && !live.exact && live.at > Date.now() && <small className="muted when">{live.tz && !live.time ? `Closing time not stated, only the zone (${/^UTC-12$/i.test(live.tz) ? 'AoE' : live.tz}). 23:59 assumed.` : 'Closing time not stated. 23:59 AoE assumed.'}</small>}
               {s.main && live.time && live.tz && (
                 <small className="muted when">{live.time} {/^UTC-12$/i.test(live.tz) ? 'AoE' : live.tz}{toKST(live.deadline, live.time, live.tz) && <> = <b>{toKST(live.deadline, live.time, live.tz)} KST</b></>}</small>
               )}
