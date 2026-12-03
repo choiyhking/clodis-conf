@@ -31,6 +31,7 @@ export interface Deadline {
   note: string
   time?: string // closing time of day a person entered, e.g. "23:59". Empty: the collected one, else 23:59 AoE
   tz?: string // the zone that time is in, e.g. "AoE", "UTC", "PT"
+  extra?: Milestone[] // the round's other dates (rebuttal, early notification, camera-ready…) as a person corrected them; replaces the collected list
   autoSig?: string // the collected value at the time a person confirmed; a later change raises "Changed"
 }
 

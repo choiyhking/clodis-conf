@@ -49,11 +49,6 @@ export const nextStepOf = (p: Paper, row: { more?: Milestone[] } | undefined, to
   const due = resultDueOf(p)
   return paperDates(row?.more, p.target.deadline).filter((a) => a.date >= today && (!due || a.date < due)).sort((a, b) => a.date.localeCompare(b.date))[0]
 }
-/** A round's rebuttal (author response) date, when a source gave one: the day the response is due. */
-export const rebuttalOf = (more?: Milestone[]) => {
-  const m = more?.find((x) => /rebuttal|author.{0,3}(response|feedback)/i.test(x.label))
-  return m ? m.end || m.date : ''
-}
 /** Collected dates of a round that fall after `from`, as lines a paper can keep and edit. A period keeps its last day in the name. */
 export const paperDates = (more: Milestone[] | undefined, from: string) =>
   (more ?? [])
@@ -420,7 +415,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
   const rows: Row[] = []
   for (const d of deadlines) {
     const conf = confById.get(d.confId)
-    if (conf) rows.push({ ...d, conf, virtual: false, at: 0, exact: false })
+    if (conf) rows.push({ ...d, conf, virtual: false, at: 0, exact: false, more: d.extra })
   }
 
   // 1) collected values
@@ -448,7 +443,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
             if (differs && best.autoSig !== autoSig(a)) best.autoDiff = { ...shown, sig: autoSig(a), link: ed.link, source }
             best.sources = a.sources
             best.evidence = a.evidence
-            best.more = a.more
+            if (!best.extra) best.more = a.more // a list a person corrected stays as they left it
             // A row saved without a round (e.g. imported from the sheet) takes the collected round's label,
             // so it reads the same as its sibling rounds.
             // Likewise a saved "2/2" gives way when the collector now knows this entry is a named side track.

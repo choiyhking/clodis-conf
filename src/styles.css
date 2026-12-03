@@ -1050,3 +1050,8 @@ div.me .ghost:hover { color: var(--text); }
 /* Deadlines: the area has a column of its own, right of the rank */
 .sched col.c-area { width: 100px; }
 .sched td.areacol { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Side panel: every date has the same circle, collected or not */
+.steps li.extra::before { width: 12px; height: 12px; left: -7px; top: 4px; }
+/* Deadline editor: an other date is a name, a day and an optional last day */
+.after-row.period { grid-template-columns: minmax(0, 1fr) 132px 132px auto; }
