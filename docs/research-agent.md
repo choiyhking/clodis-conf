@@ -31,6 +31,8 @@ like the dates the daily script collects. This file is the task's instructions.
    the run. Go through it once, every conference one time, in the order printed. Do not ask for the list again.
    - A conference already read before is read again: the point of the daily run is to notice a date that
      changed (a deadline extension, a notification moved). Replace its entry with what the page says today.
+     This holds whatever the date of the last check, today's date included: an entry checked earlier today
+     is read again like any other. Skipping a conference because it "was just read" is a failed run.
    - Do not lose what was already read. If today you see fewer dates than the entry on record holds, replace
      the entry only when the page really no longer states them; when the page simply did not load in full,
      leave the entry as it was. When a date differs from the one on record, say so in the report (old → new).
@@ -135,8 +137,8 @@ timezone conversion. A conference with several rounds (cycles) gets one object p
 - `complete`: deadline, notification and closing time all found (or the page clearly gives no closing time).
 - `incomplete`: the edition's page exists but some of those are not announced yet.
 - `not_found`: no page for the coming edition, or it has no dates yet. Use `"rounds": []`, and `"url": ""` if
-  there is no page. This still gets recorded, so the conference is not re-read tomorrow. Never use it for a
-  page you could not read (see above).
+  there is no page. This still gets recorded; the conference is looked at again on the next run like every
+  other. Never use it for a page you could not read (see above).
 
 ## File format
 
