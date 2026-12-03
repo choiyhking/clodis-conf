@@ -25,7 +25,12 @@ like the dates the daily script collects. This file is the task's instructions.
 
 ## Each run
 
-1. `git fetch origin main && git checkout -B main origin/main` (the checkout may start detached), then `npm ci`.
+1. In the cloud sandbox: `git fetch origin main && git checkout -B main origin/main` (the checkout may start
+   detached), then `npm ci`.
+   On a lab member's computer the folder is their own working copy, so be gentle with it: only
+   `git pull --rebase --autostash` on `main` (never `checkout -B`, `reset` or `clean`), run `npm ci` only if
+   there is no `node_modules` folder, and when committing name the one file:
+   `git commit public/data/research.json -m "…"`. Leave every other changed file exactly as you found it.
 2. Run `node scripts/research-due.mjs --all` ONCE and keep its output: it lists every conference, with what
    is already known, what is missing, and the page addresses on record. That list is the whole worklist for
    the run. Go through it once, every conference one time, in the order printed. Do not ask for the list again.
@@ -67,7 +72,17 @@ On the edition's site, read in this order: Call for Papers / Important Dates, th
 ## When a plain fetch does not show the page
 
 Some sites draw their dates with JavaScript (a plain fetch returns an empty frame), and some refuse requests
-that do not come from a browser. For those, and only those, read the page with a real browser:
+that do not come from a browser. For those, and only those, read the page with a real browser.
+
+**On a lab member's computer (the Claude desktop app)**, use the app's built-in browser, the tools named
+`mcp__Claude_Browser__*`: `navigate` to the address, then `get_page_text`. It is an ordinary browser on an
+ordinary connection, and it reads the IEEE conference sites (SECON, INFOCOM, NOMS) that answer "Request
+Rejected" to everything else, the script below included. Open one page at a time in the same tab, only read:
+no clicking through forms, no sign-in, nothing typed into a page. A page that shows a robot check there
+(a Cloudflare "verify you are human" screen, say) is unreadable: leave it.
+
+**Where there is no built-in browser (the cloud sandbox)**, or for a page the built-in browser could not
+load, use the script. On Windows put `RENDER_CHANNEL=msedge` in front so it uses the Edge already installed:
 
 ```
 npm i --no-save playwright-core     # once per run, on first need
