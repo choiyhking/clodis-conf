@@ -1182,3 +1182,14 @@ input, select, textarea { color: var(--text); }
 .only-ours.only-ours.on, .only-ours.only-ours.on:hover { background: var(--surface); border-color: var(--line-strong); color: var(--text); }
 /* Deadlines row: the pale yellow of a targeted row on the Deadlines page, so the blue marks stand clear of it */
 .tl-keys.tl-keys, .tl-keys.tl-keys .tl-left, .tl-keys.tl-keys .tl-track { background: color-mix(in srgb, var(--row-target) 60%, var(--surface)); }
+/* Member lines: a Save button at the end, lit only when the line was changed */
+@media (min-width: 761px) {
+  .adm-members li:not(.new) { grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 124px 66px 30px 58px; }
+  .adm-members.no-email li:not(.new) { grid-template-columns: minmax(110px, 1fr) 160px 30px 58px; max-width: 620px; }
+}
+.adm-members .m-save { height: 28px; padding: 0 10px; justify-content: center; font-size: 12.5px; }
+.adm-members .m-save:disabled:not(.primary) { opacity: 0.4; }
+/* Links: the remove x sits inside the right end of its box, so every box ends where the fields above do */
+.links .combo > input { padding-right: 34px; }
+.links .combo > .ghost { position: relative; width: 26px; height: 26px; padding: 0; margin-left: -35px; align-self: center; justify-content: center; border-radius: 6px; color: var(--faint); }
+.links .combo > .ghost:hover { color: var(--text); background: var(--sunken); }

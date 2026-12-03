@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { demoData, isDemo, withSampleRoles } from '../demo'
 import { fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
 import { MODE, loadSeed, signInGoogle, supabase, useStore } from '../store'
@@ -41,6 +41,29 @@ const Row = ({ title, children, actions }: { title: string; children: ReactNode;
   </div>
 )
 
+/**
+ * One member's line in the Admin area. What is typed stays on the line until Save is pressed;
+ * Save lights up only when something differs from what is stored.
+ */
+function MemberRow({ m, email, onSave, children }: { m: Member; email: string | null; onSave: (d: { name: string; role: Role; email: string }) => Promise<void>; children: ReactNode }) {
+  const [d, setD] = useState({ name: m.name, role: m.role, email: email ?? '' })
+  useEffect(() => setD({ name: m.name, role: m.role, email: email ?? '' }), [m.name, m.role, email])
+  const dirty = !!d.name.trim() && (d.name.trim() !== m.name || d.role !== m.role || (email !== null && d.email.trim().toLowerCase() !== email))
+  const go = () => { if (dirty) void onSave(d) }
+  const enter = (e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') go() }
+  return (
+    <li>
+      <input className="m-name" value={d.name} aria-label="Name" onChange={(e) => setD({ ...d, name: e.target.value })} onKeyDown={enter} />
+      <select value={d.role} onChange={(e) => setD({ ...d, role: e.target.value as Role })} aria-label="Role">
+        <option value="">Role not set</option>{ROLES.map((r) => <option key={r}>{r}</option>)}
+      </select>
+      {email !== null && <input type="email" value={d.email} aria-label={`Google address of ${m.name}`} onChange={(e) => setD({ ...d, email: e.target.value })} onKeyDown={enter} />}
+      {children}
+      <button className={dirty ? 'primary m-save' : 'm-save'} disabled={!dirty} onClick={go}>Save</button>
+    </li>
+  )
+}
+
 export default function Lab() {
   const { data, rows, today, save, remove, replaceAll, session, access, google, locked, me, setMe } = useStore()
   // Who may sign in with Google: member id → the address the admin listed, and whether it has signed in yet.
@@ -53,12 +76,12 @@ export default function Lab() {
   }
   useEffect(() => { void loadAdmin() }, [access])
   /** Save a member's Google address; an empty box takes them off the list, which signs them out for good. */
-  const setEmail = async (m: Member, box: HTMLInputElement) => {
-    const value = box.value.trim().toLowerCase()
+  const setEmail = async (m: Member, typed: string) => {
+    const value = typed.trim().toLowerCase()
     const before = emails[m.id]?.email ?? ''
     if (value === before) return
-    if (!value && own(m)) { box.value = before; return setEmailMsg({ id: m.id, text: 'You cannot take yourself off the list.' }) }
-    if (!value && !confirm(`Take ${m.name} off the list? They can no longer sign in. Nobody else is affected.`)) return void (box.value = before)
+    if (!value && own(m)) return setEmailMsg({ id: m.id, text: 'You cannot take yourself off the list.' })
+    if (!value && !confirm(`Take ${m.name} off the list? They can no longer sign in. Nobody else is affected.`)) return
     const { error } = await supabase!.rpc('set_member_email', { p_member: m.id, p_email: value })
     setEmailMsg({ id: m.id, text: error ? error.message : value ? 'Saved.' : 'Removed.' })
     void loadAdmin()
@@ -105,6 +128,14 @@ export default function Lab() {
       ...data.papers.filter((p) => p.members.includes(m.name)).map((p) => save('papers', { ...p, members: p.members.map((x) => (x === m.name ? next : x)) })),
     ])
     if (me === m.name) setMe(next)
+  }
+  /** Save on a member's line: name, role and Google address together, only when pressed. */
+  const saveRow = async (m: Member, d: { name: string; role: Role; email: string }) => {
+    const next = d.name.trim()
+    if (!next) return
+    if (next !== m.name) await rename({ ...m, role: d.role }, next)
+    else if (d.role !== m.role) await save('members', { ...m, role: d.role })
+    if (withEmail) await setEmail(m, d.email)
   }
   const exportJson = () => {
     const a = document.createElement('a')
@@ -248,20 +279,14 @@ export default function Lab() {
             </Row>
             <ul className={'adm-members' + (withEmail ? '' : ' no-email')}>
               {members.map((m) => (
-                <li key={m.id}>
-                  <input className="m-name" defaultValue={m.name} key={m.name} aria-label="Name" onBlur={(e) => rename(m, e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
-                  <select value={m.role} onChange={(e) => save('members', { ...m, role: e.target.value as Role })} aria-label="Role">
-                    <option value="">Role not set</option>{ROLES.map((r) => <option key={r}>{r}</option>)}
-                  </select>
+                <MemberRow key={m.id} m={m} email={withEmail ? emails[m.id]?.email ?? '' : null} onSave={(d) => saveRow(m, d)}>
                   {withEmail && <>
-                    <input type="email" defaultValue={emails[m.id]?.email ?? ''} key={emails[m.id]?.email ?? ''} aria-label={`Google address of ${m.name}`}
-                      onBlur={(e) => setEmail(m, e.target)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
                     {emailMsg?.id === m.id ? <span className="set-msg" role="status">{emailMsg.text}</span> : <span className={'sign ' + (!emails[m.id] ? 'none' : emails[m.id].seen ? 'in' : 'wait')}>{emailState(m)}</span>}
                     <button className={'adm-toggle' + (emails[m.id]?.admin || own(m) ? ' on' : '') + (own(m) ? ' self' : '')} aria-pressed={!!emails[m.id]?.admin || own(m)} disabled={!emails[m.id] || own(m)}
                       onClick={() => setAdmin(m, !emails[m.id]?.admin)}>Admin</button>
                   </>}
                   {own(m) ? <span /> : <button className="ghost" aria-label={`Remove ${m.name}`} onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>}
-                </li>
+                </MemberRow>
               ))}
               <li className="new">
                 <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="New member name" />

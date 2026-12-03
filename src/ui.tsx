@@ -695,8 +695,8 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
             {links.map((l, i) => (
               <span className="combo" key={i}>
                 <input value={l} placeholder="e.g., the Overleaf project, code repository or slides (https://…)" onChange={(e) => setLinks(links.map((x, j) => (j === i ? e.target.value : x)))} />
-                {/^https?:\/\//.test(l) && <a className="btn" href={l} target="_blank" rel="noreferrer" aria-label="Open link"><Icon name="link" size={14} /></a>}
                 <button className="ghost" onClick={() => setLinks(links.filter((_, j) => j !== i))} aria-label="Remove link"><Icon name="close" size={14} /></button>
+                {/^https?:\/\//.test(l) && <a className="btn" href={l} target="_blank" rel="noreferrer" aria-label="Open link"><Icon name="link" size={14} /></a>}
               </span>
             ))}
             <button className="ghost add-link" onClick={() => setLinks([...links, ''])}><Icon name="plus" size={14} /> Add link</button>
