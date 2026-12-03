@@ -1,6 +1,6 @@
 # Research agent: reading conference sites
 
-A scheduled Claude task reads the official sites of a few conferences per run and records what they say in
+A scheduled Claude task reads the official site of every tracked conference once a day and records what they say in
 `public/data/research.json`. The site shows these dates as **Auto** until a lab member confirms them, exactly
 like the dates the daily script collects. This file is the task's instructions.
 
@@ -26,13 +26,23 @@ like the dates the daily script collects. This file is the task's instructions.
 ## Each run
 
 1. `git fetch origin main && git checkout -B main origin/main` (the checkout may start detached), then `npm ci`.
-2. `node scripts/research-due.mjs --limit 10` lists the conferences to read, most useful first, with what is
-   already known, what is missing, and the page addresses on record. Read at most those 10, then stop.
+2. Run `node scripts/research-due.mjs --all` ONCE and keep its output: it lists every conference, with what
+   is already known, what is missing, and the page addresses on record. That list is the whole worklist for
+   the run. Go through it once, every conference one time, in the order printed. Do not ask for the list again.
+   - A conference already read before is read again: the point of the daily run is to notice a date that
+     changed (a deadline extension, a notification moved). Replace its entry with what the page says today.
+   - Do not lose what was already read. If today you see fewer dates than the entry on record holds, replace
+     the entry only when the page really no longer states them; when the page simply did not load in full,
+     leave the entry as it was. When a date differs from the one on record, say so in the report (old → new).
+   - A site that is not open yet for the coming edition is normal, not a failure: record `not_found` and move on.
+   - A page you cannot read gets one honest attempt (see below), then is left as it was and named in the
+     report. Never retry it within the run and never let it hold up the others.
 3. For each conference, find the coming edition's official page and read its dates (see below).
 4. Write the result into `public/data/research.json` (format below). Set the top-level `updatedAt` to today.
 5. `node scripts/research-check.mjs` must pass. Fix the file until it does; if you cannot, restore the file
    with `git checkout public/data/research.json` and report why.
-6. `git status` must show only `public/data/research.json` as changed. Commit with the message
+6. Do steps 4 to 6 after every 20 conferences or so and once more at the end, so finished work is kept if the
+   run ends early. `git status` must show only `public/data/research.json` as changed. Commit with the message
    `data: research agent read N conference sites` and push to `main`. If the push is rejected, run
    `git pull --rebase` and push once more; if that fails too, stop and report.
 7. End with a short report: per conference, what you found or why not, and anything odd.
