@@ -646,6 +646,71 @@
     "evidence": [],
     "rounds": []
    }
+  ],
+  "sc": [
+   {
+    "year": 2027,
+    "url": "https://sc27.supercomputing.org/program/papers/",
+    "result": "incomplete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Abstract Submissions Close: THU 25 MAR 2027",
+     "Paper Submissions Close: THU 1 APR 2027 (No Extensions)",
+     "Notifications Sent: THU 1 JUL 2027"
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-03-25",
+      "deadline": "2027-04-01",
+      "noti": "2027-07-01"
+     }
+    ]
+   }
+  ],
+  "raid": [
+   {
+    "year": 2027,
+    "url": "https://raid2027.org",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "The RAID 2027 call for papers will be announced soon."
+    ],
+    "rounds": []
+   }
+  ],
+  "sec": [
+   {
+    "year": 2027,
+    "url": "https://acm-ieee-sec.org/2027/",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Paper submission TBD",
+     "Acceptance notification TBD"
+    ],
+    "rounds": []
+   }
+  ],
+  "neurips": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "rtss": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
   ]
  }
 }
