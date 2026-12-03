@@ -67,13 +67,14 @@ export default function Papers() {
         <div>
           <h1>Research</h1>
         </div>
-        <button className="primary" onClick={() => setPaper(newPaper(me, today))}><Icon name="plus" size={14} /> New paper</button>
       </header>
 
       <div className="filters">
         <select value={who} onChange={(e) => setWho(e.target.value)} aria-label="Person">
           <option value="">Everyone</option>{sortMembers(data.members).map((m) => <option key={m.id}>{m.name}</option>)}
         </select>
+        <span className="grow" />
+        <button className="primary" onClick={() => setPaper(newPaper(me, today))}><Icon name="plus" size={14} /> New paper</button>
       </div>
 
       <div className="board" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(190px, 1fr))` }}>
