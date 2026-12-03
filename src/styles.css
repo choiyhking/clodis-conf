@@ -1178,3 +1178,5 @@ input, select, textarea { color: var(--text); }
 .adm-toggle.self:disabled { opacity: 1; }
 .revision .check { font-size: 14px; font-weight: 500; color: var(--text); }
 .revision .check input { width: 18px; height: 18px; }
+/* On: only the switch changes, the button stays as it is */
+.only-ours.only-ours.on, .only-ours.only-ours.on:hover { background: var(--surface); border-color: var(--line-strong); color: var(--text); }
