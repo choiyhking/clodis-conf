@@ -558,6 +558,94 @@
      }
     ]
    }
+  ],
+  "icse": [
+   {
+    "year": 2027,
+    "url": "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
+    "result": "complete",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "ICSE 2027 will have one submission cycle as follows:",
+     "(Mandatory) Abstract: June 23, 2026",
+     "Submission: June 30, 2026",
+     "Notification: October 20, 2026",
+     "All dates are 23:59:59 AoE (UTC-12h)"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-06-23",
+      "deadline": "2026-06-30",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-10-20"
+     }
+    ]
+   }
+  ],
+  "icpp": [
+   {
+    "year": 2027,
+    "url": "https://icpp2027.github.io/",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "More details, including Call for Papers, coming soon!"
+    ],
+    "rounds": []
+   }
+  ],
+  "icws": [
+   {
+    "year": 2027,
+    "url": "https://services.conferences.computer.org/2027/icws-2027/",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [
+     "Our site is coming soon"
+    ],
+    "rounds": []
+   }
+  ],
+  "hipc": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "infovis": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "iiswc": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
+  ],
+  "micro": [
+   {
+    "year": 2027,
+    "url": "",
+    "result": "not_found",
+    "checkedAt": "2026-12-03",
+    "evidence": [],
+    "rounds": []
+   }
   ]
  }
 }
