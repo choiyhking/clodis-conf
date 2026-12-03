@@ -501,14 +501,13 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
             <span className={'tp-date' + (current?.status === 'estimated' ? ' est' : '')}>{value.deadline}</span>
             {current ? <Countdown deadline={current.deadline} today={today} at={current.at} /> : value.confId ? <span className="cd closed">Closed</span> : <span className="muted">Not tracked</span>}
           </>
-        ) : <span className="muted">Not decided</span>}
+        ) : <span className="muted">Choose a conference</span>}
         <Icon name="down" size={14} />
       </button>
       {open && (
         <div className="tp-pop">
           <input autoFocus type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)} />
           <ul role="listbox">
-            <li><button type="button" className="tp-item" onClick={() => choose(null)}><span className="muted">Not decided</span></button></li>
             <li><button type="button" className={'tp-item' + (value && !value.confId ? ' on' : '')} onClick={() => choose('other')}><span>Other venue <span className="muted">(journal, domestic conference)</span></span></button></li>
             {list.map((r) => (
               <li key={r.id}>
@@ -578,6 +577,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const confStart = p.target ? (rows.find((r) => r.confId === p.target!.confId && r.deadline === p.target!.deadline) ?? rows.find((r) => r.confId === p.target!.confId && r.year === Number(p.target!.label.match(/20\d\d/)?.[0])))?.event ?? '' : ''
   const submit = async () => {
     if (!p.title.trim()) return alert('Give the paper a working title.')
+    if (!researching && !p.target) return alert('Choose a target, or set the status to Researching if there is none yet.')
     if (other && (!p.target!.label.trim() || !isDate(p.target!.deadline))) return alert('The other venue needs a name and a submission date.')
     let history = p.history
     if (decided && p.target) {
@@ -635,7 +635,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
         </div>
         {/* Not a <label>: a label would forward stray clicks inside the open list to the toggle button and close it. */}
         <div className="field span">
-          <span>Target deadline</span>
+          <span>Target{researching ? '' : '*'}</span>
           {researching
             ? <p className="muted no-target">None while researching. Set the status to Writing to choose one.</p>
             : <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r === 'other' ? { confId: '', label: '', deadline: '', noti: '' } : r ? toTarget(r) : null)} />}
@@ -659,28 +659,22 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           </Field>
         )}
         {p.status === 'submitted' && p.target && (
-          <div className="field span">
-            <span>Review</span>
-            <div className="after">
-              <span className="after-foot">
-                <label className={'chip pick' + (p.revision ? ' on' : '')}>
-                  <input type="checkbox" checked={!!p.revision} onChange={(e) => setP((x) => ({ ...x, revision: e.target.checked, revisionOn: e.target.checked ? x.revisionOn || today : undefined }))} /> In revision
-                </label>
-                {p.revision && <>
-                  <small className="muted">from</small><DateInput value={p.revisionOn ?? ''} onChange={(v) => set('revisionOn', v)} />
-                  <small className="muted">due</small><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} />
-                </>}
-              </span>
-              {!other && <span className="after-foot">
-                <small className="muted">Result expected</small>
-                <DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} />
-                <small className="muted">
-                  {p.resultDue && p.resultDue !== p.target.noti
-                    ? <>For this paper only. The conference's notification stays {p.target.noti ? fmt(p.target.noti) : 'TBD'}. <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button></>
-                    : 'The conference\'s notification. Change it for this paper only, e.g. the final decision on a revision.'}
-                </small>
-              </span>}
+          <div className="span review">
+            <h4>Review</h4>
+            <label className="check">
+              <input type="checkbox" checked={!!p.revision} onChange={(e) => setP((x) => ({ ...x, revision: e.target.checked, revisionOn: e.target.checked ? x.revisionOn || today : undefined }))} />
+              The reviewers asked for a revision
+            </label>
+            <div className="grid g3">
+              {!other && <Field label="Result expected"><DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} /></Field>}
+              {p.revision && <>
+                <Field label="Revision since"><DateInput value={p.revisionOn ?? ''} onChange={(v) => set('revisionOn', v)} /></Field>
+                <Field label="Revision due"><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} /></Field>
+              </>}
             </div>
+            {!other && p.resultDue && p.resultDue !== p.target.noti && (
+              <small className="muted">Result expected is for this paper only. The conference's notification stays {p.target.noti ? fmt(p.target.noti) : 'TBD'}. <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button></small>
+            )}
           </div>
         )}
         {accepted && p.target && (

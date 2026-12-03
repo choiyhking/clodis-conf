@@ -1119,3 +1119,9 @@ input, select, textarea { color: var(--text); }
 /* Target dialog header: the notification date reads as large as the submission date */
 .tm-when .muted b { font-size: 15px; font-weight: 700; }
 .tm-when .muted { display: inline-flex; align-items: baseline; gap: 10px; }
+/* Paper editor, review in progress: dates as ordinary fields, the revision as a plain tick box */
+.review { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sunken); }
+.review h4 { margin: 0; font-size: 12.5px; font-weight: 600; }
+.review .grid { margin: 0; }
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; justify-self: start; }
+.check input { width: 16px; height: 16px; padding: 0; margin: 0; accent-color: var(--accent); }
