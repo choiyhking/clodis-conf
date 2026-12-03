@@ -484,11 +484,14 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
   return (
     <div className="tp" ref={ref} onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false) } }}>
       <button type="button" className="tp-btn" onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open}>
-        {value ? (
+        {value && !value.confId ? (
+          // A venue typed in below: the box only says which kind of target this is
+          <><b>Other venue</b><span className="muted">(journal, domestic conference)</span></>
+        ) : value ? (
           <>
-            <b>{value.label || (value.confId ? '' : 'Other venue')}</b>
+            <b>{value.label}</b>
             <span className={'tp-date' + (current?.status === 'estimated' ? ' est' : '')}>{value.deadline}</span>
-            {current ? <Countdown deadline={current.deadline} today={today} at={current.at} /> : value.confId ? <span className="cd closed">Closed</span> : <span className="muted">Not tracked</span>}
+            {current ? <Countdown deadline={current.deadline} today={today} at={current.at} /> : <span className="cd closed">Closed</span>}
           </>
         ) : <span className="muted">Choose a conference</span>}
         <Icon name="down" size={14} />
