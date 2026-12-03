@@ -171,10 +171,11 @@ export default function Timeline() {
     // End of the review. Still under review: when this paper expects its result (the conference's notification
     // unless the paper has its own date). Decided: the day the result really came.
     const back = p.status === 'submitted' ? resultDueOf(p) : decidedOn(p)
-    // A paper in revision keeps its review stretch, drawn in the revision colour from the notification on
-    // (the whole stretch when its result date was never moved past the notification).
     const revising = p.status === 'submitted' && !!p.revision
-    const revFrom = revising && t && t.noti > t.deadline && t.noti < back ? t.noti : ''
+    // The revision starts when the reviewers asked for it: the notification date or the day it was marked,
+    // whichever is earlier, and runs to its deadline. Without a deadline there is no bar, only the colour.
+    const revDue = revising && t && p.revisionDue && p.revisionDue > t.deadline && p.revisionDue < back ? p.revisionDue : ''
+    const revA = revising && t ? [t.noti, p.revisionOn ?? ''].filter((d) => d > t.deadline && d < (revDue || back)).sort()[0] ?? '' : ''
     const reviewing = t && !working && back && back > t.deadline && back > start && t.deadline < end
     // While a paper is being written, only the time already spent is filled in; the stretch from today to the
     // deadline is drawn as an outline, so the bar reads as "this far, this much to go".
@@ -202,7 +203,7 @@ export default function Timeline() {
           )
         })}
         {show && !split && (
-          <div className={`bar ps-${p.status}` + (t ? '' : ' open')} style={{ left: `${x(from)}%`, width: `${w}%` }}>
+          <div className={`bar ps-${p.status}` + (t ? '' : ' open') + (revising ? ' revising' : '')} style={{ left: `${x(from)}%`, width: `${w}%` }}>
             {lab && <span>{lab}</span>}
           </div>
         )}
@@ -216,19 +217,14 @@ export default function Timeline() {
         {t && show && working && (split || !lab) && <span className="bar-out" style={{ left: `calc(${x(to)}% + 8px)` }}>{t.label}</span>}
         {reviewing && (
           <>
-            {(!revising || revFrom) && <div className="rev" style={{ left: `${x(t.deadline)}%`, width: `${x(revFrom || back) - x(t.deadline)}%` }} title={`Under review until ${fmt(revFrom || back)}`} />}
-            {revising && (() => {
-              // Solid while the authors are revising, hatched once the revision is in and they wait again:
-              // the point where it changes is the revision deadline.
-              const a = revFrom || t.deadline
-              const due = p.revisionDue && p.revisionDue > a && p.revisionDue < back ? p.revisionDue : ''
-              return (
-                <>
-                  {due && <div className="rev revising solid" style={{ left: `${x(a)}%`, width: `${x(due) - x(a)}%` }} title={`Revising: revision due ${fmt(due)}`} />}
-                  <div className="rev revising" style={{ left: `${x(due || a)}%`, width: `${x(back) - x(due || a)}%` }} title={due ? `Revision in: result ${fmt(back)}` : `In revision; result ${fmt(back)}`} />
-                </>
-              )
-            })()}
+            {/* In revision the whole row is in the revision colour: waiting is hatched, the revision itself is a bar of its own. */}
+            <div className={'rev' + (revising ? ' revising' : '')} style={{ left: `${x(t.deadline)}%`, width: `${x(revA || back) - x(t.deadline)}%` }} title={`Under review until ${fmt(revA || back)}`} />
+            {revising && revDue && (
+              <div className="bar ps-submitted revising" style={{ left: `${x(revA || t.deadline)}%`, width: `${x(revDue) - x(revA || t.deadline)}%` }} title={`Revising: revision due ${fmt(revDue)}`}>
+                {inBar(revA || t.deadline, revDue, 'Revision') && <span>Revision</span>}
+              </div>
+            )}
+            {revising && (revA || revDue) && <div className="rev revising" style={{ left: `${x(revDue || revA)}%`, width: `${x(back) - x(revDue || revA)}%` }} title={`${revDue ? 'Revision in' : 'In revision'}: result ${fmt(back)}`} />}
           </>
         )}
         {(() => {

@@ -1040,3 +1040,6 @@ div.me .ghost:hover { color: var(--text); }
 .tag.rev-tag { margin-left: 6px; color: var(--revision); border-color: color-mix(in srgb, var(--revision) 40%, transparent); background: color-mix(in srgb, var(--revision) 10%, transparent); }
 /* the part of a revision the authors are still writing: solid up to the revision deadline */
 .rev.revising.solid { background: var(--revision); border-radius: 4px 0 0 4px; }
+/* in revision, the paper's bars take the revision colour too */
+.bar.ps-submitted.revising { background: color-mix(in srgb, var(--revision) 55%, var(--surface)); }
+.bar.ps-submitted.revising span { color: color-mix(in srgb, var(--revision) 45%, var(--text)); }

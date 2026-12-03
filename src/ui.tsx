@@ -538,7 +538,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const [p, setP] = useState<Paper>(paper)
   // Choosing or clearing a target moves the paper between Researching and In progress by itself.
   // A new target is a new attempt: what was true of the last review (its own result date, a revision) goes.
-  const set = <K extends keyof Paper>(k: K, v: Paper[K]) => setP((x) => (k === 'target' ? settleStatus({ ...x, [k]: v, resultDue: undefined, revision: false, revisionDue: undefined }) : { ...x, [k]: v }))
+  const set = <K extends keyof Paper>(k: K, v: Paper[K]) => setP((x) => (k === 'target' ? settleStatus({ ...x, [k]: v, resultDue: undefined, revision: false, revisionDue: undefined, revisionOn: undefined }) : { ...x, [k]: v }))
   const topics = useMemo(() => [...new Set(data.papers.map((x) => x.group).filter(Boolean))].sort(), [data.papers])
   const [newTopic, setNewTopic] = useState(() => !!paper.group && !data.papers.some((x) => x.id !== paper.id && x.group === paper.group) && !data.papers.some((x) => x.group === paper.group))
   const upcoming = useMemo(() => rows.filter((r) => r.deadline >= today), [rows, today])
@@ -579,7 +579,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
     await save('papers', {
       ...p, history, links: links.map((l) => l.trim()).filter(Boolean), link: '',
       after: (own ? after : []).filter((a) => a.label.trim() && isDate(a.date)).map((a) => ({ label: a.label.trim(), date: a.date })),
-      resultDue: due, revision: reviewing && !!p.revision, revisionDue: reviewing && p.revision && isDate(p.revisionDue ?? '') ? p.revisionDue : undefined,
+      resultDue: due, revision: reviewing && !!p.revision, revisionDue: reviewing && p.revision && isDate(p.revisionDue ?? '') ? p.revisionDue : undefined, revisionOn: reviewing && p.revision ? p.revisionOn : undefined,
     })
     onClose()
   }
@@ -641,7 +641,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
             <div className="after">
               <span className="after-foot">
                 <label className={'chip pick' + (p.revision ? ' on' : '')}>
-                  <input type="checkbox" checked={!!p.revision} onChange={(e) => set('revision', e.target.checked)} /> In revision
+                  <input type="checkbox" checked={!!p.revision} onChange={(e) => setP((x) => ({ ...x, revision: e.target.checked, revisionOn: e.target.checked ? x.revisionOn || today : undefined }))} /> In revision
                 </label>
                 {p.revision && <><small className="muted">Revision due</small><DateInput value={p.revisionDue ?? ''} onChange={(v) => set('revisionDue', v)} /></>}
               </span>
@@ -729,7 +729,7 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
       history: failed ? [...p.history, { label: p.target!.label, deadline: p.target!.deadline, result: 'rejected', date: today }] : p.history,
       status: 'writing',
       target,
-      resultDue: undefined, revision: false, revisionDue: undefined,
+      resultDue: undefined, revision: false, revisionDue: undefined, revisionOn: undefined,
     })
     onClose()
   }

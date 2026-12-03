@@ -125,6 +125,7 @@ export interface Paper {
   resultDue?: string // when its result is expected, if not on the conference's notification date (a revision's final decision)
   revision?: boolean // the reviewers asked for a revision; still under review, shown with its own mark
   revisionDue?: string // when the revised paper is due
+  revisionOn?: string // the day it was marked as in revision: where the revision starts when the notification date does not say
 }
 
 export const ROLES = ['Professor', 'Postdoc', 'PhD', 'MS', 'Undergrad', 'Alumni'] as const
