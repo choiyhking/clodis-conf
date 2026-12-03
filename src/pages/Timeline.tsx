@@ -217,7 +217,18 @@ export default function Timeline() {
         {reviewing && (
           <>
             {(!revising || revFrom) && <div className="rev" style={{ left: `${x(t.deadline)}%`, width: `${x(revFrom || back) - x(t.deadline)}%` }} title={`Under review until ${fmt(revFrom || back)}`} />}
-            {revising && <div className="rev revising" style={{ left: `${x(revFrom || t.deadline)}%`, width: `${x(back) - x(revFrom || t.deadline)}%` }} title={`In revision${p.revisionDue ? `, due ${fmt(p.revisionDue)}` : ''}; result ${fmt(back)}`} />}
+            {revising && (() => {
+              // Solid while the authors are revising, hatched once the revision is in and they wait again:
+              // the point where it changes is the revision deadline.
+              const a = revFrom || t.deadline
+              const due = p.revisionDue && p.revisionDue > a && p.revisionDue < back ? p.revisionDue : ''
+              return (
+                <>
+                  {due && <div className="rev revising solid" style={{ left: `${x(a)}%`, width: `${x(due) - x(a)}%` }} title={`Revising: revision due ${fmt(due)}`} />}
+                  <div className="rev revising" style={{ left: `${x(due || a)}%`, width: `${x(back) - x(due || a)}%` }} title={due ? `Revision in: result ${fmt(back)}` : `In revision; result ${fmt(back)}`} />
+                </>
+              )
+            })()}
           </>
         )}
         {(() => {

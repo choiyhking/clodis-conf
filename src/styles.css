@@ -1038,3 +1038,5 @@ div.me .ghost:hover { color: var(--text); }
 .rev.revising, .lg.rev.revising { background: repeating-linear-gradient(135deg, var(--revision) 0 4px, transparent 4px 8px); }
 .result.revising { border-color: var(--revision); }
 .tag.rev-tag { margin-left: 6px; color: var(--revision); border-color: color-mix(in srgb, var(--revision) 40%, transparent); background: color-mix(in srgb, var(--revision) 10%, transparent); }
+/* the part of a revision the authors are still writing: solid up to the revision deadline */
+.rev.revising.solid { background: var(--revision); border-radius: 4px 0 0 4px; }
