@@ -105,7 +105,7 @@ export default function Timeline() {
     try { localStorage.setItem('labconf:tl-fold', JSON.stringify(next)) } catch { /* private window: not remembered */ }
     return next
   })
-  const groups: { key: string; head: ReactNode; papers: Paper[]; folded?: boolean }[] =
+  const allGroups: { key: string; head: ReactNode; papers: Paper[]; folded?: boolean }[] =
     by === 'person'
       ? sortMembers(data.members).map((m) => ({
           key: m.id,
@@ -118,21 +118,10 @@ export default function Timeline() {
           papers: papers.filter((p) => (p.group || 'No topic') === g && visible(p)),
         }))
 
-  const Grid = () => <>{months.slice(1).map((m) => <i key={m.start} className="gl" style={{ left: `${x(m.start)}%` }} />)}</>
+  // With a status picked, only the people (or topics) that have such a paper are listed.
+  const groups = only ? allGroups.filter((g) => g.papers.length > 0) : allGroups
 
-  /** What the row used to print under the title; now a tooltip, since the bar already shows it. */
-  const tip = (p: Paper) => {
-    const t = p.target
-    if (!t) return `${p.title}: no target yet`
-    if (p.status === 'submitted') {
-      const next = nextStepOf(p, today)
-      const due = resultDueOf(p)
-      return `${p.title}: ${p.revision ? 'in revision' : 'under review'} at ${t.label}${next ? `, ${next.label.toLowerCase()} ${fmt(next.date)}` : ''}, result ${due ? fmt(due) : 'TBD'}`
-    }
-    if (p.status === 'accepted') return `${p.title}: accepted at ${t.label}`
-    if (p.status === 'rejected') return `${p.title}: rejected at ${t.label}`
-    return `${p.title}: ${t.label}, due ${fmt(t.deadline)} (${countdown(t.deadline, today)})`
-  }
+  const Grid = () => <>{months.slice(1).map((m) => <i key={m.start} className="gl" style={{ left: `${x(m.start)}%` }} />)}</>
 
   const bar = (p: Paper) => {
     const t = p.target
@@ -188,13 +177,13 @@ export default function Timeline() {
           return (
             <span key={i}>
               {h.deadline > start && a < end && a < h.deadline && (
-                <div className={`bar try res-${h.result}`} style={{ left: `${x(a)}%`, width: `${wide}%` }} title={`Earlier attempt: ${h.label}, submitted ${fmt(h.deadline)}`}>
+                <div className={`bar try res-${h.result}`} style={{ left: `${x(a)}%`, width: `${wide}%` }}>
                   {inBar(f, h.deadline, h.label) && <span>{inBar(f, h.deadline, h.label)}</span>}
                 </div>
               )}
-              {back > wait && back > start && wait < end && <div className="rev" style={{ left: `${x(wait)}%`, width: `${x(back) - x(wait)}%` }} title={`${h.label}: under review until ${fmt(back)}`} />}
+              {back > wait && back > start && wait < end && <div className="rev" style={{ left: `${x(wait)}%`, width: `${x(back) - x(wait)}%` }} />}
               {inWin(back) && (
-                <i className={`result res-${h.result}`} style={{ left: `${x(back)}%` }} title={`${h.result === 'accepted' ? 'Accepted' : h.result === 'rejected' ? 'Rejected' : 'Withdrawn'} at ${h.label} · ${fmt(back)}`}>
+                <i className={`result res-${h.result}`} style={{ left: `${x(back)}%` }}>
                   {h.result === 'accepted' ? '✓' : '✕'}
                 </i>
               )}
@@ -208,23 +197,23 @@ export default function Timeline() {
         {show && split && (
           <>
             <div className={`bar sofar ps-${p.status}`} style={{ left: `${x(from)}%`, width: `${x(today) - x(from)}%` }} />
-            <div className="todo" style={{ left: `${x(today)}%`, width: `${restW}%` }} title={`${countdown(to, today)} until ${t!.label}`}>
+            <div className="todo" style={{ left: `${x(today)}%`, width: `${restW}%` }}>
             </div>
           </>
         )}
         {reviewing && (
           <>
             {/* In revision the whole row is in the revision colour: waiting is hatched, the revision itself is a bar of its own. */}
-            <div className={'rev' + (revising ? ' revising' : '')} style={{ left: `${x(t.deadline)}%`, width: `${x(revA || back) - x(t.deadline)}%` }} title={`Under review until ${fmt(revA || back)}`} />
+            <div className={'rev' + (revising ? ' revising' : '')} style={{ left: `${x(t.deadline)}%`, width: `${x(revA || back) - x(t.deadline)}%` }} />
             {revising && revDue && (
-              <div className="bar ps-submitted revising" style={{ left: `${x(revA || t.deadline)}%`, width: `${x(revDue) - x(revA || t.deadline)}%` }} title={`Revising: revision due ${fmt(revDue)}`}>
+              <div className="bar ps-submitted revising" style={{ left: `${x(revA || t.deadline)}%`, width: `${x(revDue) - x(revA || t.deadline)}%` }}>
                 {inBar(revA || t.deadline, revDue, 'Revision') && <span>Revision</span>}
               </div>
             )}
-            {revising && (revA || revDue) && <div className="rev revising" style={{ left: `${x(revDue || revA)}%`, width: `${x(back) - x(revDue || revA)}%` }} title={`${revDue ? 'Revision in' : 'In revision'}: result ${fmt(back)}`} />}
+            {revising && (revA || revDue) && <div className="rev revising" style={{ left: `${x(revDue || revA)}%`, width: `${x(back) - x(revDue || revA)}%` }} />}
           </>
         )}
-        {openWait && <div className={'rev' + (revising ? ' revising' : '')} style={{ left: `${x(t!.deadline)}%`, width: `${x(today) - x(t!.deadline)}%` }} title="Under review. The result date is not known yet" />}
+        {openWait && <div className={'rev' + (revising ? ' revising' : '')} style={{ left: `${x(t!.deadline)}%`, width: `${x(today) - x(t!.deadline)}%` }} />}
         {(() => {
           // After acceptance: a line from the result to the last date left, with a dot for each one.
           if (p.status !== 'accepted') return null
@@ -236,13 +225,13 @@ export default function Timeline() {
             <>
               <div className="aft" style={{ left: `${x(a0)}%`, width: `${x(z) - x(a0)}%` }} />
               {pts.filter((a) => inWin(a.date)).map((a, i) => (
-                <i key={i} className={'aft-dot' + (a.date < today ? ' past' : '')} style={{ left: `${x(a.date)}%` }} title={`${a.label} · ${fmt(a.date)}`}><span>{a.label}</span></i>
+                <i key={i} className={'aft-dot' + (a.date < today ? ' past' : '')} style={{ left: `${x(a.date)}%` }}><span>{a.label}</span></i>
               ))}
             </>
           )
         })()}
         {t && !working && back && inWin(back) && (
-          <i className={`result ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `${x(back)}%` }} title={`${revising ? 'In revision' : paperStatusLabel(p.status)} · ${t.label} · ${fmt(back)}`}>
+          <i className={`result ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `${x(back)}%` }}>
             {p.status === 'accepted' ? '✓' : p.status === 'rejected' ? '✕' : ''}
           </i>
         )}
@@ -316,17 +305,23 @@ export default function Timeline() {
             </div>
           </div>
 
+          {groups.length === 0 && (
+            <div className="tl-row tl-paper idle">
+              <div className="tl-left"><small className="muted">No paper matches</small></div>
+              <div className="tl-track"><Grid /></div>
+            </div>
+          )}
           {groups.map((g) => {
             const shut = fold[g.key] ?? !!g.folded
             return (
             <div className={'tl-group' + (shut ? ' shut' : '')} key={g.key}>
-              <div className="tl-row tl-ghead" role="button" tabIndex={0} aria-expanded={!shut} title={shut ? 'Show papers' : 'Hide papers'}
+              <div className="tl-row tl-ghead" role="button" tabIndex={0} aria-expanded={!shut}
                 onClick={() => toggle(g.key, shut)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle(g.key, shut))}>
                 <div className="tl-left"><span className="tl-chev"><Icon name="right" size={13} /></span>{g.head}{shut && <small className="muted tl-count">{g.papers.length} {g.papers.length === 1 ? 'paper' : 'papers'}</small>}</div>
                 <div className="tl-track"><Grid /></div>
               </div>
               {!shut && g.papers.map((p) => (
-                <div className="tl-row tl-paper" key={p.id} title={tip(p)} onClick={() => setPaper(p)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setPaper(p)}>
+                <div className="tl-row tl-paper" key={p.id} onClick={() => setPaper(p)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setPaper(p)}>
                   <div className="tl-left">
                     <span className="p-title">{p.title}</span>
                     {by === 'topic' && <small className="muted">{p.members.join(', ')}</small>}
