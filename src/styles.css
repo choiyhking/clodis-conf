@@ -1176,5 +1176,5 @@ input, select, textarea { color: var(--text); }
 .adm-toggle.on:hover { color: #fff; }
 .adm-toggle:disabled { opacity: 0.45; cursor: default; }
 .adm-toggle.self:disabled { opacity: 1; }
-.revision .check { font-size: 14px; font-weight: 500; color: var(--ink); }
+.revision .check { font-size: 14px; font-weight: 500; color: var(--text); }
 .revision .check input { width: 18px; height: 18px; }
