@@ -1144,3 +1144,6 @@ input, select, textarea { color: var(--text); }
 /* Paper editor: the revision tick and, when ticked, its two dates */
 .revision { display: grid; gap: 8px; }
 .revision .grid { margin: 0; }
+/* Targeting: the + is always there (it used to appear only under the pointer), as a small dashed chip that is easy to hit */
+.sched .targeting .add { opacity: 1; width: 30px; height: 26px; padding: 0; justify-content: center; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--muted); background: none; }
+.sched .targeting .add:hover, .sched .targeting .add:focus-visible { border-style: solid; border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
