@@ -168,7 +168,12 @@ export default function Timeline() {
     const lab = t ? inBar(cursor, to, t.label) : ''
     const show = to > start && from < end && from < to
     const w = x(to) - x(from)
-    const back = decidedOn(p) // end of the review: the notification date, or the day the result really came
+    // End of the review: the notification date, or the day the result really came. A paper still under review
+    // whose authors added a date past the notification (a revision, its final decision) is under review until then.
+    const own = p.status === 'submitted' ? afterOf(p) : []
+    const lastOwn = own[own.length - 1]
+    const extended = !!t && !!lastOwn && !!t.noti && lastOwn.date > t.noti
+    const back = extended ? lastOwn.date : decidedOn(p)
     const reviewing = t && !working && back && back > t.deadline && back > start && t.deadline < end
     // While a paper is being written, only the time already spent is filled in; the stretch from today to the
     // deadline is drawn as an outline, so the bar reads as "this far, this much to go".
@@ -214,7 +219,9 @@ export default function Timeline() {
         {(() => {
           // Under review: a dot on the review stretch for each date on the way; only the next one is named.
           if (p.status !== 'submitted') return null
-          const pts = afterOf(p)
+          // When a revision carries the review past the notification, that date becomes one more dot and the
+          // last date is where the result mark sits.
+          const pts = extended ? [...own.slice(0, -1), { label: 'Notification', date: t!.noti }].sort((a, b) => a.date.localeCompare(b.date)) : own
           const next = pts.find((a) => a.date >= today)
           return pts.filter((a) => inWin(a.date)).map((a, i) => (
             <i key={i} className={'aft-dot rev-dot' + (a.date < today ? ' past' : '')} style={{ left: `${x(a.date)}%` }} title={`${a.label} · ${fmt(a.date)}`}>{a === next && <span>{a.label}</span>}</i>
@@ -238,7 +245,7 @@ export default function Timeline() {
           )
         })()}
         {t && !working && back && inWin(back) && (
-          <i className={`result ps-${p.status}`} style={{ left: `${x(back)}%` }} title={`${paperStatusLabel(p.status)} · ${t.label} · ${fmt(back)}`}>
+          <i className={`result ps-${p.status}`} style={{ left: `${x(back)}%` }} title={`${extended ? lastOwn.label : paperStatusLabel(p.status)} · ${t.label} · ${fmt(back)}`}>
             {p.status === 'accepted' ? '✓' : p.status === 'rejected' ? '✕' : ''}
           </i>
         )}
