@@ -524,6 +524,8 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
         autoSig: undefined,
         sources: undefined,
         evidence: undefined,
+        // Last year's rebuttal and camera-ready dates belong to last year's round; a guess does not carry them.
+        more: undefined,
         time: undefined,
         tz: undefined,
       }
