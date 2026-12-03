@@ -23,6 +23,8 @@ create table if not exists public.app_member_email (
   email       text not null unique,
   created_at  timestamptz not null default now()
 );
+-- A member the admin made an admin too (the professor, say): the same rights, with their Google sign-in.
+alter table public.app_member_email add column if not exists admin boolean not null default false;
 alter table public.app_access enable row level security;
 alter table public.app_member_email enable row level security;
 -- No policies and no grants: nobody reaches these tables through the API, only the functions below do.
@@ -46,13 +48,20 @@ language sql stable security definer set search_path = public as $$
     and exists (select 1 from docs d where d.coll = 'members' and d.id = e.member_id);
 $$;
 
+-- The admin's own account, or a member an admin gave the same rights.
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from app_access where uid = auth.uid() and role = 'admin')
+      or exists (select 1 from app_member_email e where e.admin and e.member_id = public.my_member());
+$$;
+
 -- 'admin', 'member', or null for a visitor.
 -- A Google address is in only while it is on the list and its member is still on the member list.
 create or replace function public.my_access() returns text
 language sql stable security definer set search_path = public as $$
-  select coalesce(
+  select case when public.is_admin() then 'admin' else coalesce(
     (select a.role from app_access a where a.uid = auth.uid()),
-    (select 'member' where public.my_member() is not null));
+    (select 'member' where public.my_member() is not null)) end;
 $$;
 
 create or replace function public.has_access() returns boolean
@@ -60,10 +69,17 @@ language sql stable security definer set search_path = public as $$
   select public.my_access() is not null;
 $$;
 
-create or replace function public.is_admin() returns boolean
-language sql stable security definer set search_path = public as $$
-  select exists (select 1 from app_access where uid = auth.uid() and role = 'admin');
-$$;
+-- Admin: give a member admin rights, or take them back. Nobody takes their own away, so one admin always remains.
+create or replace function public.set_member_admin(p_member text, p_admin boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Only an admin can change who is an admin'; end if;
+  if not coalesce(p_admin, false) and p_member = public.my_member() then
+    raise exception 'You cannot take your own admin rights away';
+  end if;
+  update app_member_email e set admin = coalesce(p_admin, false) where e.member_id = p_member;
+  if not found then raise exception 'Give this member a Google address first'; end if;
+end $$;
 
 -- Admin: set a member's Google address; an empty address takes the member off the list.
 create or replace function public.set_member_email(p_member text, p_email text) returns void
@@ -86,19 +102,21 @@ begin
     on conflict (member_id) do update set email = excluded.email;
 end $$;
 
--- Admin: the list of addresses, and whether each has signed in at least once.
-create or replace function public.member_emails() returns table (member_id text, email text, seen boolean)
+-- Admin: the list of addresses, whether each has signed in at least once, and who is an admin.
+drop function if exists public.member_emails();
+create function public.member_emails() returns table (member_id text, email text, seen boolean, admin boolean)
 language sql stable security definer set search_path = public as $$
   select e.member_id, e.email,
-         exists (select 1 from auth.identities i where i.provider = 'google' and lower(i.identity_data ->> 'email') = e.email)
+         exists (select 1 from auth.identities i where i.provider = 'google' and lower(i.identity_data ->> 'email') = e.email),
+         e.admin
   from app_member_email e where public.is_admin();
 $$;
 
 revoke all on function public.my_google_email() from public, anon, authenticated;
 revoke all on function public.has_access(), public.my_access(), public.my_member(), public.is_admin(),
-  public.set_member_email(text, text), public.member_emails() from public, anon;
+  public.set_member_email(text, text), public.set_member_admin(text, boolean), public.member_emails() from public, anon;
 grant execute on function public.has_access(), public.my_access(), public.my_member(), public.is_admin(),
-  public.set_member_email(text, text), public.member_emails() to authenticated;
+  public.set_member_email(text, text), public.set_member_admin(text, boolean), public.member_emails() to authenticated;
 
 -- Lab data: only for those let in above (this replaces "any signed-in account").
 -- The check is wrapped in a select so it runs once per query, not once per row.

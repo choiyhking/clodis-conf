@@ -42,14 +42,14 @@ const Row = ({ title, children, actions }: { title: string; children: ReactNode;
 )
 
 export default function Lab() {
-  const { data, rows, today, save, remove, replaceAll, session, access, google, me, setMe } = useStore()
+  const { data, rows, today, save, remove, replaceAll, session, access, google, locked, me, setMe } = useStore()
   // Who may sign in with Google: member id → the address the admin listed, and whether it has signed in yet.
-  const [emails, setEmails] = useState<Record<string, { email: string; seen: boolean }>>({})
+  const [emails, setEmails] = useState<Record<string, { email: string; seen: boolean; admin: boolean }>>({})
   const [emailMsg, setEmailMsg] = useState<{ id: string; text: string } | null>(null)
   const loadAdmin = async () => {
     if (!supabase || access !== 'admin') return
     const { data: list } = await supabase.rpc('member_emails')
-    setEmails(Object.fromEntries(((list ?? []) as { member_id: string; email: string; seen: boolean }[]).map((x) => [x.member_id, { email: x.email, seen: x.seen }])))
+    setEmails(Object.fromEntries(((list ?? []) as { member_id: string; email: string; seen: boolean; admin: boolean }[]).map((x) => [x.member_id, { email: x.email, seen: x.seen, admin: !!x.admin }])))
   }
   useEffect(() => { void loadAdmin() }, [access])
   /** Save a member's Google address; an empty box takes them off the list, which signs them out for good. */
@@ -60,6 +60,16 @@ export default function Lab() {
     if (!value && !confirm(`Take ${m.name} off the list? They can no longer sign in. Nobody else is affected.`)) return void (box.value = before)
     const { error } = await supabase!.rpc('set_member_email', { p_member: m.id, p_email: value })
     setEmailMsg({ id: m.id, text: error ? error.message : value ? 'Saved.' : 'Removed.' })
+    void loadAdmin()
+  }
+  /** Give a member the admin's rights (they use them with their Google sign-in), or take them back. */
+  const [newAdmin, setNewAdmin] = useState('')
+  const [adminMsg, setAdminMsg] = useState('')
+  const setAdmin = async (m: Member, on: boolean) => {
+    if (on ? !confirm(`Make ${m.name} an admin? They can then add and remove members and admins.`) : !confirm(`Take admin rights from ${m.name}?`)) return
+    const { error } = await supabase!.rpc('set_member_admin', { p_member: m.id, p_admin: on })
+    setAdminMsg(error ? error.message : '')
+    setNewAdmin('')
     void loadAdmin()
   }
   /** Removing a member also takes their address off the list (the database refuses it anyway once the member is gone). */
@@ -253,9 +263,27 @@ export default function Lab() {
                 <button className="primary" onClick={add} disabled={!name.trim()}>Add</button>
               </li>
             </ul>
+            {withEmail && (
+              <Row title="Admins" actions={<>
+                <select value={newAdmin} onChange={(e) => setNewAdmin(e.target.value)} aria-label="Member to make an admin">
+                  <option value="">Choose a member</option>
+                  {members.filter((m) => emails[m.id] && !emails[m.id].admin).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                </select>
+                <button disabled={!newAdmin} onClick={() => setAdmin(members.find((m) => m.id === newAdmin)!, true)}>Make admin</button>
+              </>}>
+                Members with the same rights as you. They sign in with Google, so they need an address above.
+                <span className="adm-list">
+                  {members.filter((m) => emails[m.id]?.admin).map((m) => (
+                    <span className="tag" key={m.id}>{m.name}<button className="ghost" aria-label={`Take admin rights from ${m.name}`} title="Take admin rights away" onClick={() => setAdmin(m, false)}><Icon name="close" size={12} /></button></span>
+                  ))}
+                  {!members.some((m) => emails[m.id]?.admin) && <span className="muted">None yet.</span>}
+                </span>
+                {adminMsg && <span className="set-msg" role="status"> {adminMsg}</span>}
+              </Row>
+            )}
             {session && access === 'admin' && (
               <Row title="Admin account" actions={<>
-                <button onClick={() => setChangePw(true)}>Change password</button>
+                {!locked && <button onClick={() => setChangePw(true)}>Change password</button>}
                 <button onClick={() => confirm('Sign out?') && supabase!.auth.signOut()}>Sign out</button>
               </>}>
                 Signed in as {session}.
