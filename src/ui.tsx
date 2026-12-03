@@ -42,15 +42,13 @@ export function Avatar({ name, size = 22, whole = false, dot = false }: { name: 
   const { data, me } = useStore()
   if (!name) return null
   const unknown = name === '?'
-  const role = data.members.find((x) => x.name === name)?.role
   // Everyone is the same quiet grey; only your own name carries the accent colour, so "mine" stands out.
   const cls = unknown ? ' none' : name === me ? ' self' : ''
-  const title = unknown ? 'Not selected' : role ? `${name} · ${role}` : name
-  if (dot) return <i className={'who-dot' + cls} title={title} />
+  if (dot) return <i className={'who-dot' + cls} />
   const n = name.trim()
   const fits = /[가-힣]/.test(n) ? n.length <= 4 : n.length <= 8
   return (
-    <span className={'avatar' + cls} title={title} style={{ height: size, fontSize: Math.min(13, Math.max(10.5, size * 0.5)) }}>
+    <span className={'avatar' + cls} title={unknown ? 'Not selected' : whole || fits ? undefined : n} style={{ height: size, fontSize: Math.min(13, Math.max(10.5, size * 0.5)) }}>
       {unknown ? '?' : whole || fits ? n : initials(n)}
     </span>
   )
