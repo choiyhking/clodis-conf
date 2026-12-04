@@ -68,6 +68,10 @@ Before trusting a page, check that its title and text name this conference **and
 not quietly send you to an older edition. A plausible address that loads is not proof.
 
 On the edition's site, read in this order: Call for Papers / Important Dates, then the home page and news.
+Do not stop at the first page that shows a deadline. A home page often lists only the submission dates while
+the Call for Papers or Important Dates page also gives the notification and the closing time. Before recording
+an edition without `noti` or without a closing time, open those pages too (follow the site's own menu links);
+`incomplete` means you read them and the date is not there.
 
 ## When a plain fetch does not show the page
 
