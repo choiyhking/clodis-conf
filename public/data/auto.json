@@ -1,31 +1,13 @@
 {
- "generatedAt": "2026-12-05T02:47:06.005Z",
+ "generatedAt": "2026-12-06T02:06:15.151Z",
  "crawl": {
-  "aaai": [
-   {
-    "year": 2027,
-    "url": "https://aaai.org/conference/aaai/aaai-27/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
   "acl": [
    {
     "year": 2027,
     "url": "https://2027.aclweb.org/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "acsac": [
-   {
-    "year": 2026,
-    "url": "https://www.acsac.org/2026/submissions/papers/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "aistats": [
@@ -37,7 +19,25 @@
      "- Abstract submission: Tuesday, September 29, 2026",
      "- Decision notifications: Wednesday, January 20, 2027"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "aaai": [
+   {
+    "year": 2027,
+    "url": "https://aaai.org/conference/aaai/aaai-27/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "acsac": [
+   {
+    "year": 2026,
+    "url": "https://www.acsac.org/2026/submissions/papers/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "ccs": [
@@ -46,7 +46,7 @@
     "url": "https://www.sigsac.org/ccs/CCS2027/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "aamas": [
@@ -57,7 +57,7 @@
     "evidence": [
      "Notification: 21 Dec 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "ase": [
@@ -76,7 +76,7 @@
      "Mon 25 May 2026 Research Papers Early Rejection Notification",
      "Thu 26 Mar 2026 Research Papers Paper Submission"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
@@ -94,7 +94,7 @@
      "Wed 19 May 2027 Research Papers Early rejection notification",
      "Thu 10 Jun 2027 Research Papers Initial notification"
     ],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-16"
    }
   ],
@@ -113,7 +113,7 @@
      "Full Papers submission: May 7, 2026 AoE",
      "Paper Acceptance Notification: July 5, 2026 AoE"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
@@ -129,8 +129,17 @@
      "Full Papers submission: May 7, 2026 AoE",
      "Paper Acceptance Notification: July 5, 2026"
     ],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-12-03"
+   }
+  ],
+  "coling": [
+   {
+    "year": 2027,
+    "url": "https://2027.coling-iccl.org/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "asplos": [
@@ -155,16 +164,24 @@
      "Full paper submission — September 9, 2026",
      "Notification — December 21, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
-  "coling": [
+  "cloud": [
    {
-    "year": 2027,
-    "url": "https://2027.coling-iccl.org/",
+    "year": 2026,
+    "url": "https://services.conferences.computer.org/2026/cloud/cloud-call-for-papers/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   },
+   {
+    "year": 2027,
+    "url": "https://services.conferences.computer.org/2027/cloud/cloud-call-for-papers/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06",
+    "firstSeen": "2026-11-21"
    }
   ],
   "conext": [
@@ -173,15 +190,33 @@
     "url": "https://conferences.sigcomm.org/co-next/2026/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
     "url": "https://conferences.sigcomm.org/co-next/2027/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-10"
+   }
+  ],
+  "dasfaa": [
+   {
+    "year": 2027,
+    "url": "https://dasfaa2027.github.io/CallforResearchTrack/list.htm",
+    "rounds": [
+     {
+      "abstract": "",
+      "deadline": "2026-11-25",
+      "noti": "2027-01-25"
+     }
+    ],
+    "evidence": [
+     "Paper Submission: November 25, 2026",
+     "Acceptance Notification: January 25, 2027"
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "asiaccs": [
@@ -206,25 +241,7 @@
      "Paper Submission: 11 December 2026 (AoE)",
      "Author Notification: 31 March 2027 (AoE)"
     ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "dasfaa": [
-   {
-    "year": 2027,
-    "url": "https://dasfaa2027.github.io/CallforResearchTrack/list.htm",
-    "rounds": [
-     {
-      "abstract": "",
-      "deadline": "2026-11-25",
-      "noti": "2027-01-25"
-     }
-    ],
-    "evidence": [
-     "Paper Submission: November 25, 2026",
-     "Acceptance Notification: January 25, 2027"
-    ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "csf": [
@@ -256,33 +273,7 @@
      "Winter cycle paper submission January 28, 2027",
      "Winter cycle author notification April 5, 2027"
     ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "dsn": [
-   {
-    "year": 2027,
-    "url": "https://dsn2027-berlin.github.io/call-for-contributions/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "cloud": [
-   {
-    "year": 2026,
-    "url": "https://services.conferences.computer.org/2026/cloud/cloud-call-for-papers/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
-   },
-   {
-    "year": 2027,
-    "url": "https://services.conferences.computer.org/2027/cloud/cloud-call-for-papers/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05",
-    "firstSeen": "2026-11-21"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "edbt": [
@@ -291,7 +282,7 @@
     "url": "https://edbticdt2027.github.io/?contents=important_dates.html",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "emnlp": [
@@ -300,26 +291,44 @@
     "url": "https://2026.emnlp.org/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
-  "cikm": [
+  "dsn": [
    {
-    "year": 2026,
-    "url": "https://cikm2026.diag.uniroma1.it/full-research-papers/",
+    "year": 2027,
+    "url": "https://dsn2027-berlin.github.io/call-for-contributions/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "eurosys": [
+   {
+    "year": 2027,
+    "url": "https://2027.eurosys.org/cfp.html",
     "rounds": [
      {
-      "abstract": "2026-05-16",
-      "deadline": "2026-05-23",
-      "noti": "2026-08-07"
+      "abstract": "2026-09-17",
+      "deadline": "2026-09-24",
+      "noti": "2027-01-29"
      }
     ],
     "evidence": [
-     "May 16, 2026 – Abstract Submission Deadline",
-     "May 23, 2026 – Full Paper Submission Deadline",
-     "August 7, 2026 – Notification of Acceptance"
+     "Paper titles and abstracts due: Thursday, September 17, 2026",
+     "Full paper submissions due: Thursday, September 24, 2026",
+     "Notification to authors: Friday, January 29, 2027"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "esorics": [
+   {
+    "year": 2026,
+    "url": "https://sites.google.com/di.uniroma1.it/esorics2026/call-for/papers?authuser=0",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "disc": [
@@ -340,16 +349,26 @@
      "Paper registration: May 27, 2026 (23:59 AoE)",
      "Submission deadline: June 1, 2026 (23:59 AoE)"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
-  "esorics": [
+  "cikm": [
    {
     "year": 2026,
-    "url": "https://sites.google.com/di.uniroma1.it/esorics2026/call-for/papers?authuser=0",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "url": "https://cikm2026.diag.uniroma1.it/full-research-papers/",
+    "rounds": [
+     {
+      "abstract": "2026-05-16",
+      "deadline": "2026-05-23",
+      "noti": "2026-08-07"
+     }
+    ],
+    "evidence": [
+     "May 16, 2026 – Abstract Submission Deadline",
+     "May 23, 2026 – Full Paper Submission Deadline",
+     "August 7, 2026 – Notification of Acceptance"
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "ecai": [
@@ -358,51 +377,7 @@
     "url": "https://ecai2027.org/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "eurosys": [
-   {
-    "year": 2027,
-    "url": "https://2027.eurosys.org/cfp.html",
-    "rounds": [
-     {
-      "abstract": "2026-09-17",
-      "deadline": "2026-09-24",
-      "noti": "2027-01-29"
-     }
-    ],
-    "evidence": [
-     "Paper titles and abstracts due: Thursday, September 17, 2026",
-     "Full paper submissions due: Thursday, September 24, 2026",
-     "Notification to authors: Friday, January 29, 2027"
-    ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "fse": [
-   {
-    "year": 2027,
-    "url": "https://conf.researchr.org/dates/fse-2027",
-    "rounds": [
-     {
-      "abstract": "",
-      "deadline": "2026-10-02",
-      "noti": "2027-03-31"
-     },
-     {
-      "abstract": "",
-      "deadline": "2027-01-29",
-      "noti": "2027-03-31"
-     }
-    ],
-    "evidence": [
-     "Fri 22 Jan 2027 Research Papers Initial notification",
-     "Fri 29 Jan 2027 SecDev research Paper submission deadline new",
-     "Wed 31 Mar 2027 Research Papers Final notification",
-     "Fri 2 Oct 2026 Research Papers Full paper submission"
-    ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "fast": [
@@ -427,7 +402,7 @@
      "Paper submissions due: Tuesday, September 15, 2026, 23:59 AoE",
      "Notification to authors: Tuesday, December 8, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2028,
@@ -450,8 +425,33 @@
      "Paper submissions due: Tuesday, September 7, 2027, 23:59 AoE",
      "Notification to authors: Tuesday, December 7, 2027"
     ],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-10"
+   }
+  ],
+  "fse": [
+   {
+    "year": 2027,
+    "url": "https://conf.researchr.org/dates/fse-2027",
+    "rounds": [
+     {
+      "abstract": "",
+      "deadline": "2026-10-02",
+      "noti": "2027-03-31"
+     },
+     {
+      "abstract": "",
+      "deadline": "2027-01-29",
+      "noti": "2027-03-31"
+     }
+    ],
+    "evidence": [
+     "Fri 22 Jan 2027 Research Papers Initial notification",
+     "Fri 29 Jan 2027 SecDev research Paper submission deadline new",
+     "Wed 31 Mar 2027 Research Papers Final notification",
+     "Fri 2 Oct 2026 Research Papers Full paper submission"
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "hpdc": [
@@ -460,14 +460,14 @@
     "url": "https://hpdc.sci.utah.edu/2026/calls-cfp.html",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
     "url": "https://hpdc.sci.utah.edu/2027/calls-cfp.html",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-14"
    }
   ],
@@ -487,123 +487,7 @@
      "Paper Submission 11:59 pm July 31 2026 AoE",
      "Notification November 6 2026"
     ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "gecco": [
-   {
-    "year": 2027,
-    "url": "https://gecco-2027.sigevo.org/Important+Dates",
-    "rounds": [
-     {
-      "abstract": "2027-01-18",
-      "deadline": "2027-01-25",
-      "noti": "2027-03-19"
-     }
-    ],
-    "evidence": [
-     "Abstract submissions for full papers: January 18, 2027",
-     "Full paper submission: January 25, 2027",
-     "Notification of paper acceptance/rejection: March 19, 2027"
-    ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "fase": [
-   {
-    "year": 2026,
-    "url": "https://etaps.org/2026/cfp/",
-    "rounds": [
-     {
-      "abstract": "",
-      "deadline": "2025-10-16",
-      "noti": ""
-     }
-    ],
-    "evidence": [
-     "Submission deadline for TACAS, FoSSaCS, FASE: October 16, 2025"
-    ],
-    "fetchedAt": "2026-12-05"
-   },
-   {
-    "year": 2027,
-    "url": "https://etaps.org/2027/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05",
-    "firstSeen": "2026-11-24"
-   }
-  ],
-  "icde": [
-   {
-    "year": 2027,
-    "url": "https://icde2027.github.io/cf-research-papers-temp.html",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "ic2e": [
-   {
-    "year": 2026,
-    "url": "https://conferences.computer.org/IC2E/2026/cfp-main.html",
-    "rounds": [
-     {
-      "abstract": "2026-05-08",
-      "deadline": "2026-05-15",
-      "noti": "2026-07-14"
-     }
-    ],
-    "evidence": [
-     "Abstract submission deadline: May 8th, 2026 (AoE, firm deadline)",
-     "Full and short paper submission deadline: May 15th, 2026 (AoE, firm deadline)",
-     "Author notification and start of shepherding phase: July 14th, 2026"
-    ],
-    "fetchedAt": "2026-12-05"
-   },
-   {
-    "year": 2027,
-    "url": "https://conferences.computer.org/IC2E/2027/cfp-main.html",
-    "rounds": [
-     {
-      "abstract": "2027-04-16",
-      "deadline": "2027-04-23",
-      "noti": "2027-06-19"
-     }
-    ],
-    "evidence": [
-     "Abstract submission deadline: April 16, 2027",
-     "Full and short paper submission deadline: April 23, 2027",
-     "Author notification and start of shepherding phase: June 19, 2027"
-    ],
-    "fetchedAt": "2026-12-05",
-    "firstSeen": "2026-11-10"
-   }
-  ],
-  "icml": [
-   {
-    "year": 2026,
-    "url": "https://icml.cc/Conferences/2027/CallForPapers",
-    "rounds": [
-     {
-      "abstract": "",
-      "deadline": "2026-12-31",
-      "noti": ""
-     }
-    ],
-    "evidence": [
-     "Suggested OpenReview account creation deadline: December 31, 2026 AOE. (If you do not already have an OpenReview account, please register by this date, otherwise we cannot guarantee that your account will be activated in time.**)"
-    ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "hipc": [
-   {
-    "year": 2026,
-    "url": "https://hipc.org/papers/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "europar": [
@@ -622,15 +506,106 @@
      "Paper Submission : 6 March 2026 13 March 2026 (AoE) (extended firm deadline)",
      "Author Notification : 30 April 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
     "url": "https://2027.euro-par.org/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-10"
+   }
+  ],
+  "gecco": [
+   {
+    "year": 2027,
+    "url": "https://gecco-2027.sigevo.org/Important+Dates",
+    "rounds": [
+     {
+      "abstract": "2027-01-18",
+      "deadline": "2027-01-25",
+      "noti": "2027-03-19"
+     }
+    ],
+    "evidence": [
+     "Abstract submissions for full papers: January 18, 2027",
+     "Full paper submission: January 25, 2027",
+     "Notification of paper acceptance/rejection: March 19, 2027"
+    ],
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "icde": [
+   {
+    "year": 2027,
+    "url": "https://icde2027.github.io/cf-research-papers-temp.html",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "icml": [
+   {
+    "year": 2026,
+    "url": "https://icml.cc/Conferences/2027/CallForPapers",
+    "rounds": [
+     {
+      "abstract": "",
+      "deadline": "2026-12-31",
+      "noti": ""
+     }
+    ],
+    "evidence": [
+     "Suggested OpenReview account creation deadline: December 31, 2026 AOE. (If you do not already have an OpenReview account, please register by this date, otherwise we cannot guarantee that your account will be activated in time.**)"
+    ],
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "ic2e": [
+   {
+    "year": 2026,
+    "url": "https://conferences.computer.org/IC2E/2026/cfp-main.html",
+    "rounds": [
+     {
+      "abstract": "2026-05-08",
+      "deadline": "2026-05-15",
+      "noti": "2026-07-14"
+     }
+    ],
+    "evidence": [
+     "Abstract submission deadline: May 8th, 2026 (AoE, firm deadline)",
+     "Full and short paper submission deadline: May 15th, 2026 (AoE, firm deadline)",
+     "Author notification and start of shepherding phase: July 14th, 2026"
+    ],
+    "fetchedAt": "2026-12-06"
+   },
+   {
+    "year": 2027,
+    "url": "https://conferences.computer.org/IC2E/2027/cfp-main.html",
+    "rounds": [
+     {
+      "abstract": "2027-04-16",
+      "deadline": "2027-04-23",
+      "noti": "2027-06-19"
+     }
+    ],
+    "evidence": [
+     "Abstract submission deadline: April 16, 2027",
+     "Full and short paper submission deadline: April 23, 2027",
+     "Author notification and start of shepherding phase: June 19, 2027"
+    ],
+    "fetchedAt": "2026-12-06",
+    "firstSeen": "2026-11-10"
+   }
+  ],
+  "hipc": [
+   {
+    "year": 2026,
+    "url": "https://hipc.org/papers/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "ics": [
@@ -657,7 +632,7 @@
      "Paper submission: February 9th, 2026 – submission closed",
      "Author notification: April 6th, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "icpp": [
@@ -675,33 +650,40 @@
      "Abstract Submission: April 24, 2026",
      "Paper Submission: May 1, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
     "url": "https://icpp2027.github.io/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-10"
    }
   ],
-  "ifip-sec": [
+  "fase": [
    {
-    "year": 2027,
-    "url": "https://ifipsec.org/cfp.html",
+    "year": 2026,
+    "url": "https://etaps.org/2026/cfp/",
     "rounds": [
      {
       "abstract": "",
-      "deadline": "2026-12-15",
-      "noti": "2027-02-18"
+      "deadline": "2025-10-16",
+      "noti": ""
      }
     ],
     "evidence": [
-     "Submission due: December 15, 2026 (AoE)",
-     "Notification of acceptance: February 18, 2027"
+     "Submission deadline for TACAS, FoSSaCS, FASE: October 16, 2025"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   },
+   {
+    "year": 2027,
+    "url": "https://etaps.org/2027/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06",
+    "firstSeen": "2026-11-24"
    }
   ],
   "icse": [
@@ -720,7 +702,7 @@
      "Submission : June 30, 2026",
      "Notification : October 20, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "icws": [
@@ -729,43 +711,33 @@
     "url": "https://services.conferences.computer.org/2026/icws/icws-call-for-papers/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
     "url": "https://services.conferences.computer.org/2027/icws/icws-call-for-papers/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-21"
    }
   ],
-  "ijcai": [
+  "ifip-sec": [
    {
     "year": 2027,
-    "url": "https://2027.ijcai.org/",
+    "url": "https://ifipsec.org/cfp.html",
     "rounds": [
      {
-      "abstract": "2027-01-04",
-      "deadline": "2027-01-11",
-      "noti": "2027-04-21"
+      "abstract": "",
+      "deadline": "2026-12-15",
+      "noti": "2027-02-18"
      }
     ],
     "evidence": [
-     "Abstract Submission Deadline: January 4, 2027",
-     "Full Paper Submission Deadline: January 11, 2027",
-     "Paper Notification: April 21, 2027"
+     "Submission due: December 15, 2026 (AoE)",
+     "Notification of acceptance: February 18, 2027"
     ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "iiswc": [
-   {
-    "year": 2026,
-    "url": "https://iiswc.org/iiswc2026/cfp.html",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "imc": [
@@ -794,32 +766,53 @@
      "For Cycle 2 submission (deadline April 7, 2027), please submit your paper at https://imc2027-cycle2.hotcrp.com .",
      "Please submit your Expression of Interest for the Replicability Track (deadline January 13, 2027) at https://imc2027-repro.hotcrp.com/ ."
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
-  "ipdps": [
+  "iiswc": [
    {
-    "year": 2027,
-    "url": "https://www.ipdps.org/ipdps2027/2027-call-for-papers.html",
+    "year": 2026,
+    "url": "https://iiswc.org/iiswc2026/cfp.html",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "icdm": [
+   {
+    "year": 2026,
+    "url": "https://icdm2026.neu.edu.cn/CallforResearchTrack/list.htm",
     "rounds": [
      {
-      "abstract": "2026-10-01",
-      "deadline": "2026-10-08",
-      "noti": "2027-02-02"
+      "abstract": "",
+      "deadline": "2026-06-06",
+      "noti": "2026-08-16"
      }
     ],
     "evidence": [
-     "Authors must register their paper and submit an abstract by Thursday, October 1, 2026 .",
-     "Authors must then submit full versions of registered papers by Thursday, October 8, 2026 (firm deadline).",
-     "Abstracts of at most 500 words must be submitted by October 1, 2026 AOE .",
-     "Manuscripts must be submitted by October 8, 2026 AOE ; to ensure fairness, no extensions will be given.",
-     "Notification of final decisions will be sent by February 2, 2027",
-     "Abstract submissions: October 1, 2026",
-     "Full manuscript submissions (double-anonymous): October 8, 2026 - FIRM DEADLINE",
-     "First round decisions: December 18, 2026",
-     "Final decisions: February 2, 2027"
+     "Paper Submission Deadline: June 6, 2026",
+     "Author Notifications: August 16, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "ijcai": [
+   {
+    "year": 2027,
+    "url": "https://2027.ijcai.org/",
+    "rounds": [
+     {
+      "abstract": "2027-01-04",
+      "deadline": "2027-01-11",
+      "noti": "2027-04-21"
+     }
+    ],
+    "evidence": [
+     "Abstract Submission Deadline: January 4, 2027",
+     "Full Paper Submission Deadline: January 11, 2027",
+     "Paper Notification: April 21, 2027"
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "infovis": [
@@ -845,45 +838,60 @@
      "Paper submission for second review cycle July 1, 2026",
      "Final notification July 15, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
-  "icdm": [
-   {
-    "year": 2026,
-    "url": "https://icdm2026.neu.edu.cn/CallforResearchTrack/list.htm",
-    "rounds": [
-     {
-      "abstract": "",
-      "deadline": "2026-06-06",
-      "noti": "2026-08-16"
-     }
-    ],
-    "evidence": [
-     "Paper Submission Deadline: June 6, 2026",
-     "Author Notifications: August 16, 2026"
-    ],
-    "fetchedAt": "2026-12-02"
-   }
-  ],
-  "infocom": [
+  "ipdps": [
    {
     "year": 2027,
-    "url": "https://infocom2027.ieee-infocom.org/call-papers",
+    "url": "https://www.ipdps.org/ipdps2027/2027-call-for-papers.html",
     "rounds": [
      {
-      "abstract": "2026-07-24",
-      "deadline": "2026-07-31",
-      "noti": "2026-12-08"
+      "abstract": "2026-10-01",
+      "deadline": "2026-10-08",
+      "noti": "2027-02-02"
      }
     ],
     "evidence": [
-     "Abstract Due: Friday, 24 July 2026 (11:59 p.m. AOE)",
-     "Full Paper Due: Friday, 31 July 2026 (11:59 p.m. AOE)",
-     "Early-Reject Notification: Friday, 9 October 2026",
-     "Acceptance Notification: Tuesday, 8 December 2026"
+     "Authors must register their paper and submit an abstract by Thursday, October 1, 2026 .",
+     "Authors must then submit full versions of registered papers by Thursday, October 8, 2026 (firm deadline).",
+     "Abstracts of at most 500 words must be submitted by October 1, 2026 AOE .",
+     "Manuscripts must be submitted by October 8, 2026 AOE ; to ensure fairness, no extensions will be given.",
+     "Notification of final decisions will be sent by February 2, 2027",
+     "Abstract submissions: October 1, 2026",
+     "Full manuscript submissions (double-anonymous): October 8, 2026 - FIRM DEADLINE",
+     "First round decisions: December 18, 2026",
+     "Final decisions: February 2, 2027"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "ispass": [
+   {
+    "year": 2026,
+    "url": "https://ispass.org/ispass2026/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "kdd": [
+   {
+    "year": 2027,
+    "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+    "rounds": [
+     {
+      "abstract": "2026-07-19",
+      "deadline": "2026-07-26",
+      "noti": "2026-11-14"
+     }
+    ],
+    "evidence": [
+     "Abstract Deadline: July 19, 2026",
+     "Paper Deadline: July 26, 2026",
+     "Notification: November 14, 2026"
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "issta": [
@@ -903,16 +911,7 @@
      "Tue 20 Apr 2027 Research Papers Initial Notification (Including Early Reject)",
      "Thu 17 Jun 2027 Research Papers Final Notification"
     ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "ispass": [
-   {
-    "year": 2026,
-    "url": "https://ispass.org/ispass2026/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "icsoc": [
@@ -921,7 +920,27 @@
     "url": "https://icsoc2026.it.p.lodz.pl/call-research-papers.html",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "infocom": [
+   {
+    "year": 2027,
+    "url": "https://infocom2027.ieee-infocom.org/call-papers",
+    "rounds": [
+     {
+      "abstract": "2026-07-24",
+      "deadline": "2026-07-31",
+      "noti": "2026-12-08"
+     }
+    ],
+    "evidence": [
+     "Abstract Due: Friday, 24 July 2026 (11:59 p.m. AOE)",
+     "Full Paper Due: Friday, 31 July 2026 (11:59 p.m. AOE)",
+     "Early-Reject Notification: Friday, 9 October 2026",
+     "Acceptance Notification: Tuesday, 8 December 2026"
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "middleware": [
@@ -944,26 +963,7 @@
      "December 4, 2026 (firm deadline)",
      "June 4, 2027 (firm deadline)"
     ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "kdd": [
-   {
-    "year": 2027,
-    "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
-    "rounds": [
-     {
-      "abstract": "2026-07-19",
-      "deadline": "2026-07-26",
-      "noti": "2026-11-14"
-     }
-    ],
-    "evidence": [
-     "Abstract Deadline: July 19, 2026",
-     "Paper Deadline: July 26, 2026",
-     "Notification: November 14, 2026"
-    ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "mobisys": [
@@ -983,7 +983,7 @@
      "Early Rejection Notification January 26, 2026",
      "Final Decision Notification March 2, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
@@ -1001,7 +1001,7 @@
      "Early Rejection Notification January 26, 2027",
      "Final Decision Notification March 6, 2027"
     ],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-10"
    }
   ],
@@ -1011,7 +1011,7 @@
     "url": "https://www.sigmobile.org/mobicom/2027/cfp.html",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "msr": [
@@ -1031,7 +1031,7 @@
      "Fri 23 Oct 2026 Technical Papers Paper Deadline",
      "Tue 20 Oct 2026 Technical Papers Abstract"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "ndss": [
@@ -1056,19 +1056,7 @@
      "Wed, 29 July 2026 (tentative): Author notification",
      "Wed, 19 August 2026: Paper submission deadline"
     ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "noms": [
-   {
-    "year": 2027,
-    "url": "https://noms2027.ieee-noms.org/authors/call-technical-session-paper",
-    "rounds": [],
-    "evidence": [
-     "Paper registration & submission: 30 November 2026 (firm)",
-     "Notification of acceptance: 15 February 2027"
-    ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "nsdi": [
@@ -1095,32 +1083,33 @@
      "Full paper submissions due: Thursday, September 17, 2026, 11:59 pm US EDT",
      "Notification to authors: Tuesday, December 8, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2028,
     "url": "https://www.usenix.org/conference/nsdi28/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-10"
    }
   ],
-  "mascots": [
+  "pakdd": [
    {
-    "year": 2026,
-    "url": "https://mascots26.iitis.pl/call-for-papers/",
+    "year": 2027,
+    "url": "https://pakdd2027.org/pages/calls/research",
     "rounds": [
      {
       "abstract": "",
-      "deadline": "2026-06-05",
-      "noti": ""
+      "deadline": "2026-12-04",
+      "noti": "2027-02-26"
      }
     ],
     "evidence": [
-     "The submission deadline is June 5th 2026 AoE (extended)."
+     "Submission deadline Friday, 4 December 2026",
+     "Acceptance notification Friday, 26 February 2027"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "oopsla": [
@@ -1129,34 +1118,7 @@
     "url": "https://2027.splashcon.org/track/splashoopsla2027",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "osdi": [
-   {
-    "year": 2027,
-    "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
-    "rounds": [
-     {
-      "abstract": "2026-12-01",
-      "deadline": "2026-12-08",
-      "noti": "2027-03-16"
-     }
-    ],
-    "evidence": [
-     "Abstract registrations due: Tuesday, December 1, 2026, 5:59 pm EST (10:59 pm UTC)",
-     "Complete paper submissions due: Tuesday, December 8, 2026, 5:59 pm EST (10:59 pm UTC)",
-     "Notification to authors: Tuesday, March 16, 2027"
-    ],
-    "fetchedAt": "2026-12-05"
-   },
-   {
-    "year": 2028,
-    "url": "https://www.usenix.org/conference/osdi28/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05",
-    "firstSeen": "2026-11-10"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "performance": [
@@ -1175,7 +1137,51 @@
      "Full paper submission: 22 May 2026",
      "Notification to authors: 7 August 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "osdi": [
+   {
+    "year": 2027,
+    "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
+    "rounds": [
+     {
+      "abstract": "2026-12-01",
+      "deadline": "2026-12-08",
+      "noti": "2027-03-16"
+     }
+    ],
+    "evidence": [
+     "Abstract registrations due: Tuesday, December 1, 2026, 5:59 pm EST (10:59 pm UTC)",
+     "Complete paper submissions due: Tuesday, December 8, 2026, 5:59 pm EST (10:59 pm UTC)",
+     "Notification to authors: Tuesday, March 16, 2027"
+    ],
+    "fetchedAt": "2026-12-06"
+   },
+   {
+    "year": 2028,
+    "url": "https://www.usenix.org/conference/osdi28/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06",
+    "firstSeen": "2026-11-10"
+   }
+  ],
+  "mascots": [
+   {
+    "year": 2026,
+    "url": "https://mascots26.iitis.pl/call-for-papers/",
+    "rounds": [
+     {
+      "abstract": "",
+      "deadline": "2026-06-05",
+      "noti": ""
+     }
+    ],
+    "evidence": [
+     "The submission deadline is June 5th 2026 AoE (extended)."
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "podc": [
@@ -1194,7 +1200,7 @@
      "Full paper submission: February 16, 2026",
      "Notification: April 29, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
@@ -1210,8 +1216,25 @@
      "Abstract submission: February 2, 2027",
      "Full paper submission: February 8, 2027"
     ],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-10"
+   }
+  ],
+  "raid": [
+   {
+    "year": 2026,
+    "url": "https://raid2026.org/call.html",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
+   },
+   {
+    "year": 2027,
+    "url": "https://raid2027.org/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06",
+    "firstSeen": "2026-11-22"
    }
   ],
   "pods": [
@@ -1240,7 +1263,7 @@
      "February 8, 2027: Initial notification",
      "March 1, 2027: Final notification"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2028,
@@ -1281,43 +1304,8 @@
      "Round 3 closed Abstract submission & declaration of COIs Jul 10, 2027",
      "Paper submission Jul 17, 2027"
     ],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-24"
-   }
-  ],
-  "raid": [
-   {
-    "year": 2026,
-    "url": "https://raid2026.org/call.html",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
-   },
-   {
-    "year": 2027,
-    "url": "https://raid2027.org/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05",
-    "firstSeen": "2026-11-22"
-   }
-  ],
-  "rtas": [
-   {
-    "year": 2027,
-    "url": "https://2027.rtas.org/cfp/",
-    "rounds": [
-     {
-      "abstract": "",
-      "deadline": "2026-11-05",
-      "noti": "2027-01-28"
-     }
-    ],
-    "evidence": [
-     "Submission Deadline (Firm) Thursday, November 5, 2026",
-     "Author Notification (tentative) Thursday, January 28, 2027"
-    ],
-    "fetchedAt": "2026-12-05"
    }
   ],
   "snp": [
@@ -1358,7 +1346,37 @@
      "Acceptance notification: March 5, 2027",
      "Submission to shepherd: March 26, 2027"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "noms": [
+   {
+    "year": 2027,
+    "url": "https://noms2027.ieee-noms.org/authors/call-technical-session-paper",
+    "rounds": [],
+    "evidence": [
+     "Paper registration & submission: 30 November 2026 (firm)",
+     "Notification of acceptance: 15 February 2027"
+    ],
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "rtas": [
+   {
+    "year": 2027,
+    "url": "https://2027.rtas.org/cfp/",
+    "rounds": [
+     {
+      "abstract": "",
+      "deadline": "2026-11-05",
+      "noti": "2027-01-28"
+     }
+    ],
+    "evidence": [
+     "Submission Deadline (Firm) Thursday, November 5, 2026",
+     "Author Notification (tentative) Thursday, January 28, 2027"
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "sac": [
@@ -1377,7 +1395,24 @@
      "November 20, 2026 Notification of paper acceptance/rejection",
      "November 20, 2026 Notification of SRC acceptance/rejection"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "sc": [
+   {
+    "year": 2026,
+    "url": "https://sc26.supercomputing.org/program/papers/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
+   },
+   {
+    "year": 2027,
+    "url": "https://sc27.supercomputing.org/program/papers/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06",
+    "firstSeen": "2026-11-24"
    }
   ],
   "saner": [
@@ -1396,7 +1431,7 @@
      "Fri 25 Sep 2026 Research Track Paper submission",
      "Mon 21 Sep 2026 Research Track Abstract submission (mandatory)"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "sacmat": [
@@ -1405,7 +1440,26 @@
     "url": "https://sacmat.org/2027/call-for-papers.php",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "sigir": [
+   {
+    "year": 2027,
+    "url": "https://sigir2027.org/pages/submit-full.html",
+    "rounds": [
+     {
+      "abstract": "2027-01-14",
+      "deadline": "2027-01-21",
+      "noti": "2027-04-05"
+     }
+    ],
+    "evidence": [
+     "Full paper abstract submission: January 14, 2027",
+     "Full paper submission: January 21, 2027",
+     "Full paper notification: April 5, 2027"
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "rtss": [
@@ -1414,70 +1468,15 @@
     "url": "https://2026.rtss.org/submissions/dates/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2027,
     "url": "https://2027.rtss.org/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-12-01"
-   }
-  ],
-  "sc": [
-   {
-    "year": 2026,
-    "url": "https://sc26.supercomputing.org/program/papers/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
-   },
-   {
-    "year": 2027,
-    "url": "https://sc27.supercomputing.org/program/papers/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05",
-    "firstSeen": "2026-11-24"
-   }
-  ],
-  "icdcs": [
-   {
-    "year": 2027,
-    "url": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
-    "rounds": [
-     {
-      "abstract": "2027-01-06",
-      "deadline": "2027-01-13",
-      "noti": "2027-04-18"
-     }
-    ],
-    "evidence": [
-     "Abstract registration deadline (no extension): 6 January 2027",
-     "Paper submission deadline (no extension): 13 January 2027",
-     "Early rejection notification: 11 March 2027",
-     "Acceptance notification: 18 April 2027"
-    ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "pakdd": [
-   {
-    "year": 2027,
-    "url": "https://pakdd2027.org/pages/calls/research",
-    "rounds": [
-     {
-      "abstract": "",
-      "deadline": "2026-12-04",
-      "noti": "2027-02-26"
-     }
-    ],
-    "evidence": [
-     "Submission deadline Friday, 4 December 2026",
-     "Acceptance notification Friday, 26 February 2027"
-    ],
-    "fetchedAt": "2026-12-05"
    }
   ],
   "sensys": [
@@ -1506,59 +1505,7 @@
      "Early notification: Thursday, December 17, 2026",
      "Review results notification: Thursday, January 28, 2027"
     ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "sigmetrics": [
-   {
-    "year": 2027,
-    "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
-    "rounds": [
-     {
-      "abstract": "2026-07-03",
-      "deadline": "2026-07-10",
-      "noti": "2026-09-09"
-     },
-     {
-      "abstract": "2026-10-02",
-      "deadline": "2026-10-09",
-      "noti": "2026-12-09"
-     },
-     {
-      "abstract": "2027-01-04",
-      "deadline": "2027-01-11",
-      "noti": "2027-03-10"
-     }
-    ],
-    "evidence": [
-     "Past Abstract registration + July 3, 2026 23:59 AoE",
-     "Past Paper submission + July 10, 2026 23:59 AoE",
-     "Upcoming Notification + September 9, 2026",
-     "Upcoming Abstract registration + October 2, 2026 23:59 AoE",
-     "Upcoming Paper submission + October 9, 2026 23:59 AoE",
-     "Upcoming Notification + December 9, 2026",
-     "Upcoming Abstract registration + January 4, 2027 23:59 AoE",
-     "Upcoming Paper submission + January 11, 2027 23:59 AoE",
-     "Upcoming Notification + March 10, 2027"
-    ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "sec": [
-   {
-    "year": 2026,
-    "url": "https://acm-ieee-sec.org/2026/call_for_papers.php",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
-   },
-   {
-    "year": 2027,
-    "url": "https://acm-ieee-sec.org/2027/call_for_papers.php",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05",
-    "firstSeen": "2026-11-10"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "sigmod": [
@@ -1611,7 +1558,7 @@
      "October 17, 2026: Paper Submission",
      "March 12, 2027: Final notification of accept/reject"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    },
    {
     "year": 2028,
@@ -1652,8 +1599,43 @@
      "Round 3 closed Abstract submission & declaration of COIs Jul 10, 2027",
      "Paper submission Jul 17, 2027"
     ],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-24"
+   }
+  ],
+  "sigmetrics": [
+   {
+    "year": 2027,
+    "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
+    "rounds": [
+     {
+      "abstract": "2026-07-03",
+      "deadline": "2026-07-10",
+      "noti": "2026-09-09"
+     },
+     {
+      "abstract": "2026-10-02",
+      "deadline": "2026-10-09",
+      "noti": "2026-12-09"
+     },
+     {
+      "abstract": "2027-01-04",
+      "deadline": "2027-01-11",
+      "noti": "2027-03-10"
+     }
+    ],
+    "evidence": [
+     "Past Abstract registration + July 3, 2026 23:59 AoE",
+     "Past Paper submission + July 10, 2026 23:59 AoE",
+     "Upcoming Notification + September 9, 2026",
+     "Upcoming Abstract registration + October 2, 2026 23:59 AoE",
+     "Upcoming Paper submission + October 9, 2026 23:59 AoE",
+     "Upcoming Notification + December 9, 2026",
+     "Upcoming Abstract registration + January 4, 2027 23:59 AoE",
+     "Upcoming Paper submission + January 11, 2027 23:59 AoE",
+     "Upcoming Notification + March 10, 2027"
+    ],
+    "fetchedAt": "2026-12-06"
    }
   ],
   "socc": [
@@ -1680,40 +1662,43 @@
      "Submission deadline: July 14, 2026 (23:59)",
      "Author Notification: September 26, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
-  "usenix-security": [
+  "icdcs": [
    {
     "year": 2027,
-    "url": "https://www.usenix.org/conference/usenixsecurity27",
+    "url": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
     "rounds": [
      {
-      "abstract": "2026-08-18",
-      "deadline": "2026-08-25",
-      "noti": ""
-     },
-     {
-      "abstract": "2027-01-19",
-      "deadline": "2027-01-26",
-      "noti": ""
+      "abstract": "2027-01-06",
+      "deadline": "2027-01-13",
+      "noti": "2027-04-18"
      }
     ],
     "evidence": [
-     "View the Call for Papers . Tuesday, August 18, 2026 , andpaper submissions are due Tuesday, August 25, 2026 .--> The Cycle 2 mandatory paper registration deadline is Tuesday, January 19, 2027, and paper submissions are due Tuesday, January 26, 2027.",
-     "Paper registrations due: Tuesday, August 18, 2026",
-     "Paper submissions due: Tuesday, August 25, 2026",
-     "Paper registrations due: Tuesday, January 19, 2027",
-     "Paper submissions due: Tuesday, January 26, 2027"
+     "Abstract registration deadline (no extension): 6 January 2027",
+     "Paper submission deadline (no extension): 13 January 2027",
+     "Early rejection notification: 11 March 2027",
+     "Acceptance notification: 18 April 2027"
     ],
-    "fetchedAt": "2026-12-05"
-   },
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "sec": [
    {
-    "year": 2028,
-    "url": "https://www.usenix.org/conference/usenixsecurity28",
+    "year": 2026,
+    "url": "https://acm-ieee-sec.org/2026/call_for_papers.php",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05",
+    "fetchedAt": "2026-12-06"
+   },
+   {
+    "year": 2027,
+    "url": "https://acm-ieee-sec.org/2027/call_for_papers.php",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06",
     "firstSeen": "2026-11-10"
    }
   ],
@@ -1733,7 +1718,24 @@
      "Full Paper Submission: May 8th, 2026",
      "Notification to Authors: July 3rd, 2026"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "vldb": [
+   {
+    "year": 2026,
+    "url": "https://vldb.org/2026/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
+   },
+   {
+    "year": 2027,
+    "url": "https://vldb.org/2027/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06",
+    "firstSeen": "2026-11-10"
    }
   ],
   "wsdm": [
@@ -1752,43 +1754,7 @@
      "Abstract deadline* Aug 17, 2026",
      "Paper submission deadline Aug 24, 2026"
     ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "sigir": [
-   {
-    "year": 2027,
-    "url": "https://sigir2027.org/pages/submit-full.html",
-    "rounds": [
-     {
-      "abstract": "2027-01-14",
-      "deadline": "2027-01-21",
-      "noti": "2027-04-05"
-     }
-    ],
-    "evidence": [
-     "Full paper abstract submission: January 14, 2027",
-     "Full paper submission: January 21, 2027",
-     "Full paper notification: April 5, 2027"
-    ],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "vldb": [
-   {
-    "year": 2026,
-    "url": "https://vldb.org/2026/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
-   },
-   {
-    "year": 2027,
-    "url": "https://vldb.org/2027/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05",
-    "firstSeen": "2026-11-10"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "www": [
@@ -1814,7 +1780,41 @@
      "Paper Submission 17 December 2026",
      "Notification to Authors 20 January 2027"
     ],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "usenix-security": [
+   {
+    "year": 2027,
+    "url": "https://www.usenix.org/conference/usenixsecurity27",
+    "rounds": [
+     {
+      "abstract": "2026-08-18",
+      "deadline": "2026-08-25",
+      "noti": ""
+     },
+     {
+      "abstract": "2027-01-19",
+      "deadline": "2027-01-26",
+      "noti": ""
+     }
+    ],
+    "evidence": [
+     "View the Call for Papers . Tuesday, August 18, 2026 , andpaper submissions are due Tuesday, August 25, 2026 .--> The Cycle 2 mandatory paper registration deadline is Tuesday, January 19, 2027, and paper submissions are due Tuesday, January 26, 2027.",
+     "Paper registrations due: Tuesday, August 18, 2026",
+     "Paper submissions due: Tuesday, August 25, 2026",
+     "Paper registrations due: Tuesday, January 19, 2027",
+     "Paper submissions due: Tuesday, January 26, 2027"
+    ],
+    "fetchedAt": "2026-12-06"
+   },
+   {
+    "year": 2028,
+    "url": "https://www.usenix.org/conference/usenixsecurity28",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06",
+    "firstSeen": "2026-11-10"
    }
   ],
   "sosp": [
@@ -1823,16 +1823,7 @@
     "url": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
-   }
-  ],
-  "ppopp": [
-   {
-    "year": 2027,
-    "url": "https://ppopp27.sigplan.org/",
-    "rounds": [],
-    "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
    }
   ],
   "systor": [
@@ -1841,7 +1832,16 @@
     "url": "https://www.systor.org/2026/cfp/",
     "rounds": [],
     "evidence": [],
-    "fetchedAt": "2026-12-05"
+    "fetchedAt": "2026-12-06"
+   }
+  ],
+  "ppopp": [
+   {
+    "year": 2027,
+    "url": "https://ppopp27.sigplan.org/",
+    "rounds": [],
+    "evidence": [],
+    "fetchedAt": "2026-12-06"
    }
   ]
  },
@@ -16402,11 +16402,18 @@
      "timezone": "AoE",
      "rounds": [
       {
-       "abstract": "",
-       "deadline": "",
-       "time": "",
+       "abstract": "2027-01-11",
+       "deadline": "2027-01-15",
+       "time": "23:59",
        "noti": "",
-       "comment": ""
+       "comment": "Cycle 1"
+      },
+      {
+       "abstract": "2027-04-12",
+       "deadline": "2027-04-19",
+       "time": "23:59",
+       "noti": "",
+       "comment": "Cycle 2"
       }
      ]
     }
