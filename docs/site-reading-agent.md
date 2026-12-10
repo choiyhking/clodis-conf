@@ -90,28 +90,26 @@ the Call for Papers or Important Dates page also gives the notification and the 
 an edition without `noti` or without a closing time, open those pages too (follow the site's own menu links);
 a date is left out only after you read them and it is not there.
 
-## When a plain fetch does not show the page
+## Reading a page
 
-Some sites draw their dates with JavaScript (a plain fetch returns an empty frame), and some refuse requests
-that do not come from a browser. For those, and only those, read the page with a real browser.
+Read every page with the Claude desktop app's built-in browser, the tools named `mcp__Claude_Browser__*`:
+`navigate` to the address, then `get_page_text`. It is an ordinary browser on an ordinary connection: it shows
+pages that draw their dates with JavaScript, and it reads the IEEE conference sites (SECON, INFOCOM, NOMS)
+that answer "Request Rejected" to anything that is not a browser. Do not fetch pages any other way: no `curl`,
+no script of your own, no made-up browser name.
 
-Use the Claude desktop app's built-in browser, the tools named `mcp__Claude_Browser__*`: `navigate` to the address, then `get_page_text`. It is an ordinary browser on an
-ordinary connection, and it reads the IEEE conference sites (SECON, INFOCOM, NOMS) that answer "Request
-Rejected" to everything else, the script below included. Open one page at a time in the same tab, only read:
-no clicking through forms, no sign-in, nothing typed into a page. A page that shows a robot check there
-(a Cloudflare "verify you are human" screen, say) is unreadable: leave it.
-
-When those tools are not available, or for a page the built-in browser could not load, use the script. On
-Windows put `RENDER_CHANNEL=msedge` in front so it uses the Edge already installed:
-
-```
-npm i --no-save playwright-core     # once per run, on first need
-RENDER_CHANNEL=msedge node scripts/render.mjs "https://conferences.sigcomm.org/co-next/2027/#!/cfp" --max 20000
-```
-
-It prints the status, the final address, the title and the visible text. If it reports that no browser
-exists, carry on without it. Exit code 2 means the site refused or asked to prove you are not a robot: stop there for
-that site, do not retry with other headers, proxies, caches or mirrors.
+- **One page at a time, in the same tab, read only.** Several pages may go in one batch as long as they are
+  opened and read one after another. No clicking through forms, no sign-in, nothing typed into a page.
+- **Read the whole text of the page, not only the lines that carry a date.** Do not filter the text for words
+  like "deadline" before reading it. The zone ("All deadlines are AoE"), the place and the conference dates,
+  and a round still to be announced ("Winter deadline: TBD") are often on lines of their own.
+- **Record what today's page says in every field.** When the dates are the same as on record, still take the
+  closing time, the zone, the place and the conference dates from the page as it is today; do not carry them
+  over from the earlier reading unread.
+- A page that shows a robot check (a Cloudflare "verify you are human" screen, say), or that refuses the
+  browser, is unreadable: leave it. Do not retry with other headers, proxies, caches or mirrors.
+- If the built-in browser is not available in this session at all, stop the run, change nothing and say so
+  in the report.
 
 A page you could not read is **unreadable**, which is not the same as an edition with no dates yet. Record nothing for that
 conference (leave any earlier entry as it was) and name it in the report with the reason, so it comes up again
