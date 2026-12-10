@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "confs": {
   "icml": [
    {
     "year": 2027,
     "url": "https://icml.cc/Conferences/2027/Dates",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Abstract Submission Deadline | Jan 14 '27 (Anywhere on Earth)",
      "Full Paper Submission Deadline | Jan 22 '27 (Anywhere on Earth)",
@@ -30,7 +30,7 @@
     "year": 2027,
     "url": "https://conferences.sigcomm.org/imc/2027/",
     "result": "incomplete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Paper registration (with abstract) | November 10, 2026 |",
      "Paper submission | November 17, 2026 |",
@@ -58,7 +58,7 @@
     "year": 2027,
     "url": "https://www2027.thewebconf.org/important-dates/",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "All deadlines are 11:59 PM Anywhere on Earth (AoE) unless otherwise specified",
      "Abstract Submission | 18 October 2026 |",
@@ -84,7 +84,7 @@
     "year": 2027,
     "url": "https://2027.aclweb.org/calls/main/",
     "result": "incomplete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "ARR submission deadline (long & short papers) Jan 4, 2027",
      "Note: All deadlines are 11:59PM UTC-12:00 (\"anywhere on earth\").",
@@ -104,7 +104,7 @@
     "year": 2027,
     "url": "https://2027.coling-iccl.org/calls/main_conference_papers/",
     "result": "incomplete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "ARR submission deadline (long & short papers): October 12, 2026",
      "Commitment after meta-reviews: December 23, 2026",
@@ -123,7 +123,7 @@
     "year": 2027,
     "url": "https://www.podc.org/podc2027/call-for-papers/",
     "result": "incomplete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "(all deadlines are at 23:59 AoE)",
      "Abstract submission: February 2, 2027",
@@ -145,7 +145,7 @@
     "year": 2027,
     "url": "https://www.ieee-security.org/TC/SP2027/cfpapers.html",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "All deadlines are 23:59:59 AoE (UTC-12).",
      "Paper submission deadline: June 11, 2026",
@@ -176,7 +176,7 @@
     "year": 2028,
     "url": "https://2028.sigmod.org/calls/dates/",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "All deadlines are 11:59 PM AoE (Anywhere on Earth).",
      "Paper submission | Jan 17, 2027 | Apr 17, 2027 | Jul 17, 2027 | Oct 17, 2027 |",
@@ -256,7 +256,7 @@
     "year": 2027,
     "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Abstract Submission: 1 Oct 2026",
      "Paper Submission: 8 Oct 2026",
@@ -357,7 +357,7 @@
     "year": 2027,
     "url": "https://conf.researchr.org/dates/fse-2027",
     "result": "incomplete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Fri 2 Oct 2026 | Research Papers | Full paper submission",
      "Mon 14 - Fri 18 Dec 2026 | Research Papers | Author response period",
@@ -431,7 +431,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -476,13 +476,33 @@
   "ccs": [
    {
     "year": 2027,
-    "url": "https://www.sigsac.org/ccs/CCS2027/",
-    "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "url": "https://github.com/ACM-CCS-2027/CfP/blob/main/CfP.md",
+    "result": "complete",
     "evidence": [
-     "Coming Soon"
+     "December 1, 2026: Call for Papers (Draft) is now open for community feedback! Please share your thoughts by December 14, 2026! The finalized CFP will be updated shortly.",
+     "Abstract submission deadline Jan 11, 2027 Apr 12, 2027",
+     "Full paper submission deadline Jan 15, 2027 Apr 19, 2027",
+     "Notification of early-rejection papers (R0 and R1) Mar 3, 2027 Jun 2, 2027",
+     "Author notification Apr 14, 2027 Jul 14, 2027",
+     "All submission deadlines are at 11:59 PM AoE (UTC-12)."
     ],
-    "rounds": []
+    "rounds": [
+     {
+      "abstract": "2027-01-11",
+      "deadline": "2027-01-15",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-04-14"
+     },
+     {
+      "abstract": "2027-04-12",
+      "deadline": "2027-04-19",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-07-14"
+     }
+    ],
+    "checkedAt": "2026-12-10"
    }
   ],
   "cloud": [
@@ -490,7 +510,7 @@
     "year": 2027,
     "url": "https://services.conferences.computer.org/2027/cloud/",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Our site is coming soon"
     ],
@@ -502,7 +522,7 @@
     "year": 2027,
     "url": "https://clustercomp.org/2027/",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -512,7 +532,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -522,7 +542,7 @@
     "year": 2027,
     "url": "https://2027.euro-par.org/",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "23 - 27 August 2027"
     ],
@@ -534,7 +554,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -544,7 +564,7 @@
     "year": 2027,
     "url": "https://www.esorics2027.org/call-for/papers",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Winter Cycle: Full Paper Submission Deadline: January 08, 2027 (firm)",
      "Notification of Acceptance: March 10, 2027",
@@ -573,7 +593,7 @@
     "year": 2027,
     "url": "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "ICSE 2027 will have one submission cycle as follows:",
      "(Mandatory) Abstract: June 23, 2026",
@@ -597,7 +617,7 @@
     "year": 2027,
     "url": "https://icpp2027.github.io/",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "More details, including Call for Papers, coming soon!"
     ],
@@ -609,7 +629,7 @@
     "year": 2027,
     "url": "https://services.conferences.computer.org/2027/icws-2027/",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Our site is coming soon"
     ],
@@ -621,7 +641,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -655,7 +675,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -665,7 +685,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -695,7 +715,7 @@
     "year": 2027,
     "url": "https://raid2027.org",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "The RAID 2027 call for papers will be announced soon."
     ],
@@ -707,7 +727,7 @@
     "year": 2027,
     "url": "https://acm-ieee-sec.org/2027/",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Paper submission TBD",
      "Acceptance notification TBD"
@@ -720,7 +740,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -730,7 +750,7 @@
     "year": 2027,
     "url": "https://2027.rtss.org/",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -740,7 +760,7 @@
     "year": 2027,
     "url": "https://hpdc.sci.utah.edu/2027/",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "January 11, 2027 Abstract registration",
      "January 18, 2027 Paper submission (firm)",
@@ -761,7 +781,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -771,7 +791,7 @@
     "year": 2027,
     "url": "https://srds-conference.org/",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -781,7 +801,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -1485,7 +1505,7 @@
     "year": 2027,
     "url": "https://asiaccs2027.cityu.edu.mo/call-for-papers/index.html",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Round 1 Paper Submission: 21 August 2026 (AoE)",
      "Round 1 Author Notification: 13 November 2026 (AoE)",
@@ -1511,7 +1531,7 @@
     "year": 2027,
     "url": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
     "result": "complete",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [
      "Abstract registration deadline: 6 January 2027",
      "Paper submission deadline: 13 January 2027",
@@ -1833,7 +1853,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-06",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -1853,7 +1873,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
@@ -1942,7 +1962,7 @@
     "year": 2027,
     "url": "",
     "result": "not_found",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
    }
