@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "confs": {
   "icml": [
    {
@@ -80,17 +80,22 @@
    {
     "year": 2027,
     "url": "https://2027.aclweb.org/calls/main/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Kyoto, Japan",
+    "eventStart": "2027-08-17",
+    "eventEnd": "2027-08-22",
     "evidence": [
      "ARR submission deadline (long & short papers) Jan 4, 2027",
-     "Note: All deadlines are 11:59PM UTC-12:00 (\"anywhere on earth\").",
-     "Notification of acceptance TBA"
+     "Notification of acceptance (long & short papers) May 7, 2027",
+     "Note: All deadlines are 11:59PM UTC-12:00 (“anywhere on Earth”).",
+     "The 65th Annual Meeting of the Association for Computational Linguistics (ACL 2027) will take place in Kyoto, Japan from August 17–22, 2027."
     ],
     "rounds": [
      {
       "deadline": "2027-01-04",
       "time": "23:59",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-05-07"
      }
     ]
    }
@@ -99,15 +104,22 @@
    {
     "year": 2027,
     "url": "https://2027.coling-iccl.org/calls/main_conference_papers/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Macau",
+    "eventStart": "2027-05-09",
+    "eventEnd": "2027-05-14",
     "evidence": [
-     "ARR submission deadline (long & short papers): October 12, 2026",
-     "Commitment after meta-reviews: December 23, 2026",
-     "Notification of acceptance: February 10, 2027"
+     "ARR submission deadline Monday October 12, 2026",
+     "Commitment after meta-reviews Wednesday December 23, 2026",
+     "Notification of acceptance Wednesday February 10, 2027",
+     "All deadlines are 11.59 pm UTC -12h (anywhere on earth).",
+     "The 32nd International Conference on Computational Linguistics (COLING 2027) will take place in Macau, China, May 9-14 2027."
     ],
     "rounds": [
      {
       "deadline": "2026-10-12",
+      "time": "23:59",
+      "tz": "AoE",
       "noti": "2027-02-10"
      }
     ]
@@ -210,18 +222,18 @@
    {
     "year": 2027,
     "url": "https://conferences.sigcomm.org/co-next/2027/#!/cfp",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [
      "Paper Registration: November 27, 2026",
      "Paper Submission: December 4, 2026",
+     "Early reject notification: February 2027",
      "Notification of Acceptance: March 31, 2027",
-     "Camera Ready for accepted papers: April 30, 2027",
-     "Major revision due: May 28, 2027",
      "Final decision notification: June 21, 2027",
      "Paper Registration: May 28, 2027",
      "Paper Submission: June 4, 2027",
+     "Early reject notification: Late July – Early August 2027",
      "Notification of Acceptance: September 10, 2027",
-     "Camera Ready for accepted papers: October 11, 2027",
+     "Final decision notification: December 14, 2027",
      "All deadline times are at 23:59 Anywhere on Earth (AoE)."
     ],
     "rounds": [
@@ -246,13 +258,16 @@
    {
     "year": 2027,
     "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Hanoi, Vietnam",
+    "eventStart": "2027-05-03",
+    "eventEnd": "2027-05-07",
     "evidence": [
-     "Abstract Submission: 1 Oct 2026",
-     "Paper Submission: 8 Oct 2026",
+     "Abstract Deadline: 1 Oct 2026",
+     "Paper Deadline: 8 Oct 2026",
      "Rebuttal Period: 20 - 24 Nov 2026",
-     "Author Notification: 21 Dec 2026",
-     "Camera-Ready Paper: 25 Jan 2027"
+     "Notification: 21 Dec 2026",
+     "The 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027) will be held 3–7 May 2027 in Hanoi, Vietnam."
     ],
     "rounds": [
      {
@@ -288,16 +303,17 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/dates/ase-2027",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "El Paso, TX, USA",
+    "eventStart": "2027-10-24",
+    "eventEnd": "2027-10-28",
     "evidence": [
      "Thu 4 Mar 2027 | Research Papers | Abstract submission",
      "Wed 10 Mar 2027 | Research Papers | Paper submission",
      "Wed 19 May 2027 | Research Papers | Early rejection notification",
-     "Wed 19 - Mon 24 May 2027 | Research Papers | Author response period",
      "Thu 10 Jun 2027 | Research Papers | Initial notification",
-     "Thu 8 Jul 2027 | Research Papers | Major revision submission",
      "Tue 27 Jul 2027 | Research Papers | Major revision final notification",
-     "Wed 11 Aug 2027 | Research Papers | Camera Ready"
+     "ASE 2027 will take place from October 24 to October 28, 2027, at the El Paso Convention Center, in Texas, USA."
     ],
     "rounds": [
      {
@@ -312,16 +328,17 @@
    {
     "year": 2028,
     "url": "https://www.usenix.org/conference/fast28/call-for-papers",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Seattle, WA, USA",
+    "eventStart": "2028-02-28",
+    "eventEnd": "2028-03-01",
     "evidence": [
+     "FAST '28 Preliminary Call for Papers",
      "Paper submissions due: Tuesday, March 16, 2027, 23:59 AoE",
-     "Author response period: May 17 - May 19, 2027",
      "Notification to authors: Thursday, June 3, 2027",
-     "Final paper files due: Tuesday, July 27, 2027, 23:59 AoE",
      "Paper submissions due: Tuesday, September 7, 2027, 23:59 AoE",
-     "Author response period: November 15 - November 17, 2027",
      "Notification to authors: Tuesday, December 7, 2027",
-     "Final paper files due: Tuesday, January 25, 2028, 23:59 AoE"
+     "The 26th USENIX Conference on File and Storage Technologies (FAST '28) will take place on February 28–March 1, 2028, at the Grand Hyatt Seattle in Seattle, WA, USA."
     ],
     "rounds": [
      {
@@ -337,19 +354,52 @@
       "noti": "2027-12-07"
      }
     ]
+   },
+   {
+    "year": 2027,
+    "url": "https://www.usenix.org/conference/fast27/call-for-papers",
+    "checkedAt": "2026-12-11",
+    "place": "Renton, WA, USA",
+    "eventStart": "2027-02-23",
+    "eventEnd": "2027-02-25",
+    "evidence": [
+     "Paper submissions due: Tuesday, March 17, 2026, 23:59 AoE",
+     "Notification to authors: Thursday, June 4, 2026",
+     "Paper submissions due: Tuesday, September 15, 2026, 23:59 AoE",
+     "Notification to authors: Tuesday, December 8, 2026",
+     "The 25th USENIX Conference on File and Storage Technologies (FAST '27) will take place on February 23–25, 2027, at the Hyatt Regency Lake Washington in Renton, WA, USA."
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-03-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-06-04"
+     },
+     {
+      "deadline": "2026-09-15",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-12-08"
+     }
+    ]
    }
   ],
   "fse": [
    {
     "year": 2027,
     "url": "https://conf.researchr.org/dates/fse-2027",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Shenzhen, China",
+    "eventStart": "2027-07-12",
+    "eventEnd": "2027-07-16",
     "evidence": [
      "Fri 2 Oct 2026 | Research Papers | Full paper submission",
-     "Mon 14 - Fri 18 Dec 2026 | Research Papers | Author response period",
      "Fri 22 Jan 2027 | Research Papers | Initial notification",
      "Fri 5 Mar 2027 | Research Papers | Major revision submission",
-     "Wed 31 Mar 2027 | Research Papers | Final notification"
+     "Wed 31 Mar 2027 | Research Papers | Final notification",
+     "Mon 12 - Fri 16 Jul 2027 | Journal-First Paper | Conference",
+     "In 2027, the conference will be held in Shenzhen, China."
     ],
     "rounds": [
      {
@@ -414,7 +464,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
    }
@@ -459,13 +509,18 @@
    {
     "year": 2027,
     "url": "https://github.com/ACM-CCS-2027/CfP/blob/main/CfP.md",
+    "checkedAt": "2026-12-11",
+    "place": "Atlanta, GA, USA",
+    "eventStart": "2027-10-11",
+    "eventEnd": "2027-10-15",
     "evidence": [
-     "December 1, 2026: Call for Papers (Draft) is now open for community feedback! Please share your thoughts by December 14, 2026! The finalized CFP will be updated shortly.",
+     "Call for Papers (Draft for Community Feedback)",
      "Abstract submission deadline Jan 11, 2027 Apr 12, 2027",
      "Full paper submission deadline Jan 15, 2027 Apr 19, 2027",
      "Notification of early-rejection papers (R0 and R1) Mar 3, 2027 Jun 2, 2027",
      "Author notification Apr 14, 2027 Jul 14, 2027",
-     "All submission deadlines are at 11:59 PM AoE (UTC-12)."
+     "All submission deadlines are at 11:59 PM AoE (UTC-12).",
+     "Conference: October 11–15, 2027, Atlanta, USA."
     ],
     "rounds": [
      {
@@ -482,15 +537,14 @@
       "tz": "AoE",
       "noti": "2027-07-14"
      }
-    ],
-    "checkedAt": "2026-12-10"
+    ]
    }
   ],
   "cloud": [
    {
     "year": 2027,
     "url": "https://services.conferences.computer.org/2027/cloud/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [
      "Our site is coming soon"
     ],
@@ -501,17 +555,25 @@
    {
     "year": 2027,
     "url": "https://clustercomp.org/2027/",
-    "checkedAt": "2026-12-10",
-    "evidence": [],
+    "checkedAt": "2026-12-11",
+    "place": "Rennes, France",
+    "eventStart": "2027-09-21",
+    "eventEnd": "2027-09-24",
+    "evidence": [
+     "September 21st-24th, 2027, Rennes, France."
+    ],
     "rounds": []
    }
   ],
   "disc": [
    {
     "year": 2027,
-    "url": "",
-    "checkedAt": "2026-12-10",
-    "evidence": [],
+    "url": "https://www.disc-conference.org/wp/",
+    "checkedAt": "2026-12-11",
+    "place": "Lisbon, Portugal",
+    "evidence": [
+     "DISC 2027 will be held in Lisbon, Portugal. More details will follow soon."
+    ],
     "rounds": []
    }
   ],
@@ -519,9 +581,13 @@
    {
     "year": 2027,
     "url": "https://2027.euro-par.org/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Groningen, Netherlands",
+    "eventStart": "2027-08-23",
+    "eventEnd": "2027-08-27",
     "evidence": [
-     "23 - 27 August 2027"
+     "23 - 27 August 2027",
+     "Groningen: The Capital of the North of Netherlands"
     ],
     "rounds": []
    }
@@ -529,9 +595,11 @@
   "fase": [
    {
     "year": 2027,
-    "url": "",
-    "checkedAt": "2026-12-10",
-    "evidence": [],
+    "url": "https://etaps.org/2027/cfp/",
+    "checkedAt": "2026-12-11",
+    "evidence": [
+     "iFS becomes a part of ETAPS as a merger of FASE and iFM."
+    ],
     "rounds": []
    }
   ],
@@ -612,7 +680,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
    }
@@ -722,11 +790,16 @@
    {
     "year": 2027,
     "url": "https://hpdc.sci.utah.edu/2027/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Atlanta, GA, USA",
+    "eventStart": "2027-06-07",
+    "eventEnd": "2027-06-10",
     "evidence": [
+     "Important Dates AoE",
      "January 11, 2027 Abstract registration",
      "January 18, 2027 Paper submission (firm)",
-     "March 30, 2027 Notification of acceptance"
+     "March 30, 2027 Notification of acceptance",
+     "HPDC 27 June 7-10, 2027 Atlanta Hyatt Regency, USA"
     ],
     "rounds": [
      {
@@ -797,11 +870,15 @@
    {
     "year": 2027,
     "url": "https://conferences.computer.org/IC2E/2027/cfp-main.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Hannover, Germany",
+    "eventStart": "2027-09-28",
+    "eventEnd": "2027-10-01",
     "evidence": [
-     "Abstract submission deadline: April 16, 2027",
-     "Full and short paper submission deadline: April 23, 2027",
-     "Author notification and start of shepherding phase: June 19, 2027"
+     "Abstract submission April 16th 2027",
+     "Paper submission April 23rd 2027",
+     "Author notification June 19th 2027",
+     "Sept 28th- Oct 1st, 2027 Hannover, Germany"
     ],
     "rounds": [
      {
@@ -816,14 +893,18 @@
    {
     "year": 2027,
     "url": "https://ecai2027.org/calls/main-track.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Athens, Greece",
+    "eventStart": "2027-10-02",
+    "eventEnd": "2027-10-07",
     "evidence": [
      "Deadlines are 23:59 Anywhere on Earth (UTC−12).",
      "26 Apr 2027 Abstract deadline",
      "30 Apr 2027 Full paper deadline",
      "11 Jun 2027 Phase 1 notification",
      "16 Jul 2027 Final notification",
-     "evaluations, based on good-quality reviews, may be rejected at the Phase 1 notification stage."
+     "evaluations, based on good-quality reviews, may be rejected at the Phase 1 notification stage.",
+     "to be held in Athens, Greece, from 2 to 7 October 2027."
     ],
     "rounds": [
      {
@@ -886,18 +967,24 @@
    {
     "year": 2027,
     "url": "https://aaai.org/conference/aaai/aaai-27/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Montreal, QC, Canada",
+    "eventStart": "2027-02-16",
+    "eventEnd": "2027-02-23",
     "evidence": [
-     "Abstracts: July 21, 2026, due at 11:59 PM UTC-12",
-     "Full papers: July 28, 2026, due at 11:59 PM UTC-12",
-     "Notification of final acceptance or rejection (Main Technical Track): November 30, 2026"
+     "Note: all deadlines are “anywhere on earth” (UTC-12)",
+     "July 21, 2026 Abstracts due at 11:59 PM UTC-12",
+     "July 28, 2026 Full papers due at 11:59 PM UTC-12",
+     "September 24, 2026 Notification of Phase 1 rejections",
+     "November 30, 2026 Notification of final acceptance or rejection (Main Technical Track)",
+     "FEBRUARY 16 – FEBRUARY 23, 2027 | MONTRÉAL, CANADA"
     ],
     "rounds": [
      {
       "abstract": "2026-07-21",
       "deadline": "2026-07-28",
       "time": "23:59",
-      "tz": "UTC-12",
+      "tz": "AoE",
       "noti": "2026-11-30"
      }
     ]
@@ -907,11 +994,15 @@
    {
     "year": 2027,
     "url": "https://virtual.aistats.org/Conferences/2027",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Montreal, QC, Canada",
+    "eventStart": "2027-05-03",
+    "eventEnd": "2027-05-06",
     "evidence": [
-     "Abstract deadline: Sep 29 '26 (Anywhere on Earth)",
-     "Full paper deadline: Oct 06 '26 (Anywhere on Earth)",
-     "Paper decision notifications: Jan 20 '27"
+     "Abstract Submission Deadline Sep 29 '26 (Anywhere on Earth)",
+     "Full Paper Submission Deadline (including all supplementary material) Oct 06 '26 (Anywhere on Earth)",
+     "Paper Decision Notifications Jan 20 '27 *",
+     "Montreal, Canada May 3rd - 6th, 2027"
     ],
     "rounds": [
      {
@@ -927,13 +1018,15 @@
    {
     "year": 2027,
     "url": "https://www.asplos-conference.org/asplos2027/cfp/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Heraklion, Greece",
     "evidence": [
-     "Full paper submission - April 15, 2026",
-     "Notification - July 27, 2026",
-     "Full paper submission - September 9, 2026",
-     "Notification - December 21, 2026",
-     "All dates are expressed as AoE (Anywhere on Earth)."
+     "All dates are expressed as AoE (Anywhere on Earth).",
+     "Full paper submission — April 15, 2026",
+     "Notification — July 27, 2026",
+     "Full paper submission — September 9, 2026",
+     "Notification — December 21, 2026",
+     "ASPLOS 2027 will be hosted in Heraklion, Crete, Greece."
     ],
     "rounds": [
      {
@@ -953,11 +1046,15 @@
    {
     "year": 2027,
     "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Seattle, WA, USA",
+    "eventStart": "2027-06-20",
+    "eventEnd": "2027-06-24",
     "evidence": [
-     "Paper Registration Deadline: Nov 10 '26 (Anywhere on Earth)",
-     "Submission Deadline: Nov 16 '26 (Anywhere on Earth)",
-     "Final Decisions: Feb 25 '27 (Anywhere on Earth)"
+     "Paper Registration Deadline Nov 10 '26 (Anywhere on Earth)",
+     "Submission Deadline Nov 16 '26 (Anywhere on Earth)",
+     "Final Decisions Feb 25 '27 (Anywhere on Earth)",
+     "CVPR 2027 Seattle WA June 20–24, 2027"
     ],
     "rounds": [
      {
@@ -973,11 +1070,15 @@
    {
     "year": 2027,
     "url": "https://dasfaa2027.github.io/CallforResearchTrack/list.htm",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Shenyang, China",
+    "eventStart": "2027-05-27",
+    "eventEnd": "2027-05-30",
     "evidence": [
+     "All deadlines are 23:59 Anywhere on Earth (AoE). Deadlines are firm, and no extensions are planned.",
      "Paper Submission: November 25, 2026",
-     "Acceptance Notification: February 4, 2027",
-     "All deadlines are 23:59 Anywhere on Earth (AoE)"
+     "Acceptance Notification: January 25, 2027 February 4, 2027",
+     "May 27–30, 2027 Shenyang, China"
     ],
     "rounds": [
      {
@@ -993,12 +1094,17 @@
    {
     "year": 2027,
     "url": "https://dsn2027-berlin.github.io/important-dates/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Berlin, Germany",
+    "eventStart": "2027-06-22",
+    "eventEnd": "2027-06-25",
     "evidence": [
+     "All dates refer to AoE time (Anywhere on Earth).",
      "November 25, 2026 | Abstract Submission Deadline",
      "December 2, 2026 | Paper Submission Deadline",
+     "January 26, 2027 | Early Reject Notification",
      "March 18, 2027 | Notification to Authors",
-     "All dates refer to AoE time (Anywhere on Earth)."
+     "Berlin, Germany, June 22–25, 2027"
     ],
     "rounds": [
      {
@@ -1014,15 +1120,20 @@
    {
     "year": 2027,
     "url": "https://edbticdt2027.github.io/?contents=important_dates.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Lille, France",
+    "eventStart": "2027-04-06",
+    "eventEnd": "2027-04-09",
     "evidence": [
      "All deadlines are at 5 pm PT (Pacific Time)",
      "Research track - 1st cycle Paper submission: 4-Feb-2026",
-     "Research track - 2nd cycle Paper submission: 10-Jun-2026",
-     "Research track - 3rd cycle Paper submission: 7-Oct-2026",
      "Notification Acc/Rej/Rev: 4-Apr-2026",
+     "Research track - 2nd cycle Paper submission: 10-Jun-2026",
      "Notification Acc/Rej/Rev: 8-Aug-2026",
-     "Notification Acc/Rej/Rev: 5-Dec-2026"
+     "Research track - 3rd cycle Paper submission: 7-Oct-2026",
+     "Notification Acc/Rej/Rev: 5-Dec-2026",
+     "Notification Acc/Rej: 27-Jan-2027",
+     "6th April - 9th April, 2027 Lille, France"
     ],
     "rounds": [
      {
@@ -1050,13 +1161,17 @@
    {
     "year": 2027,
     "url": "https://2027.eurosys.org/cfp.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Rabat, Morocco",
     "evidence": [
      "Full paper submissions due: Thursday, May 14, 2026",
      "Notification to authors: Friday, August 21, 2026",
+     "Paper titles and abstracts due: Thursday, September 17, 2026",
      "Full paper submissions due: Thursday, September 24, 2026",
      "Notification to authors: Friday, January 29, 2027",
-     "All deadlines are anywhere on earth (AoE)."
+     "All deadlines are anywhere on Earth (AoE).",
+     "Rabat, Morocco April 19—22, 2027",
+     "EuroSys 2027 will be held in Rabat, Morocco, from April 19 to 23, 2027, with the workshops on Monday, April 19."
     ],
     "rounds": [
      {
@@ -1099,12 +1214,16 @@
    {
     "year": 2027,
     "url": "https://icde2027.github.io/cf-research-papers.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Copenhagen, Denmark",
+    "eventStart": "2027-05-17",
+    "eventEnd": "2027-05-21",
     "evidence": [
      "All deadlines are 5:00PM Pacific Time.",
-     "Submission due: June 11, 2026 (first round), November 11, 2026 (second round)",
-     "Notification to authors (Accept/Reject): September 10, 2026; February 10, 2027",
-     "Notification dates are approximate."
+     "Submission due June 11, 2026 November 11, 2026",
+     "Notification to authors (Accept/Reject) September 10, 2026 February 10, 2027",
+     "Notification dates are approximate.",
+     "ICDE 2027 will be held in Copenhagen from May 17 to 21, 2027."
     ],
     "rounds": [
      {
@@ -1434,12 +1553,18 @@
    {
     "year": 2027,
     "url": "https://asiaccs2027.cityu.edu.mo/call-for-papers/index.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Macau",
+    "eventStart": "2027-07-12",
+    "eventEnd": "2027-07-16",
     "evidence": [
-     "Round 1 Paper Submission: 21 August 2026 (AoE)",
-     "Round 1 Author Notification: 13 November 2026 (AoE)",
-     "Round 2 Paper Submission: 11 December 2026 (AoE)",
-     "Round 2 Author Notification: 31 March 2027 (AoE)"
+     "1st round Paper Submission: 21 August 2026 (AoE)",
+     "Early Rejection: 25 September 2026 (AoE)",
+     "Author Notification: 13 November 2026 (AoE)",
+     "2nd round Paper Submission: 11 December 2026 (AoE)",
+     "Early Rejection: 5 February 2027 (AoE)",
+     "Author Notification: 31 March 2027 (AoE)",
+     "The 22nd ACM ASIA Conference on Computer and Communications Security (ACM ASIACCS 2027) will be held in Macau from 12-16 July 2027."
     ],
     "rounds": [
      {
@@ -1459,13 +1584,17 @@
    {
     "year": 2027,
     "url": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Melbourne, Australia",
+    "eventStart": "2027-07-05",
+    "eventEnd": "2027-07-08",
     "evidence": [
-     "Abstract registration deadline: 6 January 2027",
-     "Paper submission deadline: 13 January 2027",
+     "Important dates (AoE)",
+     "Abstract registration deadline (no extension): 6 January 2027",
+     "Paper submission deadline (no extension): 13 January 2027",
      "Early rejection notification: 11 March 2027",
      "Acceptance notification: 18 April 2027",
-     "Important dates (AoE)"
+     "The 47th IEEE ICDCS 2027 will be held in person from Monday 5 July – Thursday 8 July 2027, and we are looking forward to seeing you in Melbourne, Australia!"
     ],
     "rounds": [
      {
@@ -1670,12 +1799,20 @@
    {
     "year": 2027,
     "url": "https://www.ieee-security.org/TC/CSF2027/cfp.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Tokyo, Japan",
+    "eventStart": "2027-09-13",
+    "eventEnd": "2027-09-17",
     "evidence": [
-     "Summer: submission August 3, 2026, author notification October 7, 2026",
-     "Fall: submission October 15, 2026, author notification December 14, 2026",
-     "Winter: submission January 28, 2027, author notification April 5, 2027",
-     "Important Dates AoE (UTC-12h)"
+     "Important Dates AoE (UTC-12h)",
+     "Summer cycle paper submission August 3, 2026",
+     "Summer cycle author notification October 7, 2026",
+     "Fall cycle paper submission October 15, 2026",
+     "Fall cycle author notification December 14, 2026",
+     "Winter cycle paper submission January 28, 2027",
+     "Winter cycle author notification April 5, 2027",
+     "CSF Symposium September 13-17, 2027",
+     "September 13-17, Tokyo, Japan"
     ],
     "rounds": [
      {
@@ -1700,11 +1837,16 @@
    {
     "year": 2027,
     "url": "https://gecco-2027.sigevo.org/Important+Dates",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Krakow, Poland",
+    "eventStart": "2027-07-12",
+    "eventEnd": "2027-07-16",
     "evidence": [
      "Abstract submissions for full papers: January 18, 2027",
      "Full paper submission: January 25, 2027",
-     "Notification of paper acceptance/rejection: March 19, 2027"
+     "Notification of paper acceptance/rejection: March 19, 2027",
+     "GECCO 2027 @ Kraków, Poland",
+     "July 12 - 16, 2027"
     ],
     "rounds": [
      {
@@ -1804,7 +1946,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
    }
