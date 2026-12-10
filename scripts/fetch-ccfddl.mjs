@@ -5,7 +5,7 @@
 // and the dates, place and time zone of its recent editions. A conference tracked on the site is linked to its entry by
 // the key stored with it ("DB/sigmod"), and the Track dialog offers the list as suggestions.
 //
-// Conference sites themselves are read by the research agent (docs/research-agent.md), not here.
+// Conference sites themselves are read by the site-reading agent (docs/site-reading-agent.md), not here.
 // Nothing collected is trusted blindly: the site shows these values as "Auto" until someone confirms them.
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'

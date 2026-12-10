@@ -1,8 +1,8 @@
-// Which conferences should the research agent read next?   node scripts/research-due.mjs [--all] [--limit 10]
-// --all lists every conference, whatever was read before and whether or not anything is missing: the daily run
-// re-reads all of them so that a changed date (an extension) is picked up the next day.
-// Prints a JSON list, most useful first: what is known about each conference's coming edition, from which
-// source, and what is still missing. See docs/research-agent.md.
+// The site-reading agent's worklist for one run.   node scripts/readings-worklist.mjs
+// Lists every tracked conference, whatever was read before and whether or not anything is missing: the daily
+// run re-reads all of them so that a changed date (an extension) is picked up the next day.
+// Prints JSON, most useful first: what is known about each conference's coming edition, from which source,
+// and what is still missing. See docs/site-reading-agent.md.
 import { readFileSync } from 'node:fs'
 import { siteData } from './tracked.mjs'
 
@@ -21,25 +21,20 @@ if (!site) {
 }
 const { confs, deadlines } = site
 const auto = load('ccfddl.json', { ccfddl: {} })
-const research = load('research.json', { confs: {} })
+const readings = load('site-readings.json', { confs: {} })
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(name)
   return i > 0 ? process.argv[i + 1] : fallback
 }
-const all = process.argv.includes('--all')
-const limit = all ? Infinity : Number(arg('--limit', 10))
 const today = arg('--today', new Date().toISOString().slice(0, 10))
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '')
 const days = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 86400000)
-// How long a finished check holds before the conference is due again.
-const HOLD = { complete: 14, incomplete: 7, not_found: 21 }
 
 const out = []
 for (const c of confs) {
-  const mine = research.confs?.[c.id] ?? []
+  const mine = readings.confs?.[c.id] ?? []
   const last = mine.reduce((a, e) => (!a || (e.checkedAt ?? '') > a.checkedAt ? e : a), null)
-  if (!all && last && isDate(last.checkedAt) && days(today, last.checkedAt) < (HOLD[last.result] ?? 7)) continue
 
   const ccf = (c.ccfddl && auto.ccfddl?.[c.ccfddl]?.editions) || []
   const stored = deadlines.filter((d) => d.confId === c.id)
@@ -70,7 +65,6 @@ for (const c of confs) {
     const left = days(next.deadline, today)
     score += left <= 45 ? 25 : left <= 120 ? 12 : 0
   }
-  if (!missing.length && !all) continue
   if (!missing.length) missing.push('nothing missing: check that the dates on the page are still the same')
   if (!last) score += 5 // never looked at
   out.push({
@@ -92,4 +86,4 @@ for (const c of confs) {
   })
 }
 out.sort((a, b) => b.score - a.score || a.acronym.localeCompare(b.acronym))
-console.log(JSON.stringify({ today, due: out.length, showing: Math.min(limit, out.length), list: all ? out : out.slice(0, limit) }, null, 1))
+console.log(JSON.stringify({ today, conferences: out.length, list: out }, null, 1))

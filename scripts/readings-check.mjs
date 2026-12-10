@@ -1,5 +1,5 @@
-// Is public/data/research.json well-formed?   node scripts/research-check.mjs
-// The research agent runs this before committing; a non-zero exit means nothing may be pushed.
+// Is public/data/site-readings.json well-formed?   node scripts/readings-check.mjs
+// The site-reading agent runs this before committing; a non-zero exit means nothing may be pushed.
 import { readFileSync } from 'node:fs'
 import { siteData } from './tracked.mjs'
 
@@ -14,9 +14,9 @@ const only = (obj, keys, where) => Object.keys(obj).filter((k) => !keys.includes
 
 let data
 try {
-  data = read('research.json')
+  data = read('site-readings.json')
 } catch (e) {
-  console.error('research.json is not valid JSON:', e.message)
+  console.error('site-readings.json is not valid JSON:', e.message)
   process.exit(1)
 }
 // Without the shared database the ids cannot be checked; everything else still is.
@@ -76,7 +76,7 @@ else {
     }
 }
 if (errors.length) {
-  console.error(`research.json has ${errors.length} problem(s):\n` + errors.map((e) => '  ' + e).join('\n'))
+  console.error(`site-readings.json has ${errors.length} problem(s):\n` + errors.map((e) => '  ' + e).join('\n'))
   process.exit(1)
 }
-console.log(`research.json is fine: ${Object.keys(data.confs).length} conferences, ${Object.values(data.confs).flat().length} editions.`)
+console.log(`site-readings.json is fine: ${Object.keys(data.confs).length} conferences, ${Object.values(data.confs).flat().length} editions.`)

@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { buildRows, describeChange, shareOwners, syncTargets, todayStr, uid, withResearch } from './logic'
-import type { AutoData, Coll, Conf, Data, Deadline, LogEntry, Member, ResearchData, Row } from './types'
+import { buildRows, describeChange, shareOwners, syncTargets, todayStr, uid, withSiteReadings } from './logic'
+import type { AutoData, Coll, Conf, Data, Deadline, LogEntry, Member, SiteReadings, Row } from './types'
 
 /**
  * Two storage back-ends behind one interface:
@@ -107,9 +107,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const load = useCallback(async () => {
     try {
       setError('')
-      // Collected dates: the daily script's file, with what the research agent read laid over it.
-      Promise.all([getJson<AutoData>('ccfddl.json'), getJson<ResearchData>('research.json').catch(() => null)])
-        .then(([a, r]) => setAuto(withResearch(a, r))).catch(() => setAuto(null))
+      // Collected dates: the daily script's file, with what the site-reading agent read laid over it.
+      Promise.all([getJson<AutoData>('ccfddl.json'), getJson<SiteReadings>('site-readings.json').catch(() => null)])
+        .then(([a, r]) => setAuto(withSiteReadings(a, r))).catch(() => setAuto(null))
       if (!supabase) {
         const raw = localStorage.getItem(LS_KEY)
         const d: Data = raw ? { ...EMPTY, ...JSON.parse(raw) } : await loadPublicCopy()

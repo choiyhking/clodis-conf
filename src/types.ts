@@ -65,7 +65,7 @@ export interface CcfEdition {
   timezone?: string
   rounds: Round[]
 }
-/** One edition as the research agent read it off the conference's own site. */
+/** One edition as the site-reading agent read it off the conference's own site. */
 export interface SiteEdition {
   year: number
   url: string
@@ -76,15 +76,15 @@ export interface SiteEdition {
   event: string // its first day, '' when the page did not say
   complete: boolean // the agent found every date of the edition on the page
 }
-/** public/data/research.json: what the scheduled research agent read off conference sites. */
-export interface ResearchData {
+/** public/data/site-readings.json: what the scheduled site-reading agent read off conference sites. */
+export interface SiteReadings {
   updatedAt: string
   confs: Record<string, { year: number; url: string; rounds: Round[]; evidence: string[]; checkedAt: string; result: 'complete' | 'incomplete' | 'not_found'; place?: string; eventStart?: string; eventEnd?: string }[]>
 }
 export interface AutoData {
   generatedAt: string
   ccfddl: Record<string, { title: string; name?: string; editions: CcfEdition[] }> // name: the full name as ccfddl gives it
-  site?: Record<string, SiteEdition[]> // not in ccfddl.json: filled in from research.json when both are loaded
+  site?: Record<string, SiteEdition[]> // not in ccfddl.json: filled in from site-readings.json when both are loaded
 }
 
 // research: being worked on, no venue chosen yet → writing: aimed at a deadline → submitted → accepted / rejected

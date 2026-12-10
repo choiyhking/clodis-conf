@@ -1,4 +1,4 @@
-import { ROLES, type AutoData, type Coll, type Conf, type Data, type Deadline, type Member, type Paper, type PaperStatus, type Round, type Row, ResearchData } from './types'
+import { ROLES, type AutoData, type Coll, type Conf, type Data, type Deadline, type Member, type Paper, type PaperStatus, type Round, type Row, SiteReadings } from './types'
 
 export const APP_NAME = 'CLODIS Conf'
 export const LAB_NAME = 'Cloud & Distributed Systems Lab'
@@ -338,14 +338,14 @@ export function syncTargets(papers: Paper[], rows: Row[]): Paper[] {
 const MATCH_WINDOW = 21 // days: a collected round and a stored row this close are the same round
 
 /**
- * Puts what the research agent read off the conference sites next to the collected ccfddl list.
+ * Puts what the site-reading agent read off the conference sites next to the collected ccfddl list.
  * Entries that are not well-formed are dropped.
  */
-export function withResearch(auto: AutoData, research: ResearchData | null): AutoData {
-  if (!research?.confs) return auto
+export function withSiteReadings(auto: AutoData, readings: SiteReadings | null): AutoData {
+  if (!readings?.confs) return auto
   const site: NonNullable<AutoData['site']> = {}
   const web = (u: unknown) => typeof u === 'string' && /^https?:\/\//i.test(u)
-  for (const [confId, editions] of Object.entries(research.confs)) {
+  for (const [confId, editions] of Object.entries(readings.confs)) {
     for (const e of Array.isArray(editions) ? editions : []) {
       // A page that says its dates are "AoE" without a clock time: the zone is known, the time of day is not.
       const aoe = (Array.isArray(e.evidence) ? e.evidence : []).some((l) => /AoE|anywhere on earth/i.test(String(l)))
@@ -378,7 +378,7 @@ interface Collected {
 
 /**
  * One list of editions per conference from the collectors.
- * What the research agent read on the official page comes first: its rounds are the edition's rounds, and
+ * What the site-reading agent read on the official page comes first: its rounds are the edition's rounds, and
  * ccfddl only fills what the page did not state (a date, the place, the conference dates). ccfddl
  * rounds the agent did not report are kept only while the agent's reading is not complete.
  * Where the agent read nothing, ccfddl is the source.
