@@ -4,6 +4,7 @@
 // Prints a JSON list, most useful first: what is known about each conference's coming edition, from which
 // source, and what is still missing. See docs/research-agent.md.
 import { readFileSync } from 'node:fs'
+import { trackedConfs } from './tracked.mjs'
 
 const load = (f, fallback) => {
   try {
@@ -12,8 +13,8 @@ const load = (f, fallback) => {
     return fallback
   }
 }
-// conferences.json lists every graded conference; the agent reads only the tracked ones.
-const confs = load('conferences.json', []).filter((c) => c.tracked)
+// The conferences tracked on the site (the shared database), or those marked tracked in conferences.json.
+const { confs } = await trackedConfs()
 const deadlines = load('deadlines.json', [])
 const auto = load('auto.json', { ccfddl: {}, crawl: {} })
 const research = load('research.json', { confs: {} })

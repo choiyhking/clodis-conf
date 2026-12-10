@@ -34,6 +34,9 @@ like the dates the daily script collects. This file is the task's instructions.
 2. Run `node scripts/research-due.mjs --all` ONCE and keep its output: it lists every conference, with what
    is already known, what is missing, and the page addresses on record. That list is the whole worklist for
    the run. Go through it once, every conference one time, in the order printed. Do not ask for the list again.
+   The list is the conferences tracked on the site: the script asks the shared database, so one added on the
+   site yesterday is in it today. If the database cannot be reached it says so and falls back to the ones
+   marked tracked in `conferences.json`; carry on with that list and mention it in the report.
    - A conference already read before is read again: the point of the daily run is to notice a date that
      changed (a deadline extension, a notification moved). Replace its entry with what the page says today.
      This holds whatever the date of the last check, today's date included: an entry checked earlier today

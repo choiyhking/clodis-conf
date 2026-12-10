@@ -37,6 +37,10 @@ jobs:
         if: github.event_name != 'push'
         run: npm run collect-data
         continue-on-error: true
+        # The list of tracked conferences is read from the shared database (scripts/tracked.mjs).
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
 
       - name: Commit collected data
         if: github.event_name != 'push'
