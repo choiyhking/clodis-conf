@@ -159,18 +159,20 @@ pages that draw their dates with JavaScript, and it reads the IEEE conference si
 that answer "Request Rejected" to anything that is not a browser. Do not fetch pages any other way: no `curl`,
 no script of your own, no made-up browser name.
 
-- **One page at a time, in the same tab, read only.** Several pages may go in one batch as long as they are
-  opened and read one after another. No clicking through forms, no sign-in, nothing typed into a page.
+- **One page at a time, in the same tab, read only.** Several pages may go in one tool call as long as they
+  are opened and read one after another. No clicking through forms, no sign-in, nothing typed into a page.
 - **Read the text of the page as it is, not only the lines that carry a date.** Do not filter the text for
   words like "deadline" before reading it. The zone ("All deadlines are AoE"), the place and the conference
   dates, and a round still to be announced ("Winter deadline: TBD") are often on lines of their own.
-  Ask for at most 20,000 characters of a page (`max_chars`): that covers a call for papers. Read further
-  only when the page was cut off before its dates.
+  Ask for at most 20,000 characters of a page (`max_chars`): that covers a call for papers. When the text was
+  cut off before the dates, ask for the same page once more with `max_chars` 60,000.
 - **Record what today's page says in every field.** When the dates are the same as on record, still take the
   closing time, the zone, the place and the conference dates from the page as it is today; do not carry them
   over from the earlier reading unread.
-- A page that shows a robot check (a Cloudflare "verify you are human" screen, say), or that refuses the
-  browser, is unreadable: leave it. Do not retry with other headers, proxies, caches or mirrors.
+- A check that passes by itself ("Just a moment…", "Checking your browser") is not a block: wait a few
+  seconds and ask for the text once more. A page that still shows a check, or one that asks a person to do
+  something (tick a box, pick pictures, type letters), or that refuses the browser, is unreadable: leave
+  it. Click nothing on a check screen, and do not retry with other headers, proxies, caches or mirrors.
 - If the built-in browser is not available in this session at all, stop the run, change nothing and say so
   in the report.
 
