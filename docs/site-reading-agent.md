@@ -108,10 +108,16 @@ An edition is one year's conference (`year` is the year in its name: "SIGMOD 202
 2. **When the last deadline of the newest edition on record has passed, or is 60 days away or less, also
    look for the next year's site.** A conference with deadlines all year round (VLDB, SIGMOD, USENIX Security)
    may announce the next edition before the last cycle of this one closes. If the next year's site is open,
-   add an entry for that year, with its rounds or, when it has no dates yet, without. The earlier edition
-   stays and is still read until it is held: its notification may move.
-3. **A conference with no entry for an edition not yet held gets one**, for the year of its next edition,
-   written as "No dates yet" below describes.
+   add an entry for that year, with its rounds or, when it has no dates yet, without. If it is not open,
+   write nothing for that year: the edition already on record shows that the conference was looked at
+   today. The earlier edition stays and is still read until it is held: its notification may move.
+3. **An edition not yet held that is missing from the record is read and added.** When the newest edition on
+   record is next year's or later (SIGMOD 2028, whose deadlines are in 2027) and the one before it has not
+   been held, that earlier edition needs its own entry: papers submitted to it may still be waiting for a
+   notification.
+4. **A conference with no entry for an edition not yet held gets one**, for the year of its next edition,
+   written as "No dates yet" below describes. This is the only case in which an entry without a page and
+   without dates is written.
 
 An edition that has been held is left exactly as it is: not read, and not removed until it is older than last
 year.
