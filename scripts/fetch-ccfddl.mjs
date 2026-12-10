@@ -20,6 +20,24 @@ const thisYear = Number(today.slice(0, 4))
 const dateOnly = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : '')
 const timeOnly = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(v) ? v.slice(11, 16) : '')
 
+// ccfddl prints some places in capitals ("PHILADELPHIA, PENNSYLVANIA, USA", "Bologna, ITALY"): write them like
+// the rest. Country and state codes and venue acronyms (USA, CA, KLCC, HKUST) are left as they are.
+const KEEP = new Set(['USA', 'UK', 'UAE', 'HKUST', 'VIECON'])
+const titled = (w) => w[0] + w.slice(1).toLowerCase()
+export function tidyPlace(place) {
+  const text = String(place ?? '').replace(/\s+/g, ' ').trim()
+  const shouting = !/[a-z]/.test(text)
+  return text
+    .split(', ')
+    .map((part) =>
+      // In a place written all in capitals a two-letter part is a state code; every other word is a name.
+      shouting && /^[A-Z]{2}$/.test(part)
+        ? part
+        : part.replace(/[A-Z][A-Z]+/g, (w) => (KEEP.has(w) || (!shouting && w.length < 5) ? w : titled(w))),
+    )
+    .join(', ')
+}
+
 function collectCcfddl() {
   const dir = mkdtempSync(join(tmpdir(), 'ccfddl-'))
   try {
@@ -44,7 +62,7 @@ function collectCcfddl() {
           .map((c) => ({
             year: Number(c.year),
             link: c.link ?? '',
-            place: c.place ?? '',
+            place: tidyPlace(c.place),
             date: c.date ?? '',
             timezone: c.timezone ?? '',
             rounds: (c.timeline ?? []).map((t) => ({

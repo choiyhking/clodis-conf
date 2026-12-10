@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T07:26:00.016Z",
+ "generatedAt": "2026-12-10T07:29:35.603Z",
  "ccfddl": {
   "AI/aaai": {
    "title": "AAAI",
@@ -8,7 +8,7 @@
     {
      "year": 2025,
      "link": "https://aaai.org/conference/aaai/aaai-25/",
-     "place": "PHILADELPHIA, PENNSYLVANIA, USA",
+     "place": "Philadelphia, Pennsylvania, USA",
      "date": "February 27-March 2, 2025",
      "timezone": "UTC-12",
      "rounds": [
@@ -1021,7 +1021,7 @@
     {
      "year": 2025,
      "link": "https://ecai2025.org/deadlines/",
-     "place": "Bologna, ITALY",
+     "place": "Bologna, Italy",
      "date": "October 27-30, 2025",
      "timezone": "UTC-12",
      "rounds": [
@@ -4460,7 +4460,7 @@
     {
      "year": 2025,
      "link": "https://sgp2025.my.canva.site/",
-     "place": "BILBAO, SPAIN",
+     "place": "Bilbao, Spain",
      "date": "July 2-4, 2025",
      "timezone": "UTC+0",
      "rounds": [
@@ -8747,7 +8747,7 @@
     {
      "year": 2025,
      "link": "https://www.usenix.org/conference/fast25",
-     "place": "SANTA CLARA, CA, USA",
+     "place": "Santa Clara, CA, USA",
      "date": "FEBRUARY 25-27, 2025",
      "timezone": "UTC-7",
      "rounds": [
@@ -8763,7 +8763,7 @@
     {
      "year": 2026,
      "link": "https://www.usenix.net/conference/fast26",
-     "place": "SANTA CLARA, CA, USA",
+     "place": "Santa Clara, CA, USA",
      "date": "FEBRUARY 24-26, 2026",
      "timezone": "AoE",
      "rounds": [
@@ -9318,7 +9318,7 @@
     {
      "year": 2025,
      "link": "https://2025.iccad.com",
-     "place": "MUNICH, GERMANY",
+     "place": "Munich, Germany",
      "date": "October 27-29, 2025",
      "timezone": "UTC-12",
      "rounds": [
@@ -9983,7 +9983,7 @@
     {
      "year": 2026,
      "link": "https://jointcloud.cloud",
-     "place": "TBD",
+     "place": "Tbd",
      "date": "Jul 27-30, 2026",
      "timezone": "AoE",
      "rounds": [
@@ -10059,7 +10059,7 @@
     {
      "year": 2027,
      "link": "https://www.msstconference.org/",
-     "place": "TBD",
+     "place": "Tbd",
      "date": "May 17-21, 2027",
      "timezone": "AoE",
      "rounds": [
@@ -12255,7 +12255,7 @@
     {
      "year": 2025,
      "link": "https://esweek.org/emsoft/",
-     "place": "TAIPEI, TAIWAN",
+     "place": "Taipei, Taiwan",
      "date": "September 29 - October 1, 2025",
      "timezone": "AoE",
      "rounds": [
@@ -13765,7 +13765,7 @@
     {
      "year": 2027,
      "link": "https://www.sigmobile.org/mobicom/2027/",
-     "place": "TBD",
+     "place": "Tbd",
      "date": "Oct 18-22, 2027",
      "timezone": "AoE",
      "rounds": [
@@ -16997,7 +16997,7 @@
     {
      "year": 2025,
      "link": "https://www.ieee-security.org/TC/SP2025/",
-     "place": "SAN FRANCISCO, CA",
+     "place": "San Francisco, CA",
      "date": "May 12-14, 2025",
      "timezone": "UTC-12",
      "rounds": [
@@ -17020,7 +17020,7 @@
     {
      "year": 2026,
      "link": "https://www.ieee-security.org/TC/SP2026/",
-     "place": "SAN FRANCISCO, CA",
+     "place": "San Francisco, CA",
      "date": "May 18-20, 2026",
      "timezone": "UTC-12",
      "rounds": [
@@ -17043,7 +17043,7 @@
     {
      "year": 2027,
      "link": "https://sp2027.ieee-security.org/index.html",
-     "place": "MONTREAL, CANADA",
+     "place": "Montreal, Canada",
      "date": "May 17-19, 2027",
      "timezone": "UTC-12",
      "rounds": [
@@ -17170,7 +17170,7 @@
     {
      "year": 2025,
      "link": "https://www.usenix.org/conference/usenixsecurity25",
-     "place": "SEATTLE, WA, USA",
+     "place": "Seattle, WA, USA",
      "date": "August 13-15, 2025",
      "timezone": "UTC-12",
      "rounds": [
