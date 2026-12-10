@@ -60,6 +60,9 @@ else {
         if (isDate(e.eventStart) && e.eventStart > `${e.year + 1}-03-31`) bad(at, `eventStart ${e.eventStart} is too late for the ${e.year} edition`)
         if (isDate(e.eventStart) && Array.isArray(e.rounds) && e.rounds.some((r) => isDate(r?.deadline) && r.deadline >= e.eventStart)) bad(at, 'the conference cannot start before its own submission deadline')
         if ((e.place !== undefined || e.eventStart !== undefined) && !web(e.url)) bad(at, 'place and conference dates need the url of the page they were read from')
+        // The site numbers rounds by their place in the list ("1/2", "2/2"), so they go in date order, each once.
+        const due = e.rounds.map((r) => r?.deadline).filter(isDate)
+        if (due.some((d, j) => j > 0 && d <= due[j - 1])) bad(at, 'rounds must be in order of deadline, earliest first, with no deadline twice')
         e.rounds.forEach((r, j) => {
           const rat = `${at}.rounds[${j}]`
           if (typeof r !== 'object' || !r) return bad(rat, 'must be an object')
