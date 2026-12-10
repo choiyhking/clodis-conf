@@ -1,18 +1,9 @@
-// Which conferences does the lab track?
-// The list people edit on the site lives in the shared database, so that is asked first: a conference added
-// on the site is collected and read from the next run on. When the database cannot be reached (no address
-// configured, no network), the conferences marked "tracked" in public/data/conferences.json are used instead.
+// What does the lab track?   node scripts/tracked.mjs
+// The conferences and deadlines people edit on the site live in the shared database and nowhere else, so the
+// daily scripts ask it: a conference added on the site is collected and read from the next run on.
+// (public/data/conferences.json is the KIISE and BK grade list, not the list of what is tracked.)
 import { readFileSync } from 'node:fs'
-
-const DATA = new URL('../public/data/', import.meta.url)
-
-function fromFile() {
-  try {
-    return JSON.parse(readFileSync(new URL('conferences.json', DATA), 'utf8')).filter((c) => c.tracked)
-  } catch {
-    return []
-  }
-}
+import { pathToFileURL } from 'node:url'
 
 // The site's public address and key: from the environment (GitHub Actions) or .env.local (a lab computer).
 function settings() {
@@ -26,9 +17,9 @@ function settings() {
   return { url: env.VITE_SUPABASE_URL, key: env.VITE_SUPABASE_ANON_KEY }
 }
 
-async function fromDatabase() {
+async function fetchSite() {
   const { url, key } = settings()
-  if (!url || !key) return null
+  if (!url || !key) throw new Error('VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are not set (environment or .env.local)')
   // public_docs() is what a visitor who is not signed in sees: conferences and deadlines, without names.
   const res = await fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/public_docs`, {
     method: 'POST',
@@ -38,32 +29,33 @@ async function fromDatabase() {
   })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   const rows = await res.json()
+  const byId = (a, b) => (a.id < b.id ? -1 : 1)
   const confs = rows
     .filter((r) => r.coll === 'conferences' && typeof r.id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(r.id) && r.data?.acronym)
     .map((r) => ({ ...r.data, id: r.id }))
-    .sort((a, b) => (a.id < b.id ? -1 : 1))
-  return confs.length ? confs : null
+    .sort(byId)
+  if (!confs.length) throw new Error('the database returned no conferences')
+  const ids = new Set(confs.map((c) => c.id))
+  const deadlines = rows
+    .filter((r) => r.coll === 'deadlines' && ids.has(r.data?.confId))
+    .map((r) => ({ ...r.data, id: r.id }))
+    .sort(byId)
+  return { confs, deadlines }
 }
 
-// { confs, source }: source is 'database' or 'file'. Notes go to stderr, so a script's JSON output stays clean.
-export async function trackedConfs() {
+// { confs, deadlines }, or null when the database cannot be reached (the reason goes to stderr, so a
+// script's JSON output stays clean). Callers decide what a day without the list means for them.
+export async function siteData() {
   try {
-    const confs = await fromDatabase()
-    if (confs) return { confs, source: 'database' }
-    console.error('tracked conferences: database not configured or empty, using conferences.json')
+    return await fetchSite()
   } catch (e) {
-    console.error(`tracked conferences: database not reachable (${e.message}), using conferences.json`)
+    console.error(`tracked conferences: the shared database could not be read (${e.message})`)
+    return null
   }
-  return { confs: fromFile(), source: 'file' }
 }
 
-// Ids a research.json entry may use: tracked in the database or in the file.
-export async function trackedIds() {
-  const { confs } = await trackedConfs()
-  return new Set([...confs, ...fromFile()].map((c) => c.id))
-}
-
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) {
-  const { confs, source } = await trackedConfs()
-  console.log(`${confs.length} tracked conferences (from the ${source})`)
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const site = await siteData()
+  if (!site) process.exit(1)
+  console.log(`${site.confs.length} tracked conferences, ${site.deadlines.length} deadlines`)
 }

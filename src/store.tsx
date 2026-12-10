@@ -5,13 +5,15 @@ import type { AutoData, Coll, Conf, Data, Deadline, LogEntry, Member, ResearchDa
 
 /**
  * Two storage back-ends behind one interface:
- *  - local    : no env vars set. Everything lives in this browser's localStorage (for trying it out alone).
+ *  - local    : VITE_LOCAL set ("npm run dev:local") or no Supabase env vars. Everything lives in this
+ *               browser's localStorage (for trying changes out without touching the shared data).
  *  - supabase : VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY set. Shared by the whole lab.
  * Both store plain "collection + id + JSON document" records.
  */
 const SB_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const SB_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
-export const supabase: SupabaseClient | null = SB_URL && SB_KEY ? createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce' } }) : null
+const LOCAL = !!import.meta.env.VITE_LOCAL
+export const supabase: SupabaseClient | null = !LOCAL && SB_URL && SB_KEY ? createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce' } }) : null
 export const MODE = supabase ? 'supabase' : 'local'
 
 const LS_KEY = 'labconf:data:v1'
@@ -32,20 +34,28 @@ const publicDeadline = (d: Deadline): Deadline => ({ ...d, checkedBy: '', note: 
 
 const getJson = async <T,>(path: string): Promise<T> => (await fetch(`./data/${path}`, { cache: 'no-cache' })).json()
 
-export async function loadSeed(): Promise<Data> {
-  // conferences.json lists every conference on the KIISE and BK lists; the ones marked tracked are the lab's.
-  const [catalog, deadlines] = await Promise.all([
-    getJson<(Conf & { tracked?: boolean })[]>('conferences.json'),
-    getJson<Deadline[]>('deadlines.json'),
-  ])
-  const conferences: Conf[] = catalog.filter((c) => c.tracked).map(({ tracked: _, ...c }) => c)
-  const names = [...new Set(conferences.map((c) => c.owner).filter(Boolean))]
-  // Roles are unknown at import time; the professor entry is a placeholder to rename in Lab settings.
-  const members: Member[] = [
-    { id: 'professor', name: '교수님', role: 'Professor' },
-    ...names.map((name) => ({ id: name, name, role: '' as const })),
-  ]
-  return { conferences, deadlines, papers: [], members, log: [] }
+/**
+ * Local mode starts from a copy of what the site shows a visitor who is not signed in: the tracked
+ * conferences and their deadlines, read once from the shared database and then kept in this browser.
+ * Nothing is written back. Without the database's address it starts empty.
+ */
+export async function loadPublicCopy(): Promise<Data> {
+  // The professor entry is a placeholder to rename in Lab settings.
+  const d: Data = { ...EMPTY, conferences: [], deadlines: [], members: [{ id: 'professor', name: '교수님', role: 'Professor' }] }
+  if (!SB_URL || !SB_KEY) return d
+  try {
+    const res = await fetch(`${SB_URL.replace(/\/$/, '')}/rest/v1/rpc/public_docs`, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' },
+      body: '{}',
+    })
+    if (!res.ok) return d
+    for (const doc of (await res.json()) as { coll: string; data: unknown }[]) {
+      if (doc.coll === 'conferences') d.conferences.push(publicConf(doc.data as Conf))
+      else if (doc.coll === 'deadlines') d.deadlines.push(publicDeadline(doc.data as Deadline))
+    }
+  } catch {}
+  return d
 }
 
 interface Ctx {
@@ -102,7 +112,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         .then(([a, r]) => setAuto(withResearch(a, r))).catch(() => setAuto(null))
       if (!supabase) {
         const raw = localStorage.getItem(LS_KEY)
-        const d: Data = raw ? { ...EMPTY, ...JSON.parse(raw) } : await loadSeed()
+        const d: Data = raw ? { ...EMPTY, ...JSON.parse(raw) } : await loadPublicCopy()
         if (!raw) persistLocal(d)
         setData(PREVIEW_GUEST ? { ...EMPTY, conferences: d.conferences.map(publicConf), deadlines: d.deadlines.map(publicDeadline) } : d)
       } else {
@@ -120,14 +130,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setAccess(role)
         if (!role) {
           // No access: only what the database hands to anyone — conferences and deadlines with the names removed.
-          // (Until that function is installed, fall back to the dates shipped with the site.)
           const { data: pub, error } = await supabase.rpc('public_docs')
-          if (error || !pub) {
-            const seed = await loadSeed()
-            return setData({ ...EMPTY, conferences: seed.conferences.map(publicConf), deadlines: seed.deadlines.map(publicDeadline) })
-          }
+          if (error) throw error
           const d: Data = { ...EMPTY, conferences: [], deadlines: [] }
-          for (const doc of pub as { coll: string; data: unknown }[]) {
+          for (const doc of (pub ?? []) as { coll: string; data: unknown }[]) {
             if (doc.coll === 'conferences') d.conferences.push(publicConf(doc.data as Conf))
             else if (doc.coll === 'deadlines') d.deadlines.push(publicDeadline(doc.data as Deadline))
           }

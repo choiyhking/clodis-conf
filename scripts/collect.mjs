@@ -15,7 +15,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import yaml from 'js-yaml'
 import { extractRounds, findCfpLinks } from './extract.mjs'
-import { trackedConfs } from './tracked.mjs'
+import { siteData } from './tracked.mjs'
 
 const DATA = new URL('../public/data/', import.meta.url)
 const read = (f, fallback) => {
@@ -104,10 +104,14 @@ async function crawlEdition(url, year, { mustMentionYear, acronym }) {
 }
 
 async function crawlAll(prev) {
-  // The conferences tracked on the site (the shared database), or those marked tracked in conferences.json.
-  const { confs, source } = await trackedConfs()
-  console.log(`crawl: ${confs.length} tracked conferences (from the ${source})`)
-  const deadlines = read('deadlines.json', [])
+  // The conferences tracked on the site and their deadlines on record (the shared database).
+  const site = await siteData()
+  if (!site) {
+    console.error('crawl skipped: keeping what was read last time')
+    return prev
+  }
+  const { confs, deadlines } = site
+  console.log(`crawl: ${confs.length} tracked conferences, ${deadlines.length} deadlines on record`)
   const out = {}
   const jobs = confs.map((c) => async () => {
     const mine = deadlines.filter((d) => d.confId === c.id && d.url)

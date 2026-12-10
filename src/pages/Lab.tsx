@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { demoData, isDemo, withSampleRoles } from '../demo'
 import { fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
-import { MODE, loadSeed, signInGoogle, supabase, useStore } from '../store'
+import { MODE, loadPublicCopy, signInGoogle, supabase, useStore } from '../store'
 import { ROLES, type Data, type Member, type Role } from '../types'
 import { Avatar, Icon, Modal } from '../ui'
 
@@ -143,13 +143,10 @@ export default function Lab() {
       alert('Import failed: ' + (e instanceof Error ? e.message : e))
     }
   }
-  const seed = async () => {
-    const msg = MODE === 'local'
-      ? 'This erases everything stored in this browser and reloads the original spreadsheet data. Continue?'
-      : 'This writes the original spreadsheet conferences and deadlines into the shared database, overwriting items with the same id. Continue?'
-    if (!confirm(msg)) return
-    const s = await loadSeed()
-    await replaceAll(MODE === 'local' ? s : { ...s, papers: data.papers, members: data.members.length ? data.members : s.members })
+  // Local mode only: throw away this browser's copy and take a fresh one of what the site shows publicly.
+  const startOver = async () => {
+    if (!confirm('This erases everything stored in this browser and copies the site\'s conferences and deadlines again. Continue?')) return
+    await replaceAll(await loadPublicCopy())
   }
 
   // Old deadlines are never deleted behind anyone's back; this lists the ones that are safe to drop.
@@ -247,8 +244,8 @@ export default function Lab() {
           Deadlines that closed over a year ago and have a newer edition on record. The latest closed edition of each conference is always kept.
         </Row>
         {MODE === 'local' && (
-          <Row title="Spreadsheet data" actions={<button onClick={seed}>Reset</button>}>
-            Erase what this browser holds and start again from the original spreadsheet.
+          <Row title="Local copy" actions={<button onClick={startOver}>Start over</button>}>
+            Erase what this browser holds and copy the site's conferences and deadlines again. The shared data is not touched.
           </Row>
         )}
         {manage && <Row title="Sample data" actions={hasDemo ? <button onClick={clearDemo}>Remove</button> : <button onClick={loadDemo}>Load</button>}>

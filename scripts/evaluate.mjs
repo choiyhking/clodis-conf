@@ -1,10 +1,12 @@
 // How often does the crawler agree with dates a human already verified?   node scripts/evaluate.mjs
 import { readFileSync } from 'node:fs'
-import { trackedConfs } from './tracked.mjs'
+import { siteData } from './tracked.mjs'
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}`, import.meta.url), 'utf8'))
-const auto = load('auto.json'), deadlines = load('deadlines.json')
-const { confs } = await trackedConfs()
+const auto = load('auto.json')
+const site = await siteData()
+if (!site) process.exit(1)
+const { confs, deadlines } = site
 
 let total = 0, reached = 0, hadDates = 0, exact = 0, partial = 0
 const wrong = [], unread = []

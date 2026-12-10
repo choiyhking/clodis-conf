@@ -5,11 +5,7 @@
   "name": "AAAI Conference on Artificial Intelligence",
   "area": "ML",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/aaai"
+  "bk": 4
  },
  {
   "id": "aamas",
@@ -17,11 +13,7 @@
   "name": "International Conference on Autonomous Agents and Multiagent Systems",
   "area": "ML",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/aamas"
+  "bk": 2
  },
  {
   "id": "accv",
@@ -37,11 +29,7 @@
   "name": "Annual Meeting of the Association for Computational Linguistics",
   "area": "NLP",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/acl"
+  "bk": 4
  },
  {
   "id": "acl-findings",
@@ -65,11 +53,7 @@
   "name": "Annual Computer Security Applications Conference",
   "area": "Sec",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/acsac"
+  "bk": 2
  },
  {
   "id": "aistats",
@@ -77,11 +61,7 @@
   "name": "International Conference on Artificial Intelligence and Statistics",
   "area": "ML",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/aistats"
+  "bk": 1
  },
  {
   "id": "ancs",
@@ -97,11 +77,7 @@
   "name": "IEEE/ACM International Conference on Automated Software Engineering",
   "area": "SE",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/ase"
+  "bk": 3
  },
  {
   "id": "asiaccs",
@@ -109,11 +85,7 @@
   "name": "ACM Asia Conference on Computer and Communications Security",
   "area": "Sec",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/asiaccs"
+  "bk": 1
  },
  {
   "id": "asiacrypt",
@@ -137,11 +109,7 @@
   "name": "International Conference on Architectural Support for Programming Languages and Operating Systems",
   "area": "OS",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/asplos"
+  "bk": 4
  },
  {
   "id": "avss",
@@ -229,11 +197,7 @@
   "name": "ACM Conference on Computer and Communications Security",
   "area": "Sec",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/ccs"
+  "bk": 4
  },
  {
   "id": "cgo",
@@ -273,11 +237,7 @@
   "name": "ACM Conference on Information and Knowledge Management",
   "area": "DM",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DB/cikm"
+  "bk": 3
  },
  {
   "id": "cloud",
@@ -285,11 +245,7 @@
   "name": "IEEE International Conference on Cloud Computing",
   "area": "HPC",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "MX/cloud"
+  "bk": 1
  },
  {
   "id": "cluster",
@@ -297,11 +253,7 @@
   "name": "IEEE International Conference on Cluster Computing",
   "area": "HPC",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/cluster"
+  "bk": 1
  },
  {
   "id": "codaspy",
@@ -333,11 +285,7 @@
   "name": "International Conference on Computational Linguistics",
   "area": "NLP",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/coling"
+  "bk": 2
  },
  {
   "id": "colt",
@@ -361,11 +309,7 @@
   "name": "ACM International Conference on Emerging Networking Experiments and Technologies",
   "area": "Net",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "NW/conext"
+  "bk": 3
  },
  {
   "id": "conll",
@@ -421,11 +365,7 @@
   "name": "IEEE Computer Security Foundations Symposium",
   "area": "Sec",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/csfw"
+  "bk": 1
  },
  {
   "id": "cvpr",
@@ -433,11 +373,7 @@
   "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
   "area": "CV",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/cvpr"
+  "bk": 4
  },
  {
   "id": "dac",
@@ -453,11 +389,7 @@
   "name": "International Conference on Database Systems for Advanced Applications",
   "area": "DB",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DB/dasfaa"
+  "bk": 1
  },
  {
   "id": "date",
@@ -473,10 +405,7 @@
   "name": "International Symposium on Distributed Computing",
   "area": "HPC",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": ""
+  "bk": 2
  },
  {
   "id": "dlt",
@@ -492,11 +421,7 @@
   "name": "IEEE/IFIP International Conference on Dependable Systems and Networks",
   "area": "Sec",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/dsn"
+  "bk": 2
  },
  {
   "id": "eacl",
@@ -512,11 +437,7 @@
   "name": "European Conference on Artificial Intelligence",
   "area": "ML",
   "kiise": "",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/ecai"
+  "bk": 1
  },
  {
   "id": "eccb",
@@ -556,11 +477,7 @@
   "name": "International Conference on Extending Database Technology",
   "area": "DB",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Single",
-  "owner": "",
-  "ccfddl": "DB/edbt"
+  "bk": 2
  },
  {
   "id": "emnlp",
@@ -568,11 +485,7 @@
   "name": "Conference on Empirical Methods in Natural Language Processing",
   "area": "NLP",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/emnlp"
+  "bk": 3
  },
  {
   "id": "emnlp-findings",
@@ -612,11 +525,7 @@
   "name": "European Symposium on Research in Computer Security",
   "area": "Sec",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Single",
-  "owner": "",
-  "ccfddl": "SC/esorics"
+  "bk": 2
  },
  {
   "id": "eurocrypt",
@@ -640,11 +549,7 @@
   "name": "International European Conference on Parallel and Distributed Computing",
   "area": "HPC",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/europar"
+  "bk": 1
  },
  {
   "id": "eurosnp",
@@ -660,11 +565,7 @@
   "name": "European Conference on Computer Systems",
   "area": "OS",
   "kiise": "S",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/eurosys"
+  "bk": 2
  },
  {
   "id": "eurovis",
@@ -680,10 +581,7 @@
   "name": "International Conference on Fundamental Approaches to Software Engineering",
   "area": "SE",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": ""
+  "bk": 1
  },
  {
   "id": "fast",
@@ -691,11 +589,7 @@
   "name": "USENIX Conference on File and Storage Technologies",
   "area": "OS",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/fast"
+  "bk": 3
  },
  {
   "id": "fast-software-encryption",
@@ -759,11 +653,7 @@
   "name": "ACM International Conference on the Foundations of Software Engineering",
   "area": "SE",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/fse"
+  "bk": 4
  },
  {
   "id": "gecco",
@@ -771,11 +661,7 @@
   "name": "Genetic and Evolutionary Computation Conference",
   "area": "ML",
   "kiise": "",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/gecco"
+  "bk": 1
  },
  {
   "id": "hipc",
@@ -783,10 +669,7 @@
   "name": "IEEE International Conference on High Performance Computing, Data, and Analytics",
   "area": "HPC",
   "kiise": "",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": ""
+  "bk": 1
  },
  {
   "id": "hipeac",
@@ -802,11 +685,7 @@
   "name": "IEEE International Symposium on High-Performance Computer Architecture",
   "area": "Arch",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/hpca"
+  "bk": 4
  },
  {
   "id": "hpdc",
@@ -814,11 +693,7 @@
   "name": "ACM International Symposium on High-Performance Parallel and Distributed Computing",
   "area": "HPC",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/hpdc"
+  "bk": 2
  },
  {
   "id": "i3d",
@@ -827,17 +702,6 @@
   "area": "CGI",
   "kiise": "A",
   "bk": 1
- },
- {
-  "id": "ic2e",
-  "acronym": "IC2E",
-  "name": "IEEE International Conference on Cloud Engineering",
-  "area": "HPC",
-  "kiise": "",
-  "bk": null,
-  "tracked": true,
-  "blind": "Double",
-  "owner": ""
  },
  {
   "id": "icalp",
@@ -901,11 +765,7 @@
   "name": "IEEE International Conference on Distributed Computing Systems",
   "area": "HPC",
   "kiise": "A",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/icdcs"
+  "bk": 3
  },
  {
   "id": "icde",
@@ -913,11 +773,7 @@
   "name": "IEEE International Conference on Data Engineering",
   "area": "DB",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Single",
-  "owner": "",
-  "ccfddl": "DB/icde"
+  "bk": 3
  },
  {
   "id": "icdm",
@@ -925,11 +781,7 @@
   "name": "IEEE International Conference on Data Mining",
   "area": "DM",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Triple",
-  "owner": "",
-  "ccfddl": "DB/icdm"
+  "bk": 3
  },
  {
   "id": "icfp",
@@ -961,11 +813,7 @@
   "name": "International Conference on Machine Learning",
   "area": "ML",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/icml"
+  "bk": 4
  },
  {
   "id": "icmr",
@@ -997,11 +845,7 @@
   "name": "International Conference on Parallel Processing",
   "area": "HPC",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/icpp"
+  "bk": 2
  },
  {
   "id": "icpr",
@@ -1009,11 +853,7 @@
   "name": "International Conference on Pattern Recognition",
   "area": "CV",
   "kiise": "",
-  "bk": 1,
-  "tracked": true,
-  "blind": "",
-  "owner": "",
-  "ccfddl": "AI/icpr"
+  "bk": 1
  },
  {
   "id": "icra",
@@ -1029,11 +869,7 @@
   "name": "ACM International Conference on Supercomputing",
   "area": "HPC",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/ics"
+  "bk": 2
  },
  {
   "id": "icse",
@@ -1041,11 +877,7 @@
   "name": "International Conference on Software Engineering",
   "area": "SE",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/icse"
+  "bk": 4
  },
  {
   "id": "icsme",
@@ -1061,11 +893,7 @@
   "name": "International Conference on Service-Oriented Computing",
   "area": "SE",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/icsoc"
+  "bk": 1
  },
  {
   "id": "icst",
@@ -1081,11 +909,7 @@
   "name": "IEEE International Conference on Web Services",
   "area": "SE",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/icws"
+  "bk": 2
  },
  {
   "id": "icwsm",
@@ -1101,11 +925,7 @@
   "name": "IFIP International Conference on ICT Systems Security and Privacy Protection",
   "area": "Sec",
   "kiise": "",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Single",
-  "owner": "",
-  "ccfddl": "SC/sec"
+  "bk": 1
  },
  {
   "id": "iiswc",
@@ -1113,11 +933,7 @@
   "name": "IEEE International Symposium on Workload Characterization",
   "area": "Arch",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/iiswc"
+  "bk": 1
  },
  {
   "id": "ijcai",
@@ -1125,11 +941,7 @@
   "name": "International Joint Conference on Artificial Intelligence",
   "area": "ML",
   "kiise": "A",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/ijcai"
+  "bk": 4
  },
  {
   "id": "ijcar",
@@ -1153,11 +965,7 @@
   "name": "ACM Internet Measurement Conference",
   "area": "Net",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "NW/imc"
+  "bk": 2
  },
  {
   "id": "infocom",
@@ -1165,11 +973,7 @@
   "name": "IEEE International Conference on Computer Communications",
   "area": "Net",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "NW/infocom"
+  "bk": 4
  },
  {
   "id": "infovis",
@@ -1193,11 +997,7 @@
   "name": "IEEE International Parallel & Distributed Processing Symposium",
   "area": "HPC",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/ipdps"
+  "bk": 2
  },
  {
   "id": "ipmi",
@@ -1269,11 +1069,7 @@
   "name": "IEEE International Symposium on Performance Analysis of Systems and Software",
   "area": "Arch",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "",
-  "owner": "",
-  "ccfddl": "SE/ispass"
+  "bk": 1
  },
  {
   "id": "issre",
@@ -1289,11 +1085,7 @@
   "name": "ACM International Symposium on Software Testing and Analysis",
   "area": "SE",
   "kiise": "S",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/issta"
+  "bk": 2
  },
  {
   "id": "iswc",
@@ -1325,11 +1117,7 @@
   "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
   "area": "DM",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DB/sigkdd"
+  "bk": 4
  },
  {
   "id": "kr",
@@ -1361,10 +1149,7 @@
   "name": "International Symposium on Modeling, Analysis, and Simulation of Computer and Telecommunication Systems",
   "area": "OS",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Single",
-  "owner": ""
+  "bk": 2
  },
  {
   "id": "mass",
@@ -1396,11 +1181,7 @@
   "name": "IEEE/ACM International Symposium on Microarchitecture",
   "area": "Arch",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/micro"
+  "bk": 4
  },
  {
   "id": "middleware",
@@ -1408,11 +1189,7 @@
   "name": "ACM/IFIP/USENIX International Middleware Conference",
   "area": "OS",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/middleware"
+  "bk": 2
  },
  {
   "id": "mlsys",
@@ -1444,11 +1221,7 @@
   "name": "International Conference on Mobile Computing and Networking",
   "area": "Net",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "NW/mobicom"
+  "bk": 4
  },
  {
   "id": "mobihoc",
@@ -1464,11 +1237,7 @@
   "name": "International Conference on Mobile Systems, Applications, and Services",
   "area": "Net",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Single",
-  "owner": "",
-  "ccfddl": "NW/mobisys"
+  "bk": 3
  },
  {
   "id": "models",
@@ -1484,11 +1253,7 @@
   "name": "International Conference on Mining Software Repositories",
   "area": "SE",
   "kiise": "A",
-  "bk": null,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/msr"
+  "bk": null
  },
  {
   "id": "msst",
@@ -1520,11 +1285,7 @@
   "name": "Network and Distributed System Security Symposium",
   "area": "Sec",
   "kiise": "S",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/ndss"
+  "bk": 2
  },
  {
   "id": "neurips",
@@ -1532,11 +1293,7 @@
   "name": "Conference on Neural Information Processing Systems",
   "area": "ML",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "AI/nips"
+  "bk": 4
  },
  {
   "id": "noms",
@@ -1544,11 +1301,7 @@
   "name": "IEEE/IFIP Network Operations and Management Symposium",
   "area": "Net",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Single",
-  "owner": "",
-  "ccfddl": "SC/noms"
+  "bk": 1
  },
  {
   "id": "nossdav",
@@ -1564,11 +1317,7 @@
   "name": "USENIX Symposium on Networked Systems Design and Implementation",
   "area": "Net",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "NW/nsdi"
+  "bk": 4
  },
  {
   "id": "oopsla",
@@ -1576,11 +1325,7 @@
   "name": "Conference on Object-Oriented Programming, Systems, Languages, and Applications",
   "area": "PL",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/oopsla"
+  "bk": 4
  },
  {
   "id": "osdi",
@@ -1588,11 +1333,7 @@
   "name": "USENIX Symposium on Operating Systems Design and Implementation",
   "area": "OS",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/osdi"
+  "bk": 4
  },
  {
   "id": "pact",
@@ -1608,11 +1349,7 @@
   "name": "Pacific-Asia Conference on Knowledge Discovery and Data Mining",
   "area": "DM",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DB/pakdd"
+  "bk": 1
  },
  {
   "id": "pam",
@@ -1636,11 +1373,7 @@
   "name": "IFIP WG 7.3 International Symposium on Computer Performance, Modeling, Measurements and Evaluation",
   "area": "OS",
   "kiise": "",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/performance"
+  "bk": 2
  },
  {
   "id": "pets",
@@ -1688,11 +1421,7 @@
   "name": "ACM Symposium on Principles of Distributed Computing",
   "area": "HPC",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/podc"
+  "bk": 3
  },
  {
   "id": "pods",
@@ -1700,11 +1429,7 @@
   "name": "ACM Symposium on Principles of Database Systems",
   "area": "DB",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DB/pods"
+  "bk": 3
  },
  {
   "id": "popl",
@@ -1720,11 +1445,7 @@
   "name": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming",
   "area": "HPC",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/ppopp"
+  "bk": 3
  },
  {
   "id": "psb",
@@ -1740,11 +1461,7 @@
   "name": "International Symposium on Research in Attacks, Intrusions and Defenses",
   "area": "Sec",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/raid"
+  "bk": 2
  },
  {
   "id": "re",
@@ -1784,11 +1501,7 @@
   "name": "IEEE Real-Time and Embedded Technology and Applications Symposium",
   "area": "OS",
   "kiise": "S",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/rtas"
+  "bk": 2
  },
  {
   "id": "rtss",
@@ -1796,11 +1509,7 @@
   "name": "IEEE Real-Time Systems Symposium",
   "area": "OS",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "MX/rtss"
+  "bk": 4
  },
  {
   "id": "sac",
@@ -1808,22 +1517,7 @@
   "name": "ACM SIGAPP Symposium on Applied Computing",
   "area": "SE",
   "kiise": "",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": ""
- },
- {
-  "id": "sacmat",
-  "acronym": "SACMAT",
-  "name": "ACM Symposium on Access Control Models and Technologies",
-  "area": "Sec",
-  "kiise": "",
-  "bk": null,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/sacmat"
+  "bk": 1
  },
  {
   "id": "saner",
@@ -1831,11 +1525,7 @@
   "name": "IEEE International Conference on Software Analysis, Evolution, and Reengineering",
   "area": "SE",
   "kiise": "A",
-  "bk": null,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/saner"
+  "bk": null
  },
  {
   "id": "sas",
@@ -1851,11 +1541,7 @@
   "name": "ACM/IEEE International Conference for High Performance Computing, Networking, Storage and Analysis",
   "area": "HPC",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/sc"
+  "bk": 3
  },
  {
   "id": "sca",
@@ -1871,23 +1557,7 @@
   "name": "SIAM International Conference on Data Mining",
   "area": "DM",
   "kiise": "A",
-  "bk": 2,
-  "tracked": true,
-  "blind": "Triple",
-  "owner": "",
-  "ccfddl": "DB/sdm"
- },
- {
-  "id": "sec",
-  "acronym": "SEC",
-  "name": "ACM/IEEE Symposium on Edge Computing",
-  "area": "HPC",
-  "kiise": "",
-  "bk": null,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/sec"
+  "bk": 2
  },
  {
   "id": "secon",
@@ -1895,11 +1565,7 @@
   "name": "IEEE International Conference on Sensing, Communication, and Networking",
   "area": "Net",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "NW/secon"
+  "bk": 1
  },
  {
   "id": "sensys",
@@ -1907,11 +1573,7 @@
   "name": "ACM Conference on Embedded Networked Sensor Systems",
   "area": "Net",
   "kiise": "A",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "NW/sensys"
+  "bk": 3
  },
  {
   "id": "sgp",
@@ -1951,11 +1613,7 @@
   "name": "ACM SIGIR Conference on Information Retrieval",
   "area": "DM",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DB/sigir"
+  "bk": 4
  },
  {
   "id": "sigmetrics",
@@ -1963,11 +1621,7 @@
   "name": "ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems",
   "area": "OS",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/sigmetrics"
+  "bk": 3
  },
  {
   "id": "sigmod",
@@ -1975,11 +1629,7 @@
   "name": "ACM SIGMOD International Conference on Management of Data",
   "area": "DB",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DB/sigmod"
+  "bk": 4
  },
  {
   "id": "sigops-atc",
@@ -1987,11 +1637,7 @@
   "name": "ACM SIGOPS Annual Technical Conference",
   "area": "OS",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/atc"
+  "bk": 3
  },
  {
   "id": "snp",
@@ -1999,11 +1645,7 @@
   "name": "IEEE Symposium on Security and Privacy",
   "area": "Sec",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/sp"
+  "bk": 4
  },
  {
   "id": "socc",
@@ -2011,11 +1653,7 @@
   "name": "ACM Symposium on Cloud Computing",
   "area": "HPC",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/socc"
+  "bk": 1
  },
  {
   "id": "socg",
@@ -2039,11 +1677,7 @@
   "name": "ACM Symposium on Operating Systems Principles",
   "area": "OS",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SE/sosp"
+  "bk": 4
  },
  {
   "id": "soups",
@@ -2067,11 +1701,7 @@
   "name": "IEEE Symposium on Reliable Distributed Systems",
   "area": "OS",
   "kiise": "A",
-  "bk": 1,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/srds"
+  "bk": 1
  },
  {
   "id": "stacs",
@@ -2103,11 +1733,7 @@
   "name": "ACM International Systems and Storage Conference",
   "area": "OS",
   "kiise": "A",
-  "bk": null,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DS/systor"
+  "bk": null
  },
  {
   "id": "tacas",
@@ -2155,11 +1781,7 @@
   "name": "USENIX Security Symposium",
   "area": "Sec",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "SC/uss"
+  "bk": 3
  },
  {
   "id": "vee",
@@ -2175,11 +1797,7 @@
   "name": "IEEE Visualization and Visual Analytics",
   "area": "CGI",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "CG/vis"
+  "bk": 4
  },
  {
   "id": "vldb",
@@ -2187,11 +1805,7 @@
   "name": "International Conference on Very Large Data Bases",
   "area": "DB",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Single",
-  "owner": "",
-  "ccfddl": "DB/vldb"
+  "bk": 4
  },
  {
   "id": "vmcai",
@@ -2271,11 +1885,7 @@
   "name": "ACM International Conference on Web Search and Data Mining",
   "area": "DM",
   "kiise": "S",
-  "bk": 3,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "DB/wsdm"
+  "bk": 3
  },
  {
   "id": "www",
@@ -2283,10 +1893,6 @@
   "name": "The ACM Web Conference",
   "area": "DM",
   "kiise": "S",
-  "bk": 4,
-  "tracked": true,
-  "blind": "Double",
-  "owner": "",
-  "ccfddl": "MX/www"
+  "bk": 4
  }
 ]
