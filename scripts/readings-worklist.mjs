@@ -82,7 +82,8 @@ for (const c of confs) {
       ...mine.filter((e) => e.place || e.eventStart).map((e) => ({ from: 'agent', year: e.year, place: e.place ?? '', dates: [e.eventStart, e.eventEnd].filter(Boolean).join(' to ') })),
       ...ccf.filter((e) => e.place || e.date).map((e) => ({ from: 'ccfddl', year: e.year, place: e.place, dates: e.date })),
     ].sort((a, b) => b.year - a.year).slice(0, 3),
-    lastCheck: last ? { on: last.checkedAt, result: last.result } : null,
+    // The last reading: when, and whether the page gave any submission dates then.
+    lastCheck: last ? { on: last.checkedAt, rounds: (last.rounds ?? []).length } : null,
   })
 }
 out.sort((a, b) => b.score - a.score || a.acronym.localeCompare(b.acronym))

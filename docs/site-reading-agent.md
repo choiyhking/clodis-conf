@@ -44,7 +44,7 @@ like the dates the daily script collects. This file is the task's instructions.
    - Do not lose what was already read. If today you see fewer dates than the entry on record holds, replace
      the entry only when the page really no longer states them; when the page simply did not load in full,
      leave the entry as it was. When a date differs from the one on record, say so in the report (old → new).
-   - A site that is not open yet for the coming edition is normal, not a failure: record `not_found` and move on.
+   - A site that is not open yet for the coming edition is normal, not a failure: record it with no rounds and move on.
    - A page you cannot read gets one honest attempt (see below), then is left as it was and named in the
      report. Never retry it within the run and never let it hold up the others.
 3. For each conference, find the coming edition's official page and read its dates (see below).
@@ -74,7 +74,7 @@ On the edition's site, read in this order: Call for Papers / Important Dates, th
 Do not stop at the first page that shows a deadline. A home page often lists only the submission dates while
 the Call for Papers or Important Dates page also gives the notification and the closing time. Before recording
 an edition without `noti` or without a closing time, open those pages too (follow the site's own menu links);
-`incomplete` means you read them and the date is not there.
+a date is left out only after you read them and it is not there.
 
 ## When a plain fetch does not show the page
 
@@ -99,9 +99,9 @@ It prints the status, the final address, the title and the visible text. If it r
 exists, carry on without it. Exit code 2 means the site refused or asked to prove you are not a robot: stop there for
 that site, do not retry with other headers, proxies, caches or mirrors.
 
-A page you could not read is **unreadable**, which is not the same as `not_found`. Record nothing for that
+A page you could not read is **unreadable**, which is not the same as an edition with no dates yet. Record nothing for that
 conference (leave any earlier entry as it was) and name it in the report with the reason, so it comes up again
-next run. `not_found` is only for a page you did read, or a site you could browse, that has no edition or no
+next run. An entry with no rounds is only for a page you did read, or a site you could browse, that has no edition or no
 dates yet.
 
 ## What to record
@@ -129,7 +129,7 @@ revise. It is the last date that is the same for all authors of the round.
 
 So the word "final" on the page does not decide it. "Final decisions" is the notification when it is the only
 one; "Final notification" after a revision step is not. If you cannot tell which line is the decision that
-may ask for a revision, leave `noti` out, set `result` to `incomplete`, and say so in the report.
+may ask for a revision, leave `noti` out and say so in the report.
 
 Examples, as real pages print them:
 
@@ -159,21 +159,23 @@ For the edition as a whole, when the site states them:
 These are usually on the edition's front page or its header, not on the call for papers: look there once
 when the call does not say. They may come from a different page than the dates; `url` stays the page the
 submission dates are on. Copy the line they were read from into `evidence` too (`June 28 - July 1, 2027,
-Rennes, France`). They do not change `result`, which is about the submission dates only, and an edition
-recorded as `not_found` may still carry them when its site already names the place and dates.
+Rennes, France`). An edition with no submission dates yet may
+still carry them when its site already names the place and dates.
 Do not guess either from last year, from the series' usual month or from another tracker.
 
 `evidence` is up to 12 short lines copied from the page, each the line a date was read from
 (for example `Paper submission: December 4, 2026 (AoE)`). `url` is the page those lines are on.
 
-`result` says how the check went. It is about the submission dates only: the place and the conference dates
-do not count either way.
+There is no field for how the check went: record what the page states and leave out what it does not. Two
+cases need care:
 
-- `complete`: deadline, notification and closing time all found (or the page clearly gives no closing time).
-- `incomplete`: the edition's page exists but some of those are not announced yet.
-- `not_found`: no page for the coming edition, or it has no dates yet. Use `"rounds": []`, and `"url": ""` if
-  there is no page. This still gets recorded; the conference is looked at again on the next run like every
-  other. Never use it for a page you could not read (see above).
+- **No dates yet.** No page for the coming edition, or a page without submission dates: write the entry with
+  `"rounds": []`, and `"url": ""` if there is no page. It is recorded so the check is on file; the conference
+  is looked at again on the next run like every other. Never write this for a page you could not read (see
+  above).
+- **More rounds to come.** The site shows the rounds you record and nothing else for this edition. When the
+  page says another round will be announced ("Winter deadline: TBD"), record the rounds that have dates and
+  copy that line into `evidence`; the round appears once the page gives its date.
 
 ## File format
 
@@ -185,7 +187,6 @@ do not count either way.
    {
     "year": 2027,
     "url": "https://www.sigmobile.org/mobisys/2027/cfp.html",
-    "result": "complete",
     "checkedAt": "2026-12-02",
     "place": "Anaheim, CA, USA",
     "eventStart": "2027-06-21",
@@ -219,7 +220,7 @@ do not count either way.
 ## How the site uses it
 
 `withSiteReadings` in `src/logic.ts` puts these readings next to the ccfddl list the daily script collects, as
-"the conference site". Where this file has rounds for an edition they are the ones shown (`collected`):
-ccfddl only fills what the page did not state (a date, the place, the conference dates), and adds rounds
-this file lacks while the reading is not `complete`. Where this file has nothing, ccfddl is the source.
+"the conference site". Where this file has rounds for an edition they are the ones shown (`collected`), and
+only they: ccfddl fills what the page did not state for those rounds (a date, the place, the conference
+dates) and adds no round of its own. Where this file has no rounds, ccfddl is the source.
 Entries the site cannot parse are ignored.

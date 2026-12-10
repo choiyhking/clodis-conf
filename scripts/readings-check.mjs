@@ -41,14 +41,12 @@ else {
       editions.forEach((e, i) => {
         const at = `${id}[${i}]`
         if (typeof e !== 'object' || !e) return bad(at, 'must be an object')
-        only(e, ['year', 'url', 'rounds', 'evidence', 'checkedAt', 'result', 'place', 'eventStart', 'eventEnd'], at)
+        only(e, ['year', 'url', 'rounds', 'evidence', 'checkedAt', 'place', 'eventStart', 'eventEnd'], at)
         if (!Number.isInteger(e.year) || e.year < thisYear - 1 || e.year > thisYear + 2) bad(at, `year ${e.year} is out of range`)
-        if (!['complete', 'incomplete', 'not_found'].includes(e.result)) bad(at, 'result must be complete, incomplete or not_found')
         if (!isDate(e.checkedAt)) bad(at, 'checkedAt must be YYYY-MM-DD')
         if (!Array.isArray(e.rounds) || e.rounds.length > 12) return bad(at, 'rounds must be a list of at most 12')
         if (!Array.isArray(e.evidence) || e.evidence.length > 12) return bad(at, 'evidence must be a list of at most 12 lines')
         e.evidence.forEach((l) => (typeof l !== 'string' || l.length < 8 || l.length > 260) && bad(at, 'each evidence line is 8 to 260 characters of page text'))
-        if (e.result === 'not_found' ? e.rounds.length : !e.rounds.length) bad(at, 'not_found has no rounds; anything else has at least one')
         if (e.rounds.length && (!web(e.url) || !e.evidence.length)) bad(at, 'an edition with rounds needs an http(s) url and evidence lines')
         if (e.url !== '' && !web(e.url)) bad(at, 'url must be http(s) or empty')
         // Where and when the conference itself is held: optional, recorded only when the page states them.

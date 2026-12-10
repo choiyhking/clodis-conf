@@ -362,7 +362,7 @@ export function withSiteReadings(auto: AutoData, readings: SiteReadings | null):
       // An edition with no dates yet is still worth keeping when its site already names the place or the days.
       if ((!rounds.length && !e.place && !e.eventStart) || !Number.isInteger(e.year) || !web(e.url)) continue
       const mine = (site[confId] ?? []).filter((x) => x.year !== e.year)
-      site[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 12), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', place: typeof e.place === 'string' ? e.place.replace(/[\r\n<>]/g, ' ').trim().slice(0, 80) : '', event: e.eventStart && isDate(e.eventStart) ? e.eventStart : '', complete: e.result === 'complete' }].sort((a, b) => a.year - b.year)
+      site[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 12), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', place: typeof e.place === 'string' ? e.place.replace(/[\r\n<>]/g, ' ').trim().slice(0, 80) : '', event: e.eventStart && isDate(e.eventStart) ? e.eventStart : '' }].sort((a, b) => a.year - b.year)
     }
   }
   return { ...auto, site }
@@ -379,9 +379,9 @@ interface Collected {
 /**
  * One list of editions per conference from the collectors.
  * What the site-reading agent read on the official page comes first: its rounds are the edition's rounds, and
- * ccfddl only fills what the page did not state (a date, the place, the conference dates). ccfddl
- * rounds the agent did not report are kept only while the agent's reading is not complete.
- * Where the agent read nothing, ccfddl is the source.
+ * ccfddl only fills what the page did not state (a date, the place, the conference dates). A round only
+ * ccfddl lists is left out: the page is read again every day, so a round it announces is here the day after.
+ * Where the agent read no rounds, ccfddl is the source.
  */
 export function collected(conf: Conf, auto: AutoData): Collected[] {
   const ccf = (conf.ccfddl && auto.ccfddl[conf.ccfddl]?.editions) || []
@@ -405,10 +405,6 @@ export function collected(conf: Conf, auto: AutoData): Collected[] {
           sources: same?.deadline === r.deadline ? ['site', 'ccfddl'] : ['site'], evidence: s.evidence, tz: r.tz ?? (r.time ? '' : c?.timezone ?? ''),
         }
       })
-      if (!s.complete) {
-        for (const r of cRounds) if (!near(r.deadline, sRounds)) rounds.push({ ...r, sources: ['ccfddl'], evidence: [], tz: c!.timezone ?? '' })
-        rounds.sort((a, b) => a.deadline.localeCompare(b.deadline))
-      }
       // Place and conference dates: what the page said, else what ccfddl has.
       out.push({ year, link: s.url || c?.link || '', place: s.place || c?.place || '', event: s.event || eventStart(c?.date ?? ''), rounds })
     } else if (cRounds.length) {

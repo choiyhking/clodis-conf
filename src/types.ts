@@ -74,12 +74,11 @@ export interface SiteEdition {
   fetchedAt: string
   place: string // where the conference is held, '' when the page did not say
   event: string // its first day, '' when the page did not say
-  complete: boolean // the agent found every date of the edition on the page
 }
 /** public/data/site-readings.json: what the scheduled site-reading agent read off conference sites. */
 export interface SiteReadings {
   updatedAt: string
-  confs: Record<string, { year: number; url: string; rounds: Round[]; evidence: string[]; checkedAt: string; result: 'complete' | 'incomplete' | 'not_found'; place?: string; eventStart?: string; eventEnd?: string }[]>
+  confs: Record<string, { year: number; url: string; rounds: Round[]; evidence: string[]; checkedAt: string; place?: string; eventStart?: string; eventEnd?: string }[]>
 }
 export interface AutoData {
   generatedAt: string
