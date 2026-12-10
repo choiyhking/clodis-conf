@@ -34,6 +34,13 @@ const SAME_ROUND = 14 // two rounds this close are usually one deadline and its 
 const STALE = 3 // days without a reading before a conference is named: its page keeps failing to load
 
 // A place is "City, Country"; with a state or province code for the USA and Canada.
+/** One spelling per country: the ones official sites write in several ways. */
+const COUNTRY = {
+  'United Kingdom': 'UK', 'Great Britain': 'UK', England: 'UK', Scotland: 'UK', Wales: 'UK', 'Northern Ireland': 'UK',
+  Korea: 'South Korea', 'Republic of Korea': 'South Korea', 'Korea, Republic of': 'South Korea',
+  'The Netherlands': 'Netherlands', 'P.R. China': 'China', 'PR China': 'China', "People's Republic of China": 'China',
+  'Türkiye': 'Turkey', Turkiye: 'Turkey', 'Czech Republic': 'Czechia', 'United Arab Emirates': 'UAE',
+}
 const ONE_NAME = new Set(['Virtual', 'Singapore', 'Hong Kong', 'Macau', 'Monaco', 'Luxembourg'])
 function placeProblem(p) {
   if (typeof p !== 'string' || p.length < 3 || p.length > 80 || /[\r\n<>]/.test(p)) return 'is 3 to 80 characters on one line, like "Rennes, France" or "Virtual"'
@@ -42,7 +49,10 @@ function placeProblem(p) {
   if (/\d/.test(p)) return 'is a city and a country: no dates, numbers or postcodes'
   if (!/[a-z]/.test(p)) return 'is written "Rennes, France", not in capitals'
   if (!/^[^,]+(, [^,]+)+$/.test(p)) return 'is "City, Country" (or "Virtual")'
+  if (/hybrid|online|virtual|[()\/&]/i.test(p)) return 'is the city and country alone: nothing about hybrid or online (an online-only edition is "Virtual")'
   if (/, (United States( of America)?|U\.S\.A?\.?|US)$/.test(p)) return 'ends in "USA" for the United States'
+  const country = p.split(', ').pop()
+  if (COUNTRY[country]) return `ends in "${COUNTRY[country]}", not "${country}"`
   if (/, USA$/.test(p) && !/^[^,]+, [A-Z]{2}, USA$/.test(p)) return 'in the United States is "City, ST, USA" with the two-letter state code'
   if (/, Canada$/.test(p) && !/^[^,]+, [A-Z]{2}, Canada$/.test(p)) return 'in Canada is "City, PR, Canada" with the two-letter province code'
   return ''
