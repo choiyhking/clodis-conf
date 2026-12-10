@@ -30,9 +30,13 @@ like the dates the daily script collects. This file is the task's instructions.
    `git pull --rebase --autostash` on `main` (never `checkout -B`, `reset` or `clean`), run `npm ci` only if
    there is no `node_modules` folder, and when committing name the one file:
    `git commit public/data/site-readings.json -m "…"`. Leave every other changed file exactly as you found it.
-2. Run `node scripts/readings-worklist.mjs` ONCE and keep its output: it lists every conference, with what
-   is already known, what is missing, and the page addresses on record. That list is the whole worklist for
-   the run. Go through it once, every conference one time, in the order printed. Do not ask for the list again.
+2. Run `node scripts/readings-worklist.mjs` ONCE and keep its output: it lists every conference by name. For
+   each one, `urls` are the page addresses on record (newest edition first), `onRecord` is what the last
+   reading recorded, and `confirmed` are coming deadlines a lab member checked by hand. That list is the whole
+   worklist for the run. Go through it once, every conference one time, in the order printed. Do not ask for
+   the list again.
+   `onRecord` and `confirmed` are there to compare with, never to copy from: what you write is what the page
+   says today. When the page differs from either, say so in the report (old → new).
    The list is the conferences tracked on the site: the script asks the shared database, so one added on the
    site yesterday is in it today. If the database cannot be reached the script prints why and exits without a
    list: wait a few minutes and try once more, and if it still fails, stop the run, change nothing and say so
@@ -212,7 +216,7 @@ cases need care:
 }
 ```
 
-- Keys of `confs` are the `id` values the due list prints. `year` is the conference edition's year.
+- Keys of `confs` are the `id` values the worklist prints. `year` is the conference edition's year.
 - One entry per conference per year. When you re-read an edition, replace its entry. Leave every other
   conference and year exactly as it was, and drop entries older than last year.
 - No other fields. The check script rejects anything else.
