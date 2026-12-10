@@ -65,15 +65,18 @@
    {
     "year": 2027,
     "url": "https://www2027.thewebconf.org/important-dates/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Dublin, Ireland",
+    "eventStart": "2027-05-10",
+    "eventEnd": "2027-05-14",
     "evidence": [
      "All deadlines are 11:59 PM Anywhere on Earth (AoE) unless otherwise specified",
-     "Abstract Submission | 18 October 2026 |",
-     "Paper Submission | 25 October 2026 |",
-     "Result Release | 15 December 2026 |",
-     "Rebuttal Period | 15-20 December 2026 |",
-     "Notification | 04 January 2027 |",
-     "Final Version Deadline | 31 January 2027 |"
+     "Abstract Submission 18 October 2026",
+     "Paper Submission 25 October 2026",
+     "Notification 04 January 2027",
+     "May 10-11, 2027: Workshop, Tutorial, Web4All",
+     "May 12-14, 2027: Main conference",
+     "Dublin Royal Convention Centre, Dublin, Ireland"
     ],
     "rounds": [
      {
@@ -202,11 +205,17 @@
    {
     "year": 2028,
     "url": "https://2028.sigmod.org/calls/dates/",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Seoul, South Korea",
+    "eventStart": "2028-06-17",
+    "eventEnd": "2028-06-23",
     "evidence": [
      "All deadlines are 11:59 PM AoE (Anywhere on Earth).",
-     "Paper submission | Jan 17, 2027 | Apr 17, 2027 | Jul 17, 2027 | Oct 17, 2027 |",
-     "Notification of accept/reject/revision | Apr 25, 2027 | Jul 28, 2027 | Oct 23, 2027 | Jan 23, 2028 |"
+     "Abstract submission & declaration of COIs Jan 10, 2027 Apr 10, 2027 Jul 10, 2027 Oct 10, 2027",
+     "Paper submission Jan 17, 2027 Apr 17, 2027 Jul 17, 2027 Oct 17, 2027",
+     "Notification of accept/reject/revision Apr 25, 2027 Jul 28, 2027 Oct 23, 2027 Jan 23, 2028",
+     "Final notification of accept/reject Jun 18, 2027 Sep 20, 2027 Dec 16, 2027 Mar 17, 2028",
+     "Welcome to the home of the 2028 ACM SIGMOD/PODS Conference, to be held in Seoul, Korea, on June 17–23, 2028."
     ],
     "rounds": [
      {
@@ -236,6 +245,61 @@
       "time": "23:59",
       "tz": "AoE",
       "noti": "2028-01-23"
+     }
+    ]
+   },
+   {
+    "year": 2027,
+    "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
+    "checkedAt": "2026-12-11",
+    "place": "Huntington Beach, CA, USA",
+    "eventStart": "2027-06-13",
+    "eventEnd": "2027-06-18",
+    "evidence": [
+     "All SIGMOD deadlines are 11:59 PM AoE.",
+     "January 10, 2026: Abstract Submission and Declaration of COIs",
+     "January 17, 2026: Paper Submission",
+     "April 19, 2026: Notification of accept/reject/revision",
+     "April 10, 2026: Abstract Submission and Declaration of COIs",
+     "April 17, 2026: Paper Submission",
+     "July 19, 2026: Notification of accept/reject/revision",
+     "July 10, 2026: Abstract Submission and Declaration of COIs",
+     "July 17, 2026: Paper Submission",
+     "October 19, 2026: Notification of accept/reject/revision",
+     "October 10, 2026: Abstract Submission and Declaration of COIs",
+     "October 17, 2026: Paper Submission",
+     "January 19, 2027: Notification of accept/reject/revision",
+     "March 12, 2027: Final notification of accept/reject",
+     "June 13-18, 2027 • Huntington Beach, CA, USA"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-01-10",
+      "deadline": "2026-01-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-04-19"
+     },
+     {
+      "abstract": "2026-04-10",
+      "deadline": "2026-04-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-07-19"
+     },
+     {
+      "abstract": "2026-07-10",
+      "deadline": "2026-07-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-10-19"
+     },
+     {
+      "abstract": "2026-10-10",
+      "deadline": "2026-10-17",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-01-19"
      }
     ]
    }
@@ -507,7 +571,7 @@
    {
     "year": 2027,
     "url": "https://www.vldb.org/2027/important-dates.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [
      "All deadlines below are 5 p.m. PT, unless otherwise noted.",
      "Paper submission: 1st of every month until March 2027",
@@ -882,9 +946,14 @@
   "sosp": [
    {
     "year": 2027,
-    "url": "",
-    "checkedAt": "2026-12-10",
-    "evidence": [],
+    "url": "https://www.sosp.org/",
+    "checkedAt": "2026-12-11",
+    "place": "Vancouver, BC, Canada",
+    "eventStart": "2027-11-30",
+    "eventEnd": "2027-12-03",
+    "evidence": [
+     "33 2027 Nov 30-Dec 3 Vancouver, BC Canada Proceedings of the 33rd ACM Symposium on Operating Systems Principles, November 30-December 3, 2027, Vancouver, BC Canada."
+    ],
     "rounds": []
    }
   ],
@@ -892,8 +961,14 @@
    {
     "year": 2027,
     "url": "https://srds-conference.org/",
-    "checkedAt": "2026-12-10",
-    "evidence": [],
+    "checkedAt": "2026-12-11",
+    "place": "Neuchâtel, Switzerland",
+    "eventStart": "2027-09-13",
+    "eventEnd": "2027-09-17",
+    "evidence": [
+     "The 46th International Symposium on Reliable Distributed Systems (SRDS 2027) takes place in Neuchâtel, Switzerland, on 13-17 September 2027.",
+     "Authors can find deadlines and manuscript requirements in the call for papers."
+    ],
     "rounds": []
    }
   ],
@@ -901,7 +976,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
    }
@@ -1618,14 +1693,18 @@
    {
     "year": 2027,
     "url": "https://sensys.acm.org/2027/cfp.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Boulder, CO, USA",
+    "eventStart": "2027-05-17",
+    "eventEnd": "2027-05-20",
     "evidence": [
      "Abstract registration deadline: Friday, May 29, 2026 (AoE)",
      "Paper submission deadline: Friday, June 5, 2026 (AoE)",
      "Review results notification: Monday, August 31, 2026",
      "Abstract registration deadline: Thursday, October 29, 2026 (AoE)",
      "Paper submission deadline: Thursday, November 5, 2026 (AoE)",
-     "Review results notification: Thursday, January 28, 2027"
+     "Review results notification: Thursday, January 28, 2027",
+     "May 17–20, 2027 Boulder, CO, USA"
     ],
     "rounds": [
      {
@@ -1647,12 +1726,17 @@
    {
     "year": 2027,
     "url": "https://wsdm-conference.org/2027/cffp.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Hong Kong",
+    "eventStart": "2027-02-15",
+    "eventEnd": "2027-02-19",
     "evidence": [
-     "All deadlines are 11:59 pm Anywhere on Earth (AoE).",
      "Abstract deadline* Aug 17, 2026",
      "Paper submission deadline Aug 24, 2026",
-     "Notification Nov 2, 2026"
+     "Notification Nov 2, 2026",
+     "All deadlines are 11:59 pm Anywhere on Earth (AoE).",
+     "Conference Feb 15-19, 2027",
+     "The WSDM 2027 @ Hong Kong"
     ],
     "rounds": [
      {
@@ -1669,7 +1753,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
    }
@@ -1915,11 +1999,22 @@
    {
     "year": 2027,
     "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Atlanta, GA, USA",
+    "eventStart": "2027-06-07",
+    "eventEnd": "2027-06-10",
     "evidence": [
-     "Fall: abstract October 2, 2026, paper October 9, 2026, notification December 9, 2026",
-     "Winter: abstract January 4, 2027, paper January 11, 2027, notification March 10, 2027",
-     "Deadlines are hard and at 23:59 pm AoE"
+     "SUMMER DEADLINE: Abstract registration July 3, 2026 23:59 AoE",
+     "Paper submission July 10, 2026 23:59 AoE",
+     "Notification September 9, 2026",
+     "FALL DEADLINE: Abstract registration October 2, 2026 23:59 AoE",
+     "Paper submission October 9, 2026 23:59 AoE",
+     "Notification December 9, 2026",
+     "WINTER DEADLINE: Abstract registration January 4, 2027 23:59 AoE",
+     "Paper submission January 11, 2027 23:59 AoE",
+     "Notification March 10, 2027",
+     "Deadlines are hard and at 23:59 pm AoE (Anywhere on Earth).",
+     "The 2027 ACM SIGMETRICS conference will be held as part of the ACM Federated Computing Research Conference (FCRC) in Atlanta, GA, June 7-10, 2027."
     ],
     "rounds": [
      {
@@ -2012,12 +2107,16 @@
    {
     "year": 2027,
     "url": "https://sigir2027.org/pages/submit-full.html",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "San Jose, CA, USA",
+    "eventStart": "2027-07-19",
+    "eventEnd": "2027-07-24",
     "evidence": [
      "Important Dates (AoE)",
      "Full paper abstract submission: January 14, 2027",
      "Full paper submission: January 21, 2027",
-     "Full paper notification: April 5, 2027"
+     "Full paper notification: April 5, 2027",
+     "July 19-24, 2027 Signia by Hilton San Jose San Jose, California, USA"
     ],
     "rounds": [
      {
@@ -2033,13 +2132,21 @@
    {
     "year": 2027,
     "url": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
+    "place": "Denver, CO, USA",
+    "eventStart": "2027-08-11",
+    "eventEnd": "2027-08-13",
     "evidence": [
-     "Cycle 1 paper submissions due: Tuesday, August 25, 2026",
-     "Cycle 1 notification to authors: Thursday, December 3, 2026",
-     "Cycle 2 paper submissions due: Tuesday, January 26, 2027",
-     "Cycle 2 notification to authors: Thursday, May 6, 2027",
-     "Important Information (AoE)"
+     "Important Information (AoE)",
+     "Mandatory registration (fixed title, fixed authors, tentative non-blank abstract, and fixed topics) due: Tuesday, August 18, 2026",
+     "Paper submissions due: Tuesday, August 25, 2026",
+     "Early reject notification: Tuesday, October 6, 2026",
+     "Notification to authors: Thursday, December 3, 2026",
+     "Mandatory registration (tentative title, authors, non-blank abstract, and topics) due: Tuesday, January 19, 2027",
+     "Paper submissions due: Tuesday, January 26, 2027",
+     "Early reject notification: Tuesday, March 9, 2027",
+     "Notification to authors: Thursday, May 6, 2027",
+     "The 36th USENIX Security Symposium will be held on August 11–13, 2027, in Denver, CO, USA."
     ],
     "rounds": [
      {
@@ -2070,7 +2177,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
    }
@@ -2079,7 +2186,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
    }
@@ -2088,7 +2195,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
    }
@@ -2177,6 +2284,28 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   }
+  ],
+  "sigops-atc": [
+   {
+    "year": 2027,
+    "url": "https://atc.sigops.org/2027/call-for-papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Rennes, France",
+    "eventStart": "2027-06-28",
+    "eventEnd": "2027-07-01",
+    "evidence": [
+     "19 JAN 2027 Submission deadline No extensions · Anywhere on Earth (AOE)",
+     "27 APR 2027 Author notification",
+     "28 JUN – 1 JUL 2027 Conference Rennes, France"
+    ],
+    "rounds": [
+     {
+      "deadline": "2027-01-19",
+      "tz": "AoE",
+      "noti": "2027-04-27"
+     }
+    ]
    }
   ]
  }
