@@ -322,14 +322,55 @@ Record what the page states and leave out what it does not.
      }
     ]
    }
+  ],
+  "eurosys": [
+   {
+    "year": 2027,
+    "url": "https://2027.eurosys.org/cfp.html",
+    "checkedAt": "2026-12-02",
+    "evidence": [
+     "Spring deadline: May 14, 2026 (AoE) | Notification: August 28, 2026",
+     "Fall deadline: September 24, 2026 (AoE) | Notification: January 29, 2027"
+    ],
+    "rounds": [
+     { "deadline": "2026-05-14", "tz": "AoE", "noti": "2026-08-28" },
+     { "deadline": "2026-09-24", "tz": "AoE", "noti": "2027-01-29" }
+    ]
+   },
+   {
+    "year": 2028,
+    "url": "https://2028.eurosys.org/",
+    "checkedAt": "2026-12-02",
+    "evidence": [
+     "Important dates: to be announced"
+    ],
+    "rounds": []
+   }
+  ],
+  "sosp": [
+   {
+    "year": 2027,
+    "url": "",
+    "checkedAt": "2026-12-02",
+    "evidence": [],
+    "rounds": []
+   }
   ]
  }
 }
 ```
 
+The three show: an edition with everything stated; a conference with two editions on record, the earlier one
+with two rounds whose page names a zone and no clock time, the next year's site open without dates; and a
+conference with no site yet for its next edition.
+
 - Keys of `confs` are the `id` values the worklist prints.
-- One entry per conference per year. When you re-read an edition, replace its entry. Leave every other
+- One entry per conference per year. When you re-read an edition, bring its entry up to date; never write a
+  second entry for the same year. Rounds whose deadline has passed stay in it (step 3). Leave every other
   conference and year exactly as it was, and drop entries older than last year.
+- Keep the file's shape, so that a commit shows only what changed: one space of indentation, as
+  `JSON.stringify(data, null, 1)` writes it, and conferences and editions in the order they are in. A new
+  conference goes at the end of `confs`, a new edition at the end of its conference's list.
 - No other fields. The check script rejects anything else.
 
 ## How the site uses it
