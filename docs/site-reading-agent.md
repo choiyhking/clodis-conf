@@ -378,5 +378,6 @@ conference with no site yet for its next edition.
 For each edition, a deadline a lab member confirmed on the site is shown before anything collected. Where
 there is none, the rounds in this file are the ones shown, and only they: ccfddl fills what the page did not
 state for those rounds (a date, the place, the conference dates) and adds no round of its own. Where this
-file has no rounds, ccfddl is the source. Entries the site cannot parse are ignored. The code is
+file has no rounds, ccfddl is the source. `eventEnd` is not shown on the site yet: it is what tells you that
+an edition has been held ("Which editions to read"). Entries the site cannot parse are ignored. The code is
 `withSiteReadings` and `collected` in `src/logic.ts`.
