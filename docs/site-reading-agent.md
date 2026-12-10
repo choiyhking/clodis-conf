@@ -135,6 +135,13 @@ Start from the addresses the list gives, in this order, and stay on official dom
    query in the address and nothing typed into the page. What a search result says is never evidence: open
    the official page it points to.
 
+A conference the list gives no address for starts at step 3.
+
+When you are looking for the next year's site while an earlier edition is still on record ("Which editions to
+read", rule 2), try steps 1 and 2 only. A site that has opened shows up at the address with the year changed
+or on the series home page; if it is at neither, it is not open yet. Steps 3 and 4 are for a conference none
+of whose pages you could find.
+
 Before trusting a page, check that its title and text name this conference **and this year**, and that it did
 not quietly send you to an older edition. A plausible address that loads is not proof.
 
