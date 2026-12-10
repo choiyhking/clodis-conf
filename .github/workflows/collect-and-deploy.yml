@@ -35,7 +35,7 @@ jobs:
       # deploy, so a data commit never races with the next push.
       - name: Collect conference dates
         if: github.event_name != 'push'
-        run: npm run collect-data
+        run: npm run fetch-ccfddl
         continue-on-error: true
 
       - name: Commit collected data

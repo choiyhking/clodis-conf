@@ -318,14 +318,15 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   const [areaOpen, setAreaOpen] = useState(false) // the list spells each code out; the closed field shows the code alone
 
   // Conferences the collector already knows. Picking one links it, so its dates arrive on their own.
-  const catalog = useMemo(() => Object.entries(auto?.ccfddl ?? {}).map(([key, v]) => ({ key, title: v.title })), [auto])
+  const catalog = useMemo(() => Object.entries(auto?.ccfddl ?? {}).map(([key, v]) => ({ key, title: v.title, name: v.name ?? '' })), [auto])
   const q = c.acronym.trim().toLowerCase()
   const linked = catalog.find((x) => x.key === c.ccfddl)
   const matches = !conf && q.length >= 2 && !linked ? catalog.filter((x) => x.title.toLowerCase().includes(q)).slice(0, 6) : []
   const dup = !conf && !!q && data.conferences.some((x) => x.id === slug(c.acronym))
-  const link = (x: { key: string; title: string }) => {
+  // The grade list's name comes first (it is the tidied one); a conference on neither list gets ccfddl's.
+  const link = (x: { key: string; title: string; name: string }) => {
     const g = known[slug(x.title)]
-    setC((p) => ({ ...p, acronym: x.title, ccfddl: x.key, name: p.name || (g?.name ?? ''), kiise: g?.kiise || p.kiise, bk: g?.bk ?? p.bk, area: g?.area || p.area }))
+    setC((p) => ({ ...p, acronym: x.title, ccfddl: x.key, name: p.name || g?.name || x.name, kiise: g?.kiise || p.kiise, bk: g?.bk ?? p.bk, area: g?.area || p.area }))
   }
 
   const submit = async () => {

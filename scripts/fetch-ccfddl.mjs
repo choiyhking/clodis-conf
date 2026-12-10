@@ -1,7 +1,8 @@
-// Daily deadline collector. GitHub Actions runs this and commits public/data/ccfddl.json.
+// Daily copy of the ccfddl list.   npm run fetch-ccfddl
+// GitHub Actions runs this and commits public/data/ccfddl.json.
 //
-// It copies the community-maintained ccfddl/ccf-deadlines list: every conference there, with the dates,
-// place and time zone of its recent editions. A conference tracked on the site is linked to its entry by
+// It copies the community-maintained ccfddl/ccf-deadlines list: every conference there, with its full name
+// and the dates, place and time zone of its recent editions. A conference tracked on the site is linked to its entry by
 // the key stored with it ("DB/sigmod"), and the Track dialog offers the list as suggestions.
 //
 // Conference sites themselves are read by the research agent (docs/research-agent.md), not here.
@@ -56,7 +57,7 @@ function collectCcfddl() {
             })),
           }))
           .sort((a, b) => a.year - b.year)
-        if (editions.length) out[`${cat.name}/${file.slice(0, -4)}`] = { title: item.title ?? file, editions }
+        if (editions.length) out[`${cat.name}/${file.slice(0, -4)}`] = { title: item.title ?? file, name: typeof item.description === 'string' ? item.description.trim() : '', editions }
       }
     }
     return out

@@ -83,7 +83,7 @@ export interface ResearchData {
 }
 export interface AutoData {
   generatedAt: string
-  ccfddl: Record<string, { title: string; editions: CcfEdition[] }>
+  ccfddl: Record<string, { title: string; name?: string; editions: CcfEdition[] }> // name: the full name as ccfddl gives it
   site?: Record<string, SiteEdition[]> // not in ccfddl.json: filled in from research.json when both are loaded
 }
 

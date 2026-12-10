@@ -1,8 +1,9 @@
 {
- "generatedAt": "2026-12-10T06:49:52.815Z",
+ "generatedAt": "2026-12-10T07:26:00.016Z",
  "ccfddl": {
   "AI/aaai": {
    "title": "AAAI",
+   "name": "AAAI Conference on Artificial Intelligence",
    "editions": [
     {
      "year": 2025,
@@ -56,6 +57,7 @@
   },
   "AI/aamas": {
    "title": "AAMAS",
+   "name": "International Conference on Autonomous Agents and Multiagent Systems",
    "editions": [
     {
      "year": 2025,
@@ -130,6 +132,7 @@
   },
   "AI/accv": {
    "title": "ACCV",
+   "name": "Asian Conference on Computer Vision",
    "editions": [
     {
      "year": 2026,
@@ -151,6 +154,7 @@
   },
   "AI/acl": {
    "title": "ACL",
+   "name": "Annual Meeting of the Association for Computational Linguistics",
    "editions": [
     {
      "year": 2025,
@@ -225,6 +229,7 @@
   },
   "AI/acml": {
    "title": "ACML",
+   "name": "Asian Conference on Machine Learning",
    "editions": [
     {
      "year": 2025,
@@ -276,6 +281,7 @@
   },
   "AI/aistats": {
    "title": "AISTATS",
+   "name": "International Conference on Artificial Intelligence and Statistics",
    "editions": [
     {
      "year": 2025,
@@ -329,6 +335,7 @@
   },
   "AI/alt": {
    "title": "ALT",
+   "name": "International Conference on Algorithmic Learning Theory",
    "editions": [
     {
      "year": 2025,
@@ -382,6 +389,7 @@
   },
   "AI/bmvc": {
    "title": "BMVC",
+   "name": "British Machine Vision Conference",
    "editions": [
     {
      "year": 2025,
@@ -419,6 +427,7 @@
   },
   "AI/cec": {
    "title": "IEEE CEC",
+   "name": "IEEE Congress on Evolutionary Computation",
    "editions": [
     {
      "year": 2025,
@@ -472,6 +481,7 @@
   },
   "AI/cicai": {
    "title": "CICAI",
+   "name": "CAAI International Conference on Artificial Intelligence",
    "editions": [
     {
      "year": 2026,
@@ -493,6 +503,7 @@
   },
   "AI/coling": {
    "title": "COLING",
+   "name": "International Conference on Computational Linguistics",
    "editions": [
     {
      "year": 2025,
@@ -558,6 +569,7 @@
   },
   "AI/colm": {
    "title": "COLM",
+   "name": "Conference on Language Modeling",
    "editions": [
     {
      "year": 2025,
@@ -595,6 +607,7 @@
   },
   "AI/colt": {
    "title": "COLT",
+   "name": "Annual Conference on Learning Theory",
    "editions": [
     {
      "year": 2025,
@@ -648,6 +661,7 @@
   },
   "AI/conll": {
    "title": "CoNLL",
+   "name": "Conference on Computational Natural Language Learning",
    "editions": [
     {
      "year": 2025,
@@ -685,6 +699,7 @@
   },
   "AI/corl": {
    "title": "CoRL",
+   "name": "The Conference on Robot Learning",
    "editions": [
     {
      "year": 2025,
@@ -722,6 +737,7 @@
   },
   "AI/cpal": {
    "title": "CPAL",
+   "name": "The Conference on Parsimony and Learning",
    "editions": [
     {
      "year": 2025,
@@ -775,6 +791,7 @@
   },
   "AI/cvc": {
    "title": "CVC",
+   "name": "Computer Vision Conference",
    "editions": [
     {
      "year": 2026,
@@ -833,6 +850,7 @@
   },
   "AI/cvpr": {
    "title": "CVPR",
+   "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
    "editions": [
     {
      "year": 2025,
@@ -886,6 +904,7 @@
   },
   "AI/dai": {
    "title": "DAI",
+   "name": "International Conference on Distributed Artificial Intelligence",
    "editions": [
     {
      "year": 2025,
@@ -923,6 +942,7 @@
   },
   "AI/eacl": {
    "title": "EACL",
+   "name": "The Annual Conference of the European Chapter of the Association for Computational Linguistics",
    "editions": [
     {
      "year": 2026,
@@ -974,6 +994,7 @@
   },
   "AI/ecaf": {
    "title": "ECAF",
+   "name": "European Conference on Algorithmic Fairness",
    "editions": [
     {
      "year": 2027,
@@ -995,6 +1016,7 @@
   },
   "AI/ecai": {
    "title": "ECAI",
+   "name": "European Conference on Artificial Intelligence",
    "editions": [
     {
      "year": 2025,
@@ -1048,6 +1070,7 @@
   },
   "AI/eccv": {
    "title": "ECCV",
+   "name": "European Conference on Computer Vision",
    "editions": [
     {
      "year": 2026,
@@ -1069,6 +1092,7 @@
   },
   "AI/emnlp": {
    "title": "EMNLP",
+   "name": "The annual Conference on Empirical Methods in Natural Language Processing",
    "editions": [
     {
      "year": 2025,
@@ -1120,6 +1144,7 @@
   },
   "AI/esann": {
    "title": "ESANN",
+   "name": "European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning",
    "editions": [
     {
      "year": 2025,
@@ -1173,6 +1198,7 @@
   },
   "AI/eurogp": {
    "title": "EuroGP",
+   "name": "European Conference on Genetic Programming",
    "editions": [
     {
      "year": 2025,
@@ -1226,6 +1252,7 @@
   },
   "AI/euvip": {
    "title": "EUVIP",
+   "name": "European Conference on Visual Information Processing",
    "editions": [
     {
      "year": 2025,
@@ -1263,6 +1290,7 @@
   },
   "AI/evoapps": {
    "title": "EvoApplications",
+   "name": "International Conference on the Applications of Evolutionary Computation",
    "editions": [
     {
      "year": 2025,
@@ -1316,6 +1344,7 @@
   },
   "AI/evocop": {
    "title": "EvoCOP",
+   "name": "European Conference on Evolutionary Computation in Combinatorial Optimisation",
    "editions": [
     {
      "year": 2025,
@@ -1369,6 +1398,7 @@
   },
   "AI/evomusart": {
    "title": "EvoMUSART",
+   "name": "International Conference on Artificial Intelligence in Music, Sound, Art and Design",
    "editions": [
     {
      "year": 2025,
@@ -1422,6 +1452,7 @@
   },
   "AI/fg": {
    "title": "FG",
+   "name": "International Conference on Automatic Face and Gesture Recognition",
    "editions": [
     {
      "year": 2025,
@@ -1489,6 +1520,7 @@
   },
   "AI/gecco": {
    "title": "GECCO",
+   "name": "Genetic and Evolutionary Computation Conference",
    "editions": [
     {
      "year": 2025,
@@ -1542,6 +1574,7 @@
   },
   "AI/icann": {
    "title": "ICANN",
+   "name": "International Conference on Artificial Neural Networks",
    "editions": [
     {
      "year": 2025,
@@ -1595,6 +1628,7 @@
   },
   "AI/icaps": {
    "title": "ICAPS",
+   "name": "International Conference on Automated Planning and Scheduling",
    "editions": [
     {
      "year": 2025,
@@ -1648,6 +1682,7 @@
   },
   "AI/iccbr": {
    "title": "ICCBR",
+   "name": "International Conference on Case-Based Reasoning",
    "editions": [
     {
      "year": 2025,
@@ -1692,6 +1727,7 @@
   },
   "AI/iccv": {
    "title": "ICCV",
+   "name": "IEEE International Conference on Computer Vision",
    "editions": [
     {
      "year": 2025,
@@ -1729,6 +1765,7 @@
   },
   "AI/icdar": {
    "title": "ICDAR",
+   "name": "International Conference on Document Analysis and Recognition",
    "editions": [
     {
      "year": 2025,
@@ -1803,6 +1840,7 @@
   },
   "AI/iclr": {
    "title": "ICLR",
+   "name": "International Conference on Learning Representations",
    "editions": [
     {
      "year": 2025,
@@ -1856,6 +1894,7 @@
   },
   "AI/icml": {
    "title": "ICML",
+   "name": "International Conference on Machine Learning",
    "editions": [
     {
      "year": 2025,
@@ -1909,6 +1948,7 @@
   },
   "AI/icmla": {
    "title": "ICMLA",
+   "name": "International Conference on Machine Learning and Applications",
    "editions": [
     {
      "year": 2025,
@@ -1962,6 +2002,7 @@
   },
   "AI/iconip": {
    "title": "ICONIP",
+   "name": "International Conference on Neural Information Processing",
    "editions": [
     {
      "year": 2025,
@@ -1999,6 +2040,7 @@
   },
   "AI/icpr": {
    "title": "ICPR",
+   "name": "International Conference on Pattern Recognition",
    "editions": [
     {
      "year": 2026,
@@ -2036,6 +2078,7 @@
   },
   "AI/icra": {
    "title": "ICRA",
+   "name": "IEEE International Conference on Robotics and Automation",
    "editions": [
     {
      "year": 2025,
@@ -2089,6 +2132,7 @@
   },
   "AI/ictai": {
    "title": "ICTAI",
+   "name": "International Conference on Tools with Artificial Intellignce",
    "editions": [
     {
      "year": 2025,
@@ -2126,6 +2170,7 @@
   },
   "AI/ijcai": {
    "title": "IJCAI",
+   "name": "International Joint Conference on Artificial Intelligence",
    "editions": [
     {
      "year": 2025,
@@ -2179,6 +2224,7 @@
   },
   "AI/ijcb": {
    "title": "IJCB",
+   "name": "International Joint Conference on Biometrics",
    "editions": [
     {
      "year": 2025,
@@ -2232,6 +2278,7 @@
   },
   "AI/ijcnlp": {
    "title": "IJCNLP",
+   "name": "International Joint Conference on Natural Language Processing",
    "editions": [
     {
      "year": 2025,
@@ -2290,6 +2337,7 @@
   },
   "AI/ijcnn": {
    "title": "IJCNN",
+   "name": "International Joint Conference on Neural Networks",
    "editions": [
     {
      "year": 2025,
@@ -2343,6 +2391,7 @@
   },
   "AI/intellisys": {
    "title": "IntelliSys",
+   "name": "Intelligent Systems Conference",
    "editions": [
     {
      "year": 2027,
@@ -2371,6 +2420,7 @@
   },
   "AI/iros": {
    "title": "IROS",
+   "name": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
    "editions": [
     {
      "year": 2025,
@@ -2424,6 +2474,7 @@
   },
   "AI/kr": {
    "title": "KR",
+   "name": "International Conference on Principles of Knowledge Representation and Reasoning",
    "editions": [
     {
      "year": 2025,
@@ -2477,6 +2528,7 @@
   },
   "AI/ksem": {
    "title": "KSEM",
+   "name": "International Conference on Knowledge Science, Engineering and Management",
    "editions": [
     {
      "year": 2025,
@@ -2514,6 +2566,7 @@
   },
   "AI/log": {
    "title": "LOG",
+   "name": "Learning on Graphs Conference",
    "editions": [
     {
      "year": 2025,
@@ -2551,6 +2604,7 @@
   },
   "AI/naacl": {
    "title": "NAACL",
+   "name": "The Annual Conference of the North American Chapter of the Association for Computational Linguistics",
    "editions": [
     {
      "year": 2025,
@@ -2602,6 +2656,7 @@
   },
   "AI/nips": {
    "title": "NeurIPS",
+   "name": "Conference on Neural Information Processing Systems",
    "editions": [
     {
      "year": 2025,
@@ -2639,6 +2694,7 @@
   },
   "AI/nlpcc": {
    "title": "NLPCC",
+   "name": "CCF International Conference on Natural Language Processing and Chinese Computing",
    "editions": [
     {
      "year": 2025,
@@ -2676,6 +2732,7 @@
   },
   "AI/ppsn": {
    "title": "PPSN",
+   "name": "International Conference on Parallel Problem Solving From Nature",
    "editions": [
     {
      "year": 2026,
@@ -2697,6 +2754,7 @@
   },
   "AI/pricai": {
    "title": "PRICAI",
+   "name": "Pacific Rim International Conference on Artificial Intelligence",
    "editions": [
     {
      "year": 2025,
@@ -2734,6 +2792,7 @@
   },
   "AI/probml": {
    "title": "ProbML",
+   "name": "Symposium on Probabilistic Machine Learning",
    "editions": [
     {
      "year": 2025,
@@ -2771,6 +2830,7 @@
   },
   "AI/rss": {
    "title": "RSS",
+   "name": "Robotics Science and Systems",
    "editions": [
     {
      "year": 2025,
@@ -2824,6 +2884,7 @@
   },
   "AI/rulemlrr": {
    "title": "RuleML+RR",
+   "name": "International Joint Conference on Rules and Reasoning",
    "editions": [
     {
      "year": 2025,
@@ -2861,6 +2922,7 @@
   },
   "AI/uai": {
    "title": "UAI",
+   "name": "Conference on Uncertainty in Artificial Intelligence",
    "editions": [
     {
      "year": 2025,
@@ -2898,6 +2960,7 @@
   },
   "AI/wacv": {
    "title": "WACV",
+   "name": "IEEE/CVF Winter Conference on Applications of Computer Vision",
    "editions": [
     {
      "year": 2025,
@@ -2972,6 +3035,7 @@
   },
   "CG/3dv": {
    "title": "3DV",
+   "name": "International Conference on 3D Vision",
    "editions": [
     {
      "year": 2025,
@@ -3025,6 +3089,7 @@
   },
   "CG/casa": {
    "title": "CASA",
+   "name": "International Conference on Computer Animation and Social Agents",
    "editions": [
     {
      "year": 2025,
@@ -3078,6 +3143,7 @@
   },
   "CG/cccg": {
    "title": "CCCG",
+   "name": "Canadian Conference on Computational Geometry",
    "editions": [
     {
      "year": 2025,
@@ -3115,6 +3181,7 @@
   },
   "CG/cgi": {
    "title": "CGI",
+   "name": "Computer Graphics International",
    "editions": [
     {
      "year": 2025,
@@ -3182,6 +3249,7 @@
   },
   "CG/cog": {
    "title": "IEEE CoG",
+   "name": "IEEE Conference on Games",
    "editions": [
     {
      "year": 2025,
@@ -3242,6 +3310,7 @@
   },
   "CG/cvm": {
    "title": "CVM",
+   "name": "The international conference on Computational Visual Media",
    "editions": [
     {
      "year": 2025,
@@ -3295,6 +3364,7 @@
   },
   "CG/dcc": {
    "title": "DCC",
+   "name": "Data Compression Conference",
    "editions": [
     {
      "year": 2025,
@@ -3348,6 +3418,7 @@
   },
   "CG/eg": {
    "title": "Eurographics",
+   "name": "Eurographics",
    "editions": [
     {
      "year": 2025,
@@ -3401,6 +3472,7 @@
   },
   "CG/egsr": {
    "title": "EGSR",
+   "name": "Eurographics Symposium on Rendering",
    "editions": [
     {
      "year": 2025,
@@ -3454,6 +3526,7 @@
   },
   "CG/eurovis": {
    "title": "EuroVis",
+   "name": "Eurographics Conference on Visualization",
    "editions": [
     {
      "year": 2025,
@@ -3507,6 +3580,7 @@
   },
   "CG/eusipco": {
    "title": "EUSIPCO",
+   "name": "European Signal Processing Conference",
    "editions": [
     {
      "year": 2025,
@@ -3560,6 +3634,7 @@
   },
   "CG/gmp": {
    "title": "GMP",
+   "name": "International Conference on Geometric Modeling and Processing",
    "editions": [
     {
      "year": 2025,
@@ -3613,6 +3688,7 @@
   },
   "CG/icassp": {
    "title": "ICASSP",
+   "name": "IEEE International Conference on Acoustics, Speech, and Signal Processing",
    "editions": [
     {
      "year": 2025,
@@ -3682,6 +3758,7 @@
   },
   "CG/icip": {
    "title": "ICIP",
+   "name": "The IEEE International Conference on Image Processing",
    "editions": [
     {
      "year": 2025,
@@ -3735,6 +3812,7 @@
   },
   "CG/icme": {
    "title": "ICME",
+   "name": "The IEEE International Conference on Multimedia & Expo",
    "editions": [
     {
      "year": 2025,
@@ -3788,6 +3866,7 @@
   },
   "CG/icmr": {
    "title": "ICMR",
+   "name": "ACM SIGMM International Conference on Multimedia Retrieval",
    "editions": [
     {
      "year": 2025,
@@ -3841,6 +3920,7 @@
   },
   "CG/icvrv": {
    "title": "ICVRV",
+   "name": "International Conference on Virtual Reality and Visualization",
    "editions": [
     {
      "year": 2025,
@@ -3878,6 +3958,7 @@
   },
   "CG/interspeech": {
    "title": "InterSpeech",
+   "name": "Conference of the International Speech Communication Association",
    "editions": [
     {
      "year": 2025,
@@ -3931,6 +4012,7 @@
   },
   "CG/ismar": {
    "title": "ISMAR",
+   "name": "International Symposium on Mixed and Augmented Reality",
    "editions": [
     {
      "year": 2025,
@@ -3984,6 +4066,7 @@
   },
   "CG/mm": {
    "title": "ACM MM",
+   "name": "ACM International Conference on Multimedia",
    "editions": [
     {
      "year": 2025,
@@ -4037,6 +4120,7 @@
   },
   "CG/mmasia": {
    "title": "MMAsia",
+   "name": "ACM Multimedia Asia",
    "editions": [
     {
      "year": 2025,
@@ -4074,6 +4158,7 @@
   },
   "CG/mmm": {
    "title": "MMM",
+   "name": "International Conference on Multimedia Modeling",
    "editions": [
     {
      "year": 2025,
@@ -4127,6 +4212,7 @@
   },
   "CG/ncmmsc": {
    "title": "NCMMSC",
+   "name": "National Conference on Man-Machine Speech Communication",
    "editions": [
     {
      "year": 2025,
@@ -4164,6 +4250,7 @@
   },
   "CG/pacificvis": {
    "title": "PacificVis",
+   "name": "IEEE Pacific Visualization Symposium",
    "editions": [
     {
      "year": 2025,
@@ -4238,6 +4325,7 @@
   },
   "CG/pg": {
    "title": "PG",
+   "name": "Pacific Graphics, The Pacific Conference on Computer Graphics and Applications",
    "editions": [
     {
      "year": 2025,
@@ -4291,6 +4379,7 @@
   },
   "CG/prcv": {
    "title": "PRCV",
+   "name": "Chinese Conference on Pattern Recognition and Computer Vision",
    "editions": [
     {
      "year": 2025,
@@ -4328,6 +4417,7 @@
   },
   "CG/sca": {
    "title": "SCA",
+   "name": "ACM SIGGRAPH/Eurographics Symposium on Computer Animation",
    "editions": [
     {
      "year": 2025,
@@ -4365,6 +4455,7 @@
   },
   "CG/sgp": {
    "title": "SGP",
+   "name": "Eurographics Symposium on Geometry Processing",
    "editions": [
     {
      "year": 2025,
@@ -4432,6 +4523,7 @@
   },
   "CG/sig": {
    "title": "ACM SIGGRAPH",
+   "name": "ACM SIGGRAPH Annual Conference",
    "editions": [
     {
      "year": 2025,
@@ -4485,6 +4577,7 @@
   },
   "CG/siga": {
    "title": "ACM SIGGRAPH ASIA",
+   "name": "ACM SIGGRAPH Annual Conference in Asia",
    "editions": [
     {
      "year": 2025,
@@ -4538,6 +4631,7 @@
   },
   "CG/slt": {
    "title": "SLT",
+   "name": "IEEE Spoken Language Technology (SLT) Workshop",
    "editions": [
     {
      "year": 2026,
@@ -4559,6 +4653,7 @@
   },
   "CG/smi": {
    "title": "SMI",
+   "name": "Shape Modeling International",
    "editions": [
     {
      "year": 2025,
@@ -4612,6 +4707,7 @@
   },
   "CG/spm": {
    "title": "SPM",
+   "name": "Symposium on Solid and Physical Modeling",
    "editions": [
     {
      "year": 2025,
@@ -4665,6 +4761,7 @@
   },
   "CG/vinci": {
    "title": "VINCI",
+   "name": "International Symposium on Visual Information Communication and Interaction",
    "editions": [
     {
      "year": 2025,
@@ -4702,6 +4799,7 @@
   },
   "CG/vis": {
    "title": "IEEE VIS",
+   "name": "IEEE Visualization Conference",
    "editions": [
     {
      "year": 2025,
@@ -4739,6 +4837,7 @@
   },
   "CG/vr": {
    "title": "IEEE VR",
+   "name": "IEEE Virtual Reality",
    "editions": [
     {
      "year": 2025,
@@ -4792,6 +4891,7 @@
   },
   "CT/cade": {
    "title": "CADE",
+   "name": "The Conference on Automated Deduction",
    "editions": [
     {
      "year": 2025,
@@ -4829,6 +4929,7 @@
   },
   "CT/cav": {
    "title": "CAV",
+   "name": "International Conference on Computer-Aided Verification",
    "editions": [
     {
      "year": 2025,
@@ -4882,6 +4983,7 @@
   },
   "CT/ccc": {
    "title": "CCC",
+   "name": "Computational Complexity Conference",
    "editions": [
     {
      "year": 2025,
@@ -4935,6 +5037,7 @@
   },
   "CT/cocoon": {
    "title": "COCOON",
+   "name": "International Computing and Combinatorics Conference",
    "editions": [
     {
      "year": 2025,
@@ -4972,6 +5075,7 @@
   },
   "CT/concur": {
    "title": "CONCUR",
+   "name": "International Conference on Concurrency Theory",
    "editions": [
     {
      "year": 2025,
@@ -5025,6 +5129,7 @@
   },
   "CT/esa": {
    "title": "ESA",
+   "name": "European Symposium on Algorithms",
    "editions": [
     {
      "year": 2025,
@@ -5062,6 +5167,7 @@
   },
   "CT/fmcad": {
    "title": "FMCAD",
+   "name": "Formal Methods in Computer-Aided Design",
    "editions": [
     {
      "year": 2025,
@@ -5099,6 +5205,7 @@
   },
   "CT/focs": {
    "title": "FOCS",
+   "name": "IEEE Symposium on Foundations of Computer Science",
    "editions": [
     {
      "year": 2025,
@@ -5136,6 +5243,7 @@
   },
   "CT/fscd": {
    "title": "FSCD",
+   "name": "International Conference on Formal Structures for Computation and Deduction",
    "editions": [
     {
      "year": 2025,
@@ -5189,6 +5297,7 @@
   },
   "CT/hscc": {
    "title": "HSCC",
+   "name": "International Conference on Hybrid Systems: Computation and Control",
    "editions": [
     {
      "year": 2025,
@@ -5242,6 +5351,7 @@
   },
   "CT/icalp": {
    "title": "ICALP",
+   "name": "EATCS International Colloquium on Automata, Languages, and Programming",
    "editions": [
     {
      "year": 2025,
@@ -5295,6 +5405,7 @@
   },
   "CT/ijcar": {
    "title": "IJCAR",
+   "name": "International Joint Conference on Automated Reasoning",
    "editions": [
     {
      "year": 2026,
@@ -5316,6 +5427,7 @@
   },
   "CT/isaac": {
    "title": "ISAAC",
+   "name": "International Symposium on Algorithms and Computation",
    "editions": [
     {
      "year": 2025,
@@ -5353,6 +5465,7 @@
   },
   "CT/isit": {
    "title": "ISIT",
+   "name": "IEEE International Symposium on Information Theory",
    "editions": [
     {
      "year": 2025,
@@ -5406,6 +5519,7 @@
   },
   "CT/lics": {
    "title": "LICS",
+   "name": "IEEE Symposium on Logic in Computer Science",
    "editions": [
     {
      "year": 2025,
@@ -5459,6 +5573,7 @@
   },
   "CT/sat": {
    "title": "SAT",
+   "name": "International Conference on Theory and Applications of Satisfiability Testing",
    "editions": [
     {
      "year": 2025,
@@ -5512,6 +5627,7 @@
   },
   "CT/setta": {
    "title": "SETTA",
+   "name": "Symposium on Dependable Software Engineering: Theories, Tools and Applications",
    "editions": [
     {
      "year": 2025,
@@ -5563,6 +5679,7 @@
   },
   "CT/socg": {
    "title": "SOCG",
+   "name": "International Symposium on Computational Geometry",
    "editions": [
     {
      "year": 2025,
@@ -5616,6 +5733,7 @@
   },
   "CT/soda": {
    "title": "SODA",
+   "name": "ACM-SIAM Symposium on Discrete Algorithms",
    "editions": [
     {
      "year": 2025,
@@ -5669,6 +5787,7 @@
   },
   "CT/stoc": {
    "title": "STOC",
+   "name": "ACM Symposium on the Theory of Computing",
    "editions": [
     {
      "year": 2025,
@@ -5722,6 +5841,7 @@
   },
   "DB/adma": {
    "title": "ADMA",
+   "name": "The International Conference on Advanced Data Mining and Applications",
    "editions": [
     {
      "year": 2025,
@@ -5759,6 +5879,7 @@
   },
   "DB/apweb": {
    "title": "APWeb-WAIM",
+   "name": "APWeb-WAIM joint international conference on Web and Big Data",
    "editions": [
     {
      "year": 2025,
@@ -5833,6 +5954,7 @@
   },
   "DB/chiir": {
    "title": "CHIIR",
+   "name": "ACM SIGIR Conference on Human Information Interaction and Retrieval",
    "editions": [
     {
      "year": 2025,
@@ -5886,6 +6008,7 @@
   },
   "DB/cidr": {
    "title": "CIDR",
+   "name": "International Conference on Innovative Data Systems Research",
    "editions": [
     {
      "year": 2025,
@@ -5939,6 +6062,7 @@
   },
   "DB/cikm": {
    "title": "CIKM",
+   "name": "ACM International Conference on Information and Knowledge Management",
    "editions": [
     {
      "year": 2025,
@@ -5976,6 +6100,7 @@
   },
   "DB/clef": {
    "title": "CLEF",
+   "name": "Conference and Labs of the Evaluation Forum",
    "editions": [
     {
      "year": 2025,
@@ -6029,6 +6154,7 @@
   },
   "DB/dasfaa": {
    "title": "DASFAA",
+   "name": "Database Systems for Advanced Applications",
    "editions": [
     {
      "year": 2025,
@@ -6082,6 +6208,7 @@
   },
   "DB/dexa": {
    "title": "DEXA",
+   "name": "International Conference on Database and Expert Systems Applications",
    "editions": [
     {
      "year": 2026,
@@ -6103,6 +6230,7 @@
   },
   "DB/dsc": {
    "title": "DSC",
+   "name": "International Conference on Data Science in Cyberspace",
    "editions": [
     {
      "year": 2025,
@@ -6140,6 +6268,7 @@
   },
   "DB/ecir": {
    "title": "ECIR",
+   "name": "European Conference on Information Retrieval",
    "editions": [
     {
      "year": 2025,
@@ -6193,6 +6322,7 @@
   },
   "DB/edbt": {
    "title": "EDBT",
+   "name": "International Conference on Extending Database Technology",
    "editions": [
     {
      "year": 2025,
@@ -6288,6 +6418,7 @@
   },
   "DB/er": {
    "title": "ER",
+   "name": "International Conference on Conceptual Modeling",
    "editions": [
     {
      "year": 2026,
@@ -6309,6 +6440,7 @@
   },
   "DB/eswc": {
    "title": "ESWC",
+   "name": "European Semantic Web Conference",
    "editions": [
     {
      "year": 2026,
@@ -6346,6 +6478,7 @@
   },
   "DB/icde": {
    "title": "ICDE",
+   "name": "IEEE International Conference on Data Engineering",
    "editions": [
     {
      "year": 2025,
@@ -6420,6 +6553,7 @@
   },
   "DB/icdm": {
    "title": "ICDM",
+   "name": "IEEE International Conference on Data Mining",
    "editions": [
     {
      "year": 2025,
@@ -6473,6 +6607,7 @@
   },
   "DB/icdt": {
    "title": "ICDT",
+   "name": "International Conference on Database Theory",
    "editions": [
     {
      "year": 2025,
@@ -6547,6 +6682,7 @@
   },
   "DB/ictir": {
    "title": "ICTIR",
+   "name": "International ACM SIGIR Conference on Innovative Concepts and Theories in Information Retrieval",
    "editions": [
     {
      "year": 2025,
@@ -6584,6 +6720,7 @@
   },
   "DB/iswc": {
    "title": "ISWC",
+   "name": "International Semantic Web Conference",
    "editions": [
     {
      "year": 2025,
@@ -6637,6 +6774,7 @@
   },
   "DB/mdm": {
    "title": "MDM",
+   "name": "IEEE International Conference on Mobile Data Management",
    "editions": [
     {
      "year": 2026,
@@ -6674,6 +6812,7 @@
   },
   "DB/pakdd": {
    "title": "PAKDD",
+   "name": "Pacific-Asia Conference on Knowledge Discovery and Data Mining",
    "editions": [
     {
      "year": 2025,
@@ -6727,6 +6866,7 @@
   },
   "DB/pkdd": {
    "title": "ECML-PKDD",
+   "name": "European Conference on Machine Learning and 25th Principles and Practice of Knowledge Discovery in Databases",
    "editions": [
     {
      "year": 2025,
@@ -6815,6 +6955,7 @@
   },
   "DB/pods": {
    "title": "PODS",
+   "name": "ACM Symposium on Principles of Database Systems",
    "editions": [
     {
      "year": 2025,
@@ -6889,6 +7030,7 @@
   },
   "DB/recsys": {
    "title": "RecSys",
+   "name": "ACM Conference on Recommender Systems",
    "editions": [
     {
      "year": 2025,
@@ -6942,6 +7084,7 @@
   },
   "DB/sdm": {
    "title": "SDM",
+   "name": "SIAM International Conference on Data Mining",
    "editions": [
     {
      "year": 2025,
@@ -6979,6 +7122,7 @@
   },
   "DB/sigir-ap": {
    "title": "SIGIR-AP",
+   "name": "International ACM SIGIR Conference on Information Retrieval in the Asia Pacific",
    "editions": [
     {
      "year": 2025,
@@ -7016,6 +7160,7 @@
   },
   "DB/sigir": {
    "title": "SIGIR",
+   "name": "International Conference on Research on Development in Information Retrieval",
    "editions": [
     {
      "year": 2025,
@@ -7069,6 +7214,7 @@
   },
   "DB/sigkdd": {
    "title": "SIGKDD",
+   "name": "ACM Knowledge Discovery and Data Mining",
    "editions": [
     {
      "year": 2025,
@@ -7136,6 +7282,7 @@
   },
   "DB/sigmod": {
    "title": "SIGMOD",
+   "name": "ACM Conference on Management of Data",
    "editions": [
     {
      "year": 2025,
@@ -7252,6 +7399,7 @@
   },
   "DB/sstd": {
    "title": "SSTD",
+   "name": "International Symposium on Spatial and Temporal Data",
    "editions": [
     {
      "year": 2025,
@@ -7296,6 +7444,7 @@
   },
   "DB/vldb": {
    "title": "VLDB",
+   "name": "International Conference on Very Large Data Bases",
    "editions": [
     {
      "year": 2025,
@@ -7580,6 +7729,7 @@
   },
   "DB/wisa": {
    "title": "WISA",
+   "name": "Web Information Systems and Applications",
    "editions": [
     {
      "year": 2025,
@@ -7617,6 +7767,7 @@
   },
   "DB/wise": {
    "title": "WISE",
+   "name": "International Conference on Web Information Systems Engineering",
    "editions": [
     {
      "year": 2025,
@@ -7654,6 +7805,7 @@
   },
   "DB/wsdm": {
    "title": "WSDM",
+   "name": "International Conference on Web Search and Data Mining",
    "editions": [
     {
      "year": 2025,
@@ -7714,6 +7866,7 @@
   },
   "DS/appt": {
    "title": "APPT",
+   "name": "International Symposium on Advanced Parallel Programming Technologies",
    "editions": [
     {
      "year": 2025,
@@ -7751,6 +7904,7 @@
   },
   "DS/apsys": {
    "title": "APSys",
+   "name": "ACM SIGOPS Asia-Pacific Workshop on Systems",
    "editions": [
     {
      "year": 2025,
@@ -7788,6 +7942,7 @@
   },
   "DS/asap": {
    "title": "ASAP",
+   "name": "IEEE International Conference on Application-Specific Systems, Architectures, and Processors",
    "editions": [
     {
      "year": 2025,
@@ -7825,6 +7980,7 @@
   },
   "DS/aspdac": {
    "title": "ASP-DAC",
+   "name": "Asia and South Pacific Design Automation Conference",
    "editions": [
     {
      "year": 2025,
@@ -7878,6 +8034,7 @@
   },
   "DS/asplos": {
    "title": "ASPLOS",
+   "name": "International Conference on Architectural Support for Programming Languages and Operating Systems",
    "editions": [
     {
      "year": 2025,
@@ -7959,6 +8116,7 @@
   },
   "DS/atc": {
    "title": "SIGOPS ATC",
+   "name": "ACM SIGOPS Annual Technical Conference",
    "editions": [
     {
      "year": 2025,
@@ -8012,6 +8170,7 @@
   },
   "DS/ats": {
    "title": "ATS",
+   "name": "IEEE Asian Test Symposium",
    "editions": [
     {
      "year": 2025,
@@ -8049,6 +8208,7 @@
   },
   "DS/ccgrid": {
    "title": "CCGRID",
+   "name": "IEEE International Symposium on Cluster, Cloud and Internet Computing",
    "editions": [
     {
      "year": 2025,
@@ -8102,6 +8262,7 @@
   },
   "DS/cf": {
    "title": "CF",
+   "name": "ACM International Conference on Computing Frontiers",
    "editions": [
     {
      "year": 2025,
@@ -8155,6 +8316,7 @@
   },
   "DS/cgo": {
    "title": "IEEE/ACM CGO",
+   "name": "The International Symposium on Code Generation and Optimization",
    "editions": [
     {
      "year": 2025,
@@ -8229,6 +8391,7 @@
   },
   "DS/cluster": {
    "title": "CLUSTER",
+   "name": "IEEE International Conference on Cluster Computing",
    "editions": [
     {
      "year": 2025,
@@ -8266,6 +8429,7 @@
   },
   "DS/codesisss": {
    "title": "CODES+ISSS",
+   "name": "International Conference on Hardware/Software Co-design and System Synthesis",
    "editions": [
     {
      "year": 2025,
@@ -8303,6 +8467,7 @@
   },
   "DS/dac": {
    "title": "DAC",
+   "name": "Design Automation Conference",
    "editions": [
     {
      "year": 2025,
@@ -8356,6 +8521,7 @@
   },
   "DS/date": {
    "title": "DATE",
+   "name": "Design, Automation & Test in Europe",
    "editions": [
     {
      "year": 2025,
@@ -8409,6 +8575,7 @@
   },
   "DS/ets": {
    "title": "ETS",
+   "name": "IEEE European Test Symposium",
    "editions": [
     {
      "year": 2025,
@@ -8462,6 +8629,7 @@
   },
   "DS/europar": {
    "title": "Euro-Par",
+   "name": "European Conference on Parallel and Distributed Computing",
    "editions": [
     {
      "year": 2025,
@@ -8499,6 +8667,7 @@
   },
   "DS/eurosys": {
    "title": "EuroSys",
+   "name": "European Conference on Computer Systems",
    "editions": [
     {
      "year": 2025,
@@ -8573,6 +8742,7 @@
   },
   "DS/fast": {
    "title": "FAST",
+   "name": "USENIX Conference on File and Storage Technologies",
    "editions": [
     {
      "year": 2025,
@@ -8663,6 +8833,7 @@
   },
   "DS/fccm": {
    "title": "FCCM",
+   "name": "IEEE Symposium on Field-Programmable Custom Computing Machines",
    "editions": [
     {
      "year": 2025,
@@ -8716,6 +8887,7 @@
   },
   "DS/fpga": {
    "title": "FPGA",
+   "name": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
    "editions": [
     {
      "year": 2025,
@@ -8769,6 +8941,7 @@
   },
   "DS/fpt": {
    "title": "FPT",
+   "name": "International Conference on Field Programmable Technology",
    "editions": [
     {
      "year": 2025,
@@ -8820,6 +8993,7 @@
   },
   "DS/glsvlsi": {
    "title": "GLSVLSI",
+   "name": "Great Lakes Symposium on VLSI",
    "editions": [
     {
      "year": 2025,
@@ -8857,6 +9031,7 @@
   },
   "DS/hipeac": {
    "title": "HiPEAC",
+   "name": "International Conference on High Performance and Embedded Architectures and Compilers",
    "editions": [
     {
      "year": 2027,
@@ -8878,6 +9053,7 @@
   },
   "DS/hotchips": {
    "title": "Hot Chips",
+   "name": "Hot Chips: A Symposium on High Performance Chips",
    "editions": [
     {
      "year": 2025,
@@ -8915,6 +9091,7 @@
   },
   "DS/hotstorage": {
    "title": "HotStorage",
+   "name": "ACM Workshop on Hot Topics in Storage and File Systems",
    "editions": [
     {
      "year": 2025,
@@ -8952,6 +9129,7 @@
   },
   "DS/hpca": {
    "title": "HPCA",
+   "name": "IEEE International Symposium on High-Performance Computer Architecture",
    "editions": [
     {
      "year": 2025,
@@ -9005,6 +9183,7 @@
   },
   "DS/hpcc": {
    "title": "HPCC",
+   "name": "IEEE International Conference on High Performance Computing and Communications",
    "editions": [
     {
      "year": 2025,
@@ -9042,6 +9221,7 @@
   },
   "DS/hpdc": {
    "title": "HPDC",
+   "name": "ACM Symposium on High-Performance Parallel and Distributed Computing",
    "editions": [
     {
      "year": 2025,
@@ -9095,6 +9275,7 @@
   },
   "DS/ica3pp": {
    "title": "ICA3PP",
+   "name": "International Conference on Algorithms and Architectures for Parallel Processing",
    "editions": [
     {
      "year": 2025,
@@ -9132,6 +9313,7 @@
   },
   "DS/iccad": {
    "title": "ICCAD",
+   "name": "IEEE/ACM International Conference on Computer-Aided Design",
    "editions": [
     {
      "year": 2025,
@@ -9169,6 +9351,7 @@
   },
   "DS/iccd": {
    "title": "ICCD",
+   "name": "International Conference on Computer Design",
    "editions": [
     {
      "year": 2025,
@@ -9206,6 +9389,7 @@
   },
   "DS/icdcs": {
    "title": "ICDCS",
+   "name": "IEEE International Conference on Distributed Computing Systems",
    "editions": [
     {
      "year": 2025,
@@ -9259,6 +9443,7 @@
   },
   "DS/icpads": {
    "title": "ICPADS",
+   "name": "IEEE International Conference on Parallel and Distributed Systems",
    "editions": [
     {
      "year": 2025,
@@ -9296,6 +9481,7 @@
   },
   "DS/icpp": {
    "title": "ICPP",
+   "name": "International Conference on Parallel Processing",
    "editions": [
     {
      "year": 2025,
@@ -9333,6 +9519,7 @@
   },
   "DS/ics": {
    "title": "ICS",
+   "name": "ACM International Conference on Supercomputing",
    "editions": [
     {
      "year": 2025,
@@ -9400,6 +9587,7 @@
   },
   "DS/iiswc": {
    "title": "IISWC",
+   "name": "IEEE International Symposium on Workload Characterization",
    "editions": [
     {
      "year": 2025,
@@ -9437,6 +9625,7 @@
   },
   "DS/ipdps": {
    "title": "IPDPS",
+   "name": "IEEE International Parallel and Distributed Processing Symposium",
    "editions": [
     {
      "year": 2025,
@@ -9490,6 +9679,7 @@
   },
   "DS/isca": {
    "title": "ISCA",
+   "name": "International Symposium on Computer Architecture",
    "editions": [
     {
      "year": 2025,
@@ -9550,6 +9740,7 @@
   },
   "DS/iscas": {
    "title": "ISCAS",
+   "name": "IEEE International Symposium on Circuits and Systems",
    "editions": [
     {
      "year": 2025,
@@ -9603,6 +9794,7 @@
   },
   "DS/ispa": {
    "title": "ISPA",
+   "name": "IEEE International Symposium on Parallel and Distributed Processing with Applications",
    "editions": [
     {
      "year": 2025,
@@ -9640,6 +9832,7 @@
   },
   "DS/ispd": {
    "title": "ISPD",
+   "name": "International Symposium on Physical Design",
    "editions": [
     {
      "year": 2025,
@@ -9693,6 +9886,7 @@
   },
   "DS/itc-asia": {
    "title": "ITC-Asia",
+   "name": "IEEE International Test Conference in Asia",
    "editions": [
     {
      "year": 2025,
@@ -9730,6 +9924,7 @@
   },
   "DS/itc": {
    "title": "ITC",
+   "name": "International Test Conference",
    "editions": [
     {
      "year": 2025,
@@ -9767,6 +9962,7 @@
   },
   "DS/jcc": {
    "title": "JCC",
+   "name": "International Conference on JointCloud Computing",
    "editions": [
     {
      "year": 2025,
@@ -9804,6 +10000,7 @@
   },
   "DS/micro": {
    "title": "MICRO",
+   "name": "IEEE/ACM International Symposium on Microarchitecture",
    "editions": [
     {
      "year": 2025,
@@ -9841,6 +10038,7 @@
   },
   "DS/msst": {
    "title": "MSST",
+   "name": "International Conference on Massive Storage Systems and Technology",
    "editions": [
     {
      "year": 2026,
@@ -9878,6 +10076,7 @@
   },
   "DS/netys": {
    "title": "NETYS",
+   "name": "The International Conference on Networked Systems",
    "editions": [
     {
      "year": 2025,
@@ -9915,6 +10114,7 @@
   },
   "DS/pact": {
    "title": "PACT",
+   "name": "International Conference on Parallel Architectures and Compilation Techniques",
    "editions": [
     {
      "year": 2025,
@@ -9952,6 +10152,7 @@
   },
   "DS/pdcat": {
    "title": "PDCAT",
+   "name": "International Conference on Parallel and Distributed Computing, Applications and Technologies",
    "editions": [
     {
      "year": 2025,
@@ -9996,6 +10197,7 @@
   },
   "DS/performance": {
    "title": "Performance",
+   "name": "International Symposium on Computer Performance, Modeling, Measurements and Evaluation",
    "editions": [
     {
      "year": 2025,
@@ -10033,6 +10235,7 @@
   },
   "DS/podc": {
    "title": "PODC",
+   "name": "ACM Symposium on Principles of Distributed Computing",
    "editions": [
     {
      "year": 2025,
@@ -10070,6 +10273,7 @@
   },
   "DS/ppopp": {
    "title": "PPoPP",
+   "name": "ACM SIGPLAN Symposium on Principles & Practice of Parallel Programming",
    "editions": [
     {
      "year": 2025,
@@ -10123,6 +10327,7 @@
   },
   "DS/rtas": {
    "title": "RTAS",
+   "name": "IEEE Real-Time and Embedded Technology and Applications Symposium",
    "editions": [
     {
      "year": 2025,
@@ -10176,6 +10381,7 @@
   },
   "DS/sc": {
    "title": "SC",
+   "name": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
    "editions": [
     {
      "year": 2025,
@@ -10229,6 +10435,7 @@
   },
   "DS/sec": {
    "title": "SEC",
+   "name": "ACM/IEEE Symposium on Edge Computing",
    "editions": [
     {
      "year": 2025,
@@ -10266,6 +10473,7 @@
   },
   "DS/sigmetrics": {
    "title": "SIGMETRICS",
+   "name": "ACM Special Interest Group on Measurement and Evaluation",
    "editions": [
     {
      "year": 2025,
@@ -10361,6 +10569,7 @@
   },
   "DS/socc": {
    "title": "SoCC",
+   "name": "ACM Symposium on Cloud Computing",
    "editions": [
     {
      "year": 2025,
@@ -10405,6 +10614,7 @@
   },
   "DS/spaa": {
    "title": "SPAA",
+   "name": "ACM Symposium on Parallelism in Algorithms and Architectures",
    "editions": [
     {
      "year": 2025,
@@ -10465,6 +10675,7 @@
   },
   "DS/systor": {
    "title": "SYSTOR",
+   "name": "The ACM International Systems and Storage Conference",
    "editions": [
     {
      "year": 2025,
@@ -10502,6 +10713,7 @@
   },
   "HI/assets": {
    "title": "ASSETS",
+   "name": "ACM SIGACCESS Conference on Computers and Accessibility",
    "editions": [
     {
      "year": 2025,
@@ -10539,6 +10751,7 @@
   },
   "HI/chi": {
    "title": "CHI",
+   "name": "ACM Conference on Human Factors in Computing Systems",
    "editions": [
     {
      "year": 2025,
@@ -10592,6 +10805,7 @@
   },
   "HI/collaboratecom": {
    "title": "CollaborateCom",
+   "name": "International Conference on Collaborative Computing: Networking, Applications and Worksharing",
    "editions": [
     {
      "year": 2025,
@@ -10636,6 +10850,7 @@
   },
   "HI/cscw": {
    "title": "CSCW",
+   "name": "ACM Conference on Computer Supported Cooperative Work and Social Computing",
    "editions": [
     {
      "year": 2025,
@@ -10696,6 +10911,7 @@
   },
   "HI/cscwd": {
    "title": "CSCWD",
+   "name": "International Conference on Computer Supported Cooperative Work in Design",
    "editions": [
     {
      "year": 2025,
@@ -10749,6 +10965,7 @@
   },
   "HI/dis": {
    "title": "DIS",
+   "name": "ACM Conference on Designing Interactive Systems",
    "editions": [
     {
      "year": 2025,
@@ -10802,6 +11019,7 @@
   },
   "HI/ecscw": {
    "title": "ECSCW",
+   "name": "European Conference on Computer Supported Cooperative Work",
    "editions": [
     {
      "year": 2025,
@@ -10855,6 +11073,7 @@
   },
   "HI/gi": {
    "title": "GI",
+   "name": "Graphics Interface",
    "editions": [
     {
      "year": 2025,
@@ -10922,6 +11141,7 @@
   },
   "HI/group": {
    "title": "GROUP",
+   "name": "ACM International Conference on Supporting Group Work",
    "editions": [
     {
      "year": 2025,
@@ -10973,6 +11193,7 @@
   },
   "HI/hicss": {
    "title": "HICSS",
+   "name": "Hawaii International Conference on System Sciences",
    "editions": [
     {
      "year": 2025,
@@ -11026,6 +11247,7 @@
   },
   "HI/icmi": {
    "title": "ICMI",
+   "name": "ACM International Conference on Multimodal Interaction",
    "editions": [
     {
      "year": 2025,
@@ -11063,6 +11285,7 @@
   },
   "HI/icwsm": {
    "title": "ICWSM",
+   "name": "The International AAAI Conference on Web and Social Media",
    "editions": [
     {
      "year": 2025,
@@ -11158,6 +11381,7 @@
   },
   "HI/idc": {
    "title": "IDC",
+   "name": "ACM Interaction Design and Children Conference",
    "editions": [
     {
      "year": 2025,
@@ -11211,6 +11435,7 @@
   },
   "HI/interact": {
    "title": "INTERACT",
+   "name": "IFIP TC13 International Conference on Human-Computer Interaction",
    "editions": [
     {
      "year": 2025,
@@ -11248,6 +11473,7 @@
   },
   "HI/iss": {
    "title": "ISS",
+   "name": "ACM International Conference on Interactive Surfaces and Spaces",
    "editions": [
     {
      "year": 2026,
@@ -11290,6 +11516,7 @@
   },
   "HI/iui": {
    "title": "IUI",
+   "name": "ACM Conference on Intelligent User Interfaces",
    "editions": [
     {
      "year": 2025,
@@ -11343,6 +11570,7 @@
   },
   "HI/mobilehci": {
    "title": "MobileHCI",
+   "name": "ACM International Conference on Mobile Human-Computer Interaction",
    "editions": [
     {
      "year": 2025,
@@ -11396,6 +11624,7 @@
   },
   "HI/percom": {
    "title": "PerCom",
+   "name": "IEEE International Conference on Pervasive Computing and Communications",
    "editions": [
     {
      "year": 2025,
@@ -11449,6 +11678,7 @@
   },
   "HI/ubicomp": {
    "title": "UbiComp/ISWC",
+   "name": "ACM International Joint Conference on Pervasive and Ubiquitous Computing",
    "editions": [
     {
      "year": 2025,
@@ -11516,6 +11746,7 @@
   },
   "HI/uic": {
    "title": "UIC",
+   "name": "IEEE International Conference on Ubiquitous Intelligence and Computing",
    "editions": [
     {
      "year": 2025,
@@ -11553,6 +11784,7 @@
   },
   "HI/uist": {
    "title": "UIST",
+   "name": "ACM Symposium on User Interface Software and Technology",
    "editions": [
     {
      "year": 2025,
@@ -11606,6 +11838,7 @@
   },
   "HI/whc": {
    "title": "WHC",
+   "name": "IEEE World Haptics Conference",
    "editions": [
     {
      "year": 2025,
@@ -11643,6 +11876,7 @@
   },
   "MX/acmturc": {
    "title": "ACM TURC",
+   "name": "ACM Turing Award Celebration Conference - China",
    "editions": [
     {
      "year": 2026,
@@ -11664,6 +11898,7 @@
   },
   "MX/aft": {
    "title": "AFT",
+   "name": "Advances in Financial Technologies",
    "editions": [
     {
      "year": 2025,
@@ -11701,6 +11936,7 @@
   },
   "MX/apbc": {
    "title": "APBC",
+   "name": "Asia Pacific Bioinformatics Conference",
    "editions": [
     {
      "year": 2025,
@@ -11738,6 +11974,7 @@
   },
   "MX/bibm": {
    "title": "BIBM",
+   "name": "IEEE International Conference on Bioinformatics and Biomedicine",
    "editions": [
     {
      "year": 2025,
@@ -11775,6 +12012,7 @@
   },
   "MX/bigdata": {
    "title": "BigData",
+   "name": "IEEE International Conference on Big Data",
    "editions": [
     {
      "year": 2025,
@@ -11812,6 +12050,7 @@
   },
   "MX/bis": {
    "title": "BIS",
+   "name": "International Conference on Business Information Systems",
    "editions": [
     {
      "year": 2025,
@@ -11865,6 +12104,7 @@
   },
   "MX/chase": {
    "title": "CHASE",
+   "name": "IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies",
    "editions": [
     {
      "year": 2025,
@@ -11918,6 +12158,7 @@
   },
   "MX/cloud": {
    "title": "Cloud",
+   "name": "IEEE International Conference on Cloud Computing",
    "editions": [
     {
      "year": 2025,
@@ -11955,6 +12196,7 @@
   },
   "MX/cogsci": {
    "title": "CogSci",
+   "name": "Annual Meeting of the Cognitive Science Society",
    "editions": [
     {
      "year": 2025,
@@ -12008,6 +12250,7 @@
   },
   "MX/emsoft": {
    "title": "EMSOFT",
+   "name": "International Conference on Embedded Software",
    "editions": [
     {
      "year": 2025,
@@ -12045,6 +12288,7 @@
   },
   "MX/ftc": {
    "title": "FTC",
+   "name": "Future Technologies Conference",
    "editions": [
     {
      "year": 2027,
@@ -12073,6 +12317,7 @@
   },
   "MX/icaif": {
    "title": "ICAIF",
+   "name": "International Conference on AI in Finance",
    "editions": [
     {
      "year": 2025,
@@ -12110,6 +12355,7 @@
   },
   "MX/icic": {
    "title": "ICIC",
+   "name": "International Conference on Intelligent Computing",
    "editions": [
     {
      "year": 2025,
@@ -12163,6 +12409,7 @@
   },
   "MX/isbra": {
    "title": "ISBRA",
+   "name": "International Symposium on Bioinformatics Research and Applications",
    "editions": [
     {
      "year": 2025,
@@ -12200,6 +12447,7 @@
   },
   "MX/ismb": {
    "title": "ISMB",
+   "name": "International Conference on Intelligent Systems for Molecular Biology",
    "editions": [
     {
      "year": 2025,
@@ -12253,6 +12501,7 @@
   },
   "MX/miccai": {
    "title": "MICCAI",
+   "name": "International Conference on Medical Image Computing and Computer Assisted Intervention",
    "editions": [
     {
      "year": 2025,
@@ -12322,6 +12571,7 @@
   },
   "MX/mlsys": {
    "title": "MLSys",
+   "name": "Conference on Machine Learning and Systems",
    "editions": [
     {
      "year": 2025,
@@ -12375,6 +12625,7 @@
   },
   "MX/recomb": {
    "title": "RECOMB",
+   "name": "International Conference on Research inComputational Molecular Biology",
    "editions": [
     {
      "year": 2025,
@@ -12428,6 +12679,7 @@
   },
   "MX/rtss": {
    "title": "RTSS",
+   "name": "The IEEE Real-Time Systems Symposium",
    "editions": [
     {
      "year": 2025,
@@ -12465,6 +12717,7 @@
   },
   "MX/sai-computing": {
    "title": "SAI",
+   "name": "Computing Conference (SAI)",
    "editions": [
     {
      "year": 2025,
@@ -12532,6 +12785,7 @@
   },
   "MX/sigcse": {
    "title": "SIGCSE",
+   "name": "Technical Symposium on Computer Science Education Conference",
    "editions": [
     {
      "year": 2025,
@@ -12585,6 +12839,7 @@
   },
   "MX/sigspatial": {
    "title": "SIGSPATIAL",
+   "name": "ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems",
    "editions": [
     {
      "year": 2025,
@@ -12622,6 +12877,7 @@
   },
   "MX/smc": {
    "title": "SMC",
+   "name": "IEEE International Conference on Systems, Man, and Cybernetics",
    "editions": [
     {
      "year": 2025,
@@ -12659,6 +12915,7 @@
   },
   "MX/wine": {
    "title": "WINE",
+   "name": "Conference on Web and Internet Economics",
    "editions": [
     {
      "year": 2025,
@@ -12696,6 +12953,7 @@
   },
   "MX/www": {
    "title": "WWW",
+   "name": "International World Wide Web Conferences",
    "editions": [
     {
      "year": 2025,
@@ -12749,6 +13007,7 @@
   },
   "NW/apnet": {
    "title": "APNet",
+   "name": "Asia-Pacific Workshop on Networking",
    "editions": [
     {
      "year": 2025,
@@ -12786,6 +13045,7 @@
   },
   "NW/conext": {
    "title": "CoNEXT",
+   "name": "International Conference on Emerging Networking Experiments and Technologies",
    "editions": [
     {
      "year": 2025,
@@ -12860,6 +13120,7 @@
   },
   "NW/forte": {
    "title": "FORTE",
+   "name": "International Conference on Formal Techniques for (Networked and) Distributed Systems",
    "editions": [
     {
      "year": 2025,
@@ -12897,6 +13158,7 @@
   },
   "NW/globecom": {
    "title": "GLOBECOM",
+   "name": "IEEE Global Communications Conference",
    "editions": [
     {
      "year": 2025,
@@ -12934,6 +13196,7 @@
   },
   "NW/hotnets": {
    "title": "HotNets",
+   "name": "ACM Workshop on Hot Topics in Networks",
    "editions": [
     {
      "year": 2025,
@@ -12971,6 +13234,7 @@
   },
   "NW/icc": {
    "title": "ICC",
+   "name": "IEEE International Conference on Communications",
    "editions": [
     {
      "year": 2025,
@@ -13024,6 +13288,7 @@
   },
   "NW/icccn": {
    "title": "ICCCN",
+   "name": "IEEE International Conference on Computer Communications and Networks",
    "editions": [
     {
      "year": 2025,
@@ -13077,6 +13342,7 @@
   },
   "NW/icnp": {
    "title": "ICNP",
+   "name": "IEEE International Conference on Network Protocols",
    "editions": [
     {
      "year": 2025,
@@ -13114,6 +13380,7 @@
   },
   "NW/imc": {
    "title": "IMC",
+   "name": "ACM Internet Measurement Conference",
    "editions": [
     {
      "year": 2025,
@@ -13188,6 +13455,7 @@
   },
   "NW/infocom": {
    "title": "INFOCOM",
+   "name": "IEEE International Conference on Computer Communications",
    "editions": [
     {
      "year": 2025,
@@ -13241,6 +13509,7 @@
   },
   "NW/iscc": {
    "title": "ISCC",
+   "name": "IEEE Symposium on Computers and Communications",
    "editions": [
     {
      "year": 2025,
@@ -13278,6 +13547,7 @@
   },
   "NW/iwqos": {
    "title": "IWQoS",
+   "name": "IEEE/ACM International Symposium on Quality of Service",
    "editions": [
     {
      "year": 2025,
@@ -13331,6 +13601,7 @@
   },
   "NW/lcn": {
    "title": "LCN",
+   "name": "IEEE Conference on Local Computer Networks",
    "editions": [
     {
      "year": 2025,
@@ -13368,6 +13639,7 @@
   },
   "NW/mmsys": {
    "title": "MMSys",
+   "name": "ACM International Conference on Multimedia Systems",
    "editions": [
     {
      "year": 2025,
@@ -13442,6 +13714,7 @@
   },
   "NW/mobicom": {
    "title": "MobiCom",
+   "name": "ACM Annual International Conference On Mobile Computing And Networking",
    "editions": [
     {
      "year": 2025,
@@ -13509,6 +13782,7 @@
   },
   "NW/mobihoc": {
    "title": "MobiHoc",
+   "name": "International Symposium on Mobile Ad Hoc Networking and Computing",
    "editions": [
     {
      "year": 2025,
@@ -13546,6 +13820,7 @@
   },
   "NW/mobisys": {
    "title": "MobiSys",
+   "name": "ACM International Conference on Mobile Systems, Applications, and Services",
    "editions": [
     {
      "year": 2025,
@@ -13599,6 +13874,7 @@
   },
   "NW/msn": {
    "title": "MSN",
+   "name": "International Conference on Mobility, Sensing and Networking",
    "editions": [
     {
      "year": 2025,
@@ -13636,6 +13912,7 @@
   },
   "NW/mswim": {
    "title": "MSWiM",
+   "name": "International Conference on Modeling, Analysis and Simulation of Wireless and Mobile Systems",
    "editions": [
     {
      "year": 2025,
@@ -13673,6 +13950,7 @@
   },
   "NW/networking": {
    "title": "Networking",
+   "name": "IFIP International Conference on Networking",
    "editions": [
     {
      "year": 2025,
@@ -13726,6 +14004,7 @@
   },
   "NW/nossdav": {
    "title": "NOSSDAV",
+   "name": "International Workshop on Network and Operating System Support for Digital Audio and Video",
    "editions": [
     {
      "year": 2025,
@@ -13779,6 +14058,7 @@
   },
   "NW/nsdi": {
    "title": "NSDI",
+   "name": "USENIX Symposium on Networked Systems Design and Implementation",
    "editions": [
     {
      "year": 2025,
@@ -13869,6 +14149,7 @@
   },
   "NW/secon": {
    "title": "SECON",
+   "name": "IEEE International Conference on Sensing, Communication, and Networking",
    "editions": [
     {
      "year": 2026,
@@ -13906,6 +14187,7 @@
   },
   "NW/sensys": {
    "title": "SenSys",
+   "name": "ACM Conference on Embedded Networked Sensor Systems",
    "editions": [
     {
      "year": 2025,
@@ -13973,6 +14255,7 @@
   },
   "NW/sigcomm": {
    "title": "SIGCOMM",
+   "name": "ACM International Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",
    "editions": [
     {
      "year": 2025,
@@ -14026,6 +14309,7 @@
   },
   "NW/wasa": {
    "title": "WASA",
+   "name": "International Conference on Wireless Algorithms, Systems, and Applications",
    "editions": [
     {
      "year": 2025,
@@ -14063,6 +14347,7 @@
   },
   "NW/wcnc": {
    "title": "WCNC",
+   "name": "IEEE Wireless Communications and Networking Conference",
    "editions": [
     {
      "year": 2025,
@@ -14116,6 +14401,7 @@
   },
   "NW/wicon": {
    "title": "WiCON",
+   "name": "International Wireless Internet Conference",
    "editions": [
     {
      "year": 2025,
@@ -14153,6 +14439,7 @@
   },
   "NW/wowmom": {
    "title": "WoWMoM",
+   "name": "IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks",
    "editions": [
     {
      "year": 2025,
@@ -14206,6 +14493,7 @@
   },
   "SC/acisp": {
    "title": "ACISP",
+   "name": "Australasia Conference on Information Security and Privacy",
    "editions": [
     {
      "year": 2025,
@@ -14280,6 +14568,7 @@
   },
   "SC/acns": {
    "title": "ACNS",
+   "name": "Applied Cryptography and Network Security",
    "editions": [
     {
      "year": 2025,
@@ -14354,6 +14643,7 @@
   },
   "SC/acsac": {
    "title": "ACSAC",
+   "name": "Annual Computer Security Applications Conference",
    "editions": [
     {
      "year": 2025,
@@ -14391,6 +14681,7 @@
   },
   "SC/asiaccs": {
    "title": "AsiaCCS",
+   "name": "Asia Conference on Computer and Communications Security",
    "editions": [
     {
      "year": 2025,
@@ -14465,6 +14756,7 @@
   },
   "SC/asiacrypt": {
    "title": "ASIACRYPT",
+   "name": "International Conference on the Theory and Application of Cryptology and Information Security",
    "editions": [
     {
      "year": 2025,
@@ -14502,6 +14794,7 @@
   },
   "SC/blocksys": {
    "title": "BlockSys",
+   "name": "International Conference on Blockchain, Artificial Intelligence, and Trustworthy Systems",
    "editions": [
     {
      "year": 2025,
@@ -14569,6 +14862,7 @@
   },
   "SC/ccs": {
    "title": "CCS",
+   "name": "ACM Conference on Computer and Communications Security",
    "editions": [
     {
      "year": 2025,
@@ -14643,6 +14937,7 @@
   },
   "SC/ches": {
    "title": "CHES",
+   "name": "International Conference on Cryptographic Hardware and Embedded Systems",
    "editions": [
     {
      "year": 2025,
@@ -14759,6 +15054,7 @@
   },
   "SC/cns": {
    "title": "CNS",
+   "name": "IEEE Conference on Communications and Network Security",
    "editions": [
     {
      "year": 2025,
@@ -14796,6 +15092,7 @@
   },
   "SC/codaspy": {
    "title": "CODASPY",
+   "name": "ACM Conference on Data and Application Security and Privacy",
    "editions": [
     {
      "year": 2025,
@@ -14849,6 +15146,7 @@
   },
   "SC/crypto": {
    "title": "CRYPTO",
+   "name": "International Cryptology Conference",
    "editions": [
     {
      "year": 2025,
@@ -14886,6 +15184,7 @@
   },
   "SC/cscloud": {
    "title": "CSCloud",
+   "name": "IEEE International Conference on Cyber Security and Cloud Computing",
    "editions": [
     {
      "year": 2025,
@@ -14923,6 +15222,7 @@
   },
   "SC/csfw": {
    "title": "CSFW",
+   "name": "IEEE Computer Security Foundations Symposium",
    "editions": [
     {
      "year": 2025,
@@ -15018,6 +15318,7 @@
   },
   "SC/ct-rsa": {
    "title": "CT-RSA",
+   "name": "Cryptographer's Track at RSA Conference",
    "editions": [
     {
      "year": 2025,
@@ -15071,6 +15372,7 @@
   },
   "SC/dfrws-apac": {
    "title": "DFRWS APAC",
+   "name": "Digital Forensic Research Workshop Asia Pacific",
    "editions": [
     {
      "year": 2025,
@@ -15108,6 +15410,7 @@
   },
   "SC/dfrws": {
    "title": "DFRWS",
+   "name": "Digital Forensic Research Workshop",
    "editions": [
     {
      "year": 2025,
@@ -15161,6 +15464,7 @@
   },
   "SC/dimva": {
    "title": "DIMVA",
+   "name": "Detection of Intrusions and Malware & Vulnerability Assessment",
    "editions": [
     {
      "year": 2025,
@@ -15212,6 +15516,7 @@
   },
   "SC/dsn": {
    "title": "DSN",
+   "name": "International Conference on Dependable Systems and Networks",
    "editions": [
     {
      "year": 2025,
@@ -15265,6 +15570,7 @@
   },
   "SC/esorics": {
    "title": "ESORICS",
+   "name": "European Symposium on Research in Computer Security",
    "editions": [
     {
      "year": 2025,
@@ -15316,6 +15622,7 @@
   },
   "SC/eurocrypt": {
    "title": "EUROCRYPT",
+   "name": "European Cryptology Conference",
    "editions": [
     {
      "year": 2025,
@@ -15369,6 +15676,7 @@
   },
   "SC/eurosp": {
    "title": "EuroS&P",
+   "name": "IEEE European Symposium on Security and Privacy",
    "editions": [
     {
      "year": 2025,
@@ -15422,6 +15730,7 @@
   },
   "SC/fc": {
    "title": "FC",
+   "name": "Financial Cryptography and Data Security",
    "editions": [
     {
      "year": 2025,
@@ -15475,6 +15784,7 @@
   },
   "SC/fse": {
    "title": "FSE",
+   "name": "Fast Software Encryption",
    "editions": [
     {
      "year": 2025,
@@ -15577,6 +15887,7 @@
   },
   "SC/icdf2c": {
    "title": "ICDF2C",
+   "name": "International Conference on Digital Forensics & Cyber Crime",
    "editions": [
     {
      "year": 2025,
@@ -15630,6 +15941,7 @@
   },
   "SC/icics": {
    "title": "ICICS",
+   "name": "International Conference on Information and Communications Security",
    "editions": [
     {
      "year": 2025,
@@ -15681,6 +15993,7 @@
   },
   "SC/ifip119": {
    "title": "IFIP WG 11.9",
+   "name": "IFIP WG 11.9 International Conference on Digital Forensics",
    "editions": [
     {
      "year": 2025,
@@ -15734,6 +16047,7 @@
   },
   "SC/ih&mmsec": {
    "title": "IH&MMSec",
+   "name": "ACM Workshop on Information Hiding and Multimedia Security",
    "editions": [
     {
      "year": 2025,
@@ -15771,6 +16085,7 @@
   },
   "SC/indocrypt": {
    "title": "INDOCRYPT",
+   "name": "International Conference on Cryptology in India",
    "editions": [
     {
      "year": 2025,
@@ -15808,6 +16123,7 @@
   },
   "SC/inscrypt": {
    "title": "INSCRYPT",
+   "name": "International Conference on Information Security and Cryptology",
    "editions": [
     {
      "year": 2025,
@@ -15852,6 +16168,7 @@
   },
   "SC/isc": {
    "title": "ISC",
+   "name": "Information Security Conference",
    "editions": [
     {
      "year": 2025,
@@ -15889,6 +16206,7 @@
   },
   "SC/ndss": {
    "title": "NDSS",
+   "name": "Network and Distributed System Security (NDSS) Symposium",
    "editions": [
     {
      "year": 2025,
@@ -15963,6 +16281,7 @@
   },
   "SC/noms": {
    "title": "NOMS",
+   "name": "IEEE/IFIP Network Operations and Management Symposium",
    "editions": [
     {
      "year": 2025,
@@ -16016,6 +16335,7 @@
   },
   "SC/nspw": {
    "title": "NSPW",
+   "name": "New Security Paradigms Workshop",
    "editions": [
     {
      "year": 2025,
@@ -16053,6 +16373,7 @@
   },
   "SC/pam": {
    "title": "PAM",
+   "name": "Passive and Active Measurement Conference",
    "editions": [
     {
      "year": 2025,
@@ -16090,6 +16411,7 @@
   },
   "SC/pets": {
    "title": "PETS",
+   "name": "Privacy Enhancing Technologies Symposium",
    "editions": [
     {
      "year": 2025,
@@ -16206,6 +16528,7 @@
   },
   "SC/pkc": {
    "title": "PKC",
+   "name": "International Conference on Practice and Theory of Public-Key Cryptography",
    "editions": [
     {
      "year": 2025,
@@ -16259,6 +16582,7 @@
   },
   "SC/raid": {
    "title": "RAID",
+   "name": "International Symposium on Recent Advances in Intrusion Detection",
    "editions": [
     {
      "year": 2025,
@@ -16296,6 +16620,7 @@
   },
   "SC/sac": {
    "title": "SAC",
+   "name": "Selected Areas in Cryptography",
    "editions": [
     {
      "year": 2025,
@@ -16347,6 +16672,7 @@
   },
   "SC/sacmat": {
    "title": "SACMAT",
+   "name": "ACM Symposium on Access Control Models and Technologies",
    "editions": [
     {
      "year": 2025,
@@ -16414,6 +16740,7 @@
   },
   "SC/sais": {
    "title": "SAIS",
+   "name": "USENIX Conference on Secure Agentic-AI Systems",
    "editions": [
     {
      "year": 2027,
@@ -16435,6 +16762,7 @@
   },
   "SC/satml": {
    "title": "SATML",
+   "name": "IEEE Conference on Secure and Trustworthy Machine Learning",
    "editions": [
     {
      "year": 2025,
@@ -16488,6 +16816,7 @@
   },
   "SC/sec": {
    "title": "SEC",
+   "name": "IFIP International Information Security Conference",
    "editions": [
     {
      "year": 2025,
@@ -16541,6 +16870,7 @@
   },
   "SC/securecomm": {
    "title": "SecureComm",
+   "name": "International Conference on Security and Privacy in Communication Networks",
    "editions": [
     {
      "year": 2025,
@@ -16608,6 +16938,7 @@
   },
   "SC/soups": {
    "title": "SOUPS",
+   "name": "Symposium On Usable Privacy and Security",
    "editions": [
     {
      "year": 2025,
@@ -16661,6 +16992,7 @@
   },
   "SC/sp": {
    "title": "S&P",
+   "name": "IEEE Symposium on Security and Privacy",
    "editions": [
     {
      "year": 2025,
@@ -16735,6 +17067,7 @@
   },
   "SC/srds": {
    "title": "SRDS",
+   "name": "IEEE International Symposium on Reliable Distributed Systems",
    "editions": [
     {
      "year": 2025,
@@ -16772,6 +17105,7 @@
   },
   "SC/tcc": {
    "title": "TCC",
+   "name": "Theory of Cryptography Conference",
    "editions": [
     {
      "year": 2025,
@@ -16809,6 +17143,7 @@
   },
   "SC/trustcom": {
    "title": "TrustCom",
+   "name": "IEEE International Conference on Trust, Security and Privacy in Computing and Communications",
    "editions": [
     {
      "year": 2025,
@@ -16830,6 +17165,7 @@
   },
   "SC/uss": {
    "title": "USENIX Security",
+   "name": "USENIX Security Symposium",
    "editions": [
     {
      "year": 2025,
@@ -16904,6 +17240,7 @@
   },
   "SC/wisec": {
    "title": "WiSec",
+   "name": "ACM Conference on Security and Privacy in Wireless and Mobile Networks",
    "editions": [
     {
      "year": 2025,
@@ -16955,6 +17292,7 @@
   },
   "SE/aplas": {
    "title": "APLAS",
+   "name": "Asian Symposium on Programming Languages and Systems",
    "editions": [
     {
      "year": 2025,
@@ -16992,6 +17330,7 @@
   },
   "SE/apsec": {
    "title": "APSEC",
+   "name": "Asia-Pacific Software Engineering Conference",
    "editions": [
     {
      "year": 2025,
@@ -17029,6 +17368,7 @@
   },
   "SE/ase": {
    "title": "ASE",
+   "name": "International Conference on Automated Software Engineering",
    "editions": [
     {
      "year": 2025,
@@ -17066,6 +17406,7 @@
   },
   "SE/atva": {
    "title": "ATVA",
+   "name": "International Symposium on Automated Technology for Verification and Analysis",
    "editions": [
     {
      "year": 2025,
@@ -17103,6 +17444,7 @@
   },
   "SE/caise": {
    "title": "CAiSE",
+   "name": "International Conference on Advanced Information Systems Engineering",
    "editions": [
     {
      "year": 2025,
@@ -17156,6 +17498,7 @@
   },
   "SE/cc": {
    "title": "CC",
+   "name": "International Conference on Compiler Construction",
    "editions": [
     {
      "year": 2027,
@@ -17177,6 +17520,7 @@
   },
   "SE/compsac": {
    "title": "COMPSAC",
+   "name": "International Computer Software and Applications Conference",
    "editions": [
     {
      "year": 2025,
@@ -17230,6 +17574,7 @@
   },
   "SE/cp": {
    "title": "CP",
+   "name": "International Conference on Principles and Practice of Constraint Programming",
    "editions": [
     {
      "year": 2025,
@@ -17267,6 +17612,7 @@
   },
   "SE/ease": {
    "title": "EASE",
+   "name": "International Conference on Evaluation and Assessment in Software Engineering",
    "editions": [
     {
      "year": 2025,
@@ -17320,6 +17666,7 @@
   },
   "SE/ecoop": {
    "title": "ECOOP",
+   "name": "European Conference on Object-Oriented Programming",
    "editions": [
     {
      "year": 2025,
@@ -17394,6 +17741,7 @@
   },
   "SE/esem": {
    "title": "ESEM",
+   "name": "International Symposium on Empirical Software Engineering and Measurement",
    "editions": [
     {
      "year": 2025,
@@ -17431,6 +17779,7 @@
   },
   "SE/etaps": {
    "title": "ETAPS",
+   "name": "European Joint Conferences on Theory and Practice of Software",
    "editions": [
     {
      "year": 2025,
@@ -17505,6 +17854,7 @@
   },
   "SE/fm": {
    "title": "FM",
+   "name": "International Symposium on Formal Methods",
    "editions": [
     {
      "year": 2026,
@@ -17542,6 +17892,7 @@
   },
   "SE/fse": {
    "title": "FSE",
+   "name": "ACM International Conference on the Foundations of Software Engineering",
    "editions": [
     {
      "year": 2025,
@@ -17595,6 +17946,7 @@
   },
   "SE/hotos": {
    "title": "HotOS",
+   "name": "USENIX Workshop on Hot Topics in Operating Systems",
    "editions": [
     {
      "year": 2025,
@@ -17632,6 +17984,7 @@
   },
   "SE/iceccs": {
    "title": "ICECCS",
+   "name": "International Conference on Engineering of Complex Computer Systems",
    "editions": [
     {
      "year": 2025,
@@ -17669,6 +18022,7 @@
   },
   "SE/icfem": {
    "title": "ICFEM",
+   "name": "International Conference on Formal Engineering Methods",
    "editions": [
     {
      "year": 2025,
@@ -17706,6 +18060,7 @@
   },
   "SE/icfp": {
    "title": "ICFP",
+   "name": "International Conference on Function Programming",
    "editions": [
     {
      "year": 2025,
@@ -17759,6 +18114,7 @@
   },
   "SE/icpc": {
    "title": "ICPC",
+   "name": "IEEE International Conference on Program Comprehension",
    "editions": [
     {
      "year": 2025,
@@ -17812,6 +18168,7 @@
   },
   "SE/icse-chase": {
    "title": "ICSE-CHASE",
+   "name": "International Conference on Cooperative and Human Aspects of Software Engineering",
    "editions": [
     {
      "year": 2025,
@@ -17865,6 +18222,7 @@
   },
   "SE/icse": {
    "title": "ICSE",
+   "name": "International Conference on Software Engineering",
    "editions": [
     {
      "year": 2025,
@@ -17932,6 +18290,7 @@
   },
   "SE/icsme": {
    "title": "ICSME",
+   "name": "International Conference on Software Maintenance and Evolution",
    "editions": [
     {
      "year": 2025,
@@ -17985,6 +18344,7 @@
   },
   "SE/icsoc": {
    "title": "ICSOC",
+   "name": "International Conference on Service Oriented Computing",
    "editions": [
     {
      "year": 2025,
@@ -18036,6 +18396,7 @@
   },
   "SE/icst": {
    "title": "ICST",
+   "name": "IEEE International Conference on Software Testing, Verification and Validation",
    "editions": [
     {
      "year": 2025,
@@ -18089,6 +18450,7 @@
   },
   "SE/icws": {
    "title": "ICWS",
+   "name": "IEEE International Conference on Web Services (Research Track)",
    "editions": [
     {
      "year": 2025,
@@ -18126,6 +18488,7 @@
   },
   "SE/internetware": {
    "title": "Internetware",
+   "name": "Asia-Pacific Symposium on Internetware",
    "editions": [
     {
      "year": 2025,
@@ -18177,6 +18540,7 @@
   },
   "SE/ispass": {
    "title": "ISPASS",
+   "name": "International Symposium on Performance Analysis of Systems and Software",
    "editions": [
     {
      "year": 2025,
@@ -18230,6 +18594,7 @@
   },
   "SE/issre": {
    "title": "ISSRE",
+   "name": "International Symposium on Software Reliability Engineering",
    "editions": [
     {
      "year": 2025,
@@ -18283,6 +18648,7 @@
   },
   "SE/issta": {
    "title": "ISSTA",
+   "name": "ACM SIGSOFT International Symposium on Software Testing and Analysis",
    "editions": [
     {
      "year": 2025,
@@ -18336,6 +18702,7 @@
   },
   "SE/lctes": {
    "title": "LCTES",
+   "name": "International Conference on Languages, Compilers and Tools for Embedded Systems",
    "editions": [
     {
      "year": 2025,
@@ -18373,6 +18740,7 @@
   },
   "SE/middleware": {
    "title": "Middleware",
+   "name": "International Middleware Conference",
    "editions": [
     {
      "year": 2025,
@@ -18447,6 +18815,7 @@
   },
   "SE/models": {
    "title": "MoDELS",
+   "name": "International Conference on Model Driven Engineering Languages and Systems",
    "editions": [
     {
      "year": 2025,
@@ -18500,6 +18869,7 @@
   },
   "SE/msr": {
    "title": "MSR",
+   "name": "International Conference on Mining Software Repositories",
    "editions": [
     {
      "year": 2025,
@@ -18553,6 +18923,7 @@
   },
   "SE/oopsla": {
    "title": "OOPSLA",
+   "name": "Conference on Object-Oriented Programming Systems, Languages, and Applications",
    "editions": [
     {
      "year": 2025,
@@ -18627,6 +18998,7 @@
   },
   "SE/osdi": {
    "title": "OSDI",
+   "name": "USENIX Symposium on Operating Systems Design and Implementation",
    "editions": [
     {
      "year": 2025,
@@ -18680,6 +19052,7 @@
   },
   "SE/pepm": {
    "title": "PEPM",
+   "name": "ACM SIGPLAN Workshop on Partial Evaluation and Program Manipulation",
    "editions": [
     {
      "year": 2025,
@@ -18733,6 +19106,7 @@
   },
   "SE/pldi": {
    "title": "PLDI",
+   "name": "ACM SIGPLAN Conference on Programming Language Design & Implementation",
    "editions": [
     {
      "year": 2025,
@@ -18786,6 +19160,7 @@
   },
   "SE/popl": {
    "title": "POPL",
+   "name": "ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages",
    "editions": [
     {
      "year": 2025,
@@ -18839,6 +19214,7 @@
   },
   "SE/qrs": {
    "title": "QRS",
+   "name": "IEEE International Conference on Software Quality, Reliability and Security",
    "editions": [
     {
      "year": 2025,
@@ -18876,6 +19252,7 @@
   },
   "SE/re": {
    "title": "RE",
+   "name": "IEEE International Requirements Engineering Conference",
    "editions": [
     {
      "year": 2025,
@@ -18929,6 +19306,7 @@
   },
   "SE/refsq": {
    "title": "REFSQ",
+   "name": "Requirements Engineering: Foundation for Software Quality",
    "editions": [
     {
      "year": 2025,
@@ -18982,6 +19360,7 @@
   },
   "SE/rv": {
    "title": "RV",
+   "name": "International Conference on Runtime Verification",
    "editions": [
     {
      "year": 2025,
@@ -19019,6 +19398,7 @@
   },
   "SE/saner": {
    "title": "SANER",
+   "name": "IEEE International Conference on Software Analysis, Evolution and Reengineering",
    "editions": [
     {
      "year": 2025,
@@ -19072,6 +19452,7 @@
   },
   "SE/sas": {
    "title": "SAS",
+   "name": "International Static Analysis Symposium",
    "editions": [
     {
      "year": 2025,
@@ -19109,6 +19490,7 @@
   },
   "SE/scam": {
    "title": "SCAM",
+   "name": "IEEE International Working Conference on Source Code Analysis and Manipulation",
    "editions": [
     {
      "year": 2025,
@@ -19146,6 +19528,7 @@
   },
   "SE/seke": {
    "title": "SEKE",
+   "name": "International Conference on Software Engineering and Knowledge Engineering",
    "editions": [
     {
      "year": 2025,
@@ -19183,6 +19566,7 @@
   },
   "SE/sosp": {
    "title": "SOSP",
+   "name": "ACM Symposium on Operating Systems Principles",
    "editions": [
     {
      "year": 2025,
@@ -19220,6 +19604,7 @@
   },
   "SE/sse": {
    "title": "SSE",
+   "name": "IEEE International Conference on Software Services Engineering",
    "editions": [
     {
      "year": 2025,
@@ -19257,6 +19642,7 @@
   },
   "SE/tase": {
    "title": "TASE",
+   "name": "Theoretical Aspects of Software Engineering",
    "editions": [
     {
      "year": 2025,
@@ -19294,6 +19680,7 @@
   },
   "SE/vmcai": {
    "title": "VMCAI",
+   "name": "International Conference on Verification, Model Checking, and Abstract Interpretation",
    "editions": [
     {
      "year": 2025,
