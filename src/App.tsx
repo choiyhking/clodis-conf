@@ -76,7 +76,7 @@ export default function App() {
           {guest && session && (
             // Signed in with a Google address the admin has not listed.
             <div className="guest-box guest-who">
-              <p className="muted">Not on the lab list. Ask the lab admin to add your address.</p>
+              <p className="muted">This account is not a lab member yet. Ask the lab admin to add you.</p>
               <button className="ghost" title={`Sign out (${session})`} aria-label="Sign out" onClick={() => supabase!.auth.signOut()}><Icon name="out" size={15} /></button>
             </div>
           )}
