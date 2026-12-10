@@ -3,35 +3,7 @@ import { demoData, isDemo, withSampleRoles } from '../demo'
 import { fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
 import { MODE, loadSeed, signInGoogle, supabase, useStore } from '../store'
 import { ROLES, type Data, type Member, type Role } from '../types'
-import { Avatar, Field, Icon, Modal } from '../ui'
-
-function PasswordModal({ onClose }: { onClose: () => void }) {
-  const [a, setA] = useState('')
-  const [b, setB] = useState('')
-  const [msg, setMsg] = useState('')
-  const submit = async () => {
-    if (a.length < 8) return setMsg('Use at least 8 characters.')
-    if (a !== b) return setMsg('The two passwords do not match.')
-    const { error } = await supabase!.auth.updateUser({ password: a })
-    if (error) return setMsg(error.message)
-    alert('Password changed.')
-    onClose()
-  }
-  return (
-    <Modal title="Change password" onClose={onClose}>
-      <form className="grid" onSubmit={(e) => { e.preventDefault(); void submit() }}>
-        <Field label="New password" span><input type="password" autoComplete="new-password" value={a} onChange={(e) => setA(e.target.value)} autoFocus /></Field>
-        <Field label="Again" span><input type="password" autoComplete="new-password" value={b} onChange={(e) => setB(e.target.value)} /></Field>
-        {msg && <p className="span" role="status">{msg}</p>}
-        <footer className="span">
-          <span className="grow" />
-          <button type="button" onClick={onClose}>Cancel</button>
-          <button className="primary">Save</button>
-        </footer>
-      </form>
-    </Modal>
-  )
-}
+import { Avatar, Icon, Modal } from '../ui'
 
 /** One line of a settings card: what it is on the left, what you can do on the right. */
 const Row = ({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) => (
@@ -101,7 +73,6 @@ export default function Lab() {
   const emailState = (m: Member) => !emails[m.id] ? 'Cannot sign in' : emails[m.id].seen ? 'Has signed in' : 'Not signed in yet'
   const [name, setName] = useState('')
   const [newEmail, setNewEmail] = useState('')
-  const [changePw, setChangePw] = useState(false)
   const [showOld, setShowOld] = useState(false)
   const [role, setRole] = useState<Role>('')
   const file = useRef<HTMLInputElement>(null)
@@ -315,20 +286,11 @@ export default function Lab() {
                 <button className="primary" onClick={add} disabled={!name.trim()}>Add</button>
               </li>
             </ul>
-            {/* Only the password account has something to do here; signing out is in the sidebar for everyone. */}
-            {session && access === 'admin' && !locked && (
-              <Row title="Admin account" actions={<button onClick={() => setChangePw(true)}>Change password</button>}>
-                Signed in as {session}.
-              </Row>
-            )}
           </div>
         </>
       )}
-      {supabase && !session && (
-        <p className="lab-foot">
-          {google && <button className="link" onClick={signInGoogle}>Sign in with Google</button>}
-          <button className="link" onClick={() => (location.hash = 'admin')}>Admin sign in</button>
-        </p>
+      {supabase && !session && google && (
+        <p className="lab-foot"><button className="link" onClick={signInGoogle}>Sign in with Google</button></p>
       )}
       {showOld && obsolete.length > 0 && (
         <Modal title={`Old deadlines (${obsolete.length})`} onClose={() => setShowOld(false)}>
@@ -349,7 +311,6 @@ export default function Lab() {
           </div>
         </Modal>
       )}
-      {changePw && <PasswordModal onClose={() => setChangePw(false)} />}
     </section>
   )
 }

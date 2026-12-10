@@ -18,41 +18,6 @@ const TABS = [
 type Tab = (typeof TABS)[number]['key']
 const isTab = (h: string): h is Tab => TABS.some((t) => t.key === h)
 
-/** Lab members sign in with Google; this form is for the admin (and anyone the admin made an account for). */
-function Login({ onBack }: { onBack: () => void }) {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [msg, setMsg] = useState('')
-  const [busy, setBusy] = useState(false)
-  const signIn = async () => {
-    if (!email || !password) return setMsg('Enter your email and password.')
-    setBusy(true)
-    const { error } = await supabase!.auth.signInWithPassword({ email, password })
-    setBusy(false)
-    if (error) setMsg(/invalid/i.test(error.message) ? 'Wrong email or password.' : error.message)
-  }
-  // For an account that has no password yet (or forgot it): a one-time link, then set a password from the sidebar.
-  const sendLink = async () => {
-    if (!email) return setMsg('Enter your email first.')
-    setBusy(true)
-    const { error } = await supabase!.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.href.split('#')[0] } })
-    setBusy(false)
-    setMsg(error ? 'Could not send the link. Only accounts the admin created can sign in.' : 'Check your inbox for a sign-in link.')
-  }
-  return (
-    <form className="login" onSubmit={(e) => { e.preventDefault(); void signIn() }}>
-      <div className="brand"><b>{APP_NAME}</b></div>
-      <p className="muted">For the lab admin. Lab members: go back and use Sign in with Google.</p>
-      <input type="email" placeholder="Email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} autoFocus />
-      <input type="password" placeholder="Password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-      <button className="primary" disabled={busy}>Sign in</button>
-      <button type="button" className="link" onClick={sendLink} disabled={busy}>Email me a one-time sign-in link instead</button>
-      {msg && <p role="status">{msg}</p>}
-      <button type="button" className="link back" onClick={onBack}>← Back to deadlines</button>
-    </form>
-  )
-}
-
 /** Picks who this browser acts as. Shown once when nobody is picked yet, and from the sidebar to switch. */
 function NameModal({ onClose }: { onClose: () => void }) {
   const { data, me, setMe } = useStore()
@@ -73,26 +38,19 @@ export default function App() {
   const { ready, error, rows, data, today, me, session, guest, google, locked } = useStore()
   const [askedName, setAskedName] = useState(false)
   const [pickName, setPickName] = useState(false)
-  // The admin's sign-in is out of the way: the "#admin" address, or the button at the bottom of the Lab page.
-  const [signingIn, setSigningIn] = useState(() => MODE === 'supabase' && location.hash === '#admin')
-  useEffect(() => { if (session) setSigningIn(false) }, [session])
   const [tab, setTab] = useState<Tab>(() => (isTab(location.hash.slice(1)) ? (location.hash.slice(1) as Tab) : 'deadlines'))
   useEffect(() => {
-    if (!signingIn) location.hash = tab
+    location.hash = tab
     document.title = `${guest ? 'Deadlines' : TABS.find((t) => t.key === tab)!.label} · ${APP_NAME}`
-  }, [tab, guest, signingIn])
+  }, [tab, guest])
   useEffect(() => {
     // Follow the back button and hand-edited #tab URLs.
-    const onHash = () => {
-      if (location.hash === '#admin') setSigningIn(MODE === 'supabase')
-      else if (isTab(location.hash.slice(1))) setTab(location.hash.slice(1) as Tab)
-    }
+    const onHash = () => { if (isTab(location.hash.slice(1))) setTab(location.hash.slice(1) as Tab) }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
   if (!ready) return <p className="loading">Loading…</p>
-  if (MODE === 'supabase' && !session && signingIn) return <Login onBack={() => setSigningIn(false)} />
   // A guest sees the deadlines and nothing else, whatever the address bar says.
   const tabs = guest ? TABS.filter((t) => t.key === 'deadlines') : TABS
   const shownTab: Tab = guest ? 'deadlines' : tab
@@ -116,16 +74,10 @@ export default function App() {
         </nav>
         <div className="side-foot">
           {guest && session && (
-            // Signed in with an address the admin has not listed: the same row a member gets, without a name.
-            <div className="guest-box">
-              <div className="guest-who">
-                <span className="me-text">
-                  <b>Not on the lab list</b>
-                  <small className="muted" title={session}>{session}</small>
-                </span>
-                <button className="ghost" title="Sign out" aria-label="Sign out" onClick={() => supabase!.auth.signOut()}><Icon name="out" size={15} /></button>
-              </div>
-              <p className="muted">Ask the lab admin to add this address.</p>
+            // Signed in with a Google address the admin has not listed.
+            <div className="guest-box guest-who">
+              <p className="muted">Not on the lab list. Ask the lab admin to add your address.</p>
+              <button className="ghost" title={`Sign out (${session})`} aria-label="Sign out" onClick={() => supabase!.auth.signOut()}><Icon name="out" size={15} /></button>
             </div>
           )}
           {guest && !session && (
@@ -165,7 +117,7 @@ export default function App() {
         {shownTab === 'inbox' && <Inbox />}
         {shownTab === 'lab' && <Lab />}
       </main>
-      {/* Nobody picked yet (the admin or a password account on a new browser): ask once per page load. */}
+      {/* Nobody picked yet (an admin whose address is not tied to a member, on a new browser): ask once per page load. */}
       {!guest && data.members.length > 0 && !locked && (pickName || (MODE === 'supabase' && !me && !askedName)) && <NameModal onClose={() => { setPickName(false); setAskedName(true) }} />}
     </div>
   )

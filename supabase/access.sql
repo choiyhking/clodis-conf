@@ -2,16 +2,17 @@
 -- Lab members sign in with Google; the admin lists each member's Google address in the Lab tab.
 -- Run after schema.sql and public-view-and-accounts.sql. Safe to run again.
 --
--- BEFORE running: put the admin's sign-in email in the one marked line near the bottom.
+-- Everyone signs in with Google, the admin included; the site has no password sign-in.
 -- AFTER running, in Authentication → Sign In / Providers:
 --   1. turn ON  "Allow new users to sign up"   (a first Google sign-in is a new user)
 --   2. turn ON  Google, with the client ID and secret from Google Cloud
 --   3. leave "Allow anonymous sign-ins" OFF
+-- THEN, for the first admin: sign in on the site with Google once, put that address in the one marked
+-- line near the bottom, and run this file again.
 -- That is safe only because of the rules below: being signed in grants nothing by itself.
--- A browser reads or writes lab data only if it is the admin, a password account the admin made,
--- or a Google address on the list.
+-- A browser reads or writes lab data only if it is the admin or a Google address on the list.
 
--- The admin, and password accounts the admin made.
+-- The first admin (by account), and any account given access directly in this table.
 create table if not exists public.app_access (
   uid        uuid primary key references auth.users (id) on delete cascade,
   role       text not null default 'member' check (role in ('admin', 'member')),
@@ -133,7 +134,7 @@ insert into public.app_access (uid, role)
   select id, 'member' from auth.users
   where not coalesce(is_anonymous, false) and not exists (select 1 from public.app_access);
 
--- ▼▼▼ Put the admin's sign-in email here, then run. ▼▼▼
+-- ▼▼▼ Put the admin's Google address here (after that address has signed in once), then run. ▼▼▼
 insert into public.app_access (uid, role)
   select id, 'admin' from auth.users where lower(email) = lower('admin@example.com')
   on conflict (uid) do update set role = 'admin';
