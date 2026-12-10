@@ -7,11 +7,22 @@
 import { readFileSync } from 'node:fs'
 import { siteData } from './tracked.mjs'
 
-const load = (f, fallback) => {
+// A file that is not there yet counts as empty. One that is there and cannot be read stops the run: a
+// worklist that silently shows no earlier readings would have every conference compared with nothing.
+const load = (f, empty) => {
+  let text
   try {
-    return JSON.parse(readFileSync(new URL(`../public/data/${f}`, import.meta.url), 'utf8'))
-  } catch {
-    return fallback
+    text = readFileSync(new URL(`../public/data/${f}`, import.meta.url), 'utf8')
+  } catch (e) {
+    if (e.code === 'ENOENT') return empty
+    console.error(`No worklist: public/data/${f} cannot be read (${e.message}).`)
+    process.exit(1)
+  }
+  try {
+    return JSON.parse(text)
+  } catch (e) {
+    console.error(`No worklist: public/data/${f} is not valid JSON (${e.message}). Restore it with git before reading anything.`)
+    process.exit(1)
   }
 }
 // The conferences tracked on the site and their deadlines on record (the shared database).
@@ -46,7 +57,7 @@ const list = confs.map((c) => {
     onRecord: mine.map(({ year, checkedAt, url, rounds, place, eventStart, eventEnd }) => ({ year, checkedAt, url, rounds: rounds ?? [], place, eventStart, eventEnd })),
     // Coming deadlines a lab member confirmed by hand: a page that says otherwise goes in the report.
     confirmed: verified.filter((d) => d.deadline >= today).sort((a, b) => a.deadline.localeCompare(b.deadline))
-      .map((d) => ({ year: d.year, abstract: d.abstract || undefined, deadline: d.deadline, noti: d.notiEstimated ? undefined : d.noti || undefined })),
+      .map((d) => ({ year: d.year, abstract: d.abstract || undefined, deadline: d.deadline, time: d.time || undefined, tz: d.tz || undefined, noti: d.notiEstimated ? undefined : d.noti || undefined })),
   }
 }).sort((a, b) => a.acronym.localeCompare(b.acronym, 'en', { sensitivity: 'base' }))
 console.log(JSON.stringify({ today, conferences: list.length, list }, null, 1))
