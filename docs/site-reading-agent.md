@@ -217,7 +217,8 @@ passes.
 
 - `time` is the 24-hour clock, `HH:MM`: "11:59 PM" and "23:59:59" are `23:59`, "5 p.m." is `17:00`, "noon" is
   `12:00`. "End of day" is `23:59`. "Midnight" is `23:59` only when the page makes clear it means the end of
-  the printed day; otherwise leave `time` out.
+  the printed day; otherwise leave `time` out. A time is recorded only when the page writes one out, in
+  figures or in words like these: a date that carries a zone and nothing else has no time.
 - `tz` is one of `AoE`, `UTC`, `GMT`, `UTC+9` / `UTC-5` (whole hours), `PT`, `ET`, `CT`, `MT`, `PST`, `PDT`,
   `MST`, `MDT`, `EST`, `EDT`, `HST`, `CET`, `CEST`, `BST`, `JST`, `KST`. Anywhere on Earth is `AoE`, also when
   the page writes it as "UTC-12". Write any other zone as its UTC offset (`AEST` → `UTC+10`). A zone that is
