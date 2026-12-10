@@ -82,7 +82,8 @@
  },
  "avss": {
   "acronym": "AVSS",
-  "bk": 1
+  "bk": 1,
+  "area": "CV"
  },
  "bcb": {
   "acronym": "BCB",
@@ -194,7 +195,8 @@
  },
  "cogsci": {
   "acronym": "CogSci",
-  "bk": 2
+  "bk": 2,
+  "area": "ML"
  },
  "coling": {
   "acronym": "COLING",
@@ -249,7 +251,8 @@
  },
  "cseet": {
   "acronym": "CSEET",
-  "bk": 1
+  "bk": 1,
+  "area": "SE"
  },
  "csf": {
   "acronym": "CSF",
@@ -306,7 +309,8 @@
  },
  "ecai": {
   "acronym": "ECAI",
-  "bk": 1
+  "bk": 1,
+  "area": "ML"
  },
  "eccb": {
   "acronym": "ECCB",
@@ -463,15 +467,18 @@
  },
  "gecco": {
   "acronym": "GECCO",
-  "bk": 1
+  "bk": 1,
+  "area": "ML"
  },
  "hipc": {
   "acronym": "HiPC",
-  "bk": 1
+  "bk": 1,
+  "area": "HPC"
  },
  "hipeac": {
   "acronym": "HiPEAC",
-  "bk": 1
+  "bk": 1,
+  "area": "Arch"
  },
  "hpca": {
   "acronym": "HPCA",
@@ -499,7 +506,8 @@
  },
  "icaps": {
   "acronym": "ICAPS",
-  "bk": 1
+  "bk": 1,
+  "area": "ML"
  },
  "icassp": {
   "acronym": "ICASSP",
@@ -555,7 +563,8 @@
  },
  "iclp": {
   "acronym": "ICLP",
-  "bk": 1
+  "bk": 1,
+  "area": "PL"
  },
  "iclr": {
   "acronym": "ICLR",
@@ -570,7 +579,8 @@
  },
  "icmr": {
   "acronym": "ICMR",
-  "bk": 1
+  "bk": 1,
+  "area": "CGI"
  },
  "icn": {
   "acronym": "ICN",
@@ -591,7 +601,8 @@
  },
  "icpr": {
   "acronym": "ICPR",
-  "bk": 1
+  "bk": 1,
+  "area": "CV"
  },
  "icra": {
   "acronym": "ICRA",
@@ -642,7 +653,8 @@
  },
  "ifip-sec": {
   "acronym": "IFIP-SEC",
-  "bk": 1
+  "bk": 1,
+  "area": "Sec"
  },
  "iiswc": {
   "acronym": "IISWC",
@@ -658,7 +670,8 @@
  },
  "ijcar": {
   "acronym": "IJCAR",
-  "bk": 1
+  "bk": 1,
+  "area": "PL"
  },
  "ijcnlp": {
   "acronym": "IJCNLP",
@@ -679,7 +692,8 @@
  },
  "infovis": {
   "acronym": "InfoVis",
-  "bk": 1
+  "bk": 1,
+  "area": "CGI"
  },
  "interspeech": {
   "acronym": "InterSpeech",
@@ -764,7 +778,8 @@
  },
  "its": {
   "acronym": "ITS",
-  "bk": 1
+  "bk": 1,
+  "area": "ML"
  },
  "iui": {
   "acronym": "IUI",
@@ -780,7 +795,8 @@
  },
  "kr": {
   "acronym": "KR",
-  "bk": 3
+  "bk": 3,
+  "area": "ML"
  },
  "lctes": {
   "acronym": "LCTES",
@@ -911,7 +927,8 @@
  },
  "nossdav": {
   "acronym": "NOSSDAV",
-  "bk": 1
+  "bk": 1,
+  "area": "OS"
  },
  "nsdi": {
   "acronym": "NSDI",
@@ -956,7 +973,8 @@
  },
  "performance": {
   "acronym": "Performance",
-  "bk": 2
+  "bk": 2,
+  "area": "OS"
  },
  "pets": {
   "acronym": "PETS",
@@ -1058,7 +1076,8 @@
  },
  "sac": {
   "acronym": "SAC",
-  "bk": 1
+  "bk": 1,
+  "area": "SE"
  },
  "saner": {
   "acronym": "SANER",
@@ -1219,7 +1238,8 @@
  },
  "tcc": {
   "acronym": "TCC",
-  "bk": 1
+  "bk": 1,
+  "area": "Sec"
  },
  "uai": {
   "acronym": "UAI",
@@ -1253,7 +1273,8 @@
  },
  "vee": {
   "acronym": "VEE",
-  "bk": 1
+  "bk": 1,
+  "area": "OS"
  },
  "vis": {
   "acronym": "VIS",
