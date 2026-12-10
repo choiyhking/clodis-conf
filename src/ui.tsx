@@ -301,9 +301,13 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   const { save, remove, data, auto, today } = useStore()
   const [first, setFirst] = useState<Row | null>(null)
   const [c, setC] = useState<Conf>(() => conf ?? { id: '', acronym: '', name: '', area: '', kiise: '', bk: null, blind: 'Double', owner: '', ccfddl: '' })
-  const [grades, setGrades] = useState<Record<string, { kiise?: string; bk?: number; area?: string }>>({})
+  // Every conference on the KIISE and BK lists, by id: picking one fills in its name, grades and area.
+  const [known, setKnown] = useState<Record<string, Pick<Conf, 'name' | 'kiise' | 'bk' | 'area'>>>({})
   useEffect(() => {
-    fetch('./data/grades.json').then((r) => r.json()).then(setGrades).catch(() => {})
+    fetch('./data/conferences.json')
+      .then((r) => r.json())
+      .then((list: Conf[]) => setKnown(Object.fromEntries(list.map((x) => [x.id, x]))))
+      .catch(() => {})
   }, [])
   const set = <K extends keyof Conf>(k: K, v: Conf[K]) => setC((p) => ({ ...p, [k]: v }))
   const slug = (s: string) => s.toLowerCase().replace(/&/g, 'n').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -320,8 +324,8 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   const matches = !conf && q.length >= 2 && !linked ? catalog.filter((x) => x.title.toLowerCase().includes(q)).slice(0, 6) : []
   const dup = !conf && !!q && data.conferences.some((x) => x.id === slug(c.acronym))
   const link = (x: { key: string; title: string }) => {
-    const g = grades[slug(x.title)]
-    setC((p) => ({ ...p, acronym: x.title, ccfddl: x.key, kiise: g?.kiise ?? p.kiise, bk: g?.bk ?? p.bk, area: g?.area ?? p.area }))
+    const g = known[slug(x.title)]
+    setC((p) => ({ ...p, acronym: x.title, ccfddl: x.key, name: p.name || (g?.name ?? ''), kiise: g?.kiise || p.kiise, bk: g?.bk ?? p.bk, area: g?.area || p.area }))
   }
 
   const submit = async () => {

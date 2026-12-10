@@ -33,10 +33,12 @@ const publicDeadline = (d: Deadline): Deadline => ({ ...d, checkedBy: '', note: 
 const getJson = async <T,>(path: string): Promise<T> => (await fetch(`./data/${path}`, { cache: 'no-cache' })).json()
 
 export async function loadSeed(): Promise<Data> {
-  const [conferences, deadlines] = await Promise.all([
-    getJson<Conf[]>('conferences.json'),
+  // conferences.json lists every conference on the KIISE and BK lists; the ones marked tracked are the lab's.
+  const [catalog, deadlines] = await Promise.all([
+    getJson<(Conf & { tracked?: boolean })[]>('conferences.json'),
     getJson<Deadline[]>('deadlines.json'),
   ])
+  const conferences: Conf[] = catalog.filter((c) => c.tracked).map(({ tracked: _, ...c }) => c)
   const names = [...new Set(conferences.map((c) => c.owner).filter(Boolean))]
   // Roles are unknown at import time; the professor entry is a placeholder to rename in Lab settings.
   const members: Member[] = [

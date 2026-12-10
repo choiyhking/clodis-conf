@@ -12,7 +12,8 @@ const load = (f, fallback) => {
     return fallback
   }
 }
-const confs = load('conferences.json', [])
+// conferences.json lists every graded conference; the agent reads only the tracked ones.
+const confs = load('conferences.json', []).filter((c) => c.tracked)
 const deadlines = load('deadlines.json', [])
 const auto = load('auto.json', { ccfddl: {}, crawl: {} })
 const research = load('research.json', { confs: {} })

@@ -103,7 +103,8 @@ async function crawlEdition(url, year, { mustMentionYear, acronym }) {
 }
 
 async function crawlAll(prev) {
-  const confs = read('conferences.json', [])
+  // conferences.json lists every graded conference; only the tracked ones are collected.
+  const confs = read('conferences.json', []).filter((c) => c.tracked)
   const deadlines = read('deadlines.json', [])
   const out = {}
   const jobs = confs.map((c) => async () => {

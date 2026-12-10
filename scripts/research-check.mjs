@@ -17,7 +17,7 @@ try {
   console.error('research.json is not valid JSON:', e.message)
   process.exit(1)
 }
-const ids = new Set(read('conferences.json').map((c) => c.id))
+const ids = new Set(read('conferences.json').filter((c) => c.tracked).map((c) => c.id))
 const thisYear = new Date().getFullYear()
 
 if (typeof data !== 'object' || !data || Array.isArray(data)) bad('file', 'must be an object')
@@ -27,7 +27,7 @@ else {
   if (typeof data.confs !== 'object' || !data.confs || Array.isArray(data.confs)) bad('confs', 'must be an object keyed by conference id')
   else
     for (const [id, editions] of Object.entries(data.confs)) {
-      if (!ids.has(id)) bad(id, 'not a conference id in conferences.json')
+      if (!ids.has(id)) bad(id, 'not a tracked conference in conferences.json')
       if (!Array.isArray(editions)) {
         bad(id, 'must be a list of editions')
         continue

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}`, import.meta.url), 'utf8'))
-const auto = load('auto.json'), deadlines = load('deadlines.json'), confs = load('conferences.json')
+const auto = load('auto.json'), deadlines = load('deadlines.json'), confs = load('conferences.json').filter((c) => c.tracked)
 
 let total = 0, reached = 0, hadDates = 0, exact = 0, partial = 0
 const wrong = [], unread = []
