@@ -359,9 +359,10 @@ export function withResearch(auto: AutoData, research: ResearchData | null): Aut
           tz: typeof r.tz === 'string' && r.tz ? r.tz.slice(0, 12) : aoe ? 'AoE' : undefined,
         }
       })
-      if (!rounds.length || !Number.isInteger(e.year) || !web(e.url)) continue
+      // An edition with no dates yet is still worth keeping when its site already names the place or the days.
+      if ((!rounds.length && !e.place && !e.eventStart) || !Number.isInteger(e.year) || !web(e.url)) continue
       const mine = (site[confId] ?? []).filter((x) => x.year !== e.year)
-      site[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 12), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', complete: e.result === 'complete' }].sort((a, b) => a.year - b.year)
+      site[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 12), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', place: typeof e.place === 'string' ? e.place.replace(/[\r\n<>]/g, ' ').trim().slice(0, 80) : '', event: e.eventStart && isDate(e.eventStart) ? e.eventStart : '', complete: e.result === 'complete' }].sort((a, b) => a.year - b.year)
     }
   }
   return { ...auto, site }
@@ -371,14 +372,14 @@ interface Collected {
   year: number
   link: string
   place: string
-  date: string
+  event: string // first day of the conference, '' when unknown
   rounds: (Round & { sources: string[]; evidence: string[]; tz: string })[]
 }
 
 /**
  * One list of editions per conference from the collectors.
  * What the research agent read on the official page comes first: its rounds are the edition's rounds, and
- * ccfddl only fills a date the page did not state (and gives the place and the conference dates). ccfddl
+ * ccfddl only fills what the page did not state (a date, the place, the conference dates). ccfddl
  * rounds the agent did not report are kept only while the agent's reading is not complete.
  * Where the agent read nothing, ccfddl is the source.
  */
@@ -408,13 +409,14 @@ export function collected(conf: Conf, auto: AutoData): Collected[] {
         for (const r of cRounds) if (!near(r.deadline, sRounds)) rounds.push({ ...r, sources: ['ccfddl'], evidence: [], tz: c!.timezone ?? '' })
         rounds.sort((a, b) => a.deadline.localeCompare(b.deadline))
       }
-      out.push({ year, link: s.url || c?.link || '', place: c?.place ?? '', date: c?.date ?? '', rounds })
+      // Place and conference dates: what the page said, else what ccfddl has.
+      out.push({ year, link: s.url || c?.link || '', place: s.place || c?.place || '', event: s.event || eventStart(c?.date ?? ''), rounds })
     } else if (cRounds.length) {
       out.push({
         year,
         link: c!.link || s?.url || '',
-        place: c!.place,
-        date: c!.date,
+        place: s?.place || c!.place,
+        event: s?.event || eventStart(c!.date),
         rounds: cRounds.map((r) => ({ ...r, noti: r.noti || '', sources: ['ccfddl'], evidence: [], tz: c!.timezone ?? '' })),
       })
     }
@@ -486,7 +488,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
               round: best.round || round,
               url: ed.link || best.url,
               location: ed.place || best.location,
-              event: eventStart(ed.date) || best.event,
+              event: ed.event || best.event,
               source,
               checkedAt: auto.generatedAt.slice(0, 10),
               checkedBy: '',
@@ -505,7 +507,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
               abstract: a.abstract,
               deadline: a.deadline,
               noti: a.noti,
-              event: eventStart(ed.date),
+              event: ed.event,
               location: ed.place,
               url: ed.link,
               status: 'auto',

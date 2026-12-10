@@ -72,12 +72,14 @@ export interface SiteEdition {
   rounds: Round[]
   evidence: string[]
   fetchedAt: string
+  place: string // where the conference is held, '' when the page did not say
+  event: string // its first day, '' when the page did not say
   complete: boolean // the agent found every date of the edition on the page
 }
 /** public/data/research.json: what the scheduled research agent read off conference sites. */
 export interface ResearchData {
   updatedAt: string
-  confs: Record<string, { year: number; url: string; rounds: Round[]; evidence: string[]; checkedAt: string; result: 'complete' | 'incomplete' | 'not_found' }[]>
+  confs: Record<string, { year: number; url: string; rounds: Round[]; evidence: string[]; checkedAt: string; result: 'complete' | 'incomplete' | 'not_found'; place?: string; eventStart?: string; eventEnd?: string }[]>
 }
 export interface AutoData {
   generatedAt: string

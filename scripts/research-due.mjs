@@ -83,6 +83,11 @@ for (const c of confs) {
     urls: [...new Set(known.sort((a, b) => b.year - a.year).map((r) => r.url).filter(Boolean))].slice(0, 3),
     comingRounds: coming.slice(0, 6).map(({ from, year, abstract, deadline, time, noti }) => ({ from, year, abstract, deadline, time, noti })),
     lastClosedDeadline: lastClosed ?? '',
+    // Where and when the edition is held, as recorded so far: read them off the site too (ccfddl is only a hint).
+    venue: [
+      ...mine.filter((e) => e.place || e.eventStart).map((e) => ({ from: 'agent', year: e.year, place: e.place ?? '', dates: [e.eventStart, e.eventEnd].filter(Boolean).join(' to ') })),
+      ...ccf.filter((e) => e.place || e.date).map((e) => ({ from: 'ccfddl', year: e.year, place: e.place, dates: e.date })),
+    ].sort((a, b) => b.year - a.year).slice(0, 3),
     lastCheck: last ? { on: last.checkedAt, result: last.result } : null,
   })
 }
