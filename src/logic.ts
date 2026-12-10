@@ -362,7 +362,7 @@ export function withSiteReadings(auto: AutoData, readings: SiteReadings | null):
       // An edition with no dates yet is still worth keeping when its site already names the place or the days.
       if ((!rounds.length && !e.place && !e.eventStart) || !Number.isInteger(e.year) || !web(e.url)) continue
       const mine = (site[confId] ?? []).filter((x) => x.year !== e.year)
-      site[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 12), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', place: typeof e.place === 'string' ? e.place.replace(/[\r\n<>]/g, ' ').trim().slice(0, 80) : '', event: e.eventStart && isDate(e.eventStart) ? e.eventStart : '' }].sort((a, b) => a.year - b.year)
+      site[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 16), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', place: typeof e.place === 'string' ? e.place.replace(/[\r\n<>]/g, ' ').trim().slice(0, 80) : '', event: e.eventStart && isDate(e.eventStart) ? e.eventStart : '' }].sort((a, b) => a.year - b.year)
     }
   }
   return { ...auto, site }

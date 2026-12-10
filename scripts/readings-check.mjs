@@ -93,7 +93,7 @@ else {
         if (!Number.isInteger(e.year) || e.year < thisYear - 1 || e.year > thisYear + 2) bad(at, `year ${e.year} is out of range`)
         if (!isDate(e.checkedAt) || e.checkedAt > latest) bad(at, 'checkedAt must be the day the page was read, YYYY-MM-DD, not a day to come')
         if (!Array.isArray(e.rounds) || e.rounds.length > 12) return bad(at, 'rounds must be a list of at most 12')
-        if (!Array.isArray(e.evidence) || e.evidence.length > 12) return bad(at, 'evidence must be a list of at most 12 lines')
+        if (!Array.isArray(e.evidence) || e.evidence.length > 16) return bad(at, 'evidence must be a list of at most 16 lines')
         e.evidence.forEach((l) => (typeof l !== 'string' || l.length < 8 || l.length > 260) && bad(at, 'each evidence line is 8 to 260 characters of page text'))
         if (e.url !== '' && !web(e.url)) bad(at, 'url must be http(s) or empty')
         // Anything read off a page names the page and quotes the lines it was read from.
