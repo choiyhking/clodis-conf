@@ -208,6 +208,14 @@ Dates are calendar dates as printed, written `YYYY-MM-DD`, with no timezone conv
 several rounds (cycles) gets one object per round, in date order. If a deadline was extended, record the new
 date, not both.
 
+A deadline or a notification the page does not print as one day:
+
+| The page prints | Record |
+| --- | --- |
+| "by February 23", "no later than February 23" | That day. |
+| A span of days ("March 1-5, 2027", "the week of March 1") | The first day of the span. |
+| No day at all ("mid-March", "early April", "March 2027", "TBD") | Nothing: leave the field out, and copy the line into `evidence`. A round whose submission deadline has no day is not recorded yet. |
+
 A deadline the page states as a rule ("the 1st of every month until March 2027", with notification "the 15th
 of the following month") counts as stated: record the rounds the rule gives that are still ahead, up to 12
 rounds in the entry, and quote the rule in `evidence`. Rounds already on record stay when their deadline
