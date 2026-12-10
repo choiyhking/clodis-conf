@@ -30,11 +30,18 @@ like the dates the daily script collects. This file is the task's instructions.
    `git pull --rebase --autostash` on `main` (never `checkout -B`, `reset` or `clean`), run `npm ci` only if
    there is no `node_modules` folder, and when committing name the one file:
    `git commit public/data/site-readings.json -m "…"`. Leave every other changed file exactly as you found it.
-2. Run `node scripts/readings-worklist.mjs` ONCE and keep its output: it lists every conference by name. For
+2. Run `node scripts/readings-worklist.mjs`: it lists every conference by name. For
    each one, `urls` are the page addresses on record (newest edition first), `onRecord` is what the last
    reading recorded, and `confirmed` are coming deadlines a lab member checked by hand. That list is the whole
-   worklist for the run. Go through it once, every conference one time, in the order printed. Do not ask for
-   the list again.
+   worklist for the run. Go through it once, every conference one time, in the order printed.
+   **Work in batches of about 20 conferences**: read those 20, then do steps 4 to 6 for them (record, check,
+   commit, push) before opening the next conference's page. A run reads far more page text than can be kept
+   in view at once, so nothing read may wait unrecorded for long. Keep the notes for the final report
+   (dates that changed, pages that could not be read and why, warnings that stand) in a text file in the
+   system's temporary folder, outside this repository, and add to it after every batch.
+   After a batch is pushed you may run the script again to see the list: it is in the same order every time,
+   and a conference whose `onRecord` shows today's `checkedAt` is done. Carry on from the first one that is
+   neither done nor in your notes as unreadable.
    `onRecord` and `confirmed` are there to compare with, never to copy from: what you write is what the page
    says today. When the page differs from either, say so in the report (old → new).
    The list is the conferences tracked on the site: the script asks the shared database, so one added on the
@@ -53,7 +60,7 @@ like the dates the daily script collects. This file is the task's instructions.
      report. Never retry it within the run and never let it hold up the others.
 3. For each conference, find the coming edition's official page and read its dates (see below).
 4. Write the result into `public/data/site-readings.json` (format below). Set the top-level `updatedAt` to today.
-5. Run `node scripts/readings-check.mjs` and read all of its output. It prints three things:
+5. Run `node scripts/readings-check.mjs` and read all of its output. It prints:
    - **Problems** (it exits with an error): the file may not be committed. Fix the file until there are none;
      if you cannot, restore it with `git checkout public/data/site-readings.json` and report why.
    - **Warnings** (it still passes): something that is either a mistake or fine, which the script cannot
@@ -61,15 +68,16 @@ like the dates the daily script collects. This file is the task's instructions.
      was read from or remove the date. A date or a round that is gone since the last commit: put it back
      unless the page really no longer states it. Two rounds a few days apart: keep only the new date when one
      is the other extended. A warning that stands after you looked goes in the report with the reason.
-   - **Changes since the last commit** (old → new): copy these into the report.
+   - **Changes since the last commit** (old → new): copy these into your notes for the report before you
+     commit, since the next check compares with the new commit.
    - **Not read for 3 days or more**, and **Never read**: conferences whose page keeps failing to load, or
      that have no entry yet. On the last check of the run, copy both lists into the report with the number
      of days; a lab member has to look at those by hand.
-6. Do steps 4 and 5 and this one after every 20 conferences or so and once more at the end, so finished work
-   is kept if the run ends early. `git status` must show only `public/data/site-readings.json` as changed. Commit with the message
+6. At the end of every batch, and once more at the end of the run, commit and push, so finished work is kept
+   if the run ends early. `git status` must show only `public/data/site-readings.json` as changed. Commit with the message
    `data: site-reading agent read N conference sites` and push to `main`. If the push is rejected, run
    `git pull --rebase` and push once more; if that fails too, stop and report.
-7. End with a short report: per conference, what you found or why not, and anything odd.
+7. End with a short report from your notes: per conference, what you found or why not, and anything odd.
 
 ## Finding the edition's page
 
@@ -100,9 +108,11 @@ no script of your own, no made-up browser name.
 
 - **One page at a time, in the same tab, read only.** Several pages may go in one batch as long as they are
   opened and read one after another. No clicking through forms, no sign-in, nothing typed into a page.
-- **Read the whole text of the page, not only the lines that carry a date.** Do not filter the text for words
-  like "deadline" before reading it. The zone ("All deadlines are AoE"), the place and the conference dates,
-  and a round still to be announced ("Winter deadline: TBD") are often on lines of their own.
+- **Read the text of the page as it is, not only the lines that carry a date.** Do not filter the text for
+  words like "deadline" before reading it. The zone ("All deadlines are AoE"), the place and the conference
+  dates, and a round still to be announced ("Winter deadline: TBD") are often on lines of their own.
+  Ask for at most 20,000 characters of a page (`max_chars`): that covers a call for papers. Read further
+  only when the page was cut off before its dates.
 - **Record what today's page says in every field.** When the dates are the same as on record, still take the
   closing time, the zone, the place and the conference dates from the page as it is today; do not carry them
   over from the earlier reading unread.
