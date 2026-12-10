@@ -53,8 +53,15 @@ like the dates the daily script collects. This file is the task's instructions.
      report. Never retry it within the run and never let it hold up the others.
 3. For each conference, find the coming edition's official page and read its dates (see below).
 4. Write the result into `public/data/site-readings.json` (format below). Set the top-level `updatedAt` to today.
-5. `node scripts/readings-check.mjs` must pass. Fix the file until it does; if you cannot, restore the file
-   with `git checkout public/data/site-readings.json` and report why.
+5. Run `node scripts/readings-check.mjs` and read all of its output. It prints three things:
+   - **Problems** (it exits with an error): the file may not be committed. Fix the file until there are none;
+     if you cannot, restore it with `git checkout public/data/site-readings.json` and report why.
+   - **Warnings** (it still passes): something that is either a mistake or fine, which the script cannot
+     tell apart. Look at every one. A date no evidence line prints: open the page again, then add the line it
+     was read from or remove the date. A date or a round that is gone since the last commit: put it back
+     unless the page really no longer states it. Two rounds a few days apart: keep only the new date when one
+     is the other extended. A warning that stands after you looked goes in the report with the reason.
+   - **Changes since the last commit** (old → new): copy these into the report.
 6. Do steps 4 and 5 and this one after every 20 conferences or so and once more at the end, so finished work
    is kept if the run ends early. `git status` must show only `public/data/site-readings.json` as changed. Commit with the message
    `data: site-reading agent read N conference sites` and push to `main`. If the push is rejected, run
@@ -157,7 +164,7 @@ For the edition as a whole, when the site states them:
 
 | Field | Meaning |
 | --- | --- |
-| `place` | Where the conference is held, as `City, Country` in English (`Rennes, France`). For the United States and Canada give the state or province by its two-letter code: `Anaheim, CA, USA`, `Montreal, QC, Canada`. City and country only: no building, campus or hotel name. `Virtual` for an online-only edition. Leave it out when the site names no city yet (never write `TBD`). |
+| `place` | Where the conference is held, as `City, Country` in English (`Rennes, France`). For the United States and Canada give the state or province by its two-letter code: `Anaheim, CA, USA`, `Montreal, QC, Canada`. City and country only: no building, campus or hotel name. `Virtual` for an online-only edition. A city that is its own country goes alone (`Singapore`, `Hong Kong`). Leave it out when the site names no city yet (never write `TBD`). |
 | `eventStart`, `eventEnd` | First and last day of the conference itself (the whole event as the site gives it, co-located days included), as `YYYY-MM-DD`. A one-day event has the same date twice. Leave both out when the dates are not announced; `eventEnd` never goes without `eventStart`. |
 
 These are usually on the edition's front page or its header, not on the call for papers: look there once
@@ -167,7 +174,8 @@ Rennes, France`). An edition with no submission dates yet may
 still carry them when its site already names the place and dates.
 Do not guess either from last year, from the series' usual month or from another tracker.
 
-`evidence` is up to 12 short lines copied from the page, each the line a date was read from
+`evidence` is up to 12 short lines copied from the page. Every date you record, the abstract deadline and the
+conference dates included, needs the line it was read from
 (for example `Paper submission: December 4, 2026 (AoE)`). `url` is the page those lines are on.
 
 There is no field for how the check went: record what the page states and leave out what it does not. Two

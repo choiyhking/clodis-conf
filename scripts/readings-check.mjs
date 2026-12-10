@@ -1,20 +1,67 @@
 // Is public/data/site-readings.json well-formed?   node scripts/readings-check.mjs
-// The site-reading agent runs this before committing; a non-zero exit means nothing may be pushed.
+// The site-reading agent runs this before committing.
+//   Problems  a non-zero exit: nothing may be committed until they are fixed.
+//   Warnings  printed, exit 0: each may be a mistake or may be fine. Look at every one, fix it or say why
+//             it stands in the report.
+//   Changes   what differs from the last commit, for the report (old → new).
+import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { siteData } from './tracked.mjs'
 
-const read = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}`, import.meta.url), 'utf8'))
+const FILE = 'public/data/site-readings.json'
+const root = fileURLToPath(new URL('..', import.meta.url))
 const errors = []
+const warnings = []
 const bad = (where, what) => errors.push(`${where}: ${what}`)
+const warn = (where, what) => warnings.push(`${where}: ${what}`)
 const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s))
 const addDays = (d, n) => new Date(Date.parse(d) + n * 86400000).toISOString().slice(0, 10)
+const gap = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 86400000)
 const web = (u) => typeof u === 'string' && /^https?:\/\/[^\s]+$/i.test(u) && u.length <= 300
 const ZONE = /^(AoE|UTC|GMT|UTC[+-]\d{1,2}|PT|ET|CT|MT|PST|PDT|MST|MDT|EST|EDT|HST|CET|CEST|BST|JST|KST)$/
 const only = (obj, keys, where) => Object.keys(obj).filter((k) => !keys.includes(k)).forEach((k) => bad(where, `unknown field "${k}"`))
+// A day ahead of UTC is still today somewhere (Korea is nine hours ahead).
+const latest = addDays(new Date().toISOString().slice(0, 10), 1)
+const thisYear = new Date().getFullYear()
+
+// Limits on how far apart an edition's dates can be. Readings so far: notification 35 to 130 days after the
+// deadline, abstract at most 10 days before it. Beyond these a year was misread.
+const NOTI_WITHIN = 240
+const ABSTRACT_WITHIN = 60
+const SAME_ROUND = 14 // two rounds this close are usually one deadline and its extension
+
+// A place is "City, Country"; with a state or province code for the USA and Canada.
+const ONE_NAME = new Set(['Virtual', 'Singapore', 'Hong Kong', 'Macau', 'Monaco', 'Luxembourg'])
+function placeProblem(p) {
+  if (typeof p !== 'string' || p.length < 3 || p.length > 80 || /[\r\n<>]/.test(p)) return 'is 3 to 80 characters on one line, like "Rennes, France" or "Virtual"'
+  if (/^(tbd|tba)$/i.test(p.trim())) return 'is left out when it is not announced'
+  if (ONE_NAME.has(p)) return ''
+  if (/\d/.test(p)) return 'is a city and a country: no dates, numbers or postcodes'
+  if (!/[a-z]/.test(p)) return 'is written "Rennes, France", not in capitals'
+  if (!/^[^,]+(, [^,]+)+$/.test(p)) return 'is "City, Country" (or "Virtual")'
+  if (/, (United States( of America)?|U\.S\.A?\.?|US)$/.test(p)) return 'ends in "USA" for the United States'
+  if (/, USA$/.test(p) && !/^[^,]+, [A-Z]{2}, USA$/.test(p)) return 'in the United States is "City, ST, USA" with the two-letter state code'
+  if (/, Canada$/.test(p) && !/^[^,]+, [A-Z]{2}, Canada$/.test(p)) return 'in Canada is "City, PR, Canada" with the two-letter province code'
+  return ''
+}
+
+// Is this date printed in one of the evidence lines? The month (by name or as a number) and the day must be
+// on the same line. Lines seldom repeat the year, so it is not looked for.
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+function inEvidence(date, lines) {
+  const [, m, d] = date.split('-').map(Number)
+  const day = new RegExp(`(^|\\D)0?${d}(\\D|$)`)
+  const named = new RegExp(`\\b${MONTHS[m - 1]}`, 'i')
+  const numeric = new RegExp(`(^|\\D)(0?${m}[/.-]0?${d}|0?${d}[/.-]0?${m})(\\D|$)`)
+  return lines.some((l) => (named.test(l) && day.test(l)) || numeric.test(l))
+}
+// A deadline the page gives as a rule ("the 1st of every month") is not printed as a date anywhere.
+const RULE = /every (other )?(month|week)|each month|monthly|of the (previous|next|following|same) month/i
 
 let data
 try {
-  data = read('site-readings.json')
+  data = JSON.parse(readFileSync(new URL(`../${FILE}`, import.meta.url), 'utf8'))
 } catch (e) {
   console.error('site-readings.json is not valid JSON:', e.message)
   process.exit(1)
@@ -23,12 +70,11 @@ try {
 const site = await siteData()
 const ids = site ? new Set(site.confs.map((c) => c.id)) : null
 if (!ids) console.error('conference ids were not checked')
-const thisYear = new Date().getFullYear()
 
 if (typeof data !== 'object' || !data || Array.isArray(data)) bad('file', 'must be an object')
 else {
   only(data, ['updatedAt', 'confs'], 'file')
-  if (data.updatedAt !== '' && !isDate(data.updatedAt)) bad('updatedAt', 'must be YYYY-MM-DD')
+  if (!isDate(data.updatedAt) || data.updatedAt > latest) bad('updatedAt', 'must be the date of this run, YYYY-MM-DD')
   if (typeof data.confs !== 'object' || !data.confs || Array.isArray(data.confs)) bad('confs', 'must be an object keyed by conference id')
   else
     for (const [id, editions] of Object.entries(data.confs)) {
@@ -43,36 +89,52 @@ else {
         if (typeof e !== 'object' || !e) return bad(at, 'must be an object')
         only(e, ['year', 'url', 'rounds', 'evidence', 'checkedAt', 'place', 'eventStart', 'eventEnd'], at)
         if (!Number.isInteger(e.year) || e.year < thisYear - 1 || e.year > thisYear + 2) bad(at, `year ${e.year} is out of range`)
-        if (!isDate(e.checkedAt)) bad(at, 'checkedAt must be YYYY-MM-DD')
+        if (!isDate(e.checkedAt) || e.checkedAt > latest) bad(at, 'checkedAt must be the day the page was read, YYYY-MM-DD, not a day to come')
         if (!Array.isArray(e.rounds) || e.rounds.length > 12) return bad(at, 'rounds must be a list of at most 12')
         if (!Array.isArray(e.evidence) || e.evidence.length > 12) return bad(at, 'evidence must be a list of at most 12 lines')
         e.evidence.forEach((l) => (typeof l !== 'string' || l.length < 8 || l.length > 260) && bad(at, 'each evidence line is 8 to 260 characters of page text'))
-        if (e.rounds.length && (!web(e.url) || !e.evidence.length)) bad(at, 'an edition with rounds needs an http(s) url and evidence lines')
         if (e.url !== '' && !web(e.url)) bad(at, 'url must be http(s) or empty')
+        // Anything read off a page names the page and quotes the lines it was read from.
+        const stated = e.rounds.length || e.place !== undefined || e.eventStart !== undefined
+        if (stated && (!web(e.url) || !e.evidence.length)) bad(at, 'rounds, a place or conference dates need the http(s) url of the page and the evidence lines they were read from')
+
         // Where and when the conference itself is held: optional, recorded only when the page states them.
-        if (e.place !== undefined && (typeof e.place !== 'string' || e.place.length < 3 || e.place.length > 80 || /[\r\n<>]/.test(e.place))) bad(at, 'place is 3 to 80 characters on one line, like "Rennes, France" or "Virtual"')
-        if (typeof e.place === 'string' && /^(tbd|tba)$/i.test(e.place.trim())) bad(at, 'leave place out when it is not announced')
+        if (e.place !== undefined && placeProblem(e.place)) bad(at, `place ${placeProblem(e.place)}`)
         if (e.eventStart !== undefined && !isDate(e.eventStart)) bad(at, 'eventStart must be YYYY-MM-DD')
         if (e.eventEnd !== undefined && (!isDate(e.eventEnd) || !isDate(e.eventStart) || e.eventEnd < e.eventStart || e.eventEnd > addDays(e.eventStart, 21))) bad(at, 'eventEnd must be a date on or within three weeks after eventStart')
-        if (isDate(e.eventStart) && Number(e.eventStart.slice(0, 4)) !== e.year && e.eventStart < `${e.year}-01-01`) bad(at, `eventStart ${e.eventStart} is before the ${e.year} edition's year`)
+        if (isDate(e.eventStart) && e.eventStart < `${e.year}-01-01`) bad(at, `eventStart ${e.eventStart} is before the ${e.year} edition's year`)
         if (isDate(e.eventStart) && e.eventStart > `${e.year + 1}-03-31`) bad(at, `eventStart ${e.eventStart} is too late for the ${e.year} edition`)
-        if (isDate(e.eventStart) && Array.isArray(e.rounds) && e.rounds.some((r) => isDate(r?.deadline) && r.deadline >= e.eventStart)) bad(at, 'the conference cannot start before its own submission deadline')
-        if ((e.place !== undefined || e.eventStart !== undefined) && !web(e.url)) bad(at, 'place and conference dates need the url of the page they were read from')
+        if (isDate(e.eventStart) && e.rounds.some((r) => isDate(r?.deadline) && r.deadline >= e.eventStart)) bad(at, 'the conference cannot start before its own submission deadline')
+        if (isDate(e.eventStart) && e.rounds.some((r) => isDate(r?.noti) && r.noti >= e.eventStart)) bad(at, 'the conference cannot start before its own notification')
+
         // The site numbers rounds by their place in the list ("1/2", "2/2"), so they go in date order, each once.
         const due = e.rounds.map((r) => r?.deadline).filter(isDate)
         if (due.some((d, j) => j > 0 && d <= due[j - 1])) bad(at, 'rounds must be in order of deadline, earliest first, with no deadline twice')
+        else due.forEach((d, j) => j > 0 && gap(d, due[j - 1]) <= SAME_ROUND && warn(at, `rounds ${due[j - 1]} and ${d} are ${gap(d, due[j - 1])} days apart: if one is the other extended, keep only the new date`))
+
         e.rounds.forEach((r, j) => {
           const rat = `${at}.rounds[${j}]`
           if (typeof r !== 'object' || !r) return bad(rat, 'must be an object')
           only(r, ['abstract', 'deadline', 'time', 'tz', 'noti'], rat)
           if (!isDate(r.deadline)) return bad(rat, 'deadline must be YYYY-MM-DD')
-          if (r.deadline < `${e.year - 2}-06-01` || r.deadline > `${e.year}-12-31`) bad(rat, `deadline ${r.deadline} does not belong to the ${e.year} edition`)
-          if (r.abstract && (!isDate(r.abstract) || r.abstract > r.deadline)) bad(rat, 'abstract must be a date on or before the deadline')
-          if (r.noti && (!isDate(r.noti) || r.noti <= r.deadline)) bad(rat, 'noti must be a date after the deadline')
+          if (r.deadline < `${e.year - 1}-01-01` || r.deadline > `${e.year}-12-31`) bad(rat, `deadline ${r.deadline} does not belong to the ${e.year} edition`)
+          if (r.abstract !== undefined && (!isDate(r.abstract) || r.abstract > r.deadline || gap(r.deadline, r.abstract) > ABSTRACT_WITHIN)) bad(rat, `abstract must be a date on or within ${ABSTRACT_WITHIN} days before the deadline`)
+          if (r.noti !== undefined && (!isDate(r.noti) || r.noti <= r.deadline || gap(r.noti, r.deadline) > NOTI_WITHIN)) bad(rat, `noti must be a date after the deadline, within ${NOTI_WITHIN} days of it`)
           if (r.time !== undefined && r.tz === undefined) bad(rat, 'a time needs its tz (tz alone is fine: the page named a zone but no clock time)')
           if (r.time !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)) bad(rat, 'time must be HH:MM')
           if (r.tz !== undefined && !ZONE.test(r.tz)) bad(rat, `tz "${r.tz}" is not one the site understands (AoE, UTC, UTC-5, PT, ET, CET, KST…)`)
         })
+
+        // Every date should be one an evidence line prints.
+        const lines = e.evidence.filter((l) => typeof l === 'string')
+        if (!lines.some((l) => RULE.test(l))) {
+          const dates = [
+            ...e.rounds.flatMap((r) => (r && typeof r === 'object' ? ['abstract', 'deadline', 'noti'].map((f) => [f, r[f]]) : [])),
+            ['eventStart', e.eventStart],
+            ['eventEnd', e.eventEnd],
+          ].filter(([, d]) => isDate(d) && !inEvidence(d, lines))
+          if (dates.length) warn(at, `no evidence line prints ${dates.map(([f, d]) => `${f} ${d}`).join(', ')}: add the line it was read from, or remove a date the page does not state`)
+        }
       })
     }
 }
@@ -80,4 +142,53 @@ if (errors.length) {
   console.error(`site-readings.json has ${errors.length} problem(s):\n` + errors.map((e) => '  ' + e).join('\n'))
   process.exit(1)
 }
+
+// What changed since the last commit. A date that is gone is a warning: a page that did not load in full is
+// no reason to lose what an earlier run read.
+const changes = []
+let before = null
+try {
+  before = JSON.parse(execFileSync('git', ['show', `HEAD:${FILE}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }))
+} catch {
+  console.error('the last commit could not be read: changes were not compared')
+}
+if (before?.confs) {
+  let added = 0
+  for (const [id, was] of Object.entries(before.confs)) {
+    for (const o of Array.isArray(was) ? was : []) {
+      if (!o || o.year < thisYear - 1) continue // an edition older than last year is dropped on purpose
+      const at = `${id} ${o.year}`
+      const n = (data.confs[id] ?? []).find((e) => e.year === o.year)
+      if (!n) {
+        if ((o.rounds ?? []).length || o.place || o.eventStart) warn(at, 'the entry is gone')
+        continue
+      }
+      const left = [...n.rounds]
+      for (const r of o.rounds ?? []) {
+        const same = left.map((x) => [Math.abs(gap(x.deadline, r.deadline)), x]).filter(([g]) => g <= 45).sort((a, b) => a[0] - b[0])[0]?.[1]
+        if (!same) {
+          warn(at, `the round due ${r.deadline} is gone`)
+          continue
+        }
+        left.splice(left.indexOf(same), 1)
+        for (const f of ['abstract', 'deadline', 'time', 'tz', 'noti']) {
+          if (r[f] === same[f]) continue
+          if (r[f] !== undefined && same[f] === undefined) warn(at, `round ${same.deadline}: ${f} ${r[f]} is gone`)
+          else if (r[f] === undefined) added++
+          else changes.push(`${at}: ${f} ${r[f]} → ${same[f]}`)
+        }
+      }
+      added += left.length
+      for (const f of ['place', 'eventStart', 'eventEnd']) {
+        if (o[f] === n[f]) continue
+        if (o[f] !== undefined && n[f] === undefined) warn(at, `${f} ${o[f]} is gone`)
+        else if (o[f] === undefined) added++
+        else changes.push(`${at}: ${f} ${o[f]} → ${n[f]}`)
+      }
+    }
+  }
+  for (const [id, now] of Object.entries(data.confs)) for (const e of now) if (!(before.confs[id] ?? []).some((o) => o.year === e.year)) added += e.rounds.length || 1
+  console.log(`Changes since the last commit: ${changes.length} date(s) or place(s) changed, ${added} new.` + changes.map((c) => '\n  ' + c).join(''))
+}
+if (warnings.length) console.log(`Warnings (${warnings.length}): look at each one, fix it or say in the report why it stands.\n` + warnings.map((w) => '  ' + w).join('\n'))
 console.log(`site-readings.json is fine: ${Object.keys(data.confs).length} conferences, ${Object.values(data.confs).flat().length} editions.`)
