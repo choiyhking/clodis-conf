@@ -53,6 +53,7 @@ else {
         if (e.url !== '' && !web(e.url)) bad(at, 'url must be http(s) or empty')
         // Where and when the conference itself is held: optional, recorded only when the page states them.
         if (e.place !== undefined && (typeof e.place !== 'string' || e.place.length < 3 || e.place.length > 80 || /[\r\n<>]/.test(e.place))) bad(at, 'place is 3 to 80 characters on one line, like "Rennes, France" or "Virtual"')
+        if (typeof e.place === 'string' && /^(tbd|tba)$/i.test(e.place.trim())) bad(at, 'leave place out when it is not announced')
         if (e.eventStart !== undefined && !isDate(e.eventStart)) bad(at, 'eventStart must be YYYY-MM-DD')
         if (e.eventEnd !== undefined && (!isDate(e.eventEnd) || !isDate(e.eventStart) || e.eventEnd < e.eventStart || e.eventEnd > addDays(e.eventStart, 21))) bad(at, 'eventEnd must be a date on or within three weeks after eventStart')
         if (isDate(e.eventStart) && Number(e.eventStart.slice(0, 4)) !== e.year && e.eventStart < `${e.year}-01-01`) bad(at, `eventStart ${e.eventStart} is before the ${e.year} edition's year`)

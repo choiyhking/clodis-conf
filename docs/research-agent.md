@@ -157,7 +157,7 @@ For the edition as a whole, when the site states them:
 
 | Field | Meaning |
 | --- | --- |
-| `place` | Where the conference is held, as `City, Country` in English (`Rennes, France`; for the United States `City, State, USA`). `Virtual` for an online-only edition. Leave it out when the site names no city yet. |
+| `place` | Where the conference is held, as `City, Country` in English (`Rennes, France`). For the United States and Canada give the state or province by its two-letter code: `Anaheim, CA, USA`, `Montreal, QC, Canada`. City and country only: no building, campus or hotel name. `Virtual` for an online-only edition. Leave it out when the site names no city yet (never write `TBD`). |
 | `eventStart`, `eventEnd` | First and last day of the conference itself (the whole event as the site gives it, co-located days included), as `YYYY-MM-DD`. A one-day event has the same date twice. Leave both out when the dates are not announced; `eventEnd` never goes without `eventStart`. |
 
 These are usually on the edition's front page or its header, not on the call for papers: look there once
@@ -190,7 +190,7 @@ Do not guess either from last year, from the series' usual month or from another
     "url": "https://www.sigmobile.org/mobisys/2027/cfp.html",
     "result": "complete",
     "checkedAt": "2026-12-02",
-    "place": "Anaheim, California, USA",
+    "place": "Anaheim, CA, USA",
     "eventStart": "2027-06-21",
     "eventEnd": "2027-06-25",
     "evidence": [

@@ -26,6 +26,8 @@ const KEEP = new Set(['USA', 'UK', 'UAE', 'HKUST', 'VIECON'])
 const titled = (w) => w[0] + w.slice(1).toLowerCase()
 export function tidyPlace(place) {
   const text = String(place ?? '').replace(/\s+/g, ' ').trim()
+  // "TBD" is not a place: an empty one reads as undecided on the site.
+  if (/^(tbd|tba|to be (determined|announced|decided))\.?$/i.test(text)) return ''
   const shouting = !/[a-z]/.test(text)
   return text
     .split(', ')

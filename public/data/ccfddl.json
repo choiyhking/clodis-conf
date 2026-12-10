@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T07:29:35.603Z",
+ "generatedAt": "2026-12-10T07:34:56.664Z",
  "ccfddl": {
   "AI/aaai": {
    "title": "AAAI",
@@ -9983,7 +9983,7 @@
     {
      "year": 2026,
      "link": "https://jointcloud.cloud",
-     "place": "Tbd",
+     "place": "",
      "date": "Jul 27-30, 2026",
      "timezone": "AoE",
      "rounds": [
@@ -10059,7 +10059,7 @@
     {
      "year": 2027,
      "link": "https://www.msstconference.org/",
-     "place": "Tbd",
+     "place": "",
      "date": "May 17-21, 2027",
      "timezone": "AoE",
      "rounds": [
@@ -13765,7 +13765,7 @@
     {
      "year": 2027,
      "link": "https://www.sigmobile.org/mobicom/2027/",
-     "place": "Tbd",
+     "place": "",
      "date": "Oct 18-22, 2027",
      "timezone": "AoE",
      "rounds": [
