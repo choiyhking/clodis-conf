@@ -304,7 +304,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   // Every conference on the KIISE and BK lists, by id: picking one fills in its name, grades and area.
   const [known, setKnown] = useState<Record<string, Pick<Conf, 'name' | 'kiise' | 'bk' | 'area'>>>({})
   useEffect(() => {
-    fetch('./data/conferences.json')
+    fetch('./data/grades.json')
       .then((r) => r.json())
       .then((list: Conf[]) => setKnown(Object.fromEntries(list.map((x) => [x.id, x]))))
       .catch(() => {})

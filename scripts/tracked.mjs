@@ -1,7 +1,7 @@
 // What does the lab track?   node scripts/tracked.mjs
 // The conferences and deadlines people edit on the site live in the shared database and nowhere else, so the
 // daily scripts ask it: a conference added on the site is collected and read from the next run on.
-// (public/data/conferences.json is the KIISE and BK grade list, not the list of what is tracked.)
+// (public/data/grades.json is the KIISE and BK grade list; what is tracked is not in any file.)
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
