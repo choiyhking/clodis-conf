@@ -65,15 +65,14 @@ export interface CcfEdition {
   timezone?: string
   rounds: Round[]
 }
-export interface CrawlEdition {
+/** One edition as the research agent read it off the conference's own site. */
+export interface SiteEdition {
   year: number
   url: string
   rounds: Round[]
   evidence: string[]
   fetchedAt: string
-  firstSeen?: string
-  by?: 'agent' // read by the scheduled research agent instead of the pattern crawler
-  complete?: boolean // the agent found every date of the edition on the page
+  complete: boolean // the agent found every date of the edition on the page
 }
 /** public/data/research.json: what the scheduled research agent read off conference sites. */
 export interface ResearchData {
@@ -83,7 +82,7 @@ export interface ResearchData {
 export interface AutoData {
   generatedAt: string
   ccfddl: Record<string, { title: string; editions: CcfEdition[] }>
-  crawl: Record<string, CrawlEdition[]>
+  site?: Record<string, SiteEdition[]> // not in auto.json: filled in from research.json when both are loaded
 }
 
 // research: being worked on, no venue chosen yet → writing: aimed at a deadline → submitted → accepted / rejected

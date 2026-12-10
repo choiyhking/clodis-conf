@@ -20,7 +20,7 @@ if (!site) {
   process.exit(1)
 }
 const { confs, deadlines } = site
-const auto = load('auto.json', { ccfddl: {}, crawl: {} })
+const auto = load('auto.json', { ccfddl: {} })
 const research = load('research.json', { confs: {} })
 
 const arg = (name, fallback) => {
@@ -42,12 +42,10 @@ for (const c of confs) {
   if (!all && last && isDate(last.checkedAt) && days(today, last.checkedAt) < (HOLD[last.result] ?? 7)) continue
 
   const ccf = (c.ccfddl && auto.ccfddl?.[c.ccfddl]?.editions) || []
-  const crawl = auto.crawl?.[c.id] ?? []
   const stored = deadlines.filter((d) => d.confId === c.id)
   // Every round anyone knows about, tagged with where it came from.
   const known = [
     ...ccf.flatMap((e) => e.rounds.map((r) => ({ ...r, year: e.year, url: e.link, from: 'ccfddl' }))),
-    ...crawl.flatMap((e) => e.rounds.map((r) => ({ ...r, year: e.year, url: e.url, from: 'crawler' }))),
     ...mine.flatMap((e) => (e.rounds ?? []).map((r) => ({ ...r, year: e.year, url: e.url, from: 'agent' }))),
     ...stored.filter((d) => d.status === 'verified').map((d) => ({ abstract: d.abstract, deadline: d.deadline, noti: d.notiEstimated ? '' : d.noti, year: d.year, url: d.url, from: 'verified' })),
   ].filter((r) => isDate(r.deadline))
