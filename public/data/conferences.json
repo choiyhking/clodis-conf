@@ -502,7 +502,7 @@
   "ccfddl": "NW/infocom"
  },
  {
-  "id": "infovis",
+  "id": "vis",
   "acronym": "IEEE VIS",
   "name": "IEEE Visualization and Visual Analytics",
   "area": "CGI",
