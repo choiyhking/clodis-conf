@@ -337,11 +337,6 @@
   "bk": 2,
   "area": "DB"
  },
- "eg": {
-  "acronym": "EG",
-  "kiise": "A",
-  "area": "CGI"
- },
  "emnlp": {
   "acronym": "EMNLP",
   "kiise": "S",
@@ -385,7 +380,9 @@
  },
  "eurographics": {
   "acronym": "Eurographics",
-  "bk": 2
+  "kiise": "A",
+  "bk": 2,
+  "area": "CGI"
  },
  "europar": {
   "acronym": "Europar",
