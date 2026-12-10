@@ -21,5 +21,5 @@ Verified wins over Auto, Auto over Estimated.
 
 - **Supabase** — run `supabase/schema.sql`, turn off "Allow new users to sign up", run `supabase/public-view-and-accounts.sql`, and create the admin account under Authentication → Users. Then put the admin email into `supabase/access.sql`, run it, and turn "Allow new users to sign up" back on. For Google sign-in, make an OAuth client (Web application) in Google Cloud with the redirect URI `https://<project>.supabase.co/auth/v1/callback`, paste its client ID and secret into Authentication → Sign In / Providers → Google, and add the site address under Authentication → URL Configuration.
 - **GitHub Pages** — Settings → Pages → Source: GitHub Actions, and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository variables.
-- **Daily collection** — GitHub Actions runs `scripts/update.mjs` every morning and commits `public/data/auto.json`.
-- **Research agent** — a scheduled Claude task reads the official sites of the conferences the script could not read and writes `public/data/research.json`. Its instructions are in `docs/research-agent.md`.
+- **Daily collection** — GitHub Actions runs `scripts/collect.mjs` every morning and commits `public/data/auto.json`.
+- **Research agent** — a scheduled Claude task reads the official site of every tracked conference once a day and writes `public/data/research.json`. Its instructions are in `docs/research-agent.md`.

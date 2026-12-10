@@ -19,7 +19,7 @@ const STATUS_OPTIONS: FilterOption[] = [
 ]
 const PAST_DAYS = 365 // "Show past" goes back one year; older rows stay in the data but off the table
 
-export default function Schedule() {
+export default function Deadlines() {
   const { rows, data, today, guest } = useStore()
   const COLS = guest ? 10 : 12
   const [q, setQ] = useState('')

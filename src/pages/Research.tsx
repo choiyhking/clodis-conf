@@ -10,7 +10,7 @@ const KINDS: { key: Kind; label: string }[] = [
   { key: 'rej', label: 'Rejected' }, { key: 'acc', label: 'Accepted' },
 ]
 
-export default function Papers() {
+export default function Research() {
   const { data, rows, today, me } = useStore()
   const [paper, setPaper] = useState<Paper | null>(null)
   const [who, setWho] = useState('')

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { APP_NAME, LAB_NAME, sortMembers } from './logic'
+import Deadlines from './pages/Deadlines'
 import Inbox from './pages/Inbox'
 import Lab from './pages/Lab'
-import Papers from './pages/Papers'
-import Schedule from './pages/Schedule'
+import Research from './pages/Research'
 import Timeline from './pages/Timeline'
 import { MODE, signInGoogle, supabase, useStore } from './store'
 import { Avatar, Icon, Modal } from './ui'
@@ -155,9 +155,9 @@ export default function App() {
       </aside>
       <main>
         {error && <p className="error">Something went wrong: {error}</p>}
-        {shownTab === 'deadlines' && <Schedule />}
+        {shownTab === 'deadlines' && <Deadlines />}
         {shownTab === 'timeline' && <Timeline />}
-        {shownTab === 'papers' && <Papers />}
+        {shownTab === 'papers' && <Research />}
         {shownTab === 'inbox' && <Inbox />}
         {shownTab === 'lab' && <Lab />}
       </main>

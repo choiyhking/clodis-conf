@@ -2,7 +2,7 @@
 #  - push to main : deploy code changes
 #  - schedule     : 06:00 KST daily — collect dates, commit what changed, deploy
 #  - manual       : Actions tab → Run workflow
-name: update-and-deploy
+name: collect-and-deploy
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
       # deploy, so a data commit never races with the next push.
       - name: Collect conference dates
         if: github.event_name != 'push'
-        run: npm run update-data
+        run: npm run collect-data
         continue-on-error: true
 
       - name: Commit collected data

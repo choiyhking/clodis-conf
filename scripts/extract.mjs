@@ -1,5 +1,5 @@
 // Turn a conference web page into submission rounds (abstract / deadline / notification).
-// Pure functions, no network: used by update.mjs and easy to test on saved HTML.
+// Pure functions, no network: used by collect.mjs and easy to test on saved HTML.
 
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 }
 const MON = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?'
