@@ -108,7 +108,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try {
       setError('')
       // Collected dates: the daily script's file, with what the research agent read laid over it.
-      Promise.all([getJson<AutoData>('auto.json'), getJson<ResearchData>('research.json').catch(() => null)])
+      Promise.all([getJson<AutoData>('ccfddl.json'), getJson<ResearchData>('research.json').catch(() => null)])
         .then(([a, r]) => setAuto(withResearch(a, r))).catch(() => setAuto(null))
       if (!supabase) {
         const raw = localStorage.getItem(LS_KEY)

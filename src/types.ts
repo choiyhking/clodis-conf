@@ -84,7 +84,7 @@ export interface ResearchData {
 export interface AutoData {
   generatedAt: string
   ccfddl: Record<string, { title: string; editions: CcfEdition[] }>
-  site?: Record<string, SiteEdition[]> // not in auto.json: filled in from research.json when both are loaded
+  site?: Record<string, SiteEdition[]> // not in ccfddl.json: filled in from research.json when both are loaded
 }
 
 // research: being worked on, no venue chosen yet → writing: aimed at a deadline → submitted → accepted / rejected

@@ -20,7 +20,7 @@ if (!site) {
   process.exit(1)
 }
 const { confs, deadlines } = site
-const auto = load('auto.json', { ccfddl: {} })
+const auto = load('ccfddl.json', { ccfddl: {} })
 const research = load('research.json', { confs: {} })
 
 const arg = (name, fallback) => {

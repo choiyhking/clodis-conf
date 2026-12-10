@@ -1,4 +1,4 @@
-// Daily deadline collector. GitHub Actions runs this and commits public/data/auto.json.
+// Daily deadline collector. GitHub Actions runs this and commits public/data/ccfddl.json.
 //
 // It copies the community-maintained ccfddl/ccf-deadlines list: every conference there, with the dates,
 // place and time zone of its recent editions. A conference tracked on the site is linked to its entry by
@@ -80,5 +80,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     process.exit(1)
   }
   console.log('ccfddl conferences:', Object.keys(ccfddl).length)
-  writeFileSync(new URL('auto.json', DATA), JSON.stringify({ generatedAt: new Date().toISOString(), ccfddl }, null, 1))
+  writeFileSync(new URL('ccfddl.json', DATA), JSON.stringify({ generatedAt: new Date().toISOString(), ccfddl }, null, 1))
 }
