@@ -1982,6 +1982,18 @@
   "ccfddl": "DB/sigmod"
  },
  {
+  "id": "sigops-atc",
+  "acronym": "SIGOPS ATC",
+  "name": "ACM SIGOPS Annual Technical Conference",
+  "area": "OS",
+  "kiise": "S",
+  "bk": 3,
+  "tracked": true,
+  "blind": "Double",
+  "owner": "",
+  "ccfddl": "DS/atc"
+ },
+ {
   "id": "snp",
   "acronym": "S&P",
   "name": "IEEE Symposium on Security and Privacy",
@@ -2136,14 +2148,6 @@
   "area": "CGI",
   "kiise": "S",
   "bk": 2
- },
- {
-  "id": "usenix-atc",
-  "acronym": "USENIX ATC",
-  "name": "USENIX Annual Technical Conference",
-  "area": "OS",
-  "kiise": "S",
-  "bk": 3
  },
  {
   "id": "usenix-security",
