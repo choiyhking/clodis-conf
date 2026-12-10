@@ -672,6 +672,7 @@ html { scrollbar-gutter: stable; }
 /* public (signed-out) view and account controls */
 .guest-box { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); }
 .guest-box p { margin: 0; font-size: 12px; }
+.guest-who { display: flex; align-items: center; gap: 8px; }
 .login .link { color: var(--muted); text-decoration: underline; font-size: 12.5px; }
 .login .link { align-self: flex-start; }
 .login .back { margin-top: 8px; }
@@ -1013,7 +1014,7 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .plinks li > :first-child { justify-self: start; max-width: 100%; }
 .plinks input { width: 100%; min-width: 0; }
 @media (max-width: 700px) { .plinks li { grid-template-columns: 1fr; } }
-.guest-box button:not(.link) { width: 100%; }
+.guest-box button:not(.link):not(.ghost) { width: 100%; }
 .lab-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 12.5px; }
 div.me { padding: 7px 6px 7px 10px; background: var(--surface); }
 div.me .ghost { flex: none; width: 28px; height: 28px; padding: 0; color: var(--faint); }

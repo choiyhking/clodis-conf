@@ -115,19 +115,23 @@ export default function App() {
           ))}
         </nav>
         <div className="side-foot">
-          {guest && (
+          {guest && session && (
+            // Signed in with an address the admin has not listed: the same row a member gets, without a name.
             <div className="guest-box">
-              {session ? (
-                <>
-                  <p className="muted">Signed in as {session}. This address is not on the lab list: ask the lab admin to add it.</p>
-                  <button onClick={() => supabase!.auth.signOut()}>Sign out</button>
-                </>
-              ) : (
-                <>
-                  <p className="muted">Public view<br />Deadlines only</p>
-                  {google && <button className="primary" onClick={signInGoogle}>Sign in with Google</button>}
-                </>
-              )}
+              <div className="guest-who">
+                <span className="me-text">
+                  <b>Not on the lab list</b>
+                  <small className="muted" title={session}>{session}</small>
+                </span>
+                <button className="ghost" title="Sign out" aria-label="Sign out" onClick={() => supabase!.auth.signOut()}><Icon name="out" size={15} /></button>
+              </div>
+              <p className="muted">Ask the lab admin to add this address.</p>
+            </div>
+          )}
+          {guest && !session && (
+            <div className="guest-box">
+              <p className="muted">Public view<br />Deadlines only</p>
+              {google && <button className="primary" onClick={signInGoogle}>Sign in with Google</button>}
             </div>
           )}
           {!guest && locked && (
