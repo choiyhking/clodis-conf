@@ -4,6 +4,7 @@
 //   Warnings  printed, exit 0: each may be a mistake or may be fine. Look at every one, fix it or say why
 //             it stands in the report.
 //   Changes   what differs from the last commit, for the report (old → new).
+//   Not read  conferences whose page has not been read for some days, for the report.
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -30,6 +31,7 @@ const thisYear = new Date().getFullYear()
 const NOTI_WITHIN = 240
 const ABSTRACT_WITHIN = 60
 const SAME_ROUND = 14 // two rounds this close are usually one deadline and its extension
+const STALE = 3 // days without a reading before a conference is named: its page keeps failing to load
 
 // A place is "City, Country"; with a state or province code for the USA and Canada.
 const ONE_NAME = new Set(['Virtual', 'Singapore', 'Hong Kong', 'Macau', 'Monaco', 'Luxembourg'])
@@ -190,5 +192,14 @@ if (before?.confs) {
   for (const [id, now] of Object.entries(data.confs)) for (const e of now) if (!(before.confs[id] ?? []).some((o) => o.year === e.year)) added += e.rounds.length || 1
   console.log(`Changes since the last commit: ${changes.length} date(s) or place(s) changed, ${added} new.` + changes.map((c) => '\n  ' + c).join(''))
 }
+// Conferences nobody has read lately. A page that could not be read leaves its entry as it was, so only the
+// date of the last reading shows that it is being missed day after day.
+const today = new Date().toISOString().slice(0, 10)
+const stale = Object.entries(data.confs)
+  .map(([id, editions]) => [id, Math.max(0, gap(today, editions.map((e) => e.checkedAt).sort().pop() ?? today))])
+  .filter(([, days]) => days >= STALE).sort((a, b) => b[1] - a[1])
+const never = ids ? [...ids].filter((id) => !(data.confs[id] ?? []).length).sort() : []
+if (stale.length) console.log(`Not read for ${STALE} days or more: ` + stale.map(([id, days]) => `${id} (${days} days)`).join(', '))
+if (never.length) console.log(`Never read: ${never.join(', ')}`)
 if (warnings.length) console.log(`Warnings (${warnings.length}): look at each one, fix it or say in the report why it stands.\n` + warnings.map((w) => '  ' + w).join('\n'))
 console.log(`site-readings.json is fine: ${Object.keys(data.confs).length} conferences, ${Object.values(data.confs).flat().length} editions.`)

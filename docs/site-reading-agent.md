@@ -62,6 +62,9 @@ like the dates the daily script collects. This file is the task's instructions.
      unless the page really no longer states it. Two rounds a few days apart: keep only the new date when one
      is the other extended. A warning that stands after you looked goes in the report with the reason.
    - **Changes since the last commit** (old → new): copy these into the report.
+   - **Not read for 3 days or more**, and **Never read**: conferences whose page keeps failing to load, or
+     that have no entry yet. On the last check of the run, copy both lists into the report with the number
+     of days; a lab member has to look at those by hand.
 6. Do steps 4 and 5 and this one after every 20 conferences or so and once more at the end, so finished work
    is kept if the run ends early. `git status` must show only `public/data/site-readings.json` as changed. Commit with the message
    `data: site-reading agent read N conference sites` and push to `main`. If the push is rejected, run
