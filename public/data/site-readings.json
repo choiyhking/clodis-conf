@@ -26,6 +26,31 @@
       "noti": "2027-05-03"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://icml.cc/Conferences/2026/Dates",
+    "checkedAt": "2026-12-11",
+    "place": "Seoul, South Korea",
+    "eventStart": "2026-07-06",
+    "eventEnd": "2026-07-11",
+    "evidence": [
+     "Abstract Submission Deadline Jan 23 '26 (Anywhere on Earth)",
+     "Full Paper Submission Deadline Jan 28 '26 (Anywhere on Earth)",
+     "Author Notification Apr 30 '26 (Anywhere on Earth)",
+     "Abstract submission deadline: January 23, 2026 AoE (Jan 24, 2026, 12 Noon UTC-0).",
+     "Full paper submission deadline: January 28, 2026 AoE (Jan 29, 2026, 12 Noon UTC-0).",
+     "Seoul, South Korea",
+     "July 6th - 11th, 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-01-23",
+      "deadline": "2026-01-28",
+      "tz": "AoE",
+      "noti": "2026-04-30"
+     }
+    ]
    }
   ],
   "imc": [
@@ -57,6 +82,39 @@
       "abstract": "2027-03-31",
       "deadline": "2027-04-07",
       "noti": "2027-07-22"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://conferences.sigcomm.org/imc/2026/cfp/",
+    "checkedAt": "2026-12-11",
+    "place": "Karlsruhe, Germany",
+    "eventStart": "2026-10-12",
+    "eventEnd": "2026-10-16",
+    "evidence": [
+     "Cycle 1 Deadline",
+     "Paper registration (with abstract)\tNovember 13, 2025",
+     "Paper submission\tNovember 20, 2025",
+     "Early reject notification\tFebruary 3, 2026",
+     "Notification\tMarch 17, 2026",
+     "Cycle 2 Deadline",
+     "Paper registration (with abstract, including invited papers to Replicability Track)\tApril 22, 2026",
+     "Paper submission (including invited papers to Replicability Track)\tApril 29, 2026",
+     "Early reject notification\tJune 25, 2026",
+     "Notification\tAugust 4, 2026",
+     "The ACM IMC 2026 conference will be held from October 12-16, 2026 in Karlsruhe, Germany."
+    ],
+    "rounds": [
+     {
+      "abstract": "2025-11-13",
+      "deadline": "2025-11-20",
+      "noti": "2026-03-17"
+     },
+     {
+      "abstract": "2026-04-22",
+      "deadline": "2026-04-29",
+      "noti": "2026-08-04"
      }
     ]
    }
@@ -159,6 +217,30 @@
       "deadline": "2027-02-08",
       "time": "23:59",
       "tz": "AoE"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://www.podc.org/podc2026/call-for-papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Egham, UK",
+    "eventStart": "2026-07-06",
+    "eventEnd": "2026-07-10",
+    "evidence": [
+     "All deadlines are at 23:59 AoE.",
+     "Abstract submission: February 11, 2026",
+     "Full paper submission: February 16, 2026",
+     "Notification: April 29, 2026",
+     "PODC 2026 will be held at Royal Holloway, University of London in Egham, England, on July 6-10, 2026."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-02-11",
+      "deadline": "2026-02-16",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-04-29"
      }
     ]
    }
@@ -338,6 +420,45 @@
       "noti": "2027-09-10"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://conferences.sigcomm.org/co-next/2026/#!/cfp",
+    "checkedAt": "2026-12-11",
+    "place": "Utrecht, Netherlands",
+    "eventStart": "2026-12-07",
+    "eventEnd": "2026-12-10",
+    "evidence": [
+     "Paper Registration: December 5th, 2025",
+     "Paper Submission: December 12th, 2025",
+     "Early reject notification: February, 2026",
+     "Notification of Acceptance: March 31st, 2026",
+     "Final decision: June 22nd, 2026",
+     "Paper Registration: May 29th, 2026",
+     "Paper Submission: June 5th, 2026",
+     "Early reject notification: July, 2026",
+     "Notification of Acceptance: September 11th, 2026",
+     "Final decision: December 15th, 2026",
+     "All deadline times are at 24:00 Anywhere on Earth (AoE).",
+     "Jaarbeurs Convention Centre, Utrecht, The Netherlands",
+     "December 7-10, 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2025-12-05",
+      "deadline": "2025-12-12",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-03-31"
+     },
+     {
+      "abstract": "2026-05-29",
+      "deadline": "2026-06-05",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-09-11"
+     }
+    ]
    }
   ],
   "aamas": [
@@ -388,6 +509,38 @@
       "noti": "2027-03-12"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://dipsa-qub.github.io/ICS2026-webpage/call-for/call-for-papers.html",
+    "checkedAt": "2026-12-11",
+    "place": "Belfast, UK",
+    "eventStart": "2026-07-06",
+    "eventEnd": "2026-07-09",
+    "evidence": [
+     "Important dates (Cycle 1)",
+     "Abstract submission: December 9th, 2025 –> submission closed",
+     "Paper submission: December 16th, 2025 –> submission closed",
+     "Author notification: Feb 24th, 2026",
+     "Important dates (Cycle 2)",
+     "Abstract submission: February 2nd, 2026 –> submission closed",
+     "Paper submission: February 9th, 2026 –> submission closed",
+     "Author notification: April 6th, 2026",
+     "6-9 July 2026",
+     "Belfast, Northern Ireland, United Kingdom"
+    ],
+    "rounds": [
+     {
+      "abstract": "2025-12-09",
+      "deadline": "2025-12-16",
+      "noti": "2026-02-24"
+     },
+     {
+      "abstract": "2026-02-02",
+      "deadline": "2026-02-09",
+      "noti": "2026-04-06"
+     }
+    ]
    }
   ],
   "ase": [
@@ -411,6 +564,27 @@
       "abstract": "2027-03-04",
       "deadline": "2027-03-10",
       "noti": "2027-06-10"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://conf.researchr.org/dates/ase-2026",
+    "checkedAt": "2026-12-11",
+    "place": "Munich, Germany",
+    "eventStart": "2026-10-12",
+    "eventEnd": "2026-10-16",
+    "evidence": [
+     "Thu 26 Mar 2026 Research Papers Paper Submission",
+     "Mon 25 May 2026 Research Papers Early Rejection Notification",
+     "Thu 18 Jun 2026 Research Papers Initial Notification",
+     "Wed 29 Jul 2026 Research Papers Notification (major revisions)",
+     "ASE 2026 will take place from October 12 to October 16, 2026, at the Holiday Inn Munich – City Centre hotel, in Munich, Germany."
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-03-26",
+      "noti": "2026-06-18"
      }
     ]
    }
@@ -523,6 +697,30 @@
       "tz": "AoE"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://ispass.org/ispass2026/main.php",
+    "checkedAt": "2026-12-11",
+    "place": "Seoul, South Korea",
+    "eventStart": "2026-04-26",
+    "eventEnd": "2026-04-28",
+    "evidence": [
+     "Paper abstract submission deadline: December 5, 2025 → December 8, 2025, 5:00:00 PM, EST",
+     "Full submission deadline: December 12, 2025 → December 15, 2025, 5:00:00 PM, EST",
+     "Paper notification: February 23, 2026",
+     "April 26-28, 2026",
+     "Seoul, South Korea"
+    ],
+    "rounds": [
+     {
+      "abstract": "2025-12-08",
+      "deadline": "2025-12-15",
+      "time": "17:00",
+      "tz": "EST",
+      "noti": "2026-02-23"
+     }
+    ]
    }
   ],
   "middleware": [
@@ -565,6 +763,28 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://www.acsac.org/2026/submissions/papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Los Angeles, CA, USA",
+    "eventStart": "2026-12-07",
+    "eventEnd": "2026-12-11",
+    "evidence": [
+     "Paper Submissions: May 26 (23:59 AoE) — firm deadline",
+     "Early Rejection Notification: July 13",
+     "Acceptance Notification: September 8",
+     "December 7-11, 2026 • Los Angeles, California, USA"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-05-26",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-09-08"
+     }
+    ]
    }
   ],
   "vldb": [
@@ -599,6 +819,93 @@
       "time": "17:00",
       "tz": "PT",
       "noti": "2027-04-15"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://vldb.org/2026/important-dates.html",
+    "checkedAt": "2026-12-11",
+    "place": "Boston, MA, USA",
+    "eventStart": "2026-08-31",
+    "eventEnd": "2026-09-04",
+    "evidence": [
+     "All deadlines below are 5 p.m. PT, unless otherwise noted.",
+     "Research Track | Submissions Open: 23rd of every month starting March 2025 | Submissions Deadline: 1st of every month until March 2026 | Notifications: 15th of the next month following the deadline",
+     "The VLDB 2026 conference will take place from Aug 31st to 4th September, 2026 in Boston, MA, USA."
+    ],
+    "rounds": [
+     {
+      "deadline": "2025-04-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2025-05-15"
+     },
+     {
+      "deadline": "2025-05-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2025-06-15"
+     },
+     {
+      "deadline": "2025-06-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2025-07-15"
+     },
+     {
+      "deadline": "2025-07-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2025-08-15"
+     },
+     {
+      "deadline": "2025-08-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2025-09-15"
+     },
+     {
+      "deadline": "2025-09-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2025-10-15"
+     },
+     {
+      "deadline": "2025-10-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2025-11-15"
+     },
+     {
+      "deadline": "2025-11-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2025-12-15"
+     },
+     {
+      "deadline": "2025-12-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-01-15"
+     },
+     {
+      "deadline": "2026-01-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-02-15"
+     },
+     {
+      "deadline": "2026-02-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-03-15"
+     },
+     {
+      "deadline": "2026-03-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-04-15"
      }
     ]
    }
@@ -636,6 +943,45 @@
       "noti": "2027-07-14"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html",
+    "checkedAt": "2026-12-11",
+    "place": "The Hague, Netherlands",
+    "eventStart": "2026-11-15",
+    "eventEnd": "2026-11-19",
+    "evidence": [
+     "All submissions must be received by 11:59 PM AoE (UTC-12) on the day of the corresponding deadline.",
+     "First Review Cycle",
+     "Abstract submission deadline Jan 7, 2026 (Mandatory: all papers must have an abstract submitted by this date)",
+     "Full paper submission deadline Jan 14, 2026",
+     "Notification of early-rejection papers Feb 20, 2026",
+     "Author notification Apr 9, 2026",
+     "Second Review Cycle",
+     "Abstract submission deadline Apr 22, 2026 (Mandatory: all papers must have a title, an abstract submitted and a track selected by this date)",
+     "Full paper submission deadline Apr 29, 2026",
+     "Notification of early-rejection papers June 3, 2026 June 10, 2026 June 12, 2026",
+     "Author notification July 17, 2026",
+     "November 15-19, 2026",
+     "The Hague, The Netherlands."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-01-07",
+      "deadline": "2026-01-14",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-04-09"
+     },
+     {
+      "abstract": "2026-04-22",
+      "deadline": "2026-04-29",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-07-17"
+     }
+    ]
    }
   ],
   "cloud": [
@@ -647,6 +993,25 @@
      "Our site is coming soon"
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://services.conferences.computer.org/2026/cloud/cloud-call-for-papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Sydney, Australia",
+    "eventStart": "2026-07-13",
+    "eventEnd": "2026-07-18",
+    "evidence": [
+     "Paper Submission: 08 March, 2026 22 March, 2026 (extended and firm)",
+     "Acceptance Notifications: 10 May, 2026",
+     "13-18 July 2026, Sydney, Australia"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-03-22",
+      "noti": "2026-05-10"
+     }
+    ]
    }
   ],
   "cluster": [
@@ -661,6 +1026,29 @@
      "September 21st-24th, 2027, Rennes, France."
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://clustercomp.org/2026/papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Alexandria, VA, USA",
+    "eventStart": "2026-09-22",
+    "eventEnd": "2026-09-25",
+    "evidence": [
+     "Abstract submission: April 23, 2026 May 7, 2026 AoE",
+     "Full Papers submission: April 30, 2026 May 7, 2026 AoE",
+     "Paper Acceptance Notification: July 5, 2026 AoE",
+     "Conference: 22 - 25 September, 2026",
+     "For IEEE Cluster 2026, which will be held September 22-25, 2026 in Alexandria, Virginia, United States of America, we again solicit high-quality original work that advances the state-of-the-art in clusters and closely related fields."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-07",
+      "deadline": "2026-05-07",
+      "tz": "AoE",
+      "noti": "2026-07-05"
+     }
+    ]
    }
   ],
   "disc": [
@@ -673,6 +1061,31 @@
      "DISC 2027 will be held in Lisbon, Portugal. More details will follow soon."
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://www.disc-conference.org/wp/disc2026/call-for-papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Rome, Italy",
+    "eventStart": "2026-11-09",
+    "eventEnd": "2026-11-13",
+    "evidence": [
+     "Paper registration: May 27, 2026",
+     "Submission deadline: June 1, 2026",
+     "Notification: August 5, 2026",
+     "All deadlines are at 23:59 AoE.",
+     "November 9-13, 2026",
+     "Rome, Italy"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-27",
+      "deadline": "2026-06-01",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-08-05"
+     }
+    ]
    }
   ],
   "europar": [
@@ -688,6 +1101,29 @@
      "Groningen: The Capital of the North of Netherlands"
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://2026.euro-par.org/calls/papers",
+    "checkedAt": "2026-12-11",
+    "place": "Pisa, Italy",
+    "eventStart": "2026-08-24",
+    "eventEnd": "2026-08-28",
+    "evidence": [
+     "Abstract Submission:  27 February 2026   6 March 2026 (AoE) (extended deadline)",
+     "Paper Submission:        6 March 2026   13 March 2026 (AoE) (extended firm deadline)",
+     "Author Notification: 30 April 2026",
+     "24 – 28 August 2026",
+     "Pisa, Italy"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-03-06",
+      "deadline": "2026-03-13",
+      "tz": "AoE",
+      "noti": "2026-04-30"
+     }
+    ]
    }
   ],
   "fase": [
@@ -699,6 +1135,29 @@
      "iFS becomes a part of ETAPS as a merger of FASE and iFM."
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://etaps.org/2026/cfp/",
+    "checkedAt": "2026-12-11",
+    "place": "Turin, Italy",
+    "eventStart": "2026-04-11",
+    "eventEnd": "2026-04-16",
+    "evidence": [
+     "All the dates are AoE (Anywhere on Earth).",
+     "Submission deadline for TACAS, FoSSaCS, FASE: October 16, 2025",
+     "Paper notification and TACAS mandatory artifact notification: December 22, 2025",
+     "Turin, Italy, April 11–16, 2026",
+     "Main Conference: April 13–16, 2026",
+     "SATELLITE EVENTS (April 11–12, 2026)"
+    ],
+    "rounds": [
+     {
+      "deadline": "2025-10-16",
+      "tz": "AoE",
+      "noti": "2025-12-22"
+     }
+    ]
    }
   ],
   "esorics": [
@@ -725,6 +1184,39 @@
       "time": "23:59",
       "tz": "AoE",
       "noti": "2027-06-12"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://sites.google.com/di.uniroma1.it/esorics2026/call-for/papers",
+    "checkedAt": "2026-12-11",
+    "place": "Rome, Italy",
+    "eventStart": "2026-09-14",
+    "eventEnd": "2026-09-18",
+    "evidence": [
+     "All submissions must be received by 11:59 p.m. anywhere on earth Time on the day of the corresponding deadline.",
+     "Winter Cycle",
+     "Full Paper Submission Deadline: January 09, 2026 (firm)",
+     "Notification of Acceptance: March 10, 2026",
+     "Spring Cycle",
+     "Full Paper Submission Deadline: April 21, 2026 (firm)",
+     "Notification of Acceptance: June 12, 2026",
+     "Rome, Italy",
+     "September 14-18, 2026."
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-01-09",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-03-10"
+     },
+     {
+      "deadline": "2026-04-21",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-06-12"
      }
     ]
    }
@@ -781,6 +1273,30 @@
      "More details, including Call for Papers, coming soon!"
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://icpp2026.github.io/call-for-papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Singapore",
+    "eventStart": "2026-09-28",
+    "eventEnd": "2026-10-01",
+    "evidence": [
+     "Important Deadlines (AoE)",
+     "Abstract Submission: April 24, 2026",
+     "Paper Submission: May 1, 2026",
+     "Author Notiﬁcation: June 30, 2026",
+     "Conference: September 28 - October 1, 2026",
+     "ICPP 2026 will be held in Singapore from September 28 - October 1, 2026."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-04-24",
+      "deadline": "2026-05-01",
+      "tz": "AoE",
+      "noti": "2026-06-30"
+     }
+    ]
    }
   ],
   "icws": [
@@ -792,6 +1308,26 @@
      "Our site is coming soon"
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://services.conferences.computer.org/2026/icws/icws-call-for-papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Sydney, Australia",
+    "eventStart": "2026-07-13",
+    "eventEnd": "2026-07-18",
+    "evidence": [
+     "ICWS 2026 - CALL FOR PAPERS",
+     "22 March, 2026 (extended and firm)",
+     "Acceptance Notifications: 10 May, 2026",
+     "13-18 July 2026, Sydney, Australia"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-03-22",
+      "noti": "2026-05-10"
+     }
+    ]
    }
   ],
   "hipc": [
@@ -801,6 +1337,31 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://hipc.org/papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Bengaluru, India",
+    "eventStart": "2026-12-16",
+    "eventEnd": "2026-12-19",
+    "evidence": [
+     "Abstract Submission: July 01, 2026 (Wednesday)",
+     "Paper Submission (double-blind): July 08, 2026 (Wednesday)",
+     "Author Notification: September 18, 2026 (Friday)",
+     "Shepherded Paper Submission: October 2, 2026 (Friday)",
+     "Final Author Notification: October 9, 2026 (Friday)",
+     "*All deadlines are in Anywhere on Earth (AoE)",
+     "It will be an in-person event in Bengaluru, India, from December 16 to December 19, 2026."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-07-01",
+      "deadline": "2026-07-08",
+      "tz": "AoE",
+      "noti": "2026-09-18"
+     }
+    ]
    }
   ],
   "vis": [
@@ -828,6 +1389,32 @@
       "noti": "2027-06-06"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://ieeevis.org/year/2026/info/call-participation/call-for-participation/",
+    "checkedAt": "2026-12-11",
+    "place": "Boston, MA, USA",
+    "eventStart": "2026-11-09",
+    "eventEnd": "2026-11-13",
+    "evidence": [
+     "All deadlines are at 11:59pm (23:59) AoE Anywhere on Earth (AoE).",
+     "Abstract submission (MANDATORY)\tMarch 21, 2026",
+     "Paper submission\tMarch 31, 2026",
+     "Notification of results of first review cycle\tJune 6, 2026",
+     "Final notification\tJuly 15, 2026",
+     "November 9 to 13 in Boston",
+     "In 2026, the conference returns to the United States, and we look forward to welcoming you to Boston, MA!"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-03-21",
+      "deadline": "2026-03-31",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-06-06"
+     }
+    ]
    }
   ],
   "iiswc": [
@@ -837,6 +1424,30 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://iiswc.org/iiswc2026/cfp.html",
+    "checkedAt": "2026-12-11",
+    "place": "Boulder, CO, USA",
+    "eventStart": "2026-09-27",
+    "eventEnd": "2026-09-29",
+    "evidence": [
+     "Abstract Submission: May 14, 2026, 11:59 PM, AoE",
+     "Paper Submission Deadline (firm): May 21, 2026, 11:59 PM, AoE (no extensions possible)",
+     "Author Notification: July 27, 2026",
+     "IISWC 2026, to be held in Boulder, CO, USA, invites manuscripts",
+     "Call for Papers - IISWC 2026 September 27th-September 29th, 2026 Boulder"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-14",
+      "deadline": "2026-05-21",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-07-27"
+     }
+    ]
    }
   ],
   "micro": [
@@ -865,6 +1476,29 @@
       "noti": "2027-07-01"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://sc26.supercomputing.org/program/papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Chicago, IL, USA",
+    "eventStart": "2026-11-15",
+    "eventEnd": "2026-11-20",
+    "evidence": [
+     "1 APR 2026 Abstract Submissions Close",
+     "8 APR 2026 Paper Submissions Close (No Extensions)",
+     "8–11 JUN 2026 Review/Rebuttal Period",
+     "1 JUL 2026 Notifications Sent",
+     "Program Sunday–Friday 15–20 November 2026",
+     "We look forward to seeing you in Chicago or remotely via the Digital Experience."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-04-01",
+      "deadline": "2026-04-08",
+      "noti": "2026-07-01"
+     }
+    ]
    }
   ],
   "raid": [
@@ -877,6 +1511,28 @@
      "The 30th symposium will be held in Chicago. More details will be announced here as they become available."
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://raid2026.org/call.html",
+    "checkedAt": "2026-12-11",
+    "place": "Lancaster, UK",
+    "eventStart": "2026-10-11",
+    "eventEnd": "2026-10-14",
+    "evidence": [
+     "Submission Deadline April 16th 2026, 11:59:59pm, anywhere on earth (UTC-12)",
+     "Notification to Authors July 10th 2026",
+     "Conference Dates Oct 11-14, 2026",
+     "Oct 11–14, 2026 · Lancaster, UK"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-04-16",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-07-10"
+     }
+    ]
    }
   ],
   "sec": [
@@ -892,6 +1548,29 @@
      "Conference (tentative) Dec 7–10, 2027"
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://acm-ieee-sec.org/2026/call_for_papers.php",
+    "checkedAt": "2026-12-11",
+    "place": "Santa Clara, CA, USA",
+    "eventStart": "2026-10-13",
+    "eventEnd": "2026-10-16",
+    "evidence": [
+     "Abstract registration\tApril 24, 2026 May 8, 2026",
+     "Paper submission\tMay 1, 2026 May 8, 2026",
+     "Rebuttal period\tJuly 18-22, 2026",
+     "Notification of acceptance\tJuly 29, 2026",
+     "Oct 13-16, 2026   Santa Clara University, CA, USA",
+     "Conference dates: October 13-16, 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-08",
+      "deadline": "2026-05-08",
+      "noti": "2026-07-29"
+     }
+    ]
    }
   ],
   "neurips": [
@@ -916,6 +1595,34 @@
      "Main Conference Wednesday, December 1 – Friday, December 3, 2027"
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://2026.rtss.org/submissions/dates/",
+    "checkedAt": "2026-12-11",
+    "place": "Yokohama, Japan",
+    "eventStart": "2026-12-08",
+    "eventEnd": "2026-12-11",
+    "evidence": [
+     "All deadlines are anywhere on Earth (AoE). All dates are for 2026.",
+     "Abstract Submission Deadline ● Main Conference May 21 (firm)",
+     "Paper Submission Deadline ● Main Conference May 26 (firm)",
+     "Notification ● Main Conference July 25",
+     "an abstract submission deadline on Thursday, May 21, 2026 (anywhere on Earth), and",
+     "a paper submission deadline on Tuesday, May 26, 2026 (anywhere on Earth).",
+     "Authors will be informed of the outcome of Stage 1 on June 24, when they will be notified whether their paper will proceed to the rebuttal stage or receive an early-reject decision.",
+     "Hot Topic Day: December 8, 2026",
+     "Conference: December 9-11, 2026",
+     "RTSS’26 will take place in Yokohama, Japan."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-21",
+      "deadline": "2026-05-26",
+      "tz": "AoE",
+      "noti": "2026-07-25"
+     }
+    ]
    }
   ],
   "hpdc": [
@@ -941,6 +1648,30 @@
       "noti": "2027-03-30"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://hpdc.sci.utah.edu/2026/calls-cfp.html",
+    "checkedAt": "2026-12-11",
+    "place": "Cleveland, OH, USA",
+    "eventStart": "2026-07-13",
+    "eventEnd": "2026-07-16",
+    "evidence": [
+     "Important Dates AoE",
+     "January 29, 2026. Abstract Registration (Technical Papers)",
+     "February 5, 2026. (Firm) Paper Submission Deadline (Technical Papers)",
+     "March 31, 2026. Notification of Acceptance (Technical Papers)",
+     "July 13-16, 2026",
+     "Cleveland, OH, USA"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-01-29",
+      "deadline": "2026-02-05",
+      "tz": "AoE",
+      "noti": "2026-03-31"
+     }
+    ]
    }
   ],
   "sosp": [
@@ -955,6 +1686,29 @@
      "33 2027 Nov 30-Dec 3 Vancouver, BC Canada Proceedings of the 33rd ACM Symposium on Operating Systems Principles, November 30-December 3, 2027, Vancouver, BC Canada."
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
+    "checkedAt": "2026-12-11",
+    "place": "Prague, Czechia",
+    "eventStart": "2026-09-29",
+    "eventEnd": "2026-10-02",
+    "evidence": [
+     "Deadline to register abstracts\tMarch 26, 2026 (AoE)\tHotCRP Submission Site",
+     "Submission deadline\tApril 1, 2026 (AoE)\tHotCRP Submission Site",
+     "Author notification\tJuly 3rd, 2026",
+     "Clarion Congress Hotel Prague, Prague, Czechia",
+     "September 29th - October 2nd, 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-03-26",
+      "deadline": "2026-04-01",
+      "tz": "AoE",
+      "noti": "2026-07-03"
+     }
+    ]
    }
   ],
   "srds": [
@@ -970,6 +1724,31 @@
      "Authors can find deadlines and manuscript requirements in the call for papers."
     ],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://srds-conference.org/2026/index.php/call-for-papers/index.html",
+    "checkedAt": "2026-12-11",
+    "place": "Rome, Italy",
+    "eventStart": "2026-09-22",
+    "eventEnd": "2026-09-24",
+    "evidence": [
+     "(All deadlines are at 23:59 AOE)",
+     "Abstract Submission: April 24th, 2026 May 1st, 2026",
+     "Full Paper Submission: May 1st, 2026 May 8th, 2026",
+     "Notification to Authors: July 3rd, 2026",
+     "Conference dates: September 22nd – September 24th, 2026",
+     "Rome, Italy"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-01",
+      "deadline": "2026-05-08",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-07-03"
+     }
+    ]
    }
   ],
   "systor": [
@@ -979,6 +1758,28 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://www.systor.org/2026/cfp/",
+    "checkedAt": "2026-12-11",
+    "place": "Virtual",
+    "eventStart": "2026-09-08",
+    "eventEnd": "2026-09-09",
+    "evidence": [
+     "Paper Submission\tMonday, May 25, 2026 (23:59 AoE) Thursday, May 21, 2026",
+     "Acceptance Notification\tMonday, July 13, 2026",
+     "Systor 2026 will be held virtually on September 8–9, warmed-up by the Israeli Systems & AI (ISAI) workshop, which will be held physically on September 7.",
+     "Virtual Conference\tSeptember 8-9, 2026"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-05-25",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-07-13"
+     }
+    ]
    }
   ],
   "sacmat": [
@@ -1034,6 +1835,29 @@
       "noti": "2027-06-19"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://conferences.computer.org/IC2E/2026/cfp-main.html",
+    "checkedAt": "2026-12-11",
+    "place": "Santa Clara, CA, USA",
+    "eventStart": "2026-10-13",
+    "eventEnd": "2026-10-15",
+    "evidence": [
+     "Abstract submission deadline: April 17th, 2025 May 8th, 2026 (AoE, firm deadline)",
+     "Full and short paper submission deadline: April 24th, 2026 May 15th, 2026 (AoE, firm deadline)",
+     "Author notification and start of shepherding phase: June 23rd, 2026 July 14th, 2026",
+     "October 13th-15th, 2026",
+     "Santa Clara, California, USA"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-08",
+      "deadline": "2026-05-15",
+      "tz": "AoE",
+      "noti": "2026-07-14"
+     }
+    ]
    }
   ],
   "ecai": [
@@ -1083,6 +1907,30 @@
       "time": "23:59",
       "tz": "AoE",
       "noti": "2027-08-16"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://icdm2026.neu.edu.cn/CallforResearchTrack/list.htm",
+    "checkedAt": "2026-12-11",
+    "place": "Shenyang, China",
+    "eventStart": "2026-11-12",
+    "eventEnd": "2026-11-15",
+    "evidence": [
+     "Paper Submission Deadline: June 6, 2026",
+     "Author Notifications: August 16, 2026",
+     "All times are at 11:59PM AOE (Anywhere on Earth)",
+     "There is no separate abstract submission deadline, and submissions are not categorized as long or short papers at the time of submission.",
+     "November 12-15, 2026",
+     "Shenyang, China"
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-06-06",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-08-16"
      }
     ]
    }
@@ -1506,6 +2354,44 @@
       "noti": "2026-11-19"
      }
     ]
+   },
+   {
+    "year": 2026,
+    "url": "https://www.sigmobile.org/mobicom/2026/cfp.html",
+    "checkedAt": "2026-12-11",
+    "place": "Austin, TX, USA",
+    "eventStart": "2026-10-26",
+    "eventEnd": "2026-10-30",
+    "evidence": [
+     "Summer Deadlines",
+     "Abstract Registration\tAugust 27, 2025 23:59 AoE",
+     "Paper Submission\tSeptember 3, 2025 23:59 AoE",
+     "Early Rejection Notification\tOctober 28, 2025",
+     "Final Notifications\tNovember 24, 2025",
+     "Winter Deadlines",
+     "Abstract Registration\tMarch 6, 2026 23:59 AoE",
+     "Paper Submission\tMarch 13, 2026 23:59 AoE",
+     "Early Rejection Notification\tMay 21, 2026",
+     "Final Notifications\tJune 29, 2026",
+     "[ June 22, 2026 ] - Winter Cycle Notification is Updated to June 29, 2026",
+     "Oct 26-30, 2026, Austin, Texas, USA"
+    ],
+    "rounds": [
+     {
+      "abstract": "2025-08-27",
+      "deadline": "2025-09-03",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2025-11-24"
+     },
+     {
+      "abstract": "2026-03-06",
+      "deadline": "2026-03-13",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-06-29"
+     }
+    ]
    }
   ],
   "msr": [
@@ -1756,6 +2642,41 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://acmsocc.org/2026/papers.html",
+    "checkedAt": "2026-12-11",
+    "place": "Singapore",
+    "eventStart": "2026-11-18",
+    "eventEnd": "2026-11-20",
+    "evidence": [
+     "Please note that all deadlines below use the Anywhere on Earth (AoE) timezone.",
+     "Abstract deadline: February 6, 2026 (23:59)",
+     "Submission deadline: February 13, 2026 (23:59)",
+     "Author Notification: April 29, 2026",
+     "Abstract deadline: July 7, 2026 (23:59)",
+     "Submission deadline: July 14, 2026 (23:59)",
+     "Author Notification: September 26, 2026",
+     "Conference dates: November 18-20, 2026",
+     "Shangri-La Rasa Sentosa Resort, Sentosa, Singapore"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-02-06",
+      "deadline": "2026-02-13",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-04-29"
+     },
+     {
+      "abstract": "2026-07-07",
+      "deadline": "2026-07-14",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-09-26"
+     }
+    ]
    }
   ],
   "asiaccs": [
@@ -1811,6 +2732,29 @@
       "deadline": "2027-01-13",
       "noti": "2027-04-18",
       "tz": "AoE"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://icdcs2026.icdcs.org/calls/call-for-papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Seoul, South Korea",
+    "eventStart": "2026-06-22",
+    "eventEnd": "2026-06-25",
+    "evidence": [
+     "Paper Deadline Dates (Time zone: Anywhere on Earth (AoE))",
+     "Paper Abstract Registration: January 21, 2026",
+     "Paper Submission Due: January 21, 2026",
+     "Author Notification: April 27, 2026",
+     "The 46th IEEE ICDCS 2026 will be held in person from June 22–25, 2026, and we are looking forward to seeing you in Seoul, South Korea!"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-01-21",
+      "deadline": "2026-01-21",
+      "tz": "AoE",
+      "noti": "2026-04-27"
      }
     ]
    }
@@ -1904,6 +2848,33 @@
       "time": "23:59",
       "tz": "AoE",
       "noti": "2027-03-06"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://sigmobile.org/mobisys/2026/call_for_papers/",
+    "checkedAt": "2026-12-11",
+    "place": "Cambridge, UK",
+    "eventStart": "2026-06-21",
+    "eventEnd": "2026-06-25",
+    "evidence": [
+     "Abstract Registration\tNovember 28, 2025 23:59 AoE",
+     "Paper Submission\tDecember 5, 2025 23:59 AoE",
+     "Early Rejection Notification\tJanuary 26, 2026",
+     "Final Decision Notification\tMarch 2, 2026",
+     "Location: Cambridge, UK",
+     "IoT Day\tJune 21, 2026",
+     "Main Conference\tJune 22 - 24, 2026",
+     "Workshops\tJune 25, 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2025-11-28",
+      "deadline": "2025-12-05",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-03-02"
      }
     ]
    }
@@ -2171,6 +3142,30 @@
     "checkedAt": "2026-12-10",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://cikm2026.diag.uniroma1.it/",
+    "checkedAt": "2026-12-11",
+    "place": "Rome, Italy",
+    "eventStart": "2026-11-07",
+    "eventEnd": "2026-11-11",
+    "evidence": [
+     "All deadlines are at 11:59pm in the Anywhere on Earth (AoE) time zone.",
+     "May 16, 2026 Full Research Papers Abstract Deadline",
+     "May 23, 2026 Full Research Papers Submission Deadline",
+     "August 7, 2026 Notification (for Full, Short, Industry Day, Applied Research, Resource, Demo, Short, PhD Symposium)",
+     "November 7-11, 2026 | Rome, ITALY"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-16",
+      "deadline": "2026-05-23",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-08-07"
+     }
+    ]
    }
   ],
   "mascots": [
@@ -2180,6 +3175,27 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://mascots26.iitis.pl/dates/",
+    "checkedAt": "2026-12-11",
+    "place": "Genoa, Italy",
+    "eventStart": "2026-10-20",
+    "eventEnd": "2026-10-22",
+    "evidence": [
+     "Paper submission deadline:  May 17th, 2026 June 5th (extended)",
+     "Notifications: August 7th, 2026",
+     "The deadline for paper submissions is May 17th, 2026 June 5th (extended) AoE.",
+     "The 34th edition of this conference will take place on October 20-22, 2026 at the  University of Genova, Italy."
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-06-05",
+      "tz": "AoE",
+      "noti": "2026-08-07"
+     }
+    ]
    }
   ],
   "performance": [
@@ -2189,6 +3205,27 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://performance2026.github.io/call/",
+    "checkedAt": "2026-12-11",
+    "place": "Ghent, Belgium",
+    "eventStart": "2026-11-03",
+    "eventEnd": "2026-11-05",
+    "evidence": [
+     "Abstract submission: 17 April 2026 15 May 2026",
+     "Full paper submission: 24 April 2026 22 May 2026",
+     "Notification to authors: 17 July 2026 7 August 2026",
+     "The IFIP Performance 2026 conference will be held in Ghent, Belgium from 3 to 5 November 2026"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-15",
+      "deadline": "2026-05-22",
+      "noti": "2026-08-07"
+     }
+    ]
    }
   ],
   "icsoc": [
@@ -2198,6 +3235,38 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://icsoc2026.it.p.lodz.pl/call-research-papers.html",
+    "checkedAt": "2026-12-11",
+    "place": "Lodz, Poland",
+    "eventStart": "2026-12-01",
+    "eventEnd": "2026-12-04",
+    "evidence": [
+     "Early paper submissions due 10 May 2026",
+     "Early paper notification to authors 25 June 2026",
+     "Regular paper abstract submissions due (Extended) 5 July 2026 12 July 2026",
+     "Regular paper submissions due (Hard deadline) 12 July 2026 19 July 2026",
+     "Final notification to authors 13 September 2026 18 September 2026",
+     "All deadlines are 11:59 PM Anywhere on Earth time (AOE = GMT - 12). Check the time in the AOE Zone here: https://time.is/Anywhere_on_Earth",
+     "ICSOC 2026, the 24th event in this series, will take place in Lodz, Poland, from 1 to 4 December 2026."
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-05-10",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-06-25"
+     },
+     {
+      "abstract": "2026-07-12",
+      "deadline": "2026-07-19",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-09-18"
+     }
+    ]
    }
   ],
   "emnlp": [
@@ -2207,6 +3276,29 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://2026.emnlp.org/",
+    "checkedAt": "2026-12-11",
+    "place": "Budapest, Hungary",
+    "eventStart": "2026-10-24",
+    "eventEnd": "2026-10-29",
+    "evidence": [
+     "ARR submission deadline (long & short papers) May 25, 2026",
+     "Notification of acceptance (long & short papers) August 20, 2026",
+     "Main Conference (dates for Workshops/Tutorials TBD) October 24 - 29, 2026",
+     "Note: All deadlines are 11:59PM UTC-12:00 (“anywhere on Earth”).",
+     "The 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026) will be held in Budapest, Hungary from October 24th to October 29th, 2026."
+    ],
+    "rounds": [
+     {
+      "deadline": "2026-05-25",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2026-08-20"
+     }
+    ]
    }
   ],
   "secon": [
@@ -2284,6 +3376,30 @@
     "checkedAt": "2026-12-11",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://www.siam.org/conferences-events/siam-conferences/sdm26/submissions/",
+    "checkedAt": "2026-12-11",
+    "place": "Salt Lake City, UT, USA",
+    "eventStart": "2026-11-19",
+    "eventEnd": "2026-11-20",
+    "evidence": [
+     "Abstract Submission Deadline: April 10, 2026, 11:59 p.m. Anywhere on Earth (AoE) (abstract required to submit a full paper)",
+     "Full Paper Submission Deadline: April 17, 2026, 11:59 p.m. Anywhere on Earth (AoE)",
+     "Decision Notification: Early July 2026",
+     "Official acceptance notices will be sent via email by the Program Co-Chairs in late July.",
+     "November 19–20 , 2026",
+     "Salt Lake City, Utah, U.S."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-04-10",
+      "deadline": "2026-04-17",
+      "time": "23:59",
+      "tz": "AoE"
+     }
+    ]
    }
   ],
   "sigops-atc": [
