@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   PAPER_STATUS, STATUS_LABEL, autoSig, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel,
-  settleStatus, sortMembers, timeLeft, toKST, uid,
+  settleStatus, sortMembers, timeLeft, toKST, uid, addDays, todayStr,
  AREAS, areaName, ownsConfs } from './logic'
 import { useStore } from './store'
 import type { Conf, Deadline, Paper, PaperStatus, PaperTarget, Row } from './types'
@@ -126,7 +126,7 @@ export function StatusBadge({ row }: { row: Row }) {
   )
 }
 
-export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
+export function Modal({ title, heading, onClose, children, wide }: { title: string; heading?: ReactNode; onClose: () => void; children: ReactNode; wide?: boolean }) {
   useEffect(() => {
     const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', h)
@@ -136,7 +136,7 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={'modal' + (wide ? ' wide' : '')} role="dialog" aria-label={title}>
         <header>
-          <h2>{title}</h2>
+          <h2>{heading ?? title}</h2>
           <button className="ghost" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
         </header>
         {children}
@@ -158,22 +158,89 @@ export function Field({ label, children, span, two }: { label: string; children:
  * A date typed as YYYY-MM-DD, with a button that opens the browser's calendar. A plain date input would show
  * its placeholder in the browser's own language, which is not English for everyone.
  */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+/**
+ * The calendar under a date box. The browser's own one changes size from month to month and looks different
+ * in every browser; this one always shows six weeks, so nothing around it moves.
+ */
+function Calendar({ value, onPick }: { value: string; onPick: (v: string) => void }) {
+  const today = todayStr()
+  const [ym, setYm] = useState(() => (isDate(value) ? value : today).slice(0, 7))
+  const [y, m] = ym.split('-').map(Number)
+  const start = addDays(`${ym}-01`, -new Date(Date.UTC(y, m - 1, 1)).getUTCDay())
+  const move = (n: number) => setYm(new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7))
+  return (
+    // The pointer must not take the focus out of the date box, or the box would tidy itself mid-pick
+    <div className="cal" role="dialog" aria-label="Pick a date" onMouseDown={(e) => e.preventDefault()}>
+      <div className="cal-head">
+        <button type="button" aria-label="Previous year" onClick={() => move(-12)}>«</button>
+        <button type="button" aria-label="Previous month" onClick={() => move(-1)}>‹</button>
+        <b>{MONTHS[m - 1]} {y}</b>
+        <button type="button" aria-label="Next month" onClick={() => move(1)}>›</button>
+        <button type="button" aria-label="Next year" onClick={() => move(12)}>»</button>
+      </div>
+      <div className="cal-grid">
+        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <i key={i}>{d}</i>)}
+        {Array.from({ length: 42 }, (_, i) => addDays(start, i)).map((d) => (
+          <button type="button" key={d} onClick={() => onPick(d)}
+            className={(d.slice(0, 7) === ym ? '' : 'out') + (d === value ? ' on' : '') + (d === today ? ' today' : '')}>{Number(d.slice(8))}</button>
+        ))}
+      </div>
+      <div className="cal-foot">
+        <button type="button" className="link" onClick={() => onPick('')}>Clear</button>
+        <button type="button" className="link" onClick={() => onPick(today)}>Today</button>
+      </div>
+    </div>
+  )
+}
+
 export function DateInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const [text, setText] = useState(value)
-  const pick = useRef<HTMLInputElement>(null)
+  const [open, setOpen] = useState<'' | 'down' | 'up'>('')
+  const [right, setRight] = useState(false)
+  const box = useRef<HTMLSpanElement>(null)
   useEffect(() => setText(value), [value])
+  // The calendar closes when anything outside it is pressed
+  useEffect(() => {
+    if (!open) return
+    const h = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen('') }
+    document.addEventListener('mousedown', h)
+    return () => document.removeEventListener('mousedown', h)
+  }, [open])
   const tidy = (s: string) => {
     const m = s.trim().match(/^(\d{4})[-./ ]?(\d{1,2})[-./ ]?(\d{1,2})$/)
     return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''
   }
+  const toggle = () => {
+    if (open) return setOpen('')
+    // Opens upwards or from the right edge when there is no room below or to the right
+    const r = box.current!.getBoundingClientRect()
+    setRight(r.left + 264 > window.innerWidth - 8)
+    setOpen(r.bottom + 300 > window.innerHeight && r.top > 300 ? 'up' : 'down')
+  }
   return (
-    <span className="date-in">
+    <span className="date-in" ref={box} onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen('') } }}>
       <input type="text" inputMode="numeric" placeholder="YYYY-MM-DD" value={text}
         onChange={(e) => { const s = e.target.value; setText(s); if (!s.trim()) onChange(''); else if (isDate(s.trim())) onChange(s.trim()) }}
         onBlur={() => { if (!text.trim()) return; const t = tidy(text); if (t && isDate(t)) { onChange(t); setText(t) } else setText(value) }} />
-      <button type="button" aria-label="Open calendar" onClick={() => pick.current?.showPicker?.()}><Icon name="calendar" size={14} /></button>
-      <input ref={pick} className="date-pick" type="date" tabIndex={-1} aria-hidden value={value} onChange={(e) => onChange(e.target.value)} />
+      <button type="button" aria-label="Open calendar" aria-expanded={!!open} onClick={toggle}><Icon name="calendar" size={14} /></button>
+      {open && <span className={'cal-pop ' + open + (right ? ' right' : '')}><Calendar value={value} onPick={(v) => { onChange(v); setText(v); setOpen('') }} /></span>}
     </span>
+  )
+}
+
+/** A time of day typed as text ("17:00", "1700", "9:5" is not one): no browser time wheel. */
+export function TimeInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [text, setText] = useState(value)
+  useEffect(() => setText(value), [value])
+  const tidy = (s: string) => {
+    const m = s.trim().match(/^(\d{1,2})[:. ]?(\d{2})$/)
+    return m && Number(m[1]) < 24 && Number(m[2]) < 60 ? `${m[1].padStart(2, '0')}:${m[2]}` : ''
+  }
+  return (
+    <input type="text" inputMode="numeric" placeholder="23:59" aria-label="Closing time" value={text}
+      onChange={(e) => { const s = e.target.value; setText(s); if (!s.trim()) onChange(''); else if (/^\d{2}:\d{2}$/.test(s.trim()) && tidy(s)) onChange(s.trim()) }}
+      onBlur={() => { if (!text.trim()) return; const t = tidy(text); if (t) { onChange(t); setText(t) } else setText(value) }} />
   )
 }
 
@@ -201,7 +268,11 @@ export function useVerify() {
 export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void }) {
   const { save, remove, me, today, data } = useStore()
   const [d, setD] = useState<Deadline>(() => toDeadline(row))
-  const [editConf, setEditConf] = useState(false) // the conference itself (name, rank, area, owner) is rarely changed: one link away
+  const [editConf, setEditConf] = useState(false) // the conference itself (name, rank, area, owner)
+  // Rounds are numbered from the collected dates ("1/2"), so the box is for a named track only. A number that is
+  // already on the row is kept as it is when the box is left empty.
+  const numbered = /^\d+\/\d+$/.test(row.round)
+  const [track, setTrack] = useState(numbered ? '' : row.round)
   const conf = data.conferences.find((x) => x.id === row.confId) ?? row.conf
   const set = (k: keyof Deadline, v: string | number) => setD((p) => ({ ...p, [k]: v }))
   const date = (k: 'abstract' | 'deadline' | 'noti' | 'event', label: string) => (
@@ -222,6 +293,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
     if (!isDate(d.deadline)) return alert('A submission deadline is required.')
     await save('deadlines', {
       ...d,
+      round: track.trim() || (numbered ? row.round : ''),
       status: 'verified',
       notiEstimated: false,
       checkedAt: today,
@@ -234,9 +306,9 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
     onClose()
   }
   return (
-    <Modal title={`Dates for ${rowLabel(row)}`} onClose={onClose} wide>
+    <Modal title={`Dates for ${rowLabel(row)}`} heading={<><span className="h-conf">{rowLabel(row)}</span><span className="h-sub">Dates</span></>} onClose={onClose} wide>
       <p className="muted">
-        Saving marks these dates as <b>Verified</b>{me ? ` by ${me}` : ''}. Check them against the conference site first.
+        Check the dates against the conference site before saving. Saved dates are marked <b>Verified</b>{me ? ` by ${me}` : ''} and no longer follow the collected ones.
       </p>
       {row.autoDiff && (
         <div className="notice">
@@ -250,12 +322,12 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
       {/* Which round this is, then its dates in the order they happen, then where and when the conference is. */}
       <div className="grid g3">
         <Field label="Edition (year)"><input type="number" value={d.year} onChange={(e) => set('year', Number(e.target.value))} /></Field>
-        <Field label="Round or track (e.g., 1/2, Short Paper)" two><input value={d.round} onChange={(e) => set('round', e.target.value)} /></Field>
+        <Field label={numbered ? `Track (round ${row.round} is numbered automatically)` : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="Only for a named track, e.g., Short Paper" /></Field>
         {date('abstract', 'Abstract')}
         {date('deadline', 'Submission*')}
         <Field label="Closing time (empty: 23:59 AoE)">
           <div className="time-tz">
-            <input type="time" value={d.time ?? ''} onChange={(e) => set('time', e.target.value)} />
+            <TimeInput value={d.time ?? ''} onChange={(v) => set('time', v)} />
             <select value={d.time ? d.tz || 'AoE' : ''} disabled={!d.time} onChange={(e) => set('tz', e.target.value)}>
               {!d.time && <option value="">AoE</option>}
               {[...new Set(['AoE', 'UTC', 'PT', 'ET', 'CET', 'KST', ...(d.tz ? [d.tz] : [])])].map((z) => <option key={z}>{z}</option>)}
@@ -273,11 +345,11 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
         {!row.virtual && (
           <button className="danger" onClick={async () => { if (confirm('Delete this deadline?')) { await remove('deadlines', row.id); onClose() } }}>Delete</button>
         )}
+        <button onClick={() => setEditConf(true)} title={`Name, rank, area or owner of ${conf.acronym}`}>Edit conference</button>
         <span className="grow" />
         <button onClick={onClose}>Cancel</button>
         <button className="primary" onClick={submit}>Save as verified</button>
       </footer>
-      <p className="muted conf-link">Name, rank, area or owner of {conf.acronym}: <button type="button" className="link" onClick={() => setEditConf(true)}>Edit conference</button></p>
       {editConf && <ConfModal conf={conf} onClose={() => setEditConf(false)} />}
     </Modal>
   )

@@ -448,6 +448,10 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
       for (const ed of collected(conf, auto)) {
         ed.rounds.forEach((a, i) => {
           const round = roundOf(ed.rounds, i)
+          // A saved row keeps its own label when it names a track ("Short Paper"), or when the collected data
+          // has no label to give. A saved number ("1/2") gives way to the collected one: rounds are counted
+          // from the collected dates, and a number saved earlier goes stale when a round is announced later.
+          const keepsRound = (r: Row) => !!r.round && !(/^\d+\/\d+$/.test(r.round) && round)
           const source = a.sources[0]
           let best: Row | undefined
           for (const r of mine) {
@@ -466,11 +470,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
             if (differs && best.autoSig !== autoSig(a)) best.autoDiff = { ...shown, sig: autoSig(a), link: ed.link, source }
             best.sources = a.sources
             best.evidence = a.evidence
-            // A row saved without a round (e.g. imported from the sheet) takes the collected round's label,
-            // so it reads the same as its sibling rounds.
-            // Likewise a saved "2/2" gives way when the collector now knows this entry is a named side track.
-            const numbered = (x: string) => /^\d+\/\d+$/.test(x)
-            if (round && (!best.round || (numbered(best.round) && !numbered(round)))) best.round = round
+            if (!keepsRound(best)) best.round = round
             if (best.deadline === a.deadline && !best.time) Object.assign(best, { time: a.time, tz: a.tz })
           } else if (best) {
             // An estimate from the sheet, and the real dates are now out: show the collected values.
@@ -481,7 +481,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
               notiEstimated: !a.noti && !!best.noti,
               status: 'auto',
               year: ed.year,
-              round: best.round || round,
+              round: keepsRound(best) ? best.round : round,
               url: ed.link || best.url,
               location: ed.place || best.location,
               event: ed.event || best.event,

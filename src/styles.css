@@ -825,7 +825,6 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .date-in input[type='text'] { width: 100%; padding-right: 34px; font-variant-numeric: tabular-nums; }
 .date-in button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: none; background: none; padding: 5px; color: var(--muted); display: inline-flex; }
 .date-in button:hover { color: var(--text); background: var(--sunken); }
-.date-in .date-pick { position: absolute; left: 0; bottom: 0; width: 0; height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 
 /* status is always one badge (Changed replaces Verified), so the column is narrow and the room goes to Targeting */
 .st-changed { color: var(--hot); } .st-changed i { background: var(--hot); }
@@ -1060,7 +1059,6 @@ input, select, textarea { color: var(--text); }
 .mf.block .mf-btn { width: 100%; height: 32px; justify-content: space-between; font-weight: 400; color: var(--text); background: var(--surface); border-color: var(--line-strong); }
 .mf.block .mf-btn > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mf.block .mf-pop { left: 0; right: 0; width: auto; max-height: 260px; overflow: auto; }
-.conf-link { margin: 12px 0 0; font-size: 12.5px; text-align: right; }
 .mf.block .mf-btn, .mf.block .mf-btn.on { max-width: none; font-weight: 400; color: var(--text); background: var(--surface); border-color: var(--line-strong); }
 
 /* The conference column is as wide as its longest name, so no empty stretch is left before Abstract */
@@ -1217,3 +1215,33 @@ input, select, textarea { color: var(--text); }
 /* A date box is a span inside its field, so it took the small bold type meant for the field's label: same type as every other box */
 .field > span.date-in { font-size: inherit; color: var(--text); font-weight: 400; }
 .date-in input[type='text'] { font-variant-numeric: normal; }
+
+/* A box being typed in: its own edge turns blue and thickens. (The ring used to sit a pixel outside the grey
+   edge, so two lines of different sizes showed.) */
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; box-shadow: none; }
+.adm-members input:focus-visible, .adm-members select:focus-visible { box-shadow: none; }
+/* Dialog heading: the conference first and plain to see, what the dialog is about after it */
+.modal h2 .h-conf { font-size: 19px; font-weight: 700; }
+.modal h2 .h-sub { margin-left: 10px; font-size: 13px; font-weight: 500; color: var(--muted); }
+/* Date box: the calendar button is a small rounded square well inside the box */
+.date-in button[aria-label='Open calendar'] { right: 4px; width: 24px; height: 24px; padding: 0; align-items: center; justify-content: center; border-radius: 6px; }
+/* …and its calendar: always six weeks, so it never changes size */
+.cal-pop { position: absolute; z-index: 40; left: 0; top: calc(100% + 4px); }
+.cal-pop.up { top: auto; bottom: calc(100% + 4px); }
+.cal-pop.right { left: auto; right: 0; }
+.cal { width: 256px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18); font-size: 13px; font-weight: 400; color: var(--text); }
+.cal button { position: static; transform: none; border: none; background: none; padding: 0; height: 30px; justify-content: center; border-radius: 8px; color: var(--text); }
+.cal-head { display: grid; grid-template-columns: 28px 28px 1fr 28px 28px; align-items: center; margin-bottom: 6px; }
+.cal-head b { text-align: center; font-weight: 600; }
+.cal-head button { color: var(--muted); font-size: 15px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cal-grid i { font-style: normal; text-align: center; font-size: 11px; color: var(--faint); line-height: 22px; }
+.cal-grid button { width: 100%; font-variant-numeric: tabular-nums; }
+.cal button:hover { background: var(--sunken); color: var(--text); }
+.cal-grid button.out { color: var(--faint); }
+.cal-grid button.today { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.cal-grid button.on, .cal-grid button.on:hover { background: var(--accent); color: #fff; font-weight: 600; box-shadow: none; }
+.cal-foot { display: flex; justify-content: space-between; margin-top: 6px; padding: 0 4px; }
+.cal-foot button.link { height: 24px; color: var(--accent-ink); font-size: 12.5px; }
+.cal-foot button.link:hover { background: none; text-decoration: underline; }
