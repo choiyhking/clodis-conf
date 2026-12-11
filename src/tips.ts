@@ -13,6 +13,19 @@ export function installTips() {
     box.classList.remove('show')
   }
 
+  // One sentence to a line, and a date or a time is never split in two ("2027-" on one line, "04-08" on the next)
+  const fill = (text: string) => {
+    box.textContent = ''
+    for (const part of text.replace(/([.!?])\s+(?=[A-Z])/g, '$1\n').split(/(\S*\d[-:/]\d\S*)/)) {
+      if (!part) continue
+      if (!/\d[-:/]\d/.test(part)) { box.appendChild(document.createTextNode(part)); continue }
+      const whole = document.createElement('span')
+      whole.className = 'nb'
+      whole.textContent = part
+      box.appendChild(whole)
+    }
+  }
+
   // Is the element's text cut short (an ellipsis in a narrow column)? Then the hint is the only way to read it all
   const cut = (el: Element) => {
     for (let p: Element | null = el, i = 0; p && i < 4; p = p.parentElement, i++) {
@@ -39,14 +52,20 @@ export function installTips() {
     const text = textOf(el)
     if (!text || (el.textContent?.includes(text) && !cut(el))) return hide() // nothing to add: the same words are already on screen in full
     on = el
-    box.textContent = text
+    fill(text)
+    // Measured at the window's corner, where it has room for its full width: left where the last hint stood, near the
+    // right edge, it would be squeezed and wrap early
+    box.style.left = '0px'
+    box.style.top = '0px'
     box.classList.add('show')
     // Just below and right of the pointer, pulled back inside the window when it would not fit
     const { offsetWidth: w, offsetHeight: h } = box
     let x = e.clientX + 12
     let y = e.clientY + 18
-    if (x + w > innerWidth - 8) x = Math.max(8, innerWidth - 8 - w)
-    if (y + h > innerHeight - 8) y = Math.max(8, e.clientY - h - 10)
+    // The room there is leaves out the page's scrollbar, which innerWidth counts
+    const { clientWidth: vw, clientHeight: vh } = document.documentElement
+    if (x + w > vw - 8) x = Math.max(8, vw - 8 - w)
+    if (y + h > vh - 8) y = Math.max(8, e.clientY - h - 10)
     box.style.left = `${x}px`
     box.style.top = `${y}px`
   })

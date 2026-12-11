@@ -1093,8 +1093,11 @@ input, select, textarea { color: var(--text); }
 .modal footer button.danger:hover { background: var(--hot-soft); }
 
 /* Hover hints drawn by tips.ts: every `title` shows at once, as a plain light box next to the pointer */
-.hint { position: fixed; z-index: 100; left: 0; top: 0; display: none; max-width: 360px; padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 400; line-height: 1.35; white-space: pre-line; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); pointer-events: none; }
+.hint { position: fixed; z-index: 100; left: 0; top: 0; display: none; max-width: min(470px, calc(100vw - 16px)); padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 400; line-height: 1.35; white-space: pre-line; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); pointer-events: none; }
 .hint.show { display: block; }
+/* A hint that needs two lines gets two of about the same length, not a long one and a stub */
+.hint { width: max-content; text-wrap: balance; }
+.hint .nb { white-space: nowrap; }
 .sched td.areacol { overflow: visible; cursor: default; }
 /* New / Cancel beside a field: the button keeps one width, so the field does not jump when the two swap */
 .combo > button:not(.ghost) { flex: none; width: 84px; justify-content: center; }
