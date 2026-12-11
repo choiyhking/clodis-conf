@@ -40,7 +40,7 @@ const web = (u) => typeof u === 'string' && /^https?:\/\//i.test(u)
 
 const list = confs.map((c) => {
   const mine = [...(readings[c.id] ?? [])].sort((a, b) => b.year - a.year)
-  const verified = deadlines.filter((d) => d.confId === c.id && d.status === 'verified' && isDate(d.deadline))
+  const verified = deadlines.filter((d) => d.confId === c.id && d.status === 'verified' && !d.added && isDate(d.deadline)) // not a side track a person added: the agent reads the main track only
   // Where to start reading: pages on record, newest edition first; for one edition the agent's own page,
   // dates or not, comes before the address a lab member stored and the one ccfddl links.
   const pages = [
