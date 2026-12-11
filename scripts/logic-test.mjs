@@ -260,6 +260,18 @@ test('a site address typed without https:// still opens that site', () => {
   assert.deepEqual(['sosp.org', ' https://a.org/x ', 'HTTP://a.org', '//a.org', 'javascript:alert(1)', ''].map(L.siteUrl),
     ['https://sosp.org', 'https://a.org/x', 'HTTP://a.org', 'https://a.org', 'https://javascript:alert(1)', ''])
 })
+test('a search in quotes names acronyms exactly', () => {
+  assert.deepEqual(L.quotedTerms('sec'), [])
+  assert.deepEqual(L.quotedTerms('"SEC"'), ['sec'])
+  assert.deepEqual(L.quotedTerms('"sec'), ['sec']) // still being typed
+  assert.deepEqual(L.quotedTerms(' "sec"  "USENIX Security" more'), ['sec', 'usenix security'])
+  assert.deepEqual(L.quotedTerms('\u201csec\u201d'), ['sec']) // the curly quotes a phone types
+  assert.deepEqual(L.quotedTerms('""'), [])
+  const hit = (acronym, q) => L.isNamed(acronym, L.quotedTerms(q))
+  assert.deepEqual(['SEC', 'IFIP-SEC', 'SECON', 'USENIX Security'].map((a) => hit(a, '"sec"')), [true, false, false, false])
+  assert.deepEqual(['CCS', 'AsiaCCS', 'ICS'].map((a) => hit(a, '"ccs" "ics"')), [true, false, true])
+  assert.equal(hit('SIGMOD (Poster)', '"sigmod"'), true) // a conference stored with its track in the name
+})
 test('a side track added by hand reads Not tracked, whatever it is stored as', () => {
   assert.deepEqual([{ status: 'verified', added: true }, { status: 'verified' }, { status: 'estimated' }].map(L.statusLabel), ['Not tracked', 'Verified', 'Estimated'])
 })

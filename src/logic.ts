@@ -215,6 +215,14 @@ export function venueOf(acronym: string): { name: string; track: string } {
   const m = acronym.match(/^(.+?)\s*\((.+)\)$/) ?? acronym.match(/^(.+?)\s+(Poster|Demo|Workshop)$/i)
   return m ? { name: m[1], track: trackName(m[2]) } : { name: acronym, track: '' }
 }
+/**
+ * The acronyms a search asks for exactly: what stands between double quotes, in lower case ('"sec" "ics"' is sec and
+ * ics). A quote that is not closed yet counts, so the table does not jump about while one is being typed.
+ */
+export const quotedTerms = (q: string): string[] =>
+  [...q.replace(/[\u201c\u201d\u201e\u201f]/g, '"').matchAll(/"([^"]*)(?:"|$)/g)].map((m) => m[1].trim().toLowerCase()).filter(Boolean)
+/** Whether a conference is one of those: its acronym, as stored or as the table writes it, is exactly one of the terms. */
+export const isNamed = (acronym: string, terms: string[]) => terms.includes(acronym.trim().toLowerCase()) || terms.includes(venueOf(acronym).name.toLowerCase())
 const NUMBERED = /^\d+\/\d+$/
 /** The side track a row belongs to ("Short Paper"), written in brackets after the venue; '' for the main track. */
 export function rowTrack(r: { conf: Conf; round: string }): string {

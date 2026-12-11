@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { AREAS, areaName, diffDays, rowOfTarget, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
+import { AREAS, areaName, diffDays, isNamed, quotedTerms, rowOfTarget, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
 import { useStore } from '../store'
 import type { Paper, Row } from '../types'
 import { ConfDrawer, ConfModal, Countdown, Icon, MultiFilter, PaperModal, Place, Rank, StatusBadge, TargetModal, type FilterOption } from '../ui'
@@ -78,6 +78,11 @@ export default function Deadlines() {
   const areas = useMemo(() => [...new Set(data.conferences.map((c) => c.area).filter(Boolean))].sort(), [data.conferences])
 
   const kiise = rank.filter((v) => v.startsWith('k:')), bk = rank.filter((v) => v.startsWith('b:'))
+  // In quotes, the search is for acronyms and nothing else: "sec" is SEC alone, not every name with "Security" in it.
+  // Several may be named ("sec" "ics"). Words outside the quotes are then not looked at.
+  const named = quotedTerms(q)
+  const typed = q.replace(/["\u201c\u201d\u201e\u201f]/g, ' ').trim().toLowerCase()
+  const unknown = named.filter((t) => !rows.some((r) => isNamed(r.conf.acronym, [t])))
   const now = Date.now()
   const shown = rows.filter((r) => {
     const c = r.conf
@@ -94,8 +99,10 @@ export default function Deadlines() {
     if (owner.length && !owner.includes(c.owner)) return false
     if (status.length && !status.includes(!guest && r.autoDiff ? 'changed' : r.status)) return false
     if (onlyTarget && !tg?.length) return false
-    // The acronym, the full name, the track ("poster" finds "SIGMOD (Poster)") and the place; spaces around what was typed do not count.
-    if (q.trim() && !`${c.acronym} ${rowTrack(r)} ${c.name} ${r.location}`.toLowerCase().includes(q.trim().toLowerCase())) return false
+    if (named.length) {
+      if (!isNamed(c.acronym, named)) return false
+    // Otherwise anywhere: the acronym, the full name, the track ("poster" finds "SIGMOD (Poster)") and the place; spaces around what was typed do not count.
+    } else if (typed && !`${c.acronym} ${rowTrack(r)} ${c.name} ${r.location}`.toLowerCase().includes(typed)) return false
     return true
   })
 
@@ -128,6 +135,7 @@ export default function Deadlines() {
         {/* The shortcut is shown as a small key at the right edge while the box is empty */}
         <span className="search-box">
           <input ref={searchRef} type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)}
+          title={'Searches acronyms, names, tracks and places.\nIn quotes, only that acronym: "SEC". Several: "SEC" "ICS".'}
           onKeyDown={(e) => { if (e.key === 'Escape') { setQ(''); e.currentTarget.blur() } }} />
           {!q && <kbd>Ctrl K</kbd>}
         </span>
@@ -255,7 +263,11 @@ export default function Deadlines() {
                 </Fragment>
               )
             })}
-            {shown.length === 0 && <tr><td colSpan={COLS} className="empty">No deadlines match these filters.</td></tr>}
+            {shown.length === 0 && <tr><td colSpan={COLS} className="empty">
+              {named.length > 0 && unknown.length === named.length
+                ? <>No conference's acronym is exactly {unknown.map((t) => `"${t}"`).join(' or ')}. Without the quotes, the search looks everywhere. <button className="link" onClick={() => setQ(typed)}>Search without quotes</button></>
+                : 'No deadlines match these filters.'}
+            </td></tr>}
           </tbody>
         </table>
       </div>
