@@ -177,7 +177,7 @@ export default function Deadlines() {
       {exact && (
         <div className="exact-strip">
           <span>Everything with "{typed}" is shown.</span>
-          <button className="link" onClick={() => setQ(`"${exact}"`)}>Show {exact} alone</button>
+          <button className="link" onClick={() => setQ(`"${exact}"`)}>Show "{exact}" alone</button>
         </div>
       )}
       <div className={`card tablewrap${exact ? ' under-strip' : ''}`}>
