@@ -128,28 +128,6 @@ export default function Lab() {
       void loadAdmin()
     }
   }
-  /** Names are how conferences and papers refer to people, so a rename has to follow them everywhere. */
-  const rename = async (m: Member, next: string) => {
-    next = next.trim()
-    if (!next || next === m.name) return
-    if (data.members.some((x) => x.name === next)) return alert('Someone with that name already exists.')
-    // All at once: the owners are shared out again a moment after any change, and must not see the rename half done.
-    await Promise.all([
-      save('members', { ...m, name: next }),
-      ...data.conferences.filter((c) => c.owner === m.name).map((c) => save('conferences', { ...c, owner: next })),
-      ...data.deadlines.filter((d) => d.checkedBy === m.name).map((d) => save('deadlines', { ...d, checkedBy: next })),
-      ...data.papers.filter((p) => p.members.includes(m.name)).map((p) => save('papers', { ...p, members: p.members.map((x) => (x === m.name ? next : x)) })),
-    ])
-    if (me === m.name) setMe(next)
-  }
-  /** Save on a member's line: name, role and Google address together, only when pressed. */
-  const saveRow = async (m: Member, d: Draft) => {
-    const next = d.name.trim()
-    if (!next) return
-    if (next !== m.name) await rename({ ...m, role: d.role }, next)
-    else if (d.role !== m.role) await save('members', { ...m, role: d.role })
-    if (withEmail) await setEmail(m, d.email)
-  }
   // Edits to the member lines wait here, by member id, until Save.
   const [drafts, setDrafts] = useState<Record<string, Draft>>({})
   const stored = (m: Member): Draft => ({ name: m.name, role: m.role, email: emails[m.id]?.email ?? '' })
@@ -158,10 +136,32 @@ export default function Lab() {
     return !!d && !!d.name.trim() && (d.name.trim() !== was.name || d.role !== was.role || (withEmail && d.email.trim().toLowerCase() !== was.email))
   }
   const changedMembers = data.members.filter(isChanged)
+  /**
+   * Save on the member lines: names, roles and Google addresses together, only when pressed.
+   * Names are how conferences and papers refer to people, so a rename has to follow them everywhere. All the renames
+   * of one save are applied together: each conference, deadline and paper is written once, with every new name in
+   * it. Done one member at a time, the second rename would write a shared paper back with the first one's old name.
+   */
   const saveAll = async () => {
     const todo = changedMembers.map((m) => [m, drafts[m.id]] as const)
     setDrafts({})
-    for (const [m, d] of todo) await saveRow(m, d)
+    const names = new Map<string, string>() // old name → new name
+    for (const [m, d] of todo) {
+      const next = d.name.trim()
+      if (!next || next === m.name) continue
+      if (data.members.some((x) => x.name === next) || [...names.values()].includes(next)) { alert(`Someone named ${next} already exists.`); continue }
+      names.set(m.name, next)
+    }
+    const to = (n: string) => names.get(n) ?? n
+    // All at once: the owners are shared out again a moment after any change, and must not see a rename half done.
+    await Promise.all([
+      ...todo.filter(([m, d]) => names.has(m.name) || d.role !== m.role).map(([m, d]) => save('members', { ...m, name: to(m.name), role: d.role })),
+      ...data.conferences.filter((c) => names.has(c.owner)).map((c) => save('conferences', { ...c, owner: to(c.owner) })),
+      ...data.deadlines.filter((x) => names.has(x.checkedBy)).map((x) => save('deadlines', { ...x, checkedBy: to(x.checkedBy) })),
+      ...data.papers.filter((p) => p.members.some((n) => names.has(n))).map((p) => save('papers', { ...p, members: p.members.map((n) => to(n)) })),
+    ])
+    if (names.has(me)) setMe(names.get(me)!)
+    if (withEmail) for (const [m, d] of todo) await setEmail(m, d.email)
   }
   const exportJson = () => {
     const a = document.createElement('a')
@@ -191,6 +191,7 @@ export default function Lab() {
   const obsolete = obsoleteDeadlines(data.deadlines, today)
   const cleanUp = async () => {
     if (!confirm(`Delete ${obsolete.length} deadlines that closed over a year ago and have a newer edition on record? This cannot be undone.`)) return
+    setShowOld(false) // or the window would open by itself the next time a deadline grows old
     for (const d of obsolete) await remove('deadlines', d.id)
   }
 
@@ -338,7 +339,7 @@ export default function Lab() {
           <ul className="set-list">
             {[...obsolete].sort((x, y) => x.deadline.localeCompare(y.deadline)).map((d) => (
               <li key={d.id}>
-                <b>{data.conferences.find((c) => c.id === d.confId)?.acronym ?? d.confId}{d.round ? ` R${d.round}` : ''}</b>
+                <b>{data.conferences.find((c) => c.id === d.confId)?.acronym ?? d.confId}{/^\d+\/\d+$/.test(d.round) ? ` R${d.round}` : d.round ? ` (${d.round})` : ''}</b>
                 <span className="muted">{d.year}</span>
                 <span className="grow" />
                 <span>closed {fmt(d.deadline)}</span>

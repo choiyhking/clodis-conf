@@ -126,12 +126,26 @@ export function StatusBadge({ row }: { row: Row }) {
   )
 }
 
-export function Modal({ title, heading, onClose, children, wide }: { title: string; heading?: ReactNode; onClose: () => void; children: ReactNode; wide?: boolean }) {
+// Windows open on top of one another (a conference's form over a deadline's, over the side window), oldest first.
+const layers: object[] = []
+/** Escape closes a window only while it is the top one, so one press never closes two and loses what was typed below. */
+export function useEscape(onClose: () => void) {
+  const close = useRef(onClose)
+  close.current = onClose
   useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const me = {}
+    layers.push(me)
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape' && layers[layers.length - 1] === me) close.current() }
     window.addEventListener('keydown', h)
-    return () => window.removeEventListener('keydown', h)
-  }, [onClose])
+    return () => {
+      layers.splice(layers.indexOf(me), 1)
+      window.removeEventListener('keydown', h)
+    }
+  }, [])
+}
+
+export function Modal({ title, heading, onClose, children, wide }: { title: string; heading?: ReactNode; onClose: () => void; children: ReactNode; wide?: boolean }) {
+  useEscape(onClose)
   return (
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={'modal' + (wide ? ' wide' : '')} role="dialog" aria-label={title}>
@@ -281,6 +295,10 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
   const backed = !row.added && (!!row.sources?.length || !!row.autoDiff) // a collected round lies under this saved row
   const adding = !!row.added && row.virtual // a new deadline of its own, for a track the site does not collect
   const conf = data.conferences.find((x) => x.id === row.confId) ?? row.conf
+  // The conference was deleted from its own form, opened on top of this one: there is nothing left to edit, and
+  // saving here would store a deadline that belongs to no conference.
+  const gone = !newConf && !data.conferences.some((x) => x.id === row.confId)
+  useEffect(() => { if (gone) onClose() }, [gone, onClose])
   const set = (k: keyof Deadline, v: string | number) => setD((p) => ({ ...p, [k]: v }))
   const date = (k: 'abstract' | 'deadline' | 'noti' | 'event', label: string) => (
     <Field label={label}>
@@ -531,7 +549,14 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
       <footer>
         {conf && (
           <button className="danger" onClick={async () => {
-            if (!confirm(`Delete ${conf.acronym} and all of its deadlines?`)) return
+            // Papers aimed at it. One still being written loses its target and is back to researching. One already
+            // sent there keeps the venue by name, as a venue that is not tracked: where it was submitted must not be lost.
+            const aimed = data.papers.filter((p) => p.target?.confId === conf.id)
+            const note = aimed.length
+              ? `\n\n${aimed.length} paper${aimed.length > 1 ? 's are' : ' is'} aimed at it. A paper still being written goes back to Researching with no target; one already submitted keeps the name, as a venue that is not tracked.`
+              : ''
+            if (!confirm(`Delete ${conf.acronym} and all of its deadlines?${note}`)) return
+            for (const p of aimed) await save('papers', p.status === 'writing' || p.status === 'research' ? settleStatus({ ...p, target: null }) : { ...p, target: { ...p.target!, confId: '' } })
             for (const d of data.deadlines.filter((x) => x.confId === conf.id)) await remove('deadlines', d.id)
             await remove('conferences', conf.id)
             onClose()
@@ -662,8 +687,17 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const { save, remove, data, rows, today } = useStore()
   const [p, setP] = useState<Paper>(paper)
   // Choosing or clearing a target moves the paper between Researching and In progress by itself.
-  // A new target is a new attempt: what was true of the last review (its own result date, a revision) goes.
-  const set = <K extends keyof Paper>(k: K, v: Paper[K]) => setP((x) => (k === 'target' ? settleStatus({ ...x, [k]: v, resultDue: undefined, revision: false, revisionDue: undefined, revisionOn: undefined }) : { ...x, [k]: v }))
+  // A new target is a new attempt: what was true of the last review (its own result date, a revision) goes, and so
+  // does its result. A paper that was rejected (or accepted) there is being written again for the new venue, as
+  // when it is re-targeted from a deadline; left as Rejected, saving would record a rejection at the new venue.
+  const set = <K extends keyof Paper>(k: K, v: Paper[K]) => {
+    if (k !== 'target') return setP((x) => ({ ...x, [k]: v }))
+    const t = v as Paper['target']
+    if (t?.confId && p.target && t.confId === p.target.confId && t.deadline === p.target.deadline) return // the same round again
+    if (t && !t.confId && p.target && !p.target.confId) return // "Other venue" again: what was typed for it stays
+    setResultOn('')
+    setP((x) => settleStatus({ ...x, target: t, status: x.status === 'rejected' || x.status === 'accepted' ? 'writing' : x.status, resultDue: undefined, revision: false, revisionDue: undefined, revisionOn: undefined }))
+  }
   const topics = useMemo(() => [...new Set(data.papers.map((x) => x.group).filter(Boolean))].sort(), [data.papers])
   const [newTopic, setNewTopic] = useState(() => !!paper.group && !data.papers.some((x) => x.id !== paper.id && x.group === paper.group) && !data.papers.some((x) => x.group === paper.group))
   const upcoming = useMemo(() => rows.filter((r) => r.deadline >= today), [rows, today])
@@ -704,8 +738,9 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
         : [...history, { label: p.target.label, deadline: p.target.deadline, result: p.status as 'accepted' | 'rejected', date: on }]
     }
     // The record of results is not edited by hand. Only a result marked by mistake goes: putting the paper back
-    // to writing or under review at the same venue takes that attempt's entry with it.
-    if (!decided && p.target) history = history.filter((h) => !(h.label === p.target!.label && h.deadline === p.target!.deadline))
+    // to writing or under review at the same venue takes that attempt's entry with it. Back to researching is not
+    // that: the paper leaves the venue, and what happened there stays on record.
+    if (!decided && !researching && p.target) history = history.filter((h) => !(h.label === p.target!.label && h.deadline === p.target!.deadline))
     // What belongs to a review in progress is kept only while the paper is under review.
     const reviewing = p.status === 'submitted' && !!p.target
     const due = reviewing && isDate(p.resultDue ?? '') && p.resultDue !== p.target!.noti ? p.resultDue : undefined
@@ -929,14 +964,14 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
   const [paper, setPaper] = useState<Paper | null>(null)
   const [pick, setPick] = useState(false)
   const [add, setAdd] = useState<Row | null>(null)
-  useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && !edit && !paper && !pick && !add && onClose()
-    window.addEventListener('keydown', h)
-    return () => window.removeEventListener('keydown', h)
-  }, [onClose, edit, paper, pick, add])
+  useEscape(onClose) // a window opened from here is above it, and takes the key first
 
   // Re-read the row from the store so the drawer reflects edits made from inside it.
-  const live = rows.find((r) => r.confId === row.confId && r.deadline === row.deadline) ?? rows.find((r) => r.id === row.id) ?? row
+  const found = rows.find((r) => r.confId === row.confId && r.deadline === row.deadline) ?? rows.find((r) => r.id === row.id)
+  // The row is gone (its deadline or its conference was deleted from the editor opened here): close, and do not
+  // keep showing what no longer exists, from where it could be saved back.
+  useEffect(() => { if (!found) onClose() }, [found, onClose])
+  const live = found ?? row
   const conf = data.conferences.find((c) => c.id === live.confId) ?? live.conf
   const others = rows.filter((r) => r.confId === conf.id && r.id !== live.id && diffDays(r.deadline, today) > -200)
   // Papers of this very round, as in the table's Targeting column: aimed at it now, or sent to it before

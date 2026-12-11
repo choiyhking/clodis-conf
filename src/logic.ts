@@ -626,7 +626,10 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
  */
 export function obsoleteDeadlines(deadlines: Deadline[], today: string): Deadline[] {
   const cutoff = addYears(today, -1)
-  return deadlines.filter((d) => d.deadline < cutoff && deadlines.some((o) => o.confId === d.confId && diffDays(o.deadline, d.deadline) > 300))
+  // "Newer edition" means of the same track: a poster deadline a member added says nothing about the main track,
+  // whose old deadline is what next year's estimate is made from.
+  const track = (d: Deadline) => (d.added ? d.round.trim().toLowerCase() : '')
+  return deadlines.filter((d) => d.deadline < cutoff && deadlines.some((o) => o.confId === d.confId && track(o) === track(d) && diffDays(o.deadline, d.deadline) > 300))
 }
 
 // ---------- owners ----------
