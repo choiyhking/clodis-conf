@@ -77,7 +77,7 @@ export default function Lab() {
     if (!value && own(m)) return setEmailMsg({ id: m.id, text: 'You cannot take yourself off the list.' })
     if (!value && !confirm(`Take ${m.name} off the list? They can no longer sign in. Nobody else is affected.`)) return
     const error = await putEmail(m.id, value)
-    setEmailMsg({ id: m.id, text: error || (value ? 'Saved.' : 'Removed.') })
+    setEmailMsg(error ? { id: m.id, text: error } : null) // a save that worked says nothing: the line loses its tint
     void loadAdmin()
   }
   /** Give a member the admin's rights (they use them with their Google sign-in), or take them back. */
@@ -292,7 +292,7 @@ export default function Lab() {
           <h2>Admin</h2>
           <div className="card settings admin">
             <Row title="Members" actions={<>
-              {/* What the last save did to a line ("Saved.", or why the database refused) */}
+              {/* Only when a save did not go through: whose line, and why */}
               {emailMsg && <span className="set-msg" role="status">{data.members.find((m) => m.id === emailMsg.id)?.name ?? ''} {emailMsg.text}</span>}
               {changedMembers.length > 0 && <button onClick={() => setDrafts({})}>Cancel</button>}
               <button className="primary" disabled={!changedMembers.length} onClick={saveAll}>Save{changedMembers.length > 0 ? ` (${changedMembers.length})` : ''}</button>
