@@ -574,6 +574,29 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
       list.push(est)
     }
   }
+  // 3) an edition whose later rounds are still estimates: its announced rounds are numbered with them.
+  // MobiCom 2027 has its summer round out and its winter round projected from last year as "2/2";
+  // the summer round then reads "1/2" and not as the edition's only round.
+  const numbered = (x: string) => /^(\d+)\/(\d+)$/.exec(x)
+  for (const list of byConf.values()) {
+    const years = [...new Set(list.map((r) => r.year))].sort((a, b) => a - b)
+    for (const year of years) {
+      // Side tracks carry their own name and are not counted.
+      const main = list.filter((r) => r.year === year && (!r.round || numbered(r.round))).sort((a, b) => a.deadline.localeCompare(b.deadline))
+      const est = main.find((r) => r.status === 'estimated' && numbered(r.round))
+      const n = est ? Number(numbered(est.round)![2]) : 0
+      // Only when the rows are exactly the rounds the estimate speaks of, and no label already there says otherwise.
+      if (n > 1 && main.length === n && main.every((r, i) => !r.round || r.round === `${i + 1}/${n}`)) {
+        main.forEach((r, i) => (r.round = `${i + 1}/${n}`))
+      }
+      // An estimate reads like the round it was projected from.
+      for (const r of list) {
+        if (r.year !== year || r.status !== 'estimated' || r.round) continue
+        const from = list.find((o) => o.deadline === r.derivedFrom && o.status !== 'estimated')
+        if (from?.round) r.round = from.round
+      }
+    }
+  }
   for (const r of rows) Object.assign(r, closesAt(r.deadline, r.time, r.tz))
   return rows.sort((a, b) => a.deadline.localeCompare(b.deadline) || a.conf.acronym.localeCompare(b.conf.acronym))
 }
