@@ -533,9 +533,18 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
   for (const list of byConf.values()) {
     for (const r of [...list]) {
       if (r.deadline >= today || r.status === 'estimated') continue
+      // A row a year on stands for this round only if no other round of the conference lies nearer to it:
+      // VLDB closes on the 1st of every month, and next March is the successor of this March, not of this April.
+      // An announced round of the very edition the estimate would join is taken at its word, though: ICS 2027
+      // announced one round where ICS 2026 had two, and no second round is guessed next to it.
+      const another = (o: Row, years: number) => {
+        if (o.status !== 'estimated' && o.year === r.year + years) return false
+        const off = (x: Row) => Math.abs(diffDays(o.deadline, addYears(x.deadline, years)))
+        return list.some((x) => x !== r && x !== o && x.status !== 'estimated' && off(x) < off(r))
+      }
       const hasNext = list.some((o) => {
         const gap = diffDays(o.deadline, r.deadline)
-        return gap > 300 && gap < 430
+        return gap > 300 && gap < 430 && !another(o, 1)
       })
       if (hasNext) continue
       // Usually one year ahead; if a conference has gone more than a year with no news, keep projecting
@@ -545,7 +554,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
       const shift = (d: string) => (d ? addYears(d, years) : '')
       const dl = shift(r.deadline)
       if (dl < today) continue
-      if (list.some((o) => Math.abs(diffDays(o.deadline, dl)) < 60)) continue // something real or projected is already there
+      if (list.some((o) => Math.abs(diffDays(o.deadline, dl)) < 60 && !another(o, years))) continue // this round, real or projected, is already there
       const est: Row = {
         ...r,
         id: `${r.confId}-${dl}`,
