@@ -308,7 +308,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
   return (
     <Modal title={`Dates for ${rowLabel(row)}`} heading={<><span className="h-conf">{rowLabel(row)}</span><span className="h-sub">Dates</span></>} onClose={onClose} wide>
       <p className="muted">
-        Check the dates against the conference site before saving. Saved dates are marked <b>Verified</b>{me ? ` by ${me}` : ''} and no longer follow the collected ones.
+        Check the dates against the conference site before saving. Saved dates are marked <b>Verified</b>{me ? ` by ${me}` : ''} and stay as saved. If the collected dates differ later, the row shows <b>Changed</b>.
       </p>
       {row.autoDiff && (
         <div className="notice">
