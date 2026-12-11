@@ -794,11 +794,75 @@
     "checkedAt": "2026-12-11",
     "evidence": [
      "All deadlines below are 5 p.m. PT, unless otherwise noted.",
+     "Submissions Open: 20th of every month starting March 2026",
      "Paper submission: 1st of every month until March 2027",
      "Abstract submission: 25th of the previous month",
      "Notifications: 15th of the next month following the deadline"
     ],
     "rounds": [
+     {
+      "abstract": "2026-03-25",
+      "deadline": "2026-04-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-05-15"
+     },
+     {
+      "abstract": "2026-04-25",
+      "deadline": "2026-05-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-06-15"
+     },
+     {
+      "abstract": "2026-05-25",
+      "deadline": "2026-06-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-07-15"
+     },
+     {
+      "abstract": "2026-06-25",
+      "deadline": "2026-07-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-08-15"
+     },
+     {
+      "abstract": "2026-07-25",
+      "deadline": "2026-08-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-09-15"
+     },
+     {
+      "abstract": "2026-08-25",
+      "deadline": "2026-09-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-10-15"
+     },
+     {
+      "abstract": "2026-09-25",
+      "deadline": "2026-10-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-11-15"
+     },
+     {
+      "abstract": "2026-10-25",
+      "deadline": "2026-11-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2026-12-15"
+     },
+     {
+      "abstract": "2026-11-25",
+      "deadline": "2026-12-01",
+      "time": "17:00",
+      "tz": "PT",
+      "noti": "2027-01-15"
+     },
      {
       "abstract": "2026-12-25",
       "deadline": "2027-01-01",
