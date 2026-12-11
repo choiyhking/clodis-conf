@@ -248,8 +248,8 @@ export default function Lab() {
             Erase what this browser holds and copy the site's conferences and deadlines again. The shared data is not touched.
           </Row>
         )}
-        {manage && <Row title="Sample data" actions={hasDemo ? <button onClick={clearDemo}>Remove</button> : <button onClick={loadDemo}>Load</button>}>
-          Example members, papers and deadlines for trying the site out. Removing them leaves real data alone.
+        {MODE === 'local' && <Row title="Sample data" actions={hasDemo ? <button onClick={clearDemo}>Remove</button> : <button onClick={loadDemo}>Load</button>}>
+          Example members, papers and deadlines for trying the site out, kept in this browser like everything else here. The shared site does not offer them.
         </Row>}
       </div>
 
