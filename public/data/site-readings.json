@@ -219,7 +219,7 @@
    {
     "year": 2027,
     "url": "https://www.podc.org/podc2027/call-for-papers/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Reykjavik, Iceland",
     "eventStart": "2027-06-21",
     "eventEnd": "2027-06-25",
@@ -268,7 +268,7 @@
    {
     "year": 2027,
     "url": "https://www.ieee-security.org/TC/SP2027/cfpapers.html",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Montreal, QC, Canada",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
@@ -1650,7 +1650,7 @@
    {
     "year": 2027,
     "url": "https://raid2027.org",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Chicago, IL, USA",
     "evidence": [
      "The 30th symposium will be held in Chicago. More details will be announced here as they become available."
@@ -1722,16 +1722,41 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "evidence": [],
     "rounds": []
+   },
+   {
+    "year": 2026,
+    "url": "https://neurips.cc/Conferences/2026/Dates",
+    "checkedAt": "2026-12-12",
+    "place": "Sydney, Australia",
+    "eventStart": "2026-12-06",
+    "eventEnd": "2026-12-12",
+    "evidence": [
+     "Paper Abstract Submission Deadline May 04 '26 (Anywhere on Earth)",
+     "Full Paper Submission Deadline May 06 '26 (Anywhere on Earth)",
+     "Paper Author Notifications Sep 24 '26 (Anywhere on Earth)",
+     "NeurIPS Sydney Dec 6th Expo Day",
+     "Dec 11th & 12th Workshops & Competitions",
+     "Sydney (Main) Dec 6 - 12",
+     "Name Date (Australia/Sydney)"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-05-04",
+      "deadline": "2026-05-06",
+      "tz": "AoE",
+      "noti": "2026-09-24"
+     }
+    ]
    }
   ],
   "rtss": [
    {
     "year": 2027,
     "url": "https://2027.rtss.org/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "eventStart": "2027-11-30",
     "eventEnd": "2027-12-03",
     "evidence": [
@@ -1931,7 +1956,7 @@
    {
     "year": 2027,
     "url": "https://www.sacmat.org/2027/call-for-papers.php",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Durham, UK",
     "eventStart": "2027-07-19",
     "eventEnd": "2027-07-21",
@@ -2131,7 +2156,7 @@
    {
     "year": 2027,
     "url": "https://2027.splashcon.org/track/splashoopsla2027",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "eventStart": "2027-10-10",
     "eventEnd": "2027-10-15",
     "evidence": [
@@ -2702,7 +2727,7 @@
    {
     "year": 2027,
     "url": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Seoul, South Korea",
     "eventStart": "2027-03-22",
     "eventEnd": "2027-03-26",
@@ -2736,7 +2761,7 @@
    {
     "year": 2027,
     "url": "https://www.usenix.org/conference/nsdi27/call-for-papers",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Providence, RI, USA",
     "eventStart": "2027-05-11",
     "eventEnd": "2027-05-13",
@@ -2771,7 +2796,7 @@
    {
     "year": 2027,
     "url": "https://ppopp27.sigplan.org/track/PPoPP-2027-papers",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Salt Lake City, UT, USA",
     "eventStart": "2027-03-20",
     "eventEnd": "2027-03-24",
@@ -2795,14 +2820,16 @@
    {
     "year": 2027,
     "url": "https://2027.rtas.org/cfp/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
+    "place": "Boulder, CO, USA",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
     "evidence": [
      "Submission Deadline (Firm) Thursday, November 5, 2026",
      "Author Notification (tentative) Thursday, January 28, 2027",
-     "(All times UTC-12, or Anywhere on Earth.)",
-     "Conference Dates Tuesday, May 17 – Friday, May 20, 2027"
+     "(All times UTC-12, or “Anywhere on Earth.”)",
+     "Conference Dates Tuesday, May 17 – Friday, May 20, 2027",
+     "A part of CPS-IoT Week | Boulder, Colorado | May 17-20, 2027"
     ],
     "rounds": [
      {
@@ -2817,7 +2844,7 @@
    {
     "year": 2027,
     "url": "https://www.sigapp.org/sac/sac2027/index.php",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Gwangju, South Korea",
     "eventStart": "2027-04-05",
     "eventEnd": "2027-04-09",
@@ -2840,7 +2867,7 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/dates/saner-2027",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "evidence": [
      "Mon 21 Sep 2026 Research Track Abstract submission (mandatory)",
      "Fri 25 Sep 2026 Research Track Paper submission",
@@ -3259,7 +3286,7 @@
    {
     "year": 2027,
     "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Baltimore, MD, USA",
     "eventStart": "2027-07-07",
     "eventEnd": "2027-07-09",
@@ -3307,7 +3334,7 @@
    {
     "year": 2027,
     "url": "https://pakdd2027.org/pages/dates",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Wellington, New Zealand",
     "eventStart": "2027-06-29",
     "eventEnd": "2027-07-02",
@@ -3331,7 +3358,7 @@
    {
     "year": 2027,
     "url": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Huntington Beach, CA, USA",
     "eventStart": "2027-06-13",
     "eventEnd": "2027-06-18",
@@ -3776,7 +3803,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "evidence": [],
     "rounds": []
    },
@@ -3948,7 +3975,7 @@
    {
     "year": 2027,
     "url": "https://noms2027.ieee-noms.org/authors/call-technical-session-paper",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Montreal, QC, Canada",
     "eventStart": "2027-05-10",
     "eventEnd": "2027-05-14",
