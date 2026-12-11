@@ -217,19 +217,20 @@ export default function Deadlines() {
                     </td>
                     {!guest && <td onClick={(e) => e.stopPropagation()}>
                       <span className={'targeting' + (tg.length ? '' : ' none')}>
-                        {/* One line only: the first paper, then an "All 3" chip that opens the list of all of them (the first one included). */}
-                        {tg.slice(0, 1).map((p) => (
-                          <button key={p.id} className="paper-chip" onClick={() => setPaper(p)} title={`${p.title} (${p.members.join(', ')})`}>
-                            <span>{p.title}</span>
+                        {/* One chip. A single paper opens at once; with more, the chip names the first, says how many
+                            more there are in plain words, and opens the list of all of them. */}
+                        {tg.length === 1 && (
+                          <button className="paper-chip" onClick={() => setPaper(tg[0])} title={`${tg[0].title} (${tg[0].members.join(', ')})`}>
+                            <span>{tg[0].title}</span>
                           </button>
-                        ))}
+                        )}
                         {tg.length > 1 && (
-                          <button className="more-chip" aria-haspopup="menu"
+                          <button className="paper-chip multi" aria-haspopup="menu"
                             onClick={(e) => {
                               const box = e.currentTarget.getBoundingClientRect()
                               setMore({ papers: tg, x: Math.max(8, Math.min(box.left, window.innerWidth - 296)), y: box.bottom + 4 })
                             }}>
-                            All {tg.length}
+                            <span>{tg[0].title}</span><em>and {tg.length - 1} more</em>
                           </button>
                         )}
                         {r.at > now && (

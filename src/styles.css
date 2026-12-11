@@ -1271,3 +1271,9 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .filters .search-box input[type='search'] { width: 228px; padding-right: 58px; }
 .search-box kbd { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); padding: 1px 5px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--sunken); font: 600 10.5px/15px inherit; font-family: inherit; color: var(--muted); pointer-events: none; }
 .search-box input:focus + kbd { display: none; }
+/* A deadline with several papers: one chip, the first title (shortened if need be) and "and 2 more" always whole */
+.paper-chip.multi > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 5.5em; }
+.paper-chip.multi > em { flex: none; font-style: normal; color: var(--muted); white-space: nowrap; }
+/* Targeting holds one chip ("Title and 2 more") and the add button */
+.sched col.c-target { width: 204px; }
+.sched { min-width: 1340px; }
