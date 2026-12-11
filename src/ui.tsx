@@ -748,7 +748,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
             <div className="other-row">
               <Field label="Other venue*"><input value={p.target!.label} placeholder="e.g., KCC 2027, IEEE TPDS" autoFocus={!p.target!.label} onChange={(e) => setOther({ label: e.target.value })} /></Field>
               <Field label="Submission*"><DateInput value={p.target!.deadline} onChange={(v) => setOther({ deadline: v })} /></Field>
-              <Field label="Result"><DateInput value={p.target!.noti} onChange={(v) => setOther({ noti: v })} /></Field>
+              <Field label="Notification"><DateInput value={p.target!.noti} onChange={(v) => setOther({ noti: v })} /></Field>
             </div>
             <small className="muted">Not tracked: shown on the Timeline and in Research only.</small>
           </div>
