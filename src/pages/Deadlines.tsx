@@ -123,7 +123,7 @@ export default function Deadlines() {
   useEffect(() => { if (past) todayRow.current?.scrollIntoView({ block: 'center' }) }, [past])
   const confCount = new Set(shown.map((r) => r.confId)).size
   // What was typed is some conference's acronym, and other conferences came up with it ("sec" also finds every name with
-  // "Security" in it): the count line offers that conference alone. This is where the quotes are learnt.
+  // "Security" in it): the search box offers that conference alone. This is where the quotes are learnt.
   const hit = named.length || !typed ? undefined : shown.find((r) => isNamed(r.conf.acronym, [typed]))
   const exact = hit && shown.some((r) => !isNamed(r.conf.acronym, [typed])) ? venueOf(hit.conf.acronym).name : ''
   return (
@@ -141,6 +141,7 @@ export default function Deadlines() {
           <input ref={searchRef} type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Escape') { setQ(''); e.currentTarget.blur() } }} />
           {!q && <kbd>Ctrl K</kbd>}
+          {exact && <button className="exact-chip" aria-label={`Show ${exact} alone`} onClick={() => { setQ(`"${exact}"`); searchRef.current?.focus() }}>"{exact}" only</button>}
         </span>
         <MultiFilter label="All areas" noun="Area" value={area} onChange={setArea} options={areas.map((a) => ({ value: a, label: AREAS[a] ? `${a} (${AREAS[a]})` : a }))} />
         <MultiFilter label="Any rank" noun="Rank" value={rank} onChange={setRank} options={RANK_OPTIONS} />
@@ -159,7 +160,6 @@ export default function Deadlines() {
         <span className="note-stats">
           <span><b>{confCount}</b> {confCount === 1 ? 'conference' : 'conferences'}</span>
           <span><b>{shown.length}</b> {shown.length === 1 ? 'deadline' : 'deadlines'}</span>
-          {exact && <span className="exact-hint">Only {exact}? <button className="link" onClick={() => setQ(`"${exact}"`)}>"{exact}"</button></span>}
         </span>
         {active.length > 0 && (
           <span className="active-filters">
