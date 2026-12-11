@@ -295,7 +295,7 @@ export default function Lab() {
               {/* What the last save did to a line ("Saved.", or why the database refused) */}
               {emailMsg && <span className="set-msg" role="status">{data.members.find((m) => m.id === emailMsg.id)?.name ?? ''} {emailMsg.text}</span>}
               {changedMembers.length > 0 && <button onClick={() => setDrafts({})}>Cancel</button>}
-              <button className="primary" disabled={!changedMembers.length} onClick={saveAll}>Save{changedMembers.length > 1 ? ` (${changedMembers.length})` : ''}</button>
+              <button className="primary" disabled={!changedMembers.length} onClick={saveAll}>Save{changedMembers.length > 0 ? ` (${changedMembers.length})` : ''}</button>
             </>}>
               Add, rename or remove members and set their role.
               {withEmail && <> A member signs in with Google, using the e-mail typed here, under their own name, on any device. Empty the box (a graduate) and only that person is cut off. Press Admin to give a member the same rights as you.</>}
