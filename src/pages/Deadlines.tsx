@@ -217,7 +217,7 @@ export default function Deadlines() {
                     </td>
                     {!guest && <td onClick={(e) => e.stopPropagation()}>
                       <span className={'targeting' + (tg.length ? '' : ' none')}>
-                        {/* One line only: the first paper, then a "+2" chip that opens the list of all of them. */}
+                        {/* One line only: the first paper, then an "All 3" chip that opens the list of all of them (the first one included). */}
                         {tg.slice(0, 1).map((p) => (
                           <button key={p.id} className="paper-chip" onClick={() => setPaper(p)} title={`${p.title} (${p.members.join(', ')})`}>
                             <span>{p.title}</span>
@@ -229,7 +229,7 @@ export default function Deadlines() {
                               const box = e.currentTarget.getBoundingClientRect()
                               setMore({ papers: tg, x: Math.max(8, Math.min(box.left, window.innerWidth - 296)), y: box.bottom + 4 })
                             }}>
-                            +{tg.length - 1}
+                            All {tg.length}
                           </button>
                         )}
                         {r.at > now && (
