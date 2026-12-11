@@ -46,6 +46,12 @@ export default function Lab() {
   // Who may sign in with Google: member id → the address the admin listed, and whether it has signed in yet.
   const [emails, setEmails] = useState<Record<string, SignIn>>({})
   const [emailMsg, setEmailMsg] = useState<{ id: string; text: string } | null>(null)
+  // The reason a save was refused stays for a few seconds, long enough to read, then goes by itself.
+  useEffect(() => {
+    if (!emailMsg) return
+    const t = setTimeout(() => setEmailMsg(null), 5000)
+    return () => clearTimeout(t)
+  }, [emailMsg])
   const loadAdmin = async () => {
     if (local) return setEmails(readLocal())
     if (!supabase || access !== 'admin') return
@@ -308,7 +314,7 @@ export default function Lab() {
                       onClick={() => setAdmin(m, !emails[m.id]?.admin)}>Admin</button>
                   </>}
                   {own(m) ? <span /> : <button className="ghost" aria-label={`Remove ${m.name}`} onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>}
-                  {/* A save that did not go through: why, under the e-mail box of that line, until the line is edited again */}
+                  {/* A save that did not go through: why, under the e-mail box of that line, for a few seconds */}
                   {emailMsg?.id === m.id && <span className="row-err" role="alert">{emailMsg.text}</span>}
                 </MemberRow>
               ))}
