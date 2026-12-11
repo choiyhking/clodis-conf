@@ -273,6 +273,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
   // already on the row is kept as it is when the box is left empty.
   const numbered = /^\d+\/\d+$/.test(row.round)
   const [track, setTrack] = useState(numbered ? '' : row.round)
+  const backed = !row.added && (!!row.sources?.length || !!row.autoDiff) // a collected round lies under this saved row
   const adding = !!row.added && row.virtual // a new deadline of its own, for a track the site does not collect
   const conf = data.conferences.find((x) => x.id === row.confId) ?? row.conf
   const set = (k: keyof Deadline, v: string | number) => setD((p) => ({ ...p, [k]: v }))
@@ -349,7 +350,8 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
       {odd.length > 0 && <p className="form-warn">{odd.join(' ')} Check the dates.</p>}
       <footer>
         {!row.virtual && (
-          <button className="danger" onClick={async () => { if (confirm('Delete this deadline?')) { await remove('deadlines', row.id); onClose() } }}>Delete</button>
+          // A saved row that stands on a collected round is not removed from the table by this: it goes back to Auto
+          <button className="danger" onClick={async () => { if (confirm(backed ? 'Undo the verification? The row goes back to Auto and shows the collected dates.' : 'Delete this deadline?')) { await remove('deadlines', row.id); onClose() } }}>{backed ? 'Undo verification' : 'Delete'}</button>
         )}
         <button onClick={() => setEditConf(true)}>Edit conference</button>
         <span className="grow" />
