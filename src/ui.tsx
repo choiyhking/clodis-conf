@@ -443,7 +443,7 @@ function AreaPick({ value, areas, onChange }: { value: string; areas: string[]; 
 export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () => void }) {
   const { save, remove, data, auto, today } = useStore()
   const [first, setFirst] = useState<Row | null>(null)
-  const [c, setC] = useState<Conf>(() => conf ?? { id: '', acronym: '', name: '', area: '', kiise: '', bk: null, blind: 'Double', owner: '', ccfddl: '' })
+  const [c, setC] = useState<Conf>(() => conf ?? { id: '', acronym: '', name: '', area: '', kiise: '', bk: null, blind: '', owner: '', ccfddl: '' })
   // Every conference on the KIISE and BK lists, by id: picking one fills in its name, grades and area.
   const [known, setKnown] = useState<Record<string, Pick<Conf, 'name' | 'kiise' | 'bk' | 'area'>>>({})
   useEffect(() => {
@@ -462,22 +462,67 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
 
   // Conferences the collector already knows. Picking one links it, so its dates arrive on their own.
   const catalog = useMemo(() => Object.entries(auto?.ccfddl ?? {}).map(([key, v]) => ({ key, title: v.title, name: v.name ?? '' })), [auto])
+  type Known = (typeof catalog)[number]
   const q = c.acronym.trim().toLowerCase()
   const linked = catalog.find((x) => x.key === c.ccfddl)
-  const matches = !conf && q.length >= 2 && !linked ? catalog.filter((x) => x.title.toLowerCase().includes(q)).slice(0, 6) : []
-  const dup = !conf && !!q && data.conferences.some((x) => x.id === slug(c.acronym))
-  // The grade list's name comes first (it is the tidied one); a conference on neither list gets ccfddl's.
-  const link = (x: { key: string; title: string; name: string }) => {
-    const g = known[slug(x.title)]
-    setC((p) => ({ ...p, acronym: x.title, ccfddl: x.key, name: p.name || g?.name || x.name, kiise: g?.kiise || p.kiise, bk: g?.bk ?? p.bk, area: g?.area || p.area }))
+  const sameTitle = (x: Known) => catalog.filter((y) => y.title.toLowerCase() === x.title.toLowerCase())
+  // Offered until one is clicked. An acronym typed out in full links by itself, and the others stay on offer ("ICS", "ICSE").
+  const [picked, setPicked] = useState(false)
+  const matches = !conf && q.length >= 2 && !picked ? catalog.filter((x) => x.key !== c.ccfddl && x.title.toLowerCase().includes(q)).slice(0, 6) : []
+  // Already tracked: under the same id, or as the same collected conference under another one ("vis" and "IEEE VIS").
+  const dup = !conf && !!q && data.conferences.some((x) => x.id === slug(c.acronym) || (!!c.ccfddl && x.ccfddl === c.ccfddl))
+
+  // The grade list knows a conference by its bare acronym: "IEEE/ACM CGO" is its "cgo". Only a society's name is
+  // taken off the front ("ASP-DAC" is not "DAC"), and of two conferences with one acronym only the one of that name.
+  const gradeOf = (x: Known) => {
+    const g = known[slug(x.title)] ?? known[slug(x.title.replace(/^(IEEE\/ACM|ACM\/IEEE|ACM|IEEE)\s+/i, ''))]
+    return g && (sameTitle(x).length === 1 || g.name.toLowerCase() === x.name.toLowerCase()) ? g : undefined
+  }
+  // The conference a typed acronym names: the only collected one with exactly that title.
+  const exact = (s: string) => {
+    const same = catalog.filter((x) => x.title.toLowerCase() === s.trim().toLowerCase())
+    return same.length === 1 ? same[0] : undefined
+  }
+  // What the linked conference filled in. It goes when the link does, except where somebody has typed over it.
+  const [filled, setFilled] = useState<Partial<Pick<Conf, 'name' | 'kiise' | 'bk' | 'area'>>>({})
+  const relink = (acronym: string, x?: Known) => {
+    const p: Conf = {
+      ...c,
+      name: filled.name !== undefined && c.name === filled.name ? '' : c.name,
+      kiise: filled.kiise !== undefined && c.kiise === filled.kiise ? '' : c.kiise,
+      bk: filled.bk !== undefined && c.bk === filled.bk ? null : c.bk,
+      area: filled.area !== undefined && c.area === filled.area ? '' : c.area,
+    }
+    const g = x && gradeOf(x)
+    const f: typeof filled = {}
+    // The grade list's name comes first (it is the tidied one); a conference on neither list gets ccfddl's.
+    if (x && !p.name && (g?.name || x.name)) f.name = g?.name || x.name
+    if (g?.kiise) f.kiise = g.kiise
+    if (g?.bk != null) f.bk = g.bk
+    if (g?.area) f.area = g.area
+    setFilled(f)
+    setC({ ...p, ...f, acronym, ccfddl: x?.key ?? '' })
+  }
+  const link = (x: Known) => {
+    relink(x.title, x)
+    setPicked(true)
+  }
+  const type = (v: string) => {
+    if (conf) return set('acronym', v)
+    setPicked(false)
+    const x = exact(v)
+    if (x && x.key === c.ccfddl) return set('acronym', v) // still the same conference: only its case or a space changed
+    relink(v, x)
   }
 
   const submit = async () => {
     if (!c.acronym.trim()) return alert('An acronym is required.')
     const id = conf?.id ?? slug(c.acronym)
     if (!id) return alert('The acronym needs at least one letter or digit.')
-    if (!conf && data.conferences.some((x) => x.id === id)) return alert('This conference is already tracked.')
-    const saved = { ...c, acronym: c.acronym.trim(), id }
+    if (!conf && (dup || data.conferences.some((x) => x.id === id))) return alert('This conference is already tracked.')
+    // A linked conference is written the way the collector writes it ("sosp" typed is SOSP)
+    const acronym = !conf && linked && linked.title.toLowerCase() === q ? linked.title : c.acronym.trim()
+    const saved = { ...c, acronym, id }
     // A conference the collector does not know has no dates, and without one it would not show in the table.
     // So its first deadline is asked for right away, and the conference is stored only together with it.
     if (!conf && !saved.ccfddl) {
@@ -493,12 +538,12 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
       <div className="grid conf-form">
         <div className="field span">
           <span>Acronym*</span>
-          <input value={c.acronym} onChange={(e) => setC((p) => ({ ...p, acronym: e.target.value, ccfddl: conf ? p.ccfddl : '' }))} autoFocus={!conf} placeholder="e.g., SIGMOD" />
+          <input value={c.acronym} onChange={(e) => type(e.target.value)} autoFocus={!conf} placeholder="e.g., SIGMOD" />
           {matches.length > 0 && (
             <ul className="suggest">
               {matches.map((x) => (
                 <li key={x.key}>
-                  <button type="button" onClick={() => link(x)}><b>{x.title}</b> <small className="muted">dates collected automatically</small></button>
+                  <button type="button" onClick={() => link(x)} title={x.name}><b>{x.title}</b> <small className="muted">{sameTitle(x).length > 1 && x.name ? x.name : 'dates collected automatically'}</small></button>
                 </li>
               ))}
             </ul>
