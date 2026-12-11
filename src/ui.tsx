@@ -265,7 +265,12 @@ export function useVerify() {
 }
 
 // ---------- deadline editor ----------
-export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void }) {
+/**
+ * `newConf` is a conference that is not stored yet: it is stored together with this, its first deadline, so that
+ * giving up here leaves nothing behind (a conference without a deadline has no row, and could not be opened again).
+ * `onBack` then returns to the conference's own form.
+ */
+export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onClose: () => void; newConf?: Conf; onBack?: () => void }) {
   const { save, remove, me, today, data } = useStore()
   const [d, setD] = useState<Deadline>(() => toDeadline(row))
   const [editConf, setEditConf] = useState(false) // the conference itself (name, rank, area, owner)
@@ -294,6 +299,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
   const submit = async () => {
     if (row.added && !track.trim()) return alert('Name the track, e.g., Short or Poster.')
     if (!isDate(d.deadline)) return alert('A submission deadline is required.')
+    if (newConf) await save('conferences', newConf)
     await save('deadlines', {
       ...d,
       round: track.trim() || (numbered ? row.round : ''),
@@ -358,7 +364,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
           // Auto with the collected dates, which "Use these" already gives; so there is no button for it.
           <button className="danger" onClick={async () => { if (confirm('Delete this deadline?')) { await remove('deadlines', row.id); onClose() } }}>Delete</button>
         )}
-        <button onClick={() => setEditConf(true)}>Edit conference</button>
+        {newConf ? onBack && <button onClick={onBack}>Back</button> : <button onClick={() => setEditConf(true)}>Edit conference</button>}
         <span className="grow" />
         <button onClick={onClose}>Cancel</button>
         <button className="primary" onClick={submit}>{adding ? 'Add deadline' : 'Save as verified'}</button>
@@ -426,7 +432,9 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
       .catch(() => {})
   }, [])
   const set = <K extends keyof Conf>(k: K, v: Conf[K]) => setC((p) => ({ ...p, [k]: v }))
-  const slug = (s: string) => s.toLowerCase().replace(/&/g, 'n').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  // The id a conference is stored under: its acronym in lower case, letters and digits of any script kept
+  // ("S&P" → "snp", "한국학회" stays as it is), anything else a hyphen.
+  const slug = (s: string) => s.toLowerCase().replace(/&/g, 'n').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
 
   // The KIISE sub-fields, then anything else already in use.
   const areas = useMemo(() => [...new Set([...Object.keys(AREAS), ...data.conferences.map((x) => x.area).filter(Boolean).sort()])], [data.conferences])
@@ -446,20 +454,21 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   const submit = async () => {
     if (!c.acronym.trim()) return alert('An acronym is required.')
     const id = conf?.id ?? slug(c.acronym)
+    if (!id) return alert('The acronym needs at least one letter or digit.')
     if (!conf && data.conferences.some((x) => x.id === id)) return alert('This conference is already tracked.')
     const saved = { ...c, acronym: c.acronym.trim(), id }
-    await save('conferences', saved)
     // A conference the collector does not know has no dates, and without one it would not show in the table.
-    // So its first deadline is asked for right away.
+    // So its first deadline is asked for right away, and the conference is stored only together with it.
     if (!conf && !saved.ccfddl) {
       return setFirst({
         id: uid(), confId: id, conf: saved, year: Number(today.slice(0, 4)) + 1, round: '', abstract: '', deadline: '', noti: '', event: '', location: '', url: '',
         status: 'estimated', checkedAt: '', checkedBy: '', source: 'manual', note: '', virtual: true, at: 0, exact: false,
       })
     }
+    await save('conferences', saved)
     onClose()
   }
-  if (first) return <DeadlineModal row={first} onClose={onClose} />
+  if (first) return <DeadlineModal row={first} newConf={first.conf} onBack={() => setFirst(null)} onClose={onClose} />
 
   return (
     <Modal title={conf ? `Edit ${conf.acronym}` : 'New conference'} onClose={onClose}>

@@ -31,7 +31,7 @@ async function fetchSite() {
   const rows = await res.json()
   const byId = (a, b) => (a.id < b.id ? -1 : 1)
   const confs = rows
-    .filter((r) => r.coll === 'conferences' && typeof r.id === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(r.id) && r.data?.acronym)
+    .filter((r) => r.coll === 'conferences' && typeof r.id === 'string' && /^[\p{L}\p{N}][\p{L}\p{N}-]*$/u.test(r.id) && r.data?.acronym)
     .map((r) => ({ ...r.data, id: r.id }))
     .sort(byId)
   if (!confs.length) throw new Error('the database returned no conferences')
