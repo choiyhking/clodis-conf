@@ -507,10 +507,10 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
           {!conf && (dup || q.length >= 2) && (
             <small className={'collect ' + (linked && !dup ? 'on' : '')}>
               {dup
-                ? <><i className="dot warn" /> {c.acronym.trim()} is already tracked. Open it from the Deadlines table to edit it.</>
+                ? <><i className="dot warn" /> {c.acronym.trim()} is already tracked. Edit it from the Deadlines table.</>
                 : linked
-                ? <><i className="dot ok" /> Known conference: its name, ranks and area are filled in, and its dates are already collected.</>
-                : <><i className="dot" /> Not a known conference. You will enter its first deadline in the next step; later dates are read from its site.</>}
+                ? <><i className="dot ok" /> Known conference. Its details and dates are filled in.</>
+                : <><i className="dot" /> Not a known conference. Enter its first deadline next.</>}
             </small>
           )}
         </div>
@@ -700,7 +700,8 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   }
   const topics = useMemo(() => [...new Set(data.papers.map((x) => x.group).filter(Boolean))].sort(), [data.papers])
   const [newTopic, setNewTopic] = useState(() => !!paper.group && !data.papers.some((x) => x.id !== paper.id && x.group === paper.group) && !data.papers.some((x) => x.group === paper.group))
-  const upcoming = useMemo(() => rows.filter((r) => r.deadline >= today), [rows, today])
+  // Still open, by the closing moment and not the date: an AoE deadline is open through most of the next day in Korea.
+  const upcoming = useMemo(() => { const now = Date.now(); return rows.filter((r) => r.at > now) }, [rows, today])
   const keyOf = (r: { confId: string; deadline: string }) => `${r.confId}|${r.deadline}`
   const targetKey = p.target ? keyOf(p.target) : ''
   const toTarget = (r: Row) => ({ confId: r.confId, label: rowLabel(r), deadline: r.deadline, noti: r.noti })
@@ -989,7 +990,9 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
     s.date ? s.date + '|1' : s.label === 'Abstract' ? '0' : s.label === 'Notification' ? (live.event || '9998') + '|0' : '9999'
   const steps = fixed.map((s, i) => ({ s, i })).sort((a, b) => order(a.s).localeCompare(order(b.s)) || a.i - b.i).map((x) => x.s)
   // Filled dot = already passed, blue dot = the next date coming up, hollow = later or unknown.
-  const nextStep = steps.find((s) => s.date && s.date >= today)
+  // The submission is past once it has closed, which in Korea is often a day after its date; the others by date.
+  const isPast = (s: { date: string; main?: boolean }) => !!s.date && (s.main ? live.at <= Date.now() : s.date < today)
+  const nextStep = steps.find((s) => s.date && !isPast(s))
   return (
     <div className="drawer-wrap" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <aside className="drawer" role="dialog" aria-label={`${conf.acronym} details`}>
@@ -1012,7 +1015,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
 
         <ol className="steps">
           {steps.map((s) => (
-            <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : s.date && s.date < today ? 'done' : '')}>
+            <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : isPast(s) ? 'done' : '')}>
               <span>{s.label}</span>
               <b className={s.date && (live.status === 'estimated' || s.soft) ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
               {s.main && <Countdown deadline={live.deadline} today={today} at={live.at} assumed={!live.exact} />}
@@ -1057,7 +1060,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
               {!here(p) && <span className="muted">Earlier attempt</span>}
             </button>
           ))}
-          {live.deadline >= today && <button onClick={() => setPick(true)}><Icon name="plus" size={14} /> Target</button>}
+          {live.at > Date.now() && <button onClick={() => setPick(true)}><Icon name="plus" size={14} /> Target</button>}
         </section>}
 
         {(others.length > 0 || !guest) && (

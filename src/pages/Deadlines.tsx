@@ -195,7 +195,7 @@ export default function Deadlines() {
                       <td colSpan={COLS - 6} />
                     </tr>
                   )}
-                  <tr className={[tone, r.at <= now ? 'past' : ''].join(' ')} onClick={() => setOpen(r)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setOpen(r)}>
+                  <tr className={[tone, r.at <= now ? 'past' : ''].join(' ')} onClick={() => setOpen(r)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && e.target === e.currentTarget && setOpen(r)}>
                     <td><Rank conf={r.conf} /></td>
                     <td className="areacol">{r.conf.area ? <span title={areaName(r.conf.area)}>{r.conf.area}</span> : <span className="faint">–</span>}</td>
                     <td className="conf">
@@ -215,18 +215,20 @@ export default function Deadlines() {
                       <Place location={r.location} />
                       <small>Starts {fmt(r.event) || 'TBD'}</small>
                     </td>
-                    {!guest && <td onClick={(e) => e.stopPropagation()}>
+                    {/* The chip and the + act on their own; the empty space around them is the row's, and opens it. */}
+                    {!guest && <td>
                       <span className={'targeting' + (tg.length ? '' : ' none')}>
                         {/* One chip. A single paper opens at once; with more, the chip names the first, says how many
                             more there are in plain words, and opens the list of all of them. */}
                         {tg.length === 1 && (
-                          <button className="paper-chip" onClick={() => setPaper(tg[0])} title={`${tg[0].title} (${tg[0].members.join(', ')})`}>
+                          <button className="paper-chip" onClick={(e) => { e.stopPropagation(); setPaper(tg[0]) }} title={`${tg[0].title} (${tg[0].members.join(', ')})`}>
                             <span>{tg[0].title}</span>
                           </button>
                         )}
                         {tg.length > 1 && (
                           <button className="paper-chip multi" aria-haspopup="menu"
                             onClick={(e) => {
+                              e.stopPropagation()
                               const box = e.currentTarget.getBoundingClientRect()
                               setMore({ papers: tg, x: Math.max(8, Math.min(box.left, window.innerWidth - 296)), y: box.bottom + 4 })
                             }}>
@@ -234,7 +236,7 @@ export default function Deadlines() {
                           </button>
                         )}
                         {r.at > now && (
-                          <button className="ghost add" title="Target this deadline with one of our papers" onClick={() => setPick(r)}><Icon name="plus" size={14} /></button>
+                          <button className="ghost add" title="Target this deadline with one of our papers" onClick={(e) => { e.stopPropagation(); setPick(r) }}><Icon name="plus" size={14} /></button>
                         )}
                       </span>
                     </td>}

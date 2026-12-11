@@ -12,7 +12,8 @@ export default function Inbox() {
   const [edit, setEdit] = useState<Row | null>(null)
   const [open, setOpen] = useState<Row | null>(null)
   const ok = (owner: string) => !mine || !me || owner === me
-  const future = rows.filter((r) => r.deadline >= today && ok(r.conf.owner))
+  const now = Date.now()
+  const future = rows.filter((r) => r.at > now && ok(r.conf.owner)) // open by the closing moment, as on the Deadlines page
 
   const changed = rows.filter((r) => r.autoDiff && ok(r.conf.owner))
   const autos = future.filter((r) => r.status === 'auto')

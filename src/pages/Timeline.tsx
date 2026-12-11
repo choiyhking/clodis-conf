@@ -112,7 +112,7 @@ export default function Timeline() {
       return { r, lane, isTarget: targeted.has(`${r.confId}|${r.deadline}`) }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, start, end, width, data.papers])
+  }, [rows, start, end, width, data.papers, only])
   const lanes = Math.max(1, ...keys.map((k) => k.lane + 1))
 
   /** When the conference a paper targets starts, from the conference's own dates. */
@@ -143,7 +143,11 @@ export default function Timeline() {
   // The professor is on nearly every paper, and each of those is already listed under a student. So the
   // professor's group lists only the papers no one else is on.
   const profs = new Set(data.members.filter((m) => m.role === 'Professor').map((m) => m.name))
-  const mineOnly = (p: Paper) => p.members.every((n) => profs.has(n))
+  // "No one else" means no one else who is on the member list now: a name left on a paper by someone who has
+  // since been removed does not take it away from the professor, or the paper would be listed nowhere.
+  const others = new Set(data.members.filter((m) => m.role !== 'Professor').map((m) => m.name))
+  const mineOnly = (p: Paper) => !p.members.some((n) => others.has(n))
+  const listed = new Set(data.members.map((m) => m.name))
   const [fold, setFold] = useState<Record<string, boolean>>(() => {
     try { return JSON.parse(localStorage.getItem('labconf:tl-fold') || '{}') } catch { return {} }
   })
@@ -154,11 +158,17 @@ export default function Timeline() {
   })
   const allGroups: { key: string; head: ReactNode; papers: Paper[]; folded?: boolean }[] =
     by === 'person'
-      ? sortMembers(data.members).map((m) => ({
-          key: m.id,
-          head: <><b>{m.name}</b> {m.role && <span className="tag">{m.role}</span>}</>,
-          papers: papers.filter((p) => p.members.includes(m.name) && visible(p) && (m.role !== 'Professor' || mineOnly(p))),
-        }))
+      ? [
+          ...sortMembers(data.members).map((m) => ({
+            key: m.id,
+            head: <><b>{m.name}</b> {m.role && <span className="tag">{m.role}</span>}</>,
+            papers: papers.filter((p) => p.members.includes(m.name) && visible(p) && (m.role !== 'Professor' || mineOnly(p))),
+          })),
+          // A paper nobody on the list is on belongs under no name; it is still a paper, and is listed last.
+          ...(papers.some((p) => visible(p) && !p.members.some((n) => listed.has(n)))
+            ? [{ key: '-nobody', head: <b>Nobody yet</b>, papers: papers.filter((p) => visible(p) && !p.members.some((n) => listed.has(n))) }]
+            : []),
+        ]
       : [...new Set(papers.map((p) => p.group || 'No topic'))].map((g) => ({
           key: g,
           head: <b>{g}</b>,

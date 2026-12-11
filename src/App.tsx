@@ -57,7 +57,7 @@ export default function App() {
 
   const mineOnly = (owner: string) => !me || owner === me
   // The badge counts what waits for a decision: collected dates to confirm, and verified dates that changed.
-  const todo = rows.filter((r) => mineOnly(r.conf.owner) && (r.autoDiff || (r.deadline >= today && r.status === 'auto'))).length
+  const todo = rows.filter((r) => mineOnly(r.conf.owner) && (r.autoDiff || (r.at > Date.now() && r.status === 'auto'))).length
   const meRole = data.members.find((m) => m.name === me)?.role
 
   return (

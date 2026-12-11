@@ -136,6 +136,14 @@ export function timeLeft(at: number, now: number): { text: string; tone: 'closed
   return { text: `${days}d`, tone: days <= 7 ? 'hot' : days <= 30 ? 'warm' : 'calm' }
 }
 
+/**
+ * Time left to the deadline a paper is aimed at, counted as the Deadlines table counts it: to the moment its row
+ * closes. A date alone would call an AoE deadline closed through most of its last day in Korea. A target that has
+ * no row (a venue that is not tracked) closes at 23:59 AoE of its date.
+ */
+export const targetLeft = (t: { confId: string; deadline: string }, rows: Row[], now: number) =>
+  timeLeft(rows.find((r) => r.confId === t.confId && r.deadline === t.deadline)?.at || closesAt(t.deadline).at, now).text
+
 /** First day of a conference from free text such as "June 13-19, 2027" or "May 31 and June 2-4, 2026". */
 export function eventStart(text: string): string {
   const m = text.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2})/)
