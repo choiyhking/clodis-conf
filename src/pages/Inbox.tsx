@@ -28,7 +28,7 @@ export default function Inbox() {
         </div>
         <div className="it-dates">
           <span className="kv"><i>Abstract</i> {fmt(r.abstract) || <span className="faint none">–</span>}</span>
-          <span className="kv"><i>Submission</i> <b className={r.status === 'estimated' ? 'est' : ''}>{fmt(r.deadline)}</b></span>
+          <span className="kv"><i>Submission</i> <span className={r.status === 'estimated' ? 'est' : ''}>{fmt(r.deadline)}</span></span>
           <span className="kv"><i>Notification</i> {fmt(r.noti) || 'TBD'}</span>
           {!(mine && me) && r.conf.owner && <span className="kv"><i>Owner</i> {r.conf.owner}</span>}
         </div>
@@ -57,7 +57,7 @@ export default function Inbox() {
         </button>
       </header>
 
-      <Section title="Changed" n={changed.length} hint="A verified abstract, deadline or notification date no longer matches what the collector reads. Often an extension.">
+      <Section title="Changed" n={changed.length} hint="A verified abstract, deadline or notification date no longer matches what the collector reads.">
         {changed.map((r) => item(r, <>
           <button className="primary" onClick={() => verify(r, { deadline: r.autoDiff!.deadline, abstract: r.autoDiff!.abstract || r.abstract, noti: r.autoDiff!.noti || r.noti })}>Accept new</button>
           <button onClick={() => verify(r)}>Keep mine</button>
