@@ -137,12 +137,24 @@ export function timeLeft(at: number, now: number): { text: string; tone: 'closed
 }
 
 /**
+ * Whether a paper's target is this row. A target is kept as a conference and a date; where a side track a member
+ * added closes on the same day as the main track, the name tells the two apart. A name that fits neither (a round
+ * renumbered since) counts for both rather than for none.
+ */
+export const aimsAt = (t: { confId: string; deadline: string; label: string } | null | undefined, r: Row, rows: Row[]): boolean =>
+  !!t && t.confId === r.confId && t.deadline === r.deadline &&
+  (rowLabel(r) === t.label || !rows.some((o) => o !== r && o.confId === r.confId && o.deadline === r.deadline && rowLabel(o) === t.label))
+/** The row a target stands for, if it is among the rows. */
+export const rowOfTarget = (t: { confId: string; deadline: string; label: string } | null | undefined, rows: Row[]) =>
+  t ? rows.find((r) => aimsAt(t, r, rows)) : undefined
+
+/**
  * Time left to the deadline a paper is aimed at, counted as the Deadlines table counts it: to the moment its row
  * closes. A date alone would call an AoE deadline closed through most of its last day in Korea. A target that has
  * no row (a venue that is not tracked) closes at 23:59 AoE of its date.
  */
-export const targetLeft = (t: { confId: string; deadline: string }, rows: Row[], now: number) =>
-  timeLeft(rows.find((r) => r.confId === t.confId && r.deadline === t.deadline)?.at || closesAt(t.deadline).at, now).text
+export const targetLeft = (t: { confId: string; deadline: string; label: string }, rows: Row[], now: number) =>
+  timeLeft(rowOfTarget(t, rows)?.at || closesAt(t.deadline).at, now).text
 
 /** First day of a conference from free text such as "June 13-19, 2027" or "May 31 and June 2-4, 2026". */
 export function eventStart(text: string): string {

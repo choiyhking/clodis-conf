@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { AREAS, areaName, diffDays, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
+import { AREAS, aimsAt, areaName, diffDays, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
 import { useStore } from '../store'
 import type { Paper, Row } from '../types'
 import { ConfDrawer, ConfModal, Countdown, Icon, MultiFilter, PaperModal, Place, Rank, StatusBadge, TargetModal, type FilterOption } from '../ui'
@@ -81,7 +81,7 @@ export default function Deadlines() {
   const now = Date.now()
   const shown = rows.filter((r) => {
     const c = r.conf
-    const tg = targets.get(`${r.confId}|${r.deadline}`)
+    const tg = targets.get(`${r.confId}|${r.deadline}`)?.filter((p) => aimsAt(p.target, r, rows))
     // A closed deadline stays visible while one of our papers is still under review there.
     const reviewing = tg?.some((p) => p.status === 'submitted')
     // Closed is judged by the real closing moment, not the date: 17:00 PT on the 11th is still open on the morning of the 12th in Korea.
@@ -93,7 +93,7 @@ export default function Deadlines() {
     if (bk.length && !bk.includes(`b:${c.bk ?? ''}`)) return false
     if (owner.length && !owner.includes(c.owner)) return false
     if (status.length && !status.includes(!guest && r.autoDiff ? 'changed' : r.status)) return false
-    if (onlyTarget && !tg) return false
+    if (onlyTarget && !tg?.length) return false
     if (q && !`${c.acronym} ${c.name}`.toLowerCase().includes(q.toLowerCase())) return false
     return true
   })
@@ -183,7 +183,7 @@ export default function Deadlines() {
           </thead>
           <tbody>
             {shown.map((r, i) => {
-              const tg = targets.get(`${r.confId}|${r.deadline}`) ?? []
+              const tg = (targets.get(`${r.confId}|${r.deadline}`) ?? []).filter((p) => aimsAt(p.target, r, rows))
               const est = r.status === 'estimated' ? ' est' : ''
               const tone = tg.some((p) => p.status === 'submitted') ? 'reviewing' : tg.length ? 'targeted' : ''
               return (

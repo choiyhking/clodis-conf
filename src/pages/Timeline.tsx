@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MONTHS, PAPER_STATUS, countdown, fmt, fmtShort, fromMs, nextStepOf, paperOwnDates, paperStatusLabel, resultDueOf, rowLabel, sortMembers, toMs } from '../logic'
+import { MONTHS, PAPER_STATUS, aimsAt, countdown, fmt, fmtShort, fromMs, nextStepOf, paperOwnDates, paperStatusLabel, resultDueOf, rowLabel, sortMembers, toMs } from '../logic'
 import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
@@ -97,11 +97,11 @@ export default function Timeline() {
 
   const [only, setOnly] = useState<PaperStatus | ''>('')
   const papers = data.papers.filter((p) => !only || p.status === only)
-  const targeted = new Set(papers.filter((p) => p.target).map((p) => `${p.target!.confId}|${p.target!.deadline}`))
+  const targeted = (r: Row) => papers.some((p) => aimsAt(p.target, r, rows))
 
   // Deadline markers, packed into as few lanes as fit without overlapping labels.
   const keys = useMemo(() => {
-    const list = rows.filter((r) => inWin(r.deadline) && targeted.has(`${r.confId}|${r.deadline}`))
+    const list = rows.filter((r) => inWin(r.deadline) && targeted(r))
     const laneEnd: number[] = []
     return list.map((r) => {
       const left = (x(r.deadline) / 100) * width
@@ -109,7 +109,7 @@ export default function Timeline() {
       let lane = laneEnd.findIndex((e) => e < left - 6)
       if (lane < 0) lane = laneEnd.length < MAX_LANES ? laneEnd.length : laneEnd.indexOf(Math.min(...laneEnd))
       laneEnd[lane] = left + w
-      return { r, lane, isTarget: targeted.has(`${r.confId}|${r.deadline}`) }
+      return { r, lane, isTarget: true }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, start, end, width, data.papers, only])
@@ -161,7 +161,7 @@ export default function Timeline() {
       ? [
           ...sortMembers(data.members).map((m) => ({
             key: m.id,
-            head: <><b>{m.name}</b> {m.role && <span className="tag">{m.role}</span>}</>,
+            head: <><b>{m.name}</b> <span className="tag">{m.role || 'Unassigned'}</span></>,
             papers: papers.filter((p) => p.members.includes(m.name) && visible(p) && (m.role !== 'Professor' || mineOnly(p))),
           })),
           // A paper nobody on the list is on belongs under no name; it is still a paper, and is listed last.
