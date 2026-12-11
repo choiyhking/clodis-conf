@@ -970,7 +970,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           {steps.map((s) => (
             <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : s.date && s.date < today ? 'done' : '')}>
               <span>{s.label}</span>
-              <b className={live.status === 'estimated' || s.soft ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
+              <b className={s.date && (live.status === 'estimated' || s.soft) ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
               {s.main && <Countdown deadline={live.deadline} today={today} at={live.at} assumed={!live.exact} />}
               {s.main && !live.exact && live.at > Date.now() && <small className="muted when">{live.tz && !live.time ? `Closing time not stated, only the zone (${/^UTC-12$/i.test(live.tz) ? 'AoE' : live.tz}). 23:59 assumed.` : 'Closing time not stated. 23:59 AoE assumed.'}</small>}
               {s.main && live.time && live.tz && (
