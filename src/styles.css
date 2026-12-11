@@ -310,6 +310,10 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
 .col { background: var(--sunken); border-radius: var(--radius); padding: 10px; min-height: 130px; }
 .col h3 { display: flex; align-items: center; gap: 7px; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--text); margin-bottom: 10px; }
 .col-empty { text-align: center; padding: 14px 0; }
+/* A column never grows past the window: Accepted and Rejected only ever gain papers, so the cards scroll inside
+   the column and its heading stays in view. */
+.col { max-height: max(360px, calc(100vh - 200px)); overflow-y: auto; scrollbar-width: thin; padding-top: 0; }
+.col h3 { position: sticky; top: 0; z-index: 1; background: var(--sunken); margin: 0 0 2px; padding: 10px 0 8px; }
 .pcard { width: 100%; height: auto; flex-direction: column; align-items: flex-start; gap: 6px; padding: 11px 12px; margin-bottom: 8px; border-color: var(--line); box-shadow: var(--shadow); white-space: normal; text-align: left; }
 .pcard:hover { background: var(--surface); border-color: var(--line-strong); }
 .pcard b { font-weight: 600; font-size: 13.5px; }
