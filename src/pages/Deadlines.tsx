@@ -94,7 +94,8 @@ export default function Deadlines() {
     if (owner.length && !owner.includes(c.owner)) return false
     if (status.length && !status.includes(!guest && r.autoDiff ? 'changed' : r.status)) return false
     if (onlyTarget && !tg?.length) return false
-    if (q && !`${c.acronym} ${c.name}`.toLowerCase().includes(q.toLowerCase())) return false
+    // The acronym, the full name and the track ("poster" finds "SIGMOD (Poster)"); spaces around what was typed do not count.
+    if (q.trim() && !`${c.acronym} ${rowTrack(r)} ${c.name}`.toLowerCase().includes(q.trim().toLowerCase())) return false
     return true
   })
 

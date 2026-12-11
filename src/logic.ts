@@ -326,12 +326,18 @@ export function flagOf(location: string): string {
 
 // ---------- merging collected data into rows ----------
 export const autoSig = (a: Round) => [a.abstract, a.deadline, a.noti].join('|')
+/** The same with the closing time, so a time that changes on its own is noticed too. */
+export const autoSigTimed = (a: Round) => autoSig(a) + (a.time ? `|${a.time} ${a.tz ?? ''}`.trimEnd() : '')
 /** Which of a row's three dates the collector now reads differently, with the collected values. */
 export const diffParts = (r: Row) =>
-  !r.autoDiff ? [] : ([['Abstract', r.abstract, r.autoDiff.abstract], ['Submission', r.deadline, r.autoDiff.deadline], ['Notification', r.noti, r.autoDiff.noti]] as const)
-    .filter(([, mine, theirs]) => theirs && theirs !== mine)
-    .map(([label, , value]) => ({ label, value: value as string }))
+  !r.autoDiff ? [] : [
+    ...([['Abstract', r.abstract, r.autoDiff.abstract], ['Submission', r.deadline, r.autoDiff.deadline], ['Notification', r.noti, r.autoDiff.noti]] as const)
+      .filter(([, mine, theirs]) => theirs && theirs !== mine)
+      .map(([label, , value]) => ({ label, value: value as string })),
+    ...(r.autoDiff.clock ? [{ label: 'Closing time', value: `${r.autoDiff.time} ${r.autoDiff.tz || 'AoE'}` }] : []),
+  ]
 const TARGET_WINDOW = 45 // days: how far a deadline may move and still be the one a paper was aimed at
+const LONE_WINDOW = 180 // days: the same, when only one row of that name lies that near (the same round of the same edition)
 /**
  * A paper remembers its target as a conference plus a deadline date. When that date moves (an extension, a
  * corrected date, an estimate replaced by the real one) the paper follows it instead of losing its target.
@@ -345,10 +351,18 @@ export function syncTargets(papers: Paper[], rows: Row[]): Paper[] {
     let r = mine.find((x) => x.deadline === t.deadline)
     if (!r) {
       const named = mine.filter((x) => rowLabel(x) === t.label)
-      r = (named.length ? named : mine)
+      const near = (list: Row[], window: number) => list
         .map((x) => [Math.abs(diffDays(x.deadline, t.deadline)), x] as const)
-        .filter(([gap]) => gap <= TARGET_WINDOW)
-        .sort((a, b) => a[0] - b[0])[0]?.[1]
+        .filter(([gap]) => gap <= window)
+        .sort((a, b) => a[0] - b[0])
+      r = near(named.length ? named : mine, TARGET_WINDOW)[0]?.[1]
+      // An estimate can be further off than that (a conference that moves from spring to summer). The paper still
+      // follows when exactly one row of the same name lies within half a year: last year's and next year's round of
+      // that name are a year apart, so that one is the round the paper was aimed at.
+      if (!r) {
+        const far = near(named, LONE_WINDOW)
+        if (far.length === 1) r = far[0][1]
+      }
     }
     if (!r || (r.deadline === t.deadline && r.noti === t.noti)) return p
     touched = true
@@ -467,7 +481,26 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
     for (const conf of confs) {
       // A deadline a person added for a side track is no collected round, however near its date lies to one
       const mine = rows.filter((r) => r.confId === conf.id && !r.added)
-      for (const ed of collected(conf, auto)) {
+      const editions = collected(conf, auto)
+      // A row stands for one collected round, and a round for one row: the nearest pairs are joined first. Left to
+      // pick on its own, each round took the nearest row within the window, and two rounds three weeks apart
+      // (VLDB closes every month) could both take the same row, one of them vanishing from the list.
+      const pairs: { a: Round; r: Row; gap: number }[] = []
+      for (const ed of editions) for (const a of ed.rounds) for (const r of mine) {
+        const gap = Math.abs(diffDays(r.deadline, a.deadline))
+        if (gap <= MATCH_WINDOW) pairs.push({ a, r, gap })
+      }
+      const rowOf = new Map<Round, Row>(), taken = new Set<Row>()
+      for (const p of pairs.sort((x, y) => x.gap - y.gap)) {
+        if (rowOf.has(p.a) || taken.has(p.r)) continue
+        rowOf.set(p.a, p.r)
+        taken.add(p.r)
+      }
+      // A conference whose last known round closed long ago would get no row at all, and with no row there is
+      // nothing to project next year's dates from: its latest edition is kept however old it is.
+      const fresh = (a: Round) => diffDays(a.deadline, today) > -400
+      const keepLast = !mine.length && !editions.some((ed) => ed.rounds.some(fresh)) ? editions[editions.length - 1] : undefined
+      for (const ed of editions) {
         ed.rounds.forEach((a, i) => {
           const round = roundOf(ed.rounds, i)
           // A saved row keeps its own label when it names a track ("Short Paper"), or when the collected data
@@ -475,11 +508,8 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
           // from the collected dates, and a number saved earlier goes stale when a round is announced later.
           const keepsRound = (r: Row) => !!r.round && !(/^\d+\/\d+$/.test(r.round) && round)
           const source = a.sources[0]
-          let best: Row | undefined
-          for (const r of mine) {
-            const gap = Math.abs(diffDays(r.deadline, a.deadline))
-            if (gap <= MATCH_WINDOW && (!best || gap < Math.abs(diffDays(best.deadline, a.deadline)))) best = r
-          }
+          const best = rowOf.get(a)
+          if (best) best.autoNow = autoSigTimed(a)
           if (best && best.status === 'verified') {
             // A notification date that is missing or was saved as a guess gives way to the one a source announces.
             if ((best.notiEstimated || !best.noti) && a.noti) Object.assign(best, { noti: a.noti, notiEstimated: false })
@@ -489,7 +519,13 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
             const notiOpen = best.noti >= today || a.noti >= today
             const shown = { ...a, deadline: dueOpen ? a.deadline : best.deadline, abstract: dueOpen ? a.abstract : best.abstract, noti: notiOpen ? a.noti : best.noti }
             const differs = best.deadline !== shown.deadline || (!!shown.abstract && best.abstract !== shown.abstract) || (!!shown.noti && best.noti !== shown.noti)
-            if (differs && best.autoSig !== autoSig(a)) best.autoDiff = { ...shown, sig: autoSig(a), link: ed.link, source }
+            // The closing time on its own: same day, both sides state a time, and the two moments differ ("AoE" and
+            // "UTC-12" are the same moment and no change). Only while the deadline is still open.
+            const theirs = closesAt(a.deadline, a.time, a.tz)
+            const clock = dueOpen && best.deadline === a.deadline && !!best.time && theirs.exact && closesAt(best.deadline, best.time, best.tz).at !== theirs.at
+            // What a person confirmed is remembered with the time (new) or without it (saved before times were compared).
+            const seen = best.autoSig === autoSigTimed(a) || (!clock && best.autoSig === autoSig(a))
+            if ((differs || clock) && !seen) best.autoDiff = { ...shown, sig: autoSigTimed(a), link: ed.link, source, clock }
             best.sources = a.sources
             best.evidence = a.evidence
             if (!keepsRound(best)) best.round = round
@@ -515,7 +551,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
               time: a.time,
               tz: a.tz,
             })
-          } else if (diffDays(a.deadline, today) > -400) {
+          } else if (fresh(a) || ed === keepLast) {
             const row: Row = {
               id: `${conf.id}-${a.deadline}`,
               confId: conf.id,
@@ -536,13 +572,13 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
               virtual: true,
               at: 0,
               exact: false,
+              autoNow: autoSigTimed(a),
               sources: a.sources,
               evidence: a.evidence,
               time: a.time,
               tz: a.tz,
             }
             rows.push(row)
-            mine.push(row)
           }
         })
       }
@@ -602,6 +638,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
         virtual: true,
         derivedFrom: r.deadline,
         autoDiff: undefined,
+        autoNow: undefined,
         autoSig: undefined,
         sources: undefined,
         evidence: undefined,

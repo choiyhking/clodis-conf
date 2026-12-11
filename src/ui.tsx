@@ -259,7 +259,7 @@ export function TimeInput({ value, onChange }: { value: string; onChange: (v: st
 }
 
 export function toDeadline(r: Row): Deadline {
-  const { conf: _c, virtual: _v, derivedFrom: _d, autoDiff: _a, sources: _s, evidence: _e, at: _at, exact: _x, ...d } = r
+  const { conf: _c, virtual: _v, derivedFrom: _d, autoDiff: _a, autoNow: _n, sources: _s, evidence: _e, at: _at, exact: _x, ...d } = r
   return d
 }
 
@@ -274,7 +274,8 @@ export function useVerify() {
       notiEstimated: false,
       checkedAt: today,
       checkedBy: me || r.checkedBy,
-      autoSig: r.autoDiff ? r.autoDiff.sig : r.autoSig,
+      // What the collectors show at this moment has been seen: only a later change raises "Changed" again.
+      autoSig: r.autoNow ?? r.autoSig,
     })
 }
 
@@ -307,7 +308,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
   )
   const applyAuto = () =>
     row.autoDiff &&
-    setD((p) => ({ ...p, abstract: row.autoDiff!.abstract || p.abstract, deadline: row.autoDiff!.deadline, noti: row.autoDiff!.noti || p.noti }))
+    setD((p) => ({ ...p, abstract: row.autoDiff!.abstract || p.abstract, deadline: row.autoDiff!.deadline, noti: row.autoDiff!.noti || p.noti, ...(row.autoDiff!.clock ? { time: row.autoDiff!.time, tz: row.autoDiff!.tz || 'AoE' } : {}) }))
   // Dates that are out of order are almost always a typo, but saving is still allowed.
   const odd = [
     d.abstract && d.deadline && d.abstract > d.deadline && 'The abstract date is after the submission deadline.',
@@ -326,7 +327,9 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
       checkedAt: today,
       checkedBy: me || d.checkedBy,
       source: row.status === 'verified' ? d.source : 'manual',
-      autoSig: row.autoDiff ? row.autoDiff.sig : d.autoSig,
+      // Saved by hand next to what the collectors show now: a date corrected here is not "Changed" the moment it is
+      // saved, only once the collected dates change again.
+      autoSig: row.autoNow ?? d.autoSig,
       time: d.time || '',
       tz: d.time ? d.tz || 'AoE' : '',
     })
@@ -348,7 +351,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
       {row.autoDiff && (
         <div className="notice">
           <span>
-            Collected: {diffParts(row).map((p) => <span key={p.label} className="pair">{p.label.toLowerCase()} <b>{fmt(p.value)}</b></span>)}
+            Collected: {diffParts(row).map((p) => <span key={p.label} className="pair">{p.label.toLowerCase()} <b>{p.value}</b></span>)}
           </span>
           <button onClick={applyAuto}>Use these</button>
         </div>
@@ -1040,7 +1043,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           {!guest && live.autoDiff && (
             <p className="diff">
               {live.autoDiff.source === 'site' ? 'The conference site' : 'ccfddl'} now shows{' '}
-              {diffParts(live).map((p, i, all) => <span key={p.label} className="nw">{p.label.toLowerCase()} <b>{fmt(p.value)}</b>{i < all.length - 1 ? ', ' : '.'}</span>)}
+              {diffParts(live).map((p, i, all) => <span key={p.label} className="nw">{p.label.toLowerCase()} <b>{p.value}</b>{i < all.length - 1 ? ', ' : '.'}</span>)}
             </p>
           )}
           <div className="acts">

@@ -14,7 +14,7 @@ Conference deadlines and paper planning for the CLODIS lab (Cloud & Distributed 
 | Status | Meaning |
 | --- | --- |
 | **Verified** | A person checked the conference site and saved the dates. |
-| **Changed** | Verified, but the collected dates now differ. |
+| **Changed** | Verified, but the collected dates or closing time now differ. |
 | **Auto** | Collected automatically, not confirmed yet. |
 | **Estimated** | Not announced yet: last year's dates, one year on. |
 | **Not tracked** | A side-track deadline (poster, short paper) a member added. Never updated automatically. |
