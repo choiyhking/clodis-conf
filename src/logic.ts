@@ -188,8 +188,9 @@ export const PAPER_STATUS: { key: PaperStatus; label: string }[] = [
   { key: 'research', label: 'Researching' },
   { key: 'writing', label: 'Writing' },
   { key: 'submitted', label: 'Under review' },
-  { key: 'accepted', label: 'Accepted' },
+  // Accepted comes last, as on the board: the list reads towards it
   { key: 'rejected', label: 'Rejected' },
+  { key: 'accepted', label: 'Accepted' },
 ]
 export const paperStatusLabel = (s: PaperStatus) => PAPER_STATUS.find((x) => x.key === s)!.label
 /** A paper is "researching" until it has a venue, and "in progress" once it does. Later stages are set by hand. */

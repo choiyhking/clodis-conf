@@ -703,7 +703,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
     onClose()
   }
   return (
-    <Modal title={isNew ? 'New paper' : 'Edit paper'} onClose={onClose} wide>
+    <Modal title={isNew ? 'New paper' : `Paper: ${paper.title}`} heading={isNew ? undefined : <><span className="h-conf">{paper.title || 'Untitled'}</span><span className="h-sub">Paper</span></>} onClose={onClose} wide>
       <div className="grid">
         <Field label="Working title*" span>
           <input value={p.title} onChange={(e) => set('title', e.target.value)} autoFocus={isNew} placeholder="e.g., LLM-seccomp" />
@@ -801,7 +801,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
             </div>
           </div>
         )}
-        <Field label="Notes" span><textarea className="notes" rows={3} value={p.note} onChange={(e) => set('note', e.target.value)} placeholder="e.g., what is still missing before submission" /></Field>
+        <Field label="Notes" span><textarea className="notes" rows={3} value={p.note} onChange={(e) => set('note', e.target.value)} /></Field>
         <Field label="Links" span>
           <div className="links">
             {links.map((l, i) => (

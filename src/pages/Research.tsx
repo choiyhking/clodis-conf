@@ -33,9 +33,11 @@ export default function Research() {
         : `${p.target.label}${p.revision ? ' · In revision' : ''} · Result ${resultDueOf(p) ? `${fmt(resultDueOf(p))} (${countdown(resultDueOf(p), today)})` : 'TBD'}`,
     }))
   }
-  const papers = data.papers.filter((p) => !who || p.members.includes(who))
-  // Accepted is the last column: the board reads left to right towards it.
-  const cols = [...PAPER_STATUS.filter((s) => s.key !== 'accepted'), ...PAPER_STATUS.filter((s) => s.key === 'accepted')]
+  // The board can be narrowed to one research topic ('-' stands for papers without one)
+  const [topic, setTopic] = useState('')
+  const topics = [...new Set(data.papers.map((p) => p.group).filter(Boolean))].sort()
+  const papers = data.papers.filter((p) => (!who || p.members.includes(who)) && (!topic || (topic === '-' ? !p.group : p.group === topic)))
+  const cols = PAPER_STATUS
   /** The site of the round a paper is aimed at, or failing that the conference's nearest round that has one. */
   const siteOf = (t: NonNullable<Paper['target']>) => {
     const mine = rows.filter((r) => r.confId === t.confId && r.url)
@@ -75,6 +77,12 @@ export default function Research() {
         <select value={who} onChange={(e) => setWho(e.target.value)} aria-label="Person">
           <option value="">Everyone</option>{sortMembers(data.members).map((m) => <option key={m.id}>{m.name}</option>)}
         </select>
+        {topics.length > 0 && (
+          <select value={topic} onChange={(e) => setTopic(e.target.value)} aria-label="Research topic">
+            <option value="">All topics</option>{topics.map((g) => <option key={g}>{g}</option>)}
+            {data.papers.some((p) => !p.group) && <option value="-">No topic</option>}
+          </select>
+        )}
         <button className="primary" onClick={() => setPaper(newPaper(me, today))}><Icon name="plus" size={14} /> New paper</button>
       </div>
 
