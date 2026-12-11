@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { demoData, demoSignIn, isDemo, withSampleRoles } from '../demo'
 import { fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
-import { MODE, loadPublicCopy, signInGoogle, supabase, useStore } from '../store'
+import { LOG_SHOWN, MODE, loadPublicCopy, signInGoogle, supabase, useStore } from '../store'
 import { ROLES, type Data, type Member, type Role } from '../types'
 import { Avatar, Icon, Modal } from '../ui'
 
@@ -252,7 +252,7 @@ export default function Lab() {
               <p className="empty">Changes to dates, papers, conferences and members are recorded here.</p>
             ) : (
               <ul>
-                {[...data.log].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 200).map((e) => (
+                {[...data.log].sort((a, b) => b.at.localeCompare(a.at)).slice(0, LOG_SHOWN).map((e) => (
                   <li key={e.id}>
                     <time>{new Date(e.at).toLocaleString('sv-SE').slice(0, 16)}</time>
                     <span className="who">{data.members.some((m) => m.name === e.by) ? <Avatar name={e.by} size={20} whole /> : e.by === 'No name' ? 'unknown' : e.by}</span>

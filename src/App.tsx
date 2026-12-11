@@ -35,7 +35,7 @@ function NameModal({ onClose }: { onClose: () => void }) {
 }
 
 export default function App() {
-  const { ready, error, rows, data, today, me, session, guest, google, locked } = useStore()
+  const { ready, error, unsaved, dismissUnsaved, rows, data, today, me, session, guest, google, locked } = useStore()
   const [askedName, setAskedName] = useState(false)
   const [pickName, setPickName] = useState(false)
   const [tab, setTab] = useState<Tab>(() => (isTab(location.hash.slice(1)) ? (location.hash.slice(1) as Tab) : 'deadlines'))
@@ -111,6 +111,12 @@ export default function App() {
       </aside>
       <main>
         {error && <p className="error">Something went wrong: {error}</p>}
+        {unsaved && (
+          <p className="error unsaved" role="alert">
+            <span><b>Not saved.</b> Your last change was not stored ({unsaved}). The page shows what is stored now: make the change again.</span>
+            <button onClick={dismissUnsaved}>Dismiss</button>
+          </p>
+        )}
         {shownTab === 'deadlines' && <Deadlines />}
         {shownTab === 'timeline' && <Timeline />}
         {shownTab === 'papers' && <Research />}

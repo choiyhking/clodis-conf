@@ -20,6 +20,8 @@ const LS_KEY = 'labconf:data:v1'
 const LS_ME = 'labconf:me'
 const EMPTY: Data = { conferences: [], deadlines: [], papers: [], members: [], log: [] }
 const COLLS = Object.keys(EMPTY) as Coll[]
+const PAGE = 1000 // rows asked for in one request
+export const LOG_SHOWN = 200 // lines of the activity log that are read and shown
 
 /** Local mode has no accounts; "?guest" in the address previews what a signed-out visitor sees. */
 const PREVIEW_GUEST = !supabase && new URLSearchParams(location.search).has('guest')
@@ -65,6 +67,9 @@ interface Ctx {
   today: string
   ready: boolean
   error: string
+  /** Why the last change was not stored (the database refused it, or could not be reached); '' when there is none. */
+  unsaved: string
+  dismissUnsaved: () => void
   me: string
   setMe: (name: string) => void
   session: string | null // signed-in email (supabase mode)
@@ -89,6 +94,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [auto, setAuto] = useState<AutoData | null>(null)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
+  const [unsaved, setUnsaved] = useState('')
   const [localMe, setLocalMe] = useState(() => localStorage.getItem(LS_ME) ?? '')
   const [session, setSession] = useState<string | null>(null)
   const [access, setAccess] = useState<Access>(null)
@@ -139,10 +145,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           }
           return setData(d)
         }
-        const { data: docs, error } = await supabase.from('docs').select('coll,id,data').limit(10000)
-        if (error) throw error
+        // The database hands back a limited number of rows a request (1000 unless the project says otherwise) and
+        // cuts the rest off without saying so. So what the site runs on is read page by page, in a fixed order,
+        // until the count the database reports is reached. The activity log gains a line with every change and
+        // only its latest lines are ever shown: those are all that is read.
         const d: Data = { conferences: [], deadlines: [], papers: [], members: [], log: [] }
-        for (const doc of docs ?? []) (d[doc.coll as Coll] as unknown[] | undefined)?.push(doc.data)
+        const logLines = supabase.from('docs').select('data').eq('coll', 'log').order('updated_at', { ascending: false }).limit(LOG_SHOWN)
+        for (let from = 0; ; ) {
+          const { data: docs, error, count } = await supabase.from('docs').select('coll,id,data', { count: 'exact' })
+            .neq('coll', 'log').order('coll').order('id').range(from, from + PAGE - 1)
+          if (error) throw error
+          for (const doc of docs ?? []) (d[doc.coll as Coll] as unknown[] | undefined)?.push(doc.data)
+          from += docs?.length ?? 0
+          if (!docs?.length || from >= (count ?? 0)) break
+        }
+        // A log that cannot be read is no reason to show nothing else.
+        d.log = (((await logLines).data ?? []) as { data: LogEntry }[]).map((x) => x.data)
         setData(d)
       }
     } catch (e) {
@@ -153,6 +171,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [])
   // One load at a time: signing in fires a reload of its own, which must not overtake the load already running.
   const reload = useCallback(() => (queue.current = queue.current.then(load)), [load])
+  // A change the database did not take: the page had already shown it, so what is really stored is read again,
+  // and the reason stays on screen until it is dismissed (reading again must not wipe it, as it does other errors).
+  const refused = (why: string) => { setUnsaved(why); void reload() }
 
   useEffect(() => {
     reload()
@@ -204,7 +225,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase
         .from('docs')
         .upsert([{ coll, id: doc.id, data: doc, ...stamp }, ...(entry ? [{ coll: 'log', id: entry.id, data: entry, ...stamp }] : [])])
-      if (error) setError(error.message)
+      if (error) refused(error.message)
     }
   }
 
@@ -218,7 +239,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     })
     if (supabase) {
       const { error } = await supabase.from('docs').delete().eq('coll', coll).eq('id', id)
-      if (error) return setError(error.message)
+      if (error) return refused(error.message)
       if (entry) await supabase.from('docs').upsert({ coll: 'log', id: entry.id, data: entry, updated_at: entry.at, updated_by: session ?? me })
     }
   }
@@ -237,7 +258,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     )
     for (let i = 0; i < docs.length; i += 200) {
       const { error } = await supabase.from('docs').upsert(docs.slice(i, i + 200))
-      if (error) return setError(error.message)
+      if (error) return refused(error.message)
     }
     await reload()
   }
@@ -261,7 +282,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (supabase) {
         const stamp = { updated_at: entry.at, updated_by: session ?? me }
         const { error } = await supabase.from('docs').upsert([...moved.map((c) => ({ coll: 'conferences', id: c.id, data: c, ...stamp })), { coll: 'log', id: entry.id, data: entry, ...stamp }])
-        if (error) setError(error.message)
+        if (error) refused(error.message)
       }
     }, 1500)
     return () => clearTimeout(t)
@@ -283,7 +304,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [data, rows])
 
   return (
-    <StoreCtx.Provider value={{ data: view, rows, auto, today, ready, error, me, setMe, session, access, guest, google, locked, save, remove, replaceAll, reload }}>
+    <StoreCtx.Provider value={{ data: view, rows, auto, today, ready, error, unsaved, dismissUnsaved: () => setUnsaved(''), me, setMe, session, access, guest, google, locked, save, remove, replaceAll, reload }}>
       {children}
     </StoreCtx.Provider>
   )
