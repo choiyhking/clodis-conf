@@ -58,6 +58,11 @@ export interface Row extends Deadline {
   time?: string // deadline time of day, e.g. "23:59"
   tz?: string // timezone that time is in, e.g. "AoE" or "UTC-8"
   at: number // the exact moment submissions close, as a UTC timestamp (see closesAt)
+  // The round's name. Rows are told apart, and papers find their round, by this and not by the date:
+  key: string // conference | edition | track | number, e.g. "sigmod|2027||2"
+  track: string // '' for the main track; "+poster" for a track of its own
+  seq: number // which round of its edition and track this is, in date order, from 1
+  of: number // how many rounds that edition and track has
   exact: boolean // false when the source gave no time of day and 23:59 AoE was assumed
 }
 
@@ -98,6 +103,11 @@ export interface PaperTarget {
   label: string // "SIGMOD R2/4"
   deadline: string
   noti: string
+  // The round by name (see Row). Absent for a venue that is not tracked, and on a target saved before rounds had names.
+  year?: number
+  track?: string
+  seq?: number
+  of?: number // how many rounds the edition had when this was saved: if that has changed, the number no longer says which round
 }
 export interface PaperHistory {
   label: string

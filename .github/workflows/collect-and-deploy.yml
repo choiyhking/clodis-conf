@@ -51,6 +51,11 @@ jobs:
           git pull --rebase origin main || git rebase --abort || true
           git push || echo "::warning::Could not push collected data; will retry on the next run"
 
+      # The scenarios in scripts/logic-test.mjs: how deadlines, estimates and paper targets are matched.
+      # A change that breaks one does not go out.
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
         env:

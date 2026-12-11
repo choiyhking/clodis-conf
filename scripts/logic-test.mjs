@@ -1,0 +1,264 @@
+// Scenario tests for src/logic.ts: how deadlines, collected rounds, estimates and paper targets are told to be
+// the same round. Run with `npm test`; the deploy workflow runs it before every build.
+//
+// Each case is a small made-up conference "X". Nothing here reads the network or the real data files except the
+// last case, which builds the rows of the repository's own collected data as a smoke test.
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { build } from 'esbuild'
+
+const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'logic-test-')), 'logic.mjs')
+await build({ entryPoints: ['src/logic.ts'], bundle: true, format: 'esm', outfile: out, logLevel: 'error' })
+const L = await import(pathToFileURL(out).href)
+
+const TODAY = '2026-12-11'
+const conf = { id: 'x', acronym: 'X', name: 'X conf', ccfddl: '', area: 'Sys', kiise: '', bk: null, blind: '', owner: '' }
+/** A collected round. */
+const R = (deadline, more = {}) => ({ abstract: '', deadline, noti: '', ...more })
+/** Collected data: { 2027: [rounds], 2028: [rounds] } as the conference site states it. */
+const site = (editions) => ({
+  generatedAt: `${TODAY}T00:00:00Z`, ccfddl: {},
+  site: { x: Object.entries(editions).map(([year, rounds]) => ({ year: Number(year), url: 'https://x.org', rounds, evidence: [], fetchedAt: TODAY, place: '', event: '' })) },
+})
+/** A stored deadline, confirmed by a person unless said otherwise. */
+const D = (deadline, more = {}) => ({
+  id: 'd' + deadline + (more.round ?? ''), confId: 'x', year: 2027, round: '', abstract: '', deadline, noti: '', event: '', location: '', url: '',
+  status: 'verified', checkedAt: TODAY, checkedBy: 'me', source: 'manual', note: '', ...more,
+})
+const rows = (stored, auto, today = TODAY) => {
+  const list = L.buildRows([conf], stored, auto, today)
+  assert.equal(new Set(list.map((r) => r.key)).size, list.length, 'every row has its own name')
+  assert.equal(new Set(list.map((r) => r.id)).size, list.length, 'every row has its own id')
+  return list
+}
+/** Rows in short: "2027 1/2 2027-01-10 verified!" (the ! marks Changed). */
+const brief = (list) => list.map((r) => `${r.year} ${r.round || '-'} ${r.deadline} ${r.status}${r.autoDiff ? '!' : ''}`)
+const paper = (target, status = 'writing') => ({ id: 'p', title: 'P', group: '', members: [], start: '', status, target, history: [], note: '', link: '' })
+const follow = (target, list, status) => L.syncTargets([paper(target, status)], list)[0].target
+
+const cases = []
+const test = (name, fn) => cases.push([name, fn])
+
+// ---------- a stored deadline and the collected round of the same name ----------
+test('a deadline extended by two weeks stays one row, marked Changed', () => {
+  const list = rows([D('2027-03-01')], site({ 2027: [R('2027-03-15')] }))
+  assert.deepEqual(brief(list.filter((r) => r.year === 2027)), ['2027 - 2027-03-01 verified!'])
+  assert.equal(list[0].autoDiff.deadline, '2027-03-15')
+})
+test('a deadline that moves three months is still the same row', () => {
+  const list = rows([D('2027-03-01')], site({ 2027: [R('2027-06-10')] }))
+  assert.deepEqual(brief(list), ['2027 - 2027-03-01 verified!'])
+})
+test('monthly rounds: a stored round moved ten days does not swallow its neighbour', () => {
+  const months = ['2026-11-01', '2026-12-01', '2027-01-01', '2027-02-01', '2027-03-01'].map((d) => R(d))
+  const list = rows([D('2027-01-11')], site({ 2027: months })).filter((r) => r.year === 2027)
+  assert.deepEqual(brief(list), ['2027 1/5 2026-11-01 auto', '2027 2/5 2026-12-01 auto', '2027 3/5 2027-01-11 verified!', '2027 4/5 2027-02-01 auto', '2027 5/5 2027-03-01 auto'])
+  assert.equal(list[2].autoDiff.deadline, '2027-01-01')
+})
+test('two collected rounds two weeks apart are two rows', () => {
+  assert.deepEqual(brief(rows([], site({ 2027: [R('2027-03-01'), R('2027-03-15')] }))), ['2027 1/2 2027-03-01 auto', '2027 2/2 2027-03-15 auto'])
+})
+test('a whole edition that shifts by four months is paired in order, not crosswise', () => {
+  const list = rows([D('2027-01-10'), D('2027-06-10')], site({ 2027: [R('2027-05-01'), R('2027-09-01')] }))
+  assert.deepEqual(list.map((r) => [r.deadline, r.autoDiff?.deadline]), [['2027-01-10', '2027-05-01'], ['2027-06-10', '2027-09-01']])
+})
+test('a round is announced after the first was confirmed: a new row next to the stored one', () => {
+  assert.deepEqual(brief(rows([D('2027-01-10')], site({ 2027: [R('2027-01-10'), R('2027-06-01')] }))), ['2027 1/2 2027-01-10 verified', '2027 2/2 2027-06-01 auto'])
+})
+test('the site drops a round: the stored rows stay, the nearer one is the round that is left', () => {
+  const list = rows([D('2027-01-10'), D('2027-06-10')], site({ 2027: [R('2027-06-20')] }))
+  assert.deepEqual(brief(list), ['2027 1/2 2027-01-10 verified', '2027 2/2 2027-06-10 verified!'])
+})
+test('the same deadline in another edition is not this one', () => {
+  const list = rows([D('2026-03-01', { year: 2026 })], site({ 2027: [R('2027-03-01')] }))
+  assert.deepEqual(brief(list), ['2026 - 2026-03-01 verified', '2027 - 2027-03-01 auto'])
+})
+test('an unconfirmed stored row shows the collected dates', () => {
+  const list = rows([D('2027-03-01', { status: 'estimated' })], site({ 2027: [R('2027-03-09', { noti: '2027-05-01' })] }))
+  assert.deepEqual(brief(list), ['2027 - 2027-03-09 auto'])
+  assert.equal(list[0].virtual, false)
+})
+test('a row that is not stored yet never takes the id of a stored deadline', () => {
+  const list = rows([D('2027-06-10', { id: 'x-2027-1' })], site({ 2027: [R('2027-01-10'), R('2027-06-10')] }))
+  assert.deepEqual(brief(list), ['2027 1/2 2027-01-10 auto', '2027 2/2 2027-06-10 verified'])
+})
+
+// ---------- Changed ----------
+test('only the closing time changes: Changed, with the new time', () => {
+  const list = rows([D('2027-03-01', { time: '17:00', tz: 'PT' })], site({ 2027: [R('2027-03-01', { time: '23:59', tz: 'AoE' })] }))
+  assert.deepEqual(L.diffParts(list[0]), [{ label: 'Closing time', value: '23:59 AoE' }])
+})
+test('the same moment under another zone name is no change', () => {
+  const list = rows([D('2027-03-01', { time: '23:59', tz: 'UTC-12' })], site({ 2027: [R('2027-03-01', { time: '23:59', tz: 'AoE' })] }))
+  assert.equal(list[0].autoDiff, undefined)
+})
+test('a date saved by hand is not Changed until the collected date changes again', () => {
+  const seen = rows([], site({ 2027: [R('2027-03-01')] }))[0].autoNow
+  assert.equal(rows([D('2027-03-06', { autoSig: seen })], site({ 2027: [R('2027-03-01')] }))[0].autoDiff, undefined)
+  assert.equal(rows([D('2027-03-06', { autoSig: seen })], site({ 2027: [R('2027-03-03')] }))[0].autoDiff.deadline, '2027-03-03')
+})
+test('a deadline that has closed on both sides raises nothing', () => {
+  assert.equal(rows([D('2026-10-01')], site({ 2027: [R('2026-10-05')] }))[0].autoDiff, undefined)
+})
+
+// ---------- side tracks ----------
+test('a poster track closing on the main track\'s day is its own round', () => {
+  const list = rows([D('2027-03-01', { round: 'Poster', added: true })], site({ 2027: [R('2027-03-01')] }))
+  assert.deepEqual(list.map((r) => `${L.rowLabel(r)} ${r.status} ${r.track}`).sort(), ['X (Poster) verified +poster', 'X auto '])
+  const main = list.find((r) => !r.track), poster = list.find((r) => r.track)
+  assert.equal(L.aimsAt(L.targetOf(poster), main, list), false)
+  assert.equal(L.aimsAt(L.targetOf(poster), poster, list), true)
+})
+test('a side track is not carried to next year', () => {
+  const list = rows([D('2026-03-01', { year: 2026, round: 'Poster', added: true })], null)
+  assert.deepEqual(brief(list), ['2026 Poster 2026-03-01 verified'])
+})
+
+// ---------- estimates ----------
+test('one round a year: the closed round is shown a year on, as the next edition', () => {
+  assert.deepEqual(brief(rows([], site({ 2026: [R('2026-04-01', { noti: '2026-07-01' })] }))), ['2026 - 2026-04-01 auto', '2027 - 2027-04-01 estimated'])
+})
+test('the announced date replaces the estimate however far off it is', () => {
+  assert.deepEqual(brief(rows([], site({ 2026: [R('2026-04-01')], 2027: [R('2027-07-20')] }))), ['2026 - 2026-04-01 auto', '2027 - 2027-07-20 auto'])
+})
+test('two rounds, one closed: only that one is estimated for the next edition', () => {
+  const list = rows([], site({ 2027: [R('2026-08-01'), R('2027-02-01')] }))
+  assert.deepEqual(brief(list), ['2027 1/2 2026-08-01 auto', '2027 2/2 2027-02-01 auto', '2028 1/2 2027-08-01 estimated'])
+})
+test('twelve rounds a year keep their numbers into the next edition', () => {
+  const months = ['04', '05', '06', '07', '08', '09', '10', '11', '12'].map((m) => R(`2026-${m}-01`)).concat(['01', '02', '03'].map((m) => R(`2027-${m}-01`)))
+  const est = rows([], site({ 2027: months })).filter((r) => r.status === 'estimated')
+  assert.deepEqual(est.map((r) => `${r.round} ${r.deadline}`), ['1/12 2027-04-01', '2/12 2027-05-01', '3/12 2027-06-01', '4/12 2027-07-01', '5/12 2027-08-01', '6/12 2027-09-01', '7/12 2027-10-01', '8/12 2027-11-01', '9/12 2027-12-01'])
+})
+test('a later round the site has not announced yet is still expected (summer out, winter "TBD")', () => {
+  const list = rows([], site({ 2026: [R('2025-09-03'), R('2026-03-13')], 2027: [R('2026-09-02', { noti: '2026-11-19' })] }))
+  assert.deepEqual(brief(list), ['2026 2/2 2026-03-13 auto', '2027 1/2 2026-09-02 auto', '2027 2/2 2027-03-13 estimated', '2028 1/2 2027-09-02 estimated'])
+})
+test('two cycles folded into one are not expected twice (results come after the second would have closed)', () => {
+  const list = rows([], site({ 2026: [R('2025-12-16'), R('2026-02-09')], 2027: [R('2026-12-07', { noti: '2027-03-12' })] }))
+  assert.deepEqual(brief(list), ['2026 1/2 2025-12-16 auto', '2026 2/2 2026-02-09 auto', '2027 - 2026-12-07 auto', '2028 - 2027-12-07 estimated'])
+})
+test('a round the new edition dropped before its first is not expected', () => {
+  const list = rows([], site({ 2026: [R('2025-11-14'), R('2026-07-18')], 2027: [R('2027-06-30')] }))
+  assert.deepEqual(brief(list).filter((s) => s.startsWith('2027') || s.startsWith('2028')), ['2027 - 2027-06-30 auto'])
+})
+test('an expected round whose day passes unannounced is gone, also from the next edition', () => {
+  const list = rows([], site({ 2026: [R('2025-09-03'), R('2026-03-13')], 2027: [R('2026-09-02', { noti: '2026-11-19' })] }), '2027-03-20')
+  assert.deepEqual(brief(list).filter((s) => s.includes('estimated')), ['2028 - 2027-09-02 estimated'])
+})
+test('more rounds than last year: all are listed, and all carried on', () => {
+  const list = rows([], site({ 2025: [R('2024-09-17')], 2026: [R('2026-03-18'), R('2026-09-16')] }))
+  assert.deepEqual(brief(list).slice(-4), ['2026 1/2 2026-03-18 auto', '2026 2/2 2026-09-16 auto', '2027 1/2 2027-03-18 estimated', '2027 2/2 2027-09-16 estimated'])
+})
+test('a year with no news: carried a second year, and a third, then dropped', () => {
+  const old = (d) => brief(rows([], site({ 2025: [R(d)] }))).filter((s) => s.includes('estimated'))
+  assert.deepEqual(old('2025-10-16'), ['2027 - 2027-10-16 estimated'])
+  assert.deepEqual(old('2024-10-16'), ['2028 - 2027-10-16 estimated'])
+  assert.deepEqual(old('2022-10-16'), [])
+})
+test('a conference kept by hand, with nothing collected, is estimated the same way', () => {
+  const list = rows([D('2026-02-01', { year: 2026 }), D('2026-08-01', { year: 2026 })], null)
+  assert.deepEqual(brief(list), ['2026 1/2 2026-02-01 verified', '2026 2/2 2026-08-01 verified', '2027 1/2 2027-02-01 estimated', '2027 2/2 2027-08-01 estimated'])
+})
+test('an estimate someone replaced with real dates is the edition\'s round, and the announced date is checked against it', () => {
+  const list = rows([D('2027-05-01', { year: 2027 })], site({ 2026: [R('2026-04-01')], 2027: [R('2027-05-20')] }))
+  assert.deepEqual(brief(list), ['2026 - 2026-04-01 auto', '2027 - 2027-05-01 verified!'])
+})
+
+// ---------- papers ----------
+test('a paper aimed at an estimate follows the announced date, four months away', () => {
+  const before = rows([], site({ 2026: [R('2026-04-01')] }))
+  const t = L.targetOf(before.find((r) => r.status === 'estimated'))
+  const after = rows([], site({ 2026: [R('2026-04-01')], 2027: [R('2027-08-01', { noti: '2027-10-01' })] }))
+  assert.deepEqual([follow(t, after).deadline, follow(t, after).noti], ['2027-08-01', '2027-10-01'])
+})
+test('a paper follows an extension, and its notification date', () => {
+  const t = L.targetOf(rows([], site({ 2027: [R('2027-03-01', { noti: '2027-05-01' })] }))[0])
+  const now = follow(t, rows([], site({ 2027: [R('2027-03-08', { noti: '2027-05-10' })] })))
+  assert.deepEqual([now.deadline, now.noti], ['2027-03-08', '2027-05-10'])
+})
+test('monthly rounds: a paper stays with its own round when that round moves', () => {
+  const months = (jan) => ['2026-11-01', '2026-12-01', jan, '2027-02-01', '2027-03-01'].map((d) => R(d))
+  const t = L.targetOf(rows([], site({ 2027: months('2027-01-01') })).find((r) => r.deadline === '2027-01-01'))
+  assert.equal(follow(t, rows([], site({ 2027: months('2027-01-20') }))).deadline, '2027-01-20')
+})
+test('a paper aimed at an expected second round follows it when it is announced', () => {
+  const partly = { 2026: [R('2025-09-03'), R('2026-03-13')], 2027: [R('2026-09-02', { noti: '2026-11-19' })] }
+  const t = L.targetOf(rows([], site(partly)).find((r) => r.deadline === '2027-03-13'))
+  const full = { ...partly, 2027: [R('2026-09-02', { noti: '2026-11-19' }), R('2027-04-20')] }
+  assert.deepEqual([follow(t, rows([], site(full))).deadline, follow(t, rows([], site(full))).label], ['2027-04-20', 'X R2/2'])
+})
+test('the edition turns out to have one round where two were expected: the paper goes to the nearest round of that edition', () => {
+  const t = L.targetOf(rows([], site({ 2026: [R('2026-02-01'), R('2026-08-01')] })).find((r) => r.deadline === '2027-08-01'))
+  assert.equal(t.label, 'X R2/2')
+  // (its results come in September, after the second round would have closed: the edition has the one round)
+  const now = follow(t, rows([], site({ 2026: [R('2026-02-01'), R('2026-08-01')], 2027: [R('2027-05-01', { noti: '2027-09-01' })] })))
+  assert.deepEqual([now.deadline, now.label, now.of], ['2027-05-01', 'X', 1])
+})
+test('a round is added before the one a paper is aimed at: the paper keeps its date, not its number', () => {
+  const t = L.targetOf(rows([], site({ 2027: [R('2027-06-01')] }))[0])
+  const now = follow(t, rows([], site({ 2027: [R('2027-01-10'), R('2027-06-01')] })))
+  assert.deepEqual([now.deadline, now.label], ['2027-06-01', 'X R2/2'])
+})
+test('a paper with a result keeps what it was sent to', () => {
+  const t = L.targetOf(rows([], site({ 2027: [R('2027-03-01')] }))[0])
+  const later = rows([], site({ 2027: [R('2027-03-20')] }))
+  assert.equal(follow(t, later, 'rejected').deadline, '2027-03-01')
+  assert.equal(follow(t, later, 'submitted').deadline, '2027-03-20')
+})
+test('a paper still being written whose edition is no longer listed moves to the nearest round', () => {
+  const t = L.targetOf(rows([], site({ 2025: [R('2025-10-16')] })).find((r) => r.status === 'estimated'))
+  assert.equal(t.year, 2027)
+  const now = follow(t, rows([], site({ 2025: [R('2025-10-16')], 2026: [R('2027-01-15')] })))
+  assert.deepEqual([now.year, now.deadline], [2026, '2027-01-15'])
+})
+test('a target saved before rounds had names is found by its date, and given its name', () => {
+  const list = rows([], site({ 2027: [R('2027-03-01'), R('2027-09-01')] }))
+  const now = follow({ confId: 'x', label: 'X R2/2', deadline: '2027-09-01', noti: '' }, list)
+  assert.deepEqual([now.year, now.seq, now.of], [2027, 2, 2])
+})
+test('a venue that is not tracked is left as typed', () => {
+  const t = { confId: '', label: 'KCC 2027', deadline: '2027-01-25', noti: '' }
+  assert.equal(follow(t, rows([], site({ 2027: [R('2027-01-25')] }))), t)
+})
+test('nothing to follow: the same list of papers is handed back', () => {
+  const list = rows([], site({ 2027: [R('2027-03-01')] }))
+  const papers = [paper(L.targetOf(list[0]))]
+  assert.equal(L.syncTargets(papers, list), papers)
+})
+
+// ---------- pairing ----------
+test('pairing keeps the order and takes the nearest dates', () => {
+  assert.deepEqual(L.alignDates(['2027-01-10', '2027-06-10'], ['2027-05-01', '2027-09-01']), [[0, 0], [1, 1]])
+  assert.deepEqual(L.alignDates(['2027-06-10'], ['2027-01-01', '2027-06-01', '2027-12-01']), [[0, 1]])
+  assert.deepEqual(L.alignDates(['2027-01-01', '2027-06-01', '2027-12-01'], ['2027-11-20']), [[2, 0]])
+  assert.deepEqual(L.alignDates([], ['2027-01-01']), [])
+})
+
+// ---------- old deadlines ----------
+test('a stored deadline is old once a later edition of the same track is stored', () => {
+  const ds = [D('2025-03-01', { year: 2025 }), D('2026-03-01', { year: 2026 }), D('2025-03-10', { year: 2025, round: 'Poster', added: true })]
+  assert.deepEqual(L.obsoleteDeadlines(ds, TODAY).map((d) => d.deadline), ['2025-03-01'])
+})
+
+// ---------- the repository's own collected data ----------
+test('the collected data in this repository builds into rows with one name each', () => {
+  const read = (f) => JSON.parse(fs.readFileSync(`public/data/${f}`, 'utf8'))
+  const auto = L.withSiteReadings(read('ccfddl.json'), read('site-readings.json'))
+  const confs = Object.keys(auto.site).map((id) => ({ ...conf, id, acronym: id.toUpperCase() }))
+  const list = L.buildRows(confs, [], auto, new Date().toISOString().slice(0, 10))
+  assert.ok(list.length > confs.length / 2)
+  assert.equal(new Set(list.map((r) => r.key)).size, list.length)
+  for (const r of list) assert.ok(r.seq >= 1 && r.seq <= r.of, r.key)
+})
+
+let failed = 0
+for (const [name, fn] of cases) {
+  try { fn() } catch (e) { failed++; console.log(`FAIL ${name}\n     ${String(e.message).split('\n').slice(0, 12).join('\n     ')}`) }
+}
+fs.rmSync(path.dirname(out), { recursive: true, force: true })
+console.log(`${cases.length - failed} of ${cases.length} scenarios pass`)
+process.exit(failed ? 1 : 0)

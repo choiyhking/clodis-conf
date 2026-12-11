@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:local": "vite --mode demo --port 5174",
+    "test": "node scripts/logic-test.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "fetch-ccfddl": "node scripts/fetch-ccfddl.mjs"

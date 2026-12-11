@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
-  PAPER_STATUS, STATUS_LABEL, aimsAt, autoSig, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel, rowOfTarget,
+  PAPER_STATUS, STATUS_LABEL, aimsAt, autoSig, blankRow, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel, rowOfTarget, sameRound, targetOf,
   settleStatus, sortMembers, timeLeft, toKST, uid, addDays, todayStr,
  AREAS, areaName, ownsConfs } from './logic'
 import { useStore } from './store'
@@ -259,7 +259,7 @@ export function TimeInput({ value, onChange }: { value: string; onChange: (v: st
 }
 
 export function toDeadline(r: Row): Deadline {
-  const { conf: _c, virtual: _v, derivedFrom: _d, autoDiff: _a, autoNow: _n, sources: _s, evidence: _e, at: _at, exact: _x, ...d } = r
+  const { conf: _c, virtual: _v, derivedFrom: _d, autoDiff: _a, autoNow: _n, sources: _s, evidence: _e, at: _at, exact: _x, key: _k, track: _t, seq: _q, of: _o, ...d } = r
   return d
 }
 
@@ -481,10 +481,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
     // A conference the collector does not know has no dates, and without one it would not show in the table.
     // So its first deadline is asked for right away, and the conference is stored only together with it.
     if (!conf && !saved.ccfddl) {
-      return setFirst({
-        id: uid(), confId: id, conf: saved, year: Number(today.slice(0, 4)) + 1, round: '', abstract: '', deadline: '', noti: '', event: '', location: '', url: '',
-        status: 'estimated', checkedAt: '', checkedBy: '', source: 'manual', note: '', virtual: true, at: 0, exact: false,
-      })
+      return setFirst(blankRow(saved, Number(today.slice(0, 4)) + 1))
     }
     await save('conferences', saved)
     onClose()
@@ -679,7 +676,7 @@ export const newPaper = (me: string, today: string, row?: Row): Paper => ({
   members: me ? [me] : [],
   start: today,
   status: row ? 'writing' : 'research',
-  target: row ? { confId: row.confId, label: rowLabel(row), deadline: row.deadline, noti: row.noti } : null,
+  target: row ? targetOf(row) : null,
   history: [],
   note: '',
   link: '',
@@ -696,7 +693,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const set = <K extends keyof Paper>(k: K, v: Paper[K]) => {
     if (k !== 'target') return setP((x) => ({ ...x, [k]: v }))
     const t = v as Paper['target']
-    if (t?.confId && p.target && t.confId === p.target.confId && t.deadline === p.target.deadline && t.label === p.target.label) return // the same round again
+    if (t?.confId && sameRound(t, p.target)) return // the same round again
     if (t && !t.confId && p.target && !p.target.confId) return // "Other venue" again: what was typed for it stays
     setResultOn('')
     setP((x) => settleStatus({ ...x, target: t, status: x.status === 'rejected' || x.status === 'accepted' ? 'writing' : x.status, resultDue: undefined, revision: false, revisionDue: undefined, revisionOn: undefined }))
@@ -705,7 +702,6 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const [newTopic, setNewTopic] = useState(() => !!paper.group && !data.papers.some((x) => x.id !== paper.id && x.group === paper.group) && !data.papers.some((x) => x.group === paper.group))
   // Still open, by the closing moment and not the date: an AoE deadline is open through most of the next day in Korea.
   const upcoming = useMemo(() => { const now = Date.now(); return rows.filter((r) => r.at > now) }, [rows, today])
-  const toTarget = (r: Row) => ({ confId: r.confId, label: rowLabel(r), deadline: r.deadline, noti: r.noti })
   // A venue that is not tracked: its name and dates are typed here. Editing them is not a new attempt.
   const researching = p.status === 'research' // still being worked on: no venue is chosen yet
   const other = !researching && !!p.target && !p.target.confId
@@ -726,7 +722,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const attempt = p.target ? p.history.find((h) => h.label === p.target!.label && h.deadline === p.target!.deadline) : undefined
   const [resultOn, setResultOn] = useState(attempt?.date ?? '')
   const decided = p.status === 'accepted' || p.status === 'rejected'
-  const confStart = p.target ? (rowOfTarget(p.target, rows) ?? rows.find((r) => r.confId === p.target!.confId && r.year === Number(p.target!.label.match(/20\d\d/)?.[0])))?.event ?? '' : ''
+  const confStart = p.target ? (rowOfTarget(p.target, rows) ?? rows.find((r) => r.confId === p.target!.confId && r.year === p.target!.year))?.event ?? '' : ''
   const submit = async () => {
     if (!p.title.trim()) return alert('Give the paper a working title.')
     if (!researching && !p.target) return alert('Choose a target, or set the status to Researching if there is none yet.')
@@ -791,7 +787,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           <span>Target{researching ? '' : '*'}</span>
           {researching
             ? <p className="muted no-target">None while researching. Set the status to Writing to choose one.</p>
-            : <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r === 'other' ? { confId: '', label: '', deadline: '', noti: '' } : r ? toTarget(r) : null)} />}
+            : <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r === 'other' ? { confId: '', label: '', deadline: '', noti: '' } : r ? targetOf(r) : null)} />}
         </div>
         {other && (
           <div className="span other-venue">
@@ -892,7 +888,7 @@ export { RESULT_LABEL }
 /** From a deadline: choose one of our papers to aim at it, or start a new one. */
 export function TargetModal({ row, onClose }: { row: Row; onClose: () => void }) {
   const { data, rows, save, today } = useStore()
-  const target = { confId: row.confId, label: rowLabel(row), deadline: row.deadline, noti: row.noti }
+  const target = targetOf(row)
   // Anything not currently under review or accepted can be pointed at this deadline.
   // Papers already aimed at this very deadline are left out: there is nothing to choose for them.
   const candidates = data.papers.filter((p) => (p.status === 'research' || p.status === 'writing' || p.status === 'rejected') && !aimsAt(p.target, row, rows))
@@ -968,9 +964,9 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
   useEscape(onClose) // a window opened from here is above it, and takes the key first
 
   // Re-read the row from the store so the drawer reflects edits made from inside it.
-  // By its id first: a side track can close on the same day as the main track, and the date alone would open the
-  // other one. The date is the fallback for a collected row, whose id is made of its date and changes with it.
-  const found = rows.find((r) => r.id === row.id) ?? rows.find((r) => r.confId === row.confId && r.deadline === row.deadline && rowLabel(r) === rowLabel(row)) ?? rows.find((r) => r.confId === row.confId && r.deadline === row.deadline)
+  // By its id, which a stored deadline keeps whatever is edited; failing that by the round's name, which a row
+  // keeps when its date moves. Never by the date: a side track can close on the main track's day.
+  const found = rows.find((r) => r.id === row.id) ?? rows.find((r) => !!row.key && r.key === row.key)
   // The row is gone (its deadline or its conference was deleted from the editor opened here): close, and do not
   // keep showing what no longer exists, from where it could be saved back.
   useEffect(() => { if (!found) onClose() }, [found, onClose])
@@ -1079,10 +1075,8 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             </ul>
             {/* The main track's dates are collected; this is for a short-paper or poster track someone submits to */}
             {!guest && (
-              <button className="add-dl" title="For a side track, e.g., poster or short paper." onClick={() => setAdd({
-                id: uid(), confId: conf.id, conf, year: live.year, round: '', abstract: '', deadline: '', noti: '', event: live.event, location: live.location, url: live.url,
-                status: 'estimated', checkedAt: '', checkedBy: '', source: 'manual', note: '', virtual: true, added: true, at: 0, exact: false,
-              })}><Icon name="plus" size={14} /> Add a deadline</button>
+              <button className="add-dl" title="For a side track, e.g., poster or short paper."
+                onClick={() => setAdd(blankRow(conf, live.year, { event: live.event, location: live.location, url: live.url, added: true }))}><Icon name="plus" size={14} /> Add a deadline</button>
             )}
           </section>
         )}

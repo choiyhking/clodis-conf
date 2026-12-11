@@ -1,4 +1,4 @@
-import { ROLES, type AutoData, type Coll, type Conf, type Data, type Deadline, type Member, type Paper, type PaperStatus, type Round, type Row, SiteReadings } from './types'
+import { ROLES, type AutoData, type Coll, type Conf, type Data, type Deadline, type Member, type Paper, type PaperStatus, type PaperTarget, type Round, type Row, SiteReadings } from './types'
 
 export const APP_NAME = 'CLODIS Conf'
 export const LAB_NAME = 'Cloud & Distributed Systems Lab'
@@ -136,24 +136,61 @@ export function timeLeft(at: number, now: number): { text: string; tone: 'closed
   return { text: `${days}d`, tone: days <= 7 ? 'hot' : days <= 30 ? 'warm' : 'calm' }
 }
 
+// ---------- which round a paper is aimed at ----------
+const rowsByConf = new WeakMap<Row[], Map<string, Row[]>>()
+const confRows = (rows: Row[], confId: string): Row[] => {
+  let m = rowsByConf.get(rows)
+  if (!m) {
+    m = new Map()
+    for (const r of rows) m.set(r.confId, [...(m.get(r.confId) ?? []), r])
+    rowsByConf.set(rows, m)
+  }
+  return m.get(confId) ?? []
+}
+const nearestTo = (list: Row[], date: string) =>
+  [...list].sort((a, b) => Math.abs(diffDays(a.deadline, date)) - Math.abs(diffDays(b.deadline, date)))[0] as Row | undefined
+
+/** What a paper keeps of the round it is aimed at: the round's name (edition, track, number) and its dates as they stood. */
+export const targetOf = (r: Row): PaperTarget =>
+  ({ confId: r.confId, label: rowLabel(r), deadline: r.deadline, noti: r.noti, year: r.year, track: r.track, seq: r.seq, of: r.of })
+/** Whether two targets are the same round. */
+export const sameRound = (a: PaperTarget | null | undefined, b: PaperTarget | null | undefined): boolean =>
+  !!a && !!b && a.confId === b.confId &&
+  (a.year != null && b.year != null
+    ? a.year === b.year && (a.track ?? '') === (b.track ?? '') && a.seq === b.seq
+    : a.deadline === b.deadline && a.label === b.label)
+
 /**
- * Whether a paper's target is this row. A target is kept as a conference and a date; where a side track a member
- * added closes on the same day as the main track, the name tells the two apart. A name that fits neither (a round
- * renumbered since) counts for both rather than for none.
+ * The row a paper's target stands for, if it is among the rows.
+ *
+ * A target names its round: the conference, the edition, the track, and which round of that edition it is. The
+ * date is not part of the name, so the row is found however far the date has moved (an extension, an estimate
+ * replaced by the announced date). One case needs the date: the edition now has a different number of rounds
+ * than when the target was saved (two rounds merged into one, a round added). Then "the second round" no longer
+ * means the same thing, and the round of that edition nearest in date is taken.
+ *
+ * A target saved before rounds had names carries only the conference and the date, and is found by those.
  */
-export const aimsAt = (t: { confId: string; deadline: string; label: string } | null | undefined, r: Row, rows: Row[]): boolean =>
-  !!t && t.confId === r.confId && t.deadline === r.deadline &&
-  (rowLabel(r) === t.label || !rows.some((o) => o !== r && o.confId === r.confId && o.deadline === r.deadline && rowLabel(o) === t.label))
-/** The row a target stands for, if it is among the rows. */
-export const rowOfTarget = (t: { confId: string; deadline: string; label: string } | null | undefined, rows: Row[]) =>
-  t ? rows.find((r) => aimsAt(t, r, rows)) : undefined
+export function rowOfTarget(t: PaperTarget | null | undefined, rows: Row[]): Row | undefined {
+  if (!t?.confId) return undefined
+  const mine = confRows(rows, t.confId)
+  if (t.year == null) {
+    const sameDay = mine.filter((r) => r.deadline === t.deadline)
+    return sameDay.find((r) => rowLabel(r) === t.label) ?? sameDay[0]
+  }
+  const edition = mine.filter((r) => r.year === t.year && r.track === (t.track ?? ''))
+  if (!edition.length) return undefined
+  return edition[0].of === t.of ? edition.find((r) => r.seq === t.seq) : nearestTo(edition, t.deadline)
+}
+/** Whether a paper's target is this row. */
+export const aimsAt = (t: PaperTarget | null | undefined, r: Row, rows: Row[]): boolean => !!t && t.confId === r.confId && rowOfTarget(t, rows) === r
 
 /**
  * Time left to the deadline a paper is aimed at, counted as the Deadlines table counts it: to the moment its row
  * closes. A date alone would call an AoE deadline closed through most of its last day in Korea. A target that has
  * no row (a venue that is not tracked) closes at 23:59 AoE of its date.
  */
-export const targetLeft = (t: { confId: string; deadline: string; label: string }, rows: Row[], now: number) =>
+export const targetLeft = (t: PaperTarget, rows: Row[], now: number) =>
   timeLeft(rowOfTarget(t, rows)?.at || closesAt(t.deadline).at, now).text
 
 /** First day of a conference from free text such as "June 13-19, 2027" or "May 31 and June 2-4, 2026". */
@@ -336,41 +373,51 @@ export const diffParts = (r: Row) =>
       .map(([label, , value]) => ({ label, value: value as string })),
     ...(r.autoDiff.clock ? [{ label: 'Closing time', value: `${r.autoDiff.time} ${r.autoDiff.tz || 'AoE'}` }] : []),
   ]
-const TARGET_WINDOW = 45 // days: how far a deadline may move and still be the one a paper was aimed at
-const LONE_WINDOW = 180 // days: the same, when only one row of that name lies that near (the same round of the same edition)
 /**
- * A paper remembers its target as a conference plus a deadline date. When that date moves (an extension, a
- * corrected date, an estimate replaced by the real one) the paper follows it instead of losing its target.
+ * What the pages show of each paper's target: the dates and the name of its round as they are now. The paper
+ * follows its round by name (see rowOfTarget), so an extension, a corrected date or an estimate replaced by the
+ * announced one all carry over. Papers with a result keep what they were sent to.
+ *
+ * A paper still being written whose whole edition is no longer listed (it was aimed at an estimate for a year the
+ * conference then skipped) moves to the round of that conference and track nearest in date.
  */
 export function syncTargets(papers: Paper[], rows: Row[]): Paper[] {
   let touched = false
   const out = papers.map((p) => {
     const t = p.target
-    if (!t || (p.status !== 'writing' && p.status !== 'submitted')) return p
-    const mine = rows.filter((r) => r.confId === t.confId)
-    let r = mine.find((x) => x.deadline === t.deadline)
-    if (!r) {
-      const named = mine.filter((x) => rowLabel(x) === t.label)
-      const near = (list: Row[], window: number) => list
-        .map((x) => [Math.abs(diffDays(x.deadline, t.deadline)), x] as const)
-        .filter(([gap]) => gap <= window)
-        .sort((a, b) => a[0] - b[0])
-      r = near(named.length ? named : mine, TARGET_WINDOW)[0]?.[1]
-      // An estimate can be further off than that (a conference that moves from spring to summer). The paper still
-      // follows when exactly one row of the same name lies within half a year: last year's and next year's round of
-      // that name are a year apart, so that one is the round the paper was aimed at.
-      if (!r) {
-        const far = near(named, LONE_WINDOW)
-        if (far.length === 1) r = far[0][1]
-      }
-    }
-    if (!r || (r.deadline === t.deadline && r.noti === t.noti)) return p
+    if (!t?.confId || (p.status !== 'writing' && p.status !== 'submitted')) return p
+    let r = rowOfTarget(t, rows)
+    if (!r && p.status === 'writing' && t.year != null) r = nearestTo(confRows(rows, t.confId).filter((x) => x.track === (t.track ?? '')), t.deadline)
+    if (!r) return p
+    const now = targetOf(r)
+    if ((Object.keys(now) as (keyof PaperTarget)[]).every((k) => now[k] === t[k])) return p
     touched = true
-    return { ...p, target: { ...t, label: rowLabel(r), deadline: r.deadline, noti: r.noti } }
+    return { ...p, target: now }
   })
   return touched ? out : papers
 }
-const MATCH_WINDOW = 21 // days: a collected round and a stored row this close are the same round
+
+/**
+ * Pairs two lists of dates, each in date order, without crossing. The shorter list is paired in full, and among
+ * the ways of doing that the one with the smallest total gap in days is taken. With lists of the same length this
+ * is first with first, second with second, however far the dates lie apart. Returns index pairs [a, b].
+ */
+export function alignDates(a: string[], b: string[]): [number, number][] {
+  if (a.length > b.length) return alignDates(b, a).map(([i, j]) => [j, i] as [number, number])
+  const m = a.length, n = b.length
+  const gap = (i: number, j: number) => Math.abs(diffDays(a[i], b[j]))
+  // cost[i][j]: the smallest total gap when the first i dates of a are paired within the first j dates of b
+  const cost = Array.from({ length: m + 1 }, (_, i) => Array<number>(n + 1).fill(i ? Infinity : 0))
+  for (let i = 1; i <= m; i++) for (let j = i; j <= n; j++) cost[i][j] = Math.min(cost[i - 1][j - 1] + gap(i - 1, j - 1), cost[i][j - 1])
+  const pairs: [number, number][] = []
+  for (let i = m, j = n; i > 0; j--) {
+    if (j > i && cost[i][j] === cost[i][j - 1]) continue
+    pairs.push([i - 1, j - 1])
+    i--
+  }
+  return pairs.reverse()
+}
+const byDeadline = (a: { deadline: string }, b: { deadline: string }) => a.deadline.localeCompare(b.deadline)
 
 /**
  * Puts what the site-reading agent read off the conference sites next to the collected ccfddl list.
@@ -429,18 +476,18 @@ export function collected(conf: Conf, auto: AutoData): Collected[] {
     const cRounds = (c?.rounds ?? []).filter((r) => isDate(r.deadline) && !NOT_A_SUBMISSION.test(r.comment ?? '') && !OTHER_TRACK.test(r.comment ?? ''))
     const sRounds = (s?.rounds ?? []).filter((r) => isDate(r.deadline))
     if (s && sRounds.length) {
-      const near = (d: string, list: Round[]) => list
-        .map((x) => [Math.abs(diffDays(x.deadline, d)), x] as const)
-        .filter(([gap]) => gap <= MATCH_WINDOW)
-        .sort((a, b) => a[0] - b[0])[0]?.[1]
-      const rounds: Collected['rounds'] = sRounds.map((r) => {
-        const same = near(r.deadline, cRounds)
+      // The same edition from two sources: its rounds are paired in date order, not by how near their dates lie.
+      const fromSite = [...sRounds].sort(byDeadline), fromCcf = cRounds.filter((r) => !SIDE_TRACK.test(r.comment ?? '')).sort(byDeadline)
+      const twin = new Map(alignDates(fromSite.map((r) => r.deadline), fromCcf.map((r) => r.deadline)).map(([i, j]) => [fromSite[i], fromCcf[j]]))
+      const rounds: Collected['rounds'] = fromSite.map((r) => {
+        const same = twin.get(r)
         return {
-          ...r, abstract: r.abstract || (same?.deadline === r.deadline ? same.abstract : '') || '', noti: r.noti || same?.noti || '',
+          ...r, abstract: r.abstract || (same?.deadline === r.deadline ? same.abstract : '') || '',
+          // ccfddl's notification date for the round, unless it lies before the deadline the page states
+          noti: r.noti || (same && same.noti > r.deadline ? same.noti : '') || '',
           sources: same?.deadline === r.deadline ? ['site', 'ccfddl'] : ['site'], evidence: s.evidence, tz: r.tz ?? (r.time ? '' : c?.timezone ?? ''),
         }
       })
-      // Place and conference dates: what the page said, else what ccfddl has.
       out.push({ year, link: s.url || c?.link || '', place: s.place || c?.place || '', event: s.event || eventStart(c?.date ?? ''), rounds })
     } else if (cRounds.length) {
       out.push({
@@ -455,238 +502,206 @@ export function collected(conf: Conf, auto: AutoData): Collected[] {
   return out
 }
 
-/** Round label for the i-th collected entry: side tracks keep their own name and don't count as rounds. */
-function roundOf(rounds: Round[], i: number): string {
-  const comment = (rounds[i].comment ?? '').trim()
-  // A side track is named by the first clause of its comment: "AAAI fast track; eligible …" reads "AAAI fast track".
-  if (SIDE_TRACK.test(comment)) {
-    const short = comment.split(/[;:(]/)[0].trim() || comment
-    return short.length > 22 ? short.slice(0, 21).trimEnd() + '…' : short
-  }
-  const main = rounds.filter((r) => !SIDE_TRACK.test(r.comment ?? ''))
-  return main.length > 1 ? `${main.indexOf(rounds[i]) + 1}/${main.length}` : ''
+/** A collected round that is a side track by its comment ("optional abstract") rather than a round of the main track. */
+const sideName = (a: Round): string => {
+  const comment = (a.comment ?? '').trim()
+  if (!SIDE_TRACK.test(comment)) return ''
+  // Named by the first clause of the comment: "AAAI fast track; eligible …" reads "AAAI fast track".
+  const short = comment.split(/[;:(]/)[0].trim() || comment
+  return short.length > 22 ? short.slice(0, 21).trimEnd() + '…' : short
 }
+const KEEP_DAYS = 400 // a collected round that closed longer ago than this is not listed (it still counts as a round of its edition)
+const AHEAD_YEARS = 3 // a conference with no news is projected this many years ahead at most
 
-/** Stored deadlines + collected data + last-year estimates → rows for display. */
+/** A row that is not stored yet and has no dates of its own: the form for a first deadline starts from it. */
+export const blankRow = (conf: Conf, year: number, patch: Partial<Row> = {}): Row => ({
+  id: uid(), confId: conf.id, conf, year, round: '', abstract: '', deadline: '', noti: '', event: '', location: '', url: '',
+  status: 'estimated', checkedAt: '', checkedBy: '', source: 'manual', note: '', virtual: true, at: 0, exact: false,
+  key: '', track: '', seq: 1, of: 1, ...patch,
+})
+
+/**
+ * Stored deadlines + collected data + estimates → rows for display.
+ *
+ * Every row is a round with a name: the conference, the edition (year), the track, and which round of that
+ * edition it is, counted in date order. Things are told to be the same round by that name and not by how near
+ * their dates lie:
+ *  - a stored deadline and a collected round of the same edition are the same round when they stand at the same
+ *    place in date order (alignDates), so a date that moves stays with its row however far it moves;
+ *  - next year's estimate is this year's round with the year one higher, and is replaced by the announced round
+ *    of that name the day it is collected;
+ *  - a paper follows the round it names (rowOfTarget).
+ */
 export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData | null, today: string): Row[] {
-  const confById = new Map(confs.map((c) => [c.id, c]))
-  const rows: Row[] = []
+  const out: Row[] = []
+  const stored = new Map<string, Row[]>()
+  const confIds = new Set(confs.map((c) => c.id))
   for (const d of deadlines) {
-    const conf = confById.get(d.confId)
-    if (conf) rows.push({ ...d, conf, virtual: false, at: 0, exact: false })
+    if (!confIds.has(d.confId)) continue
+    stored.set(d.confId, [...(stored.get(d.confId) ?? []), { ...d, conf: null as unknown as Conf, virtual: false, at: 0, exact: false, key: '', track: '', seq: 1, of: 1 }])
   }
+  const oldest = addDays(today, -KEEP_DAYS)
 
-  // 1) collected values
-  if (auto) {
-    for (const conf of confs) {
-      // A deadline a person added for a side track is no collected round, however near its date lies to one
-      const mine = rows.filter((r) => r.confId === conf.id && !r.added)
-      const editions = collected(conf, auto)
-      // A row stands for one collected round, and a round for one row: the nearest pairs are joined first. Left to
-      // pick on its own, each round took the nearest row within the window, and two rounds three weeks apart
-      // (VLDB closes every month) could both take the same row, one of them vanishing from the list.
-      const pairs: { a: Round; r: Row; gap: number }[] = []
-      for (const ed of editions) for (const a of ed.rounds) for (const r of mine) {
-        const gap = Math.abs(diffDays(r.deadline, a.deadline))
-        if (gap <= MATCH_WINDOW) pairs.push({ a, r, gap })
-      }
-      const rowOf = new Map<Round, Row>(), taken = new Set<Row>()
-      for (const p of pairs.sort((x, y) => x.gap - y.gap)) {
-        if (rowOf.has(p.a) || taken.has(p.r)) continue
-        rowOf.set(p.a, p.r)
-        taken.add(p.r)
-      }
-      // A conference whose last known round closed long ago would get no row at all, and with no row there is
-      // nothing to project next year's dates from: its latest edition is kept however old it is.
-      const fresh = (a: Round) => diffDays(a.deadline, today) > -400
-      const keepLast = !mine.length && !editions.some((ed) => ed.rounds.some(fresh)) ? editions[editions.length - 1] : undefined
-      for (const ed of editions) {
-        ed.rounds.forEach((a, i) => {
-          const round = roundOf(ed.rounds, i)
-          // A saved row keeps its own label when it names a track ("Short Paper"), or when the collected data
-          // has no label to give. A saved number ("1/2") gives way to the collected one: rounds are counted
-          // from the collected dates, and a number saved earlier goes stale when a round is announced later.
-          const keepsRound = (r: Row) => !!r.round && !(/^\d+\/\d+$/.test(r.round) && round)
-          const source = a.sources[0]
-          const best = rowOf.get(a)
-          if (best) best.autoNow = autoSigTimed(a)
-          if (best && best.status === 'verified') {
-            // A notification date that is missing or was saved as a guess gives way to the one a source announces.
-            if ((best.notiEstimated || !best.noti) && a.noti) Object.assign(best, { noti: a.noti, notiEstimated: false })
-            // All three dates are compared every day, but a date is only worth an alert while it is still ahead:
-            // a deadline that has closed on both sides is left alone, and so is a notification that has passed.
-            const dueOpen = best.deadline >= today || a.deadline >= today
-            const notiOpen = best.noti >= today || a.noti >= today
-            const shown = { ...a, deadline: dueOpen ? a.deadline : best.deadline, abstract: dueOpen ? a.abstract : best.abstract, noti: notiOpen ? a.noti : best.noti }
-            const differs = best.deadline !== shown.deadline || (!!shown.abstract && best.abstract !== shown.abstract) || (!!shown.noti && best.noti !== shown.noti)
-            // The closing time on its own: same day, both sides state a time, and the two moments differ ("AoE" and
-            // "UTC-12" are the same moment and no change). Only while the deadline is still open.
-            const theirs = closesAt(a.deadline, a.time, a.tz)
-            const clock = dueOpen && best.deadline === a.deadline && !!best.time && theirs.exact && closesAt(best.deadline, best.time, best.tz).at !== theirs.at
-            // What a person confirmed is remembered with the time (new) or without it (saved before times were compared).
-            const seen = best.autoSig === autoSigTimed(a) || (!clock && best.autoSig === autoSig(a))
-            if ((differs || clock) && !seen) best.autoDiff = { ...shown, sig: autoSigTimed(a), link: ed.link, source, clock }
-            best.sources = a.sources
-            best.evidence = a.evidence
-            if (!keepsRound(best)) best.round = round
-            if (best.deadline === a.deadline && !best.time) Object.assign(best, { time: a.time, tz: a.tz })
-          } else if (best) {
-            // An estimate from the sheet, and the real dates are now out: show the collected values.
-            Object.assign(best, {
-              abstract: a.abstract,
-              deadline: a.deadline,
-              noti: a.noti || best.noti,
-              notiEstimated: !a.noti && !!best.noti,
-              status: 'auto',
-              year: ed.year,
-              round: keepsRound(best) ? best.round : round,
-              url: ed.link || best.url,
-              location: ed.place || best.location,
-              event: ed.event || best.event,
-              source,
-              checkedAt: auto.generatedAt.slice(0, 10),
-              checkedBy: '',
-              sources: a.sources,
-              evidence: a.evidence,
-              time: a.time,
-              tz: a.tz,
-            })
-          } else if (fresh(a) || ed === keepLast) {
-            const row: Row = {
-              id: `${conf.id}-${a.deadline}`,
-              confId: conf.id,
-              conf,
-              year: ed.year,
-              round,
-              abstract: a.abstract,
-              deadline: a.deadline,
-              noti: a.noti,
-              event: ed.event,
-              location: ed.place,
-              url: ed.link,
-              status: 'auto',
-              checkedAt: auto.generatedAt.slice(0, 10),
-              checkedBy: '',
-              source,
-              note: '',
-              virtual: true,
-              at: 0,
-              exact: false,
-              autoNow: autoSigTimed(a),
-              sources: a.sources,
-              evidence: a.evidence,
-              time: a.time,
-              tz: a.tz,
-            }
-            rows.push(row)
-          }
-        })
-      }
-    }
-  }
-
-  // 2) no dates for the next edition yet → show last year's dates one year on (same calendar date)
-  const byConf = new Map<string, Row[]>()
-  // (added side-track deadlines stay out of this: they are neither projected nor counted as a round)
-  for (const r of rows) if (!r.added) byConf.set(r.confId, [...(byConf.get(r.confId) ?? []), r])
-  for (const list of byConf.values()) {
-    for (const r of [...list]) {
-      if (r.deadline >= today || r.status === 'estimated') continue
-      // A row a year on stands for this round only if no other round of the conference lies nearer to it:
-      // VLDB closes on the 1st of every month, and next March is the successor of this March, not of this April.
-      // An announced round of the very edition the estimate would join is taken at its word, though: ICS 2027
-      // announced one round where ICS 2026 had two, and no second round is guessed next to it.
-      const another = (o: Row, years: number) => {
-        if (o.status !== 'estimated' && o.year === r.year + years) return false
-        const off = (x: Row) => Math.abs(diffDays(o.deadline, addYears(x.deadline, years)))
-        return list.some((x) => x !== r && x !== o && x.status !== 'estimated' && off(x) < off(r))
-      }
-      const hasNext = list.some((o) => {
-        const gap = diffDays(o.deadline, r.deadline)
-        return gap > 300 && gap < 430 && !another(o, 1)
+  for (const conf of confs) {
+    const mine = (stored.get(conf.id) ?? []).map((r) => ({ ...r, conf }))
+    const taken = new Set(mine.map((r) => r.id))
+    const editions = auto ? collected(conf, auto) : []
+    const listed: Row[] = [] // rows of this conference that go on the list
+    /** Gives the rows of one edition and track their place: "2/3", and the name they are known by. */
+    const number = (rows: Row[], year: number, track: string) => {
+      rows.sort(byDeadline).forEach((r, i) => {
+        Object.assign(r, { track, seq: i + 1, of: rows.length, key: `${conf.id}|${year}|${track}|${i + 1}` })
+        // A person's own name for the round ("Research track") stays; a number is always counted afresh.
+        if (!track && (!r.round || NUMBERED.test(r.round))) r.round = rows.length > 1 ? `${i + 1}/${rows.length}` : ''
+        if (r.virtual) {
+          // A row that is not stored yet is stored under this id when someone confirms it. It must not be the id
+          // of a deadline already stored, or confirming it would overwrite that one.
+          let id = `${conf.id}-${year}-${track ? track.replace(/[^\p{L}\p{N}]+/gu, '') + '-' : ''}${i + 1}`
+          while (taken.has(id)) id += '+'
+          r.id = id
+        }
       })
-      if (hasNext) continue
-      // Usually one year ahead; if a conference has gone more than a year with no news, keep projecting
-      // (up to three years) rather than letting it drop off the list.
-      let years = 1
-      while (years < 3 && addYears(r.deadline, years) < today) years++
+    }
+    const collectedRow = (ed: Collected, a: Collected['rounds'][number], round = ''): Row => ({
+      id: '', confId: conf.id, conf, year: ed.year, round, abstract: a.abstract, deadline: a.deadline, noti: a.noti, event: ed.event, location: ed.place, url: ed.link,
+      status: 'auto', checkedAt: auto!.generatedAt.slice(0, 10), checkedBy: '', source: a.sources[0], note: '', virtual: true, at: 0, exact: false,
+      key: '', track: '', seq: 1, of: 1, autoNow: autoSigTimed(a), sources: a.sources, evidence: a.evidence, time: a.time, tz: a.tz,
+    })
+    /** A stored deadline and the collected round of the same name: what is shown, and whether the two disagree. */
+    const merge = (row: Row, ed: Collected, a: Collected['rounds'][number]) => {
+      const source = a.sources[0]
+      row.autoNow = autoSigTimed(a)
+      if (row.status !== 'verified') {
+        // Not confirmed by anyone (an estimate from the sheet): the collected values are shown.
+        Object.assign(row, {
+          abstract: a.abstract, deadline: a.deadline, noti: a.noti || row.noti, notiEstimated: !a.noti && !!row.noti, status: 'auto',
+          url: ed.link || row.url, location: ed.place || row.location, event: ed.event || row.event, source,
+          checkedAt: auto!.generatedAt.slice(0, 10), checkedBy: '', sources: a.sources, evidence: a.evidence, time: a.time, tz: a.tz,
+        })
+        return
+      }
+      // A notification date that is missing or was saved as a guess gives way to the one a source announces.
+      if ((row.notiEstimated || !row.noti) && a.noti) Object.assign(row, { noti: a.noti, notiEstimated: false })
+      // All three dates are compared every day, but a date is only worth an alert while it is still ahead:
+      // a deadline that has closed on both sides is left alone, and so is a notification that has passed.
+      const dueOpen = row.deadline >= today || a.deadline >= today
+      const notiOpen = row.noti >= today || a.noti >= today
+      const shown = { ...a, deadline: dueOpen ? a.deadline : row.deadline, abstract: dueOpen ? a.abstract : row.abstract, noti: notiOpen ? a.noti : row.noti }
+      const differs = row.deadline !== shown.deadline || (!!shown.abstract && row.abstract !== shown.abstract) || (!!shown.noti && row.noti !== shown.noti)
+      // The closing time on its own: same day, both sides state a time, and the two moments differ ("AoE" and
+      // "UTC-12" are the same moment and no change). Only while the deadline is still open.
+      const theirs = closesAt(a.deadline, a.time, a.tz)
+      const clock = dueOpen && row.deadline === a.deadline && !!row.time && theirs.exact && closesAt(row.deadline, row.time, row.tz).at !== theirs.at
+      // What a person confirmed is remembered with the time, or without it (saved before times were compared).
+      const seen = row.autoSig === autoSigTimed(a) || (!clock && row.autoSig === autoSig(a))
+      if ((differs || clock) && !seen) row.autoDiff = { ...shown, sig: autoSigTimed(a), link: ed.link, source, clock }
+      row.sources = a.sources
+      row.evidence = a.evidence
+      if (row.deadline === a.deadline && !row.time) Object.assign(row, { time: a.time, tz: a.tz })
+    }
+    /** A round of an edition that has not announced it, shown where the round it comes from stood `years` earlier. */
+    const estimate = (from: Row, years: number, patch: Partial<Row> = {}): Row => {
       const shift = (d: string) => (d ? addYears(d, years) : '')
-      const dl = shift(r.deadline)
-      if (dl < today) continue
-      // The edition this would join already has as many announced rounds as the one it is projected from had
-      // ("2/2" → two; no number → one): it is fully announced, and a date that moved (ECAI: January in 2026,
-      // held with IJCAI; April in 2027) is not guessed a second time. The count comes from the round label,
-      // since earlier rounds of a past edition may no longer be among the rows.
-      const had = Number(/^\d+\/(\d+)$/.exec(r.round)?.[1] ?? 1)
-      if (list.filter((o) => o.status !== 'estimated' && o.year === r.year + years).length >= had) continue
-      if (list.some((o) => Math.abs(diffDays(o.deadline, dl)) < 60 && !another(o, years))) continue // this round, real or projected, is already there
-      const est: Row = {
-        ...r,
-        id: `${r.confId}-${dl}`,
-        year: r.year + years,
-        abstract: shift(r.abstract),
-        deadline: dl,
-        noti: shift(r.noti),
-        event: shift(r.event),
-        location: '',
-        status: 'estimated',
-        notiEstimated: false,
-        checkedAt: '',
-        checkedBy: '',
-        source: 'estimate',
-        note: '',
-        virtual: true,
-        derivedFrom: r.deadline,
-        autoDiff: undefined,
-        autoNow: undefined,
-        autoSig: undefined,
-        sources: undefined,
-        evidence: undefined,
-        time: undefined,
-        tz: undefined,
+      return {
+        ...from, id: '', year: from.year + years, abstract: shift(from.abstract), deadline: shift(from.deadline), noti: shift(from.noti), event: shift(from.event), location: '',
+        status: 'estimated', notiEstimated: false, checkedAt: '', checkedBy: '', source: 'estimate', note: '', virtual: true, derivedFrom: from.deadline,
+        autoDiff: undefined, autoNow: undefined, autoSig: undefined, sources: undefined, evidence: undefined, time: undefined, tz: undefined, added: undefined, ...patch,
       }
-      rows.push(est)
-      list.push(est)
     }
-  }
-  // 3) an edition whose later rounds are still estimates: its announced rounds are numbered with them.
-  // MobiCom 2027 has its summer round out and its winter round projected from last year as "2/2";
-  // the summer round then reads "1/2" and not as the edition's only round.
-  const numbered = (x: string) => /^(\d+)\/(\d+)$/.exec(x)
-  for (const list of byConf.values()) {
-    const years = [...new Set(list.map((r) => r.year))].sort((a, b) => a - b)
+
+    // 1) Tracks a member added by hand ("Poster"): their own rounds, never a collected one, never projected.
+    const sideTracks = new Map<string, Row[]>()
+    for (const r of mine.filter((x) => x.added)) {
+      const k = `${r.year}|+${r.round.trim().toLowerCase()}`
+      sideTracks.set(k, [...(sideTracks.get(k) ?? []), r])
+    }
+    for (const [k, rows] of sideTracks) {
+      number(rows, Number(k.split('|')[0]), k.slice(k.indexOf('|') + 1))
+      listed.push(...rows)
+    }
+
+    // 2) The main track, edition by edition: stored deadlines and collected rounds of the same edition, paired in date order.
+    const main = mine.filter((r) => !r.added)
+    const years = [...new Set([...main.map((r) => r.year), ...editions.map((e) => e.year)])].sort((a, b) => a - b)
+    const shapes: { year: number; rounds: Row[] }[] = [] // every edition with the rounds it is known to have
     for (const year of years) {
-      // Side tracks carry their own name and are not counted.
-      const main = list.filter((r) => r.year === year && (!r.round || numbered(r.round))).sort((a, b) => a.deadline.localeCompare(b.deadline))
-      const est = main.find((r) => r.status === 'estimated' && numbered(r.round))
-      const n = est ? Number(numbered(est.round)![2]) : 0
-      // Only when the rows are exactly the rounds the estimate speaks of, and no label already there says otherwise.
-      if (n > 1 && main.length === n && main.every((r, i) => !r.round || r.round === `${i + 1}/${n}`)) {
-        main.forEach((r, i) => (r.round = `${i + 1}/${n}`))
+      const mineHere = main.filter((r) => r.year === year).sort(byDeadline)
+      const ed = editions.find((e) => e.year === year)
+      const rounds: Row[] = [...mineHere]
+      if (ed) {
+        const theirs = [...ed.rounds].sort(byDeadline)
+        // A side track the collector names ("optional abstract") is its own track; a stored row of that name is that track.
+        for (const a of theirs.filter(sideName)) {
+          const name = sideName(a), at = rounds.findIndex((r) => r.round === name)
+          const row = at >= 0 ? rounds.splice(at, 1)[0] : collectedRow(ed, a, name)
+          if (at >= 0) merge(row, ed, a)
+          number([row], year, `+${name.toLowerCase()}`)
+          if (!row.virtual || row.deadline > oldest) listed.push(row)
+        }
+        const mainRounds = theirs.filter((a) => !sideName(a))
+        const pairs = alignDates(rounds.map((r) => r.deadline), mainRounds.map((a) => a.deadline))
+        const rowOf = new Map(pairs.map(([i, j]) => [mainRounds[j], rounds[i]]))
+        for (const a of mainRounds) {
+          const row = rowOf.get(a)
+          if (row) merge(row, ed, a)
+          else rounds.push(collectedRow(ed, a))
+        }
       }
-      // An estimate reads like the round it was projected from.
-      for (const r of list) {
-        if (r.year !== year || r.status !== 'estimated' || r.round) continue
-        const from = list.find((o) => o.deadline === r.derivedFrom && o.status !== 'estimated')
-        if (from?.round) r.round = from.round
+      if (rounds.length) shapes.push({ year, rounds: rounds.sort(byDeadline) })
+    }
+
+    // 3) An edition that has announced fewer rounds than the one before it. Rounds are announced in order, so a
+    // round of the earlier edition that would close after every round announced so far may simply not be out yet
+    // (MobiCom 2027: summer round announced, winter round "TBD"): it is shown as an estimate until it is announced
+    // or its day has passed. It is not shown when a round that is announced gives its results after that day: the
+    // edition's one review then runs across it, and the round was folded into it (ICS 2027: one cycle where 2026
+    // had two). A round that would close before an announced one was dropped.
+    for (let k = 1; k < shapes.length; k++) {
+      const now = shapes[k], before = shapes[k - 1], years = now.year - before.year
+      if (now.rounds.length >= before.rounds.length) continue
+      const was = before.rounds.map((r) => addYears(r.deadline, years))
+      const last = Math.max(...alignDates(now.rounds.map((r) => r.deadline), was).map(([, j]) => j))
+      const known = now.rounds[0]
+      for (let j = last + 1; j < was.length; j++) {
+        if (was[j] < today) continue
+        if (now.rounds.some((r) => r.noti && !r.notiEstimated && r.noti >= was[j])) continue
+        now.rounds.push(estimate(before.rounds[j], years, { url: known.url, location: known.location, event: known.event }))
       }
     }
+    for (const s of shapes) {
+      number(s.rounds, s.year, '')
+      listed.push(...s.rounds.filter((r) => !r.virtual || r.status === 'estimated' || r.deadline > oldest))
+    }
+
+    // 4) Past the last edition anything is known of: each of its rounds that has closed is shown again a year on,
+    // under the same number, until the next edition is announced. A conference that has gone a year with no news
+    // is carried a further year, up to AHEAD_YEARS, rather than dropping off the list.
+    const latest = shapes[shapes.length - 1]
+    for (const r of latest?.rounds ?? []) {
+      if (r.status === 'estimated' || r.deadline >= today) continue
+      let years = 1
+      while (years < AHEAD_YEARS && addYears(r.deadline, years) < today) years++
+      if (addYears(r.deadline, years) < today) continue
+      const est = estimate(r, years)
+      Object.assign(est, { key: `${conf.id}|${est.year}||${r.seq}`, id: `${conf.id}-${est.year}-${r.seq}` })
+      while (taken.has(est.id)) est.id += '+'
+      listed.push(est)
+    }
+    out.push(...listed)
   }
-  for (const r of rows) Object.assign(r, closesAt(r.deadline, r.time, r.tz))
-  return rows.sort((a, b) => a.deadline.localeCompare(b.deadline) || a.conf.acronym.localeCompare(b.conf.acronym))
+  for (const r of out) Object.assign(r, closesAt(r.deadline, r.time, r.tz))
+  return out.sort((a, b) => a.deadline.localeCompare(b.deadline) || a.conf.acronym.localeCompare(b.conf.acronym))
 }
 
 /**
- * Stored deadlines that no longer serve a purpose: closed more than a year ago AND superseded by a newer
- * stored deadline of the same conference. The most recent closed edition is always kept, because next
- * year's estimate is projected from it.
+ * Stored deadlines that no longer serve a purpose: closed more than a year ago AND a later edition of the same
+ * conference and track is stored. The latest stored edition is always kept: next year's estimate is made from it.
  */
 export function obsoleteDeadlines(deadlines: Deadline[], today: string): Deadline[] {
   const cutoff = addYears(today, -1)
-  // "Newer edition" means of the same track: a poster deadline a member added says nothing about the main track,
-  // whose old deadline is what next year's estimate is made from.
+  // A poster deadline a member added says nothing about the main track, and the other way round.
   const track = (d: Deadline) => (d.added ? d.round.trim().toLowerCase() : '')
-  return deadlines.filter((d) => d.deadline < cutoff && deadlines.some((o) => o.confId === d.confId && track(o) === track(d) && diffDays(o.deadline, d.deadline) > 300))
+  return deadlines.filter((d) => d.deadline < cutoff && deadlines.some((o) => o.confId === d.confId && track(o) === track(d) && o.year > d.year))
 }
 
 // ---------- owners ----------

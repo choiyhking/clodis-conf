@@ -1,4 +1,4 @@
-import { addDays, autoSig, rowLabel } from './logic'
+import { addDays, autoSig, rowLabel, targetOf } from './logic'
 import type { Deadline, Member, Paper, PaperHistory, PaperTarget, Role, Row } from './types'
 
 export const DEMO_PREFIX = 'demo-'
@@ -40,7 +40,7 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   const all = [...members, ...extra]
 
   // ---------- papers ----------
-  const target = (r: Row): PaperTarget => ({ confId: r.confId, label: rowLabel(r), deadline: r.deadline, noti: r.noti })
+  const target = targetOf
   const used = new Set<string>()
   const pick = (ok: (r: Row) => boolean, prefer: string[] = []) => {
     const pool = rows.filter((r) => ok(r) && !used.has(r.confId))

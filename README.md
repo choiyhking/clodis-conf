@@ -36,4 +36,5 @@ Everything else (tracked conferences, saved deadlines, papers, members) is in Su
 ## Trying changes out
 
 - `npm run dev:local` keeps everything in the browser and never writes to Supabase.
+- `npm test` runs the scenarios in `scripts/logic-test.mjs`: how deadlines, estimates and paper targets are matched. The deploy runs it before every build.
 - Lab → Sample data loads a demo set.

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MONTHS, PAPER_STATUS, aimsAt, countdown, fmt, fmtShort, fromMs, nextStepOf, paperOwnDates, paperStatusLabel, resultDueOf, rowLabel, sortMembers, toMs } from '../logic'
+import { MONTHS, PAPER_STATUS, countdown, fmt, fmtShort, fromMs, nextStepOf, paperOwnDates, paperStatusLabel, resultDueOf, rowLabel, rowOfTarget, sortMembers, toMs } from '../logic'
 import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
@@ -97,7 +97,8 @@ export default function Timeline() {
 
   const [only, setOnly] = useState<PaperStatus | ''>('')
   const papers = data.papers.filter((p) => !only || p.status === only)
-  const targeted = (r: Row) => papers.some((p) => aimsAt(p.target, r, rows))
+  const aimed = new Set(papers.map((p) => rowOfTarget(p.target, rows)))
+  const targeted = (r: Row) => aimed.has(r)
 
   // Deadline markers, packed into as few lanes as fit without overlapping labels.
   const keys = useMemo(() => {
@@ -119,8 +120,7 @@ export default function Timeline() {
   const confStart = (p: Paper) => {
     const t = p.target
     if (!t) return ''
-    const y = Number(t.label.match(/20\d\d/)?.[0])
-    return (rows.find((r) => r.confId === t.confId && r.deadline === t.deadline) ?? rows.find((r) => r.confId === t.confId && r.year === y))?.event ?? ''
+    return (rowOfTarget(t, rows) ?? rows.find((r) => r.confId === t.confId && r.year === t.year))?.event ?? ''
   }
   /** What is left once a paper is accepted: camera-ready and the like, then the conference itself. */
   const afterOf = (p: Paper) => {

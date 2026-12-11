@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { AREAS, aimsAt, areaName, diffDays, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
+import { AREAS, areaName, diffDays, rowOfTarget, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
 import { useStore } from '../store'
 import type { Paper, Row } from '../types'
 import { ConfDrawer, ConfModal, Countdown, Icon, MultiFilter, PaperModal, Place, Rank, StatusBadge, TargetModal, type FilterOption } from '../ui'
@@ -70,18 +70,18 @@ export default function Deadlines() {
     const m = new Map<string, Paper[]>()
     for (const p of data.papers) {
       if (!p.target || (p.status !== 'writing' && p.status !== 'submitted')) continue
-      const k = `${p.target.confId}|${p.target.deadline}`
-      m.set(k, [...(m.get(k) ?? []), p])
+      const k = rowOfTarget(p.target, rows)?.key
+      if (k) m.set(k, [...(m.get(k) ?? []), p])
     }
     return m
-  }, [data.papers])
+  }, [data.papers, rows])
   const areas = useMemo(() => [...new Set(data.conferences.map((c) => c.area).filter(Boolean))].sort(), [data.conferences])
 
   const kiise = rank.filter((v) => v.startsWith('k:')), bk = rank.filter((v) => v.startsWith('b:'))
   const now = Date.now()
   const shown = rows.filter((r) => {
     const c = r.conf
-    const tg = targets.get(`${r.confId}|${r.deadline}`)?.filter((p) => aimsAt(p.target, r, rows))
+    const tg = targets.get(r.key)
     // A closed deadline stays visible while one of our papers is still under review there.
     const reviewing = tg?.some((p) => p.status === 'submitted')
     // Closed is judged by the real closing moment, not the date: 17:00 PT on the 11th is still open on the morning of the 12th in Korea.
@@ -184,7 +184,7 @@ export default function Deadlines() {
           </thead>
           <tbody>
             {shown.map((r, i) => {
-              const tg = (targets.get(`${r.confId}|${r.deadline}`) ?? []).filter((p) => aimsAt(p.target, r, rows))
+              const tg = targets.get(r.key) ?? []
               const est = r.status === 'estimated' ? ' est' : ''
               const tone = tg.some((p) => p.status === 'submitted') ? 'reviewing' : tg.length ? 'targeted' : ''
               return (

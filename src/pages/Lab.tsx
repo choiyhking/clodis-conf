@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { demoData, demoSignIn, isDemo, withSampleRoles } from '../demo'
-import { fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
+import { blankRow, fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
 import { LOG_SHOWN, MODE, loadPublicCopy, signInGoogle, supabase, useStore } from '../store'
 import { ROLES, type Conf, type Data, type Member, type Role, type Row as DeadlineRow } from '../types'
 import { Avatar, ConfModal, DeadlineModal, Icon, Modal } from '../ui'
@@ -113,10 +113,6 @@ export default function Lab() {
   const [showDateless, setShowDateless] = useState(false)
   const [editConf, setEditConf] = useState<Conf | null>(null)
   const [firstDate, setFirstDate] = useState<DeadlineRow | null>(null)
-  const blankRow = (c: Conf): DeadlineRow => ({
-    id: uid(), confId: c.id, conf: c, year: Number(today.slice(0, 4)) + 1, round: '', abstract: '', deadline: '', noti: '', event: '', location: '', url: '',
-    status: 'estimated', checkedAt: '', checkedBy: '', source: 'manual', note: '', virtual: true, at: 0, exact: false,
-  })
   // The new member's role: '' while nothing is picked (the box then shows a greyed "Role"), 'none' for "Unassigned".
   const [role, setRole] = useState<Role | 'none'>('')
   /** A new member comes with the e-mail they will sign in with. */
@@ -356,7 +352,7 @@ export default function Lab() {
               <li key={c.id}>
                 <b>{c.acronym}</b>
                 <span className="grow" />
-                <button onClick={() => setFirstDate(blankRow(c))}>Add dates</button>
+                <button onClick={() => setFirstDate(blankRow(c, Number(today.slice(0, 4)) + 1))}>Add dates</button>
                 <button onClick={() => setEditConf(c)}>Edit</button>
               </li>
             ))}

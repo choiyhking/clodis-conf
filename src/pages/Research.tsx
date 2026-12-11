@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { PAPER_STATUS, countdown, diffDays, fmt, nextStepOf, resultDueOf, sortMembers, targetLeft } from '../logic'
+import { PAPER_STATUS, countdown, diffDays, fmt, nextStepOf, resultDueOf, rowOfTarget, sortMembers, targetLeft } from '../logic'
 import { useStore } from '../store'
 import type { Paper } from '../types'
 import { Avatar, Avatars, Icon, Modal, PaperModal, RESULT_LABEL, newPaper } from '../ui'
@@ -41,7 +41,8 @@ export default function Research() {
   /** The site of the round a paper is aimed at, or failing that the conference's nearest round that has one. */
   const siteOf = (t: NonNullable<Paper['target']>) => {
     const mine = rows.filter((r) => r.confId === t.confId && r.url)
-    return (mine.find((r) => r.deadline === t.deadline) ?? mine.sort((a, b) => Math.abs(diffDays(a.deadline, t.deadline)) - Math.abs(diffDays(b.deadline, t.deadline)))[0])?.url ?? ''
+    const own = rowOfTarget(t, rows)
+    return (own?.url ? own : mine.sort((a, b) => Math.abs(diffDays(a.deadline, t.deadline)) - Math.abs(diffDays(b.deadline, t.deadline)))[0])?.url ?? ''
   }
   const open = (e: { stopPropagation: () => void }, url: string) => { e.stopPropagation(); window.open(url, '_blank', 'noopener') }
 
