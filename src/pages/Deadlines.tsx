@@ -135,7 +135,6 @@ export default function Deadlines() {
         {/* The shortcut is shown as a small key at the right edge while the box is empty */}
         <span className="search-box">
           <input ref={searchRef} type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)}
-          title={'Searches acronyms, names, tracks and places.\nIn quotes, only that acronym: "SEC". Several: "SEC" "ICS".'}
           onKeyDown={(e) => { if (e.key === 'Escape') { setQ(''); e.currentTarget.blur() } }} />
           {!q && <kbd>Ctrl K</kbd>}
         </span>
