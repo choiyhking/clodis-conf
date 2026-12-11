@@ -106,7 +106,7 @@ export default function App() {
               <Icon name="down" size={14} />
             </button>
           )}
-          {MODE === 'local' && <p className="sync muted"><i className="dot warn" /> Local mode, not shared</p>}
+          {MODE === 'local' && <p className="sync muted"><b className="local-tag">Local</b>Not shared</p>}
         </div>
       </aside>
       <main>
