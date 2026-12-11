@@ -345,7 +345,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
         {!row.virtual && (
           <button className="danger" onClick={async () => { if (confirm('Delete this deadline?')) { await remove('deadlines', row.id); onClose() } }}>Delete</button>
         )}
-        <button onClick={() => setEditConf(true)} title={`Name, rank, area or owner of ${conf.acronym}`}>Edit conference</button>
+        <button onClick={() => setEditConf(true)}>Edit conference</button>
         <span className="grow" />
         <button onClick={onClose}>Cancel</button>
         <button className="primary" onClick={submit}>Save as verified</button>
@@ -369,6 +369,37 @@ function Choice<T extends string | number>({ value, options, onChange }: { value
   )
 }
 
+/** The area box: the code alone when closed ("SE"), and a list under it that spells each code out. */
+function AreaPick({ value, areas, onChange }: { value: string; areas: string[]; onChange: (v: string) => void }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const h = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    document.addEventListener('mousedown', h)
+    box.current?.querySelector('.on')?.scrollIntoView({ block: 'nearest' })
+    return () => document.removeEventListener('mousedown', h)
+  }, [open])
+  return (
+    <span className="pick" ref={box} onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false) } }}>
+      <button type="button" className="pick-box" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className={value ? '' : 'faint'}>{value || 'Not set'}</span><Icon name="down" size={14} />
+      </button>
+      {open && (
+        <ul className="pick-list" role="listbox">
+          {['', ...areas].map((a) => (
+            <li key={a}>
+              <button type="button" role="option" aria-selected={a === value} className={a === value ? 'on' : ''} onClick={() => { onChange(a); setOpen(false) }}>
+                <b>{a || 'Not set'}</b>{AREAS[a] && <span>{AREAS[a]}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </span>
+  )
+}
+
 export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () => void }) {
   const { save, remove, data, auto, today } = useStore()
   const [first, setFirst] = useState<Row | null>(null)
@@ -386,8 +417,6 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
 
   // The KIISE sub-fields, then anything else already in use.
   const areas = useMemo(() => [...new Set([...Object.keys(AREAS), ...data.conferences.map((x) => x.area).filter(Boolean).sort()])], [data.conferences])
-  const [newArea, setNewArea] = useState(false)
-  const [areaOpen, setAreaOpen] = useState(false) // the list spells each code out; the closed field shows the code alone
 
   // Conferences the collector already knows. Picking one links it, so its dates arrive on their own.
   const catalog = useMemo(() => Object.entries(auto?.ccfddl ?? {}).map(([key, v]) => ({ key, title: v.title, name: v.name ?? '' })), [auto])
@@ -444,28 +473,22 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
         </div>
         <Field label="Full name" span><input value={c.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g., ACM SIGMOD International Conference on Management of Data" /></Field>
 
-        <Field label="Area">
-          {newArea || areas.length === 0 ? (
-            <span className="combo">
-              <input value={c.area} onChange={(e) => set('area', e.target.value)} placeholder="Name the new area" autoFocus={newArea} />
-              {areas.length > 0 && <button type="button" onClick={() => { setNewArea(false); set('area', '') }}>Cancel</button>}
-            </span>
-          ) : (
-            <span className="combo">
-              <select value={c.area} title={areaName(c.area)} onMouseDown={() => setAreaOpen(true)} onKeyDown={(e) => setAreaOpen(e.key !== 'Escape' && e.key !== 'Tab')} onBlur={() => setAreaOpen(false)} onChange={(e) => { set('area', e.target.value); setAreaOpen(false) }}>
-                <option value="">Not set</option>
-                {areas.map((a) => <option key={a} value={a}>{areaOpen && AREAS[a] ? `${a} (${AREAS[a]})` : a}</option>)}
-              </select>
-              <button type="button" onClick={() => { setNewArea(true); set('area', '') }}><Icon name="plus" size={14} /> New</button>
-            </span>
-          )}
-        </Field>
-        <Field label={data.members.some(ownsConfs) ? 'Owner (automatic)' : 'Owner'}>
-          <select value={c.owner} disabled={data.members.some(ownsConfs)} onChange={(e) => set('owner', e.target.value)}>
-            <option value="">{data.members.some(ownsConfs) ? 'Assigned automatically' : 'Unassigned'}</option>
-            {sortMembers(data.members).map((m) => <option key={m.id}>{m.name}</option>)}
-          </select>
-        </Field>
+        {/* The areas are the KIISE list's own (grades.json), so there is nothing to add here */}
+        <div className="field">
+          <span>Area</span>
+          <AreaPick value={c.area} areas={areas} onChange={(v) => set('area', v)} />
+        </div>
+        {data.members.some(ownsConfs) ? (
+          // Shared out among the students by the site: shown, not chosen
+          <Field label="Owner (automatic)"><input value={c.owner || 'Assigned automatically'} readOnly disabled /></Field>
+        ) : (
+          <Field label="Owner">
+            <select value={c.owner} onChange={(e) => set('owner', e.target.value)}>
+              <option value="">Unassigned</option>
+              {sortMembers(data.members).map((m) => <option key={m.id}>{m.name}</option>)}
+            </select>
+          </Field>
+        )}
 
         <div className="field">
           <span>KIISE rank</span>

@@ -1245,3 +1245,15 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .cal-foot { display: flex; justify-content: space-between; margin-top: 6px; padding: 0 4px; }
 .cal-foot button.link { height: 24px; color: var(--accent-ink); font-size: 12.5px; }
 .cal-foot button.link:hover { background: none; text-decoration: underline; }
+/* Area box: the code alone in the box; its list opens under it and scrolls, so it never jumps above */
+.pick { position: relative; display: block; }
+.field > span.pick { font-size: inherit; color: var(--text); font-weight: 400; }
+.pick-box { width: 100%; height: 32px; padding: 0 8px 0 10px; justify-content: space-between; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); font-weight: 400; color: var(--text); }
+.pick-box:hover { background: var(--surface); }
+.pick-box .icon { color: var(--muted); }
+.pick-list { position: absolute; z-index: 40; left: 0; top: calc(100% + 4px); width: max-content; min-width: 100%; max-width: min(540px, 90vw); max-height: 268px; overflow: hidden auto; list-style: none; margin: 0; padding: 4px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18); }
+.pick-list button { width: 100%; height: 30px; padding: 0 8px; gap: 10px; justify-content: flex-start; border: none; background: none; border-radius: 6px; font-weight: 400; white-space: nowrap; }
+.pick-list button b { min-width: 42px; text-align: left; font-weight: 600; }
+.pick-list button span { color: var(--muted); }
+.pick-list button:hover { background: var(--sunken); }
+.pick-list button.on { background: var(--accent-soft); color: var(--accent-ink); }
