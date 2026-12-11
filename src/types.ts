@@ -32,6 +32,9 @@ export interface Deadline {
   time?: string // closing time of day a person entered, e.g. "23:59". Empty: the collected one, else 23:59 AoE
   tz?: string // the zone that time is in, e.g. "AoE", "UTC", "PT"
   autoSig?: string // the collected value at the time a person confirmed; a later change raises "Changed"
+  // A deadline of its own that a person added, for a track the site does not collect ("Poster", "Short Paper").
+  // It is never taken for a collected round, however near in date, and is not projected to next year.
+  added?: boolean
 }
 
 export interface Round {

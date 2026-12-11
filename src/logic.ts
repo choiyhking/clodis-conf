@@ -444,7 +444,8 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
   // 1) collected values
   if (auto) {
     for (const conf of confs) {
-      const mine = rows.filter((r) => r.confId === conf.id)
+      // A deadline a person added for a side track is no collected round, however near its date lies to one
+      const mine = rows.filter((r) => r.confId === conf.id && !r.added)
       for (const ed of collected(conf, auto)) {
         ed.rounds.forEach((a, i) => {
           const round = roundOf(ed.rounds, i)
@@ -529,7 +530,8 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
 
   // 2) no dates for the next edition yet → show last year's dates one year on (same calendar date)
   const byConf = new Map<string, Row[]>()
-  for (const r of rows) byConf.set(r.confId, [...(byConf.get(r.confId) ?? []), r])
+  // (added side-track deadlines stay out of this: they are neither projected nor counted as a round)
+  for (const r of rows) if (!r.added) byConf.set(r.confId, [...(byConf.get(r.confId) ?? []), r])
   for (const list of byConf.values()) {
     for (const r of [...list]) {
       if (r.deadline >= today || r.status === 'estimated') continue

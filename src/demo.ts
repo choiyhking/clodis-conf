@@ -213,6 +213,9 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   add(one((r) => r.status === 'estimated' && r.deadline > addDays(today, 60)), (r) => asDoc(r, 'Sample: entered from the call for papers before the collectors had it. Replaces the estimate.',
     { deadline: addDays(r.deadline, 4), abstract: r.abstract ? addDays(r.abstract, 4) : '', noti: r.noti ? addDays(r.noti, 4) : '', location: '', url: '', checkedAt: addDays(today, -2) }))
   // An edition that has closed, and the one before it: the older one is listed under Lab → Old deadlines
+  // A deadline of its own for a side track, ten days after the main one: it stays a separate row
+  add(one((r) => open(r) && r.deadline > addDays(today, 30)), (r) => asDoc(r, 'Sample: a poster track added by hand. The main deadline above it is still collected.',
+    { id: `${DEMO_PREFIX}d-poster-${r.id}`, round: 'Poster', added: true, abstract: '', deadline: addDays(r.deadline, 10), noti: r.noti ? addDays(r.noti, 10) : '', checkedAt: addDays(today, -4) }))
   add(one((r) => r.virtual && r.status === 'auto' && r.deadline < addDays(today, -15) && r.deadline > addDays(today, -90)), (r) => [
     asDoc(r, 'Sample: a closed deadline that was checked before it closed.', { checkedAt: addDays(r.deadline, -30) }),
     { ...asDoc(r, 'Sample: closed over a year ago with a newer edition saved. Listed under Lab, Old deadlines.',

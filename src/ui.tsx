@@ -273,6 +273,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
   // already on the row is kept as it is when the box is left empty.
   const numbered = /^\d+\/\d+$/.test(row.round)
   const [track, setTrack] = useState(numbered ? '' : row.round)
+  const adding = !!row.added && row.virtual // a new deadline of its own, for a track the site does not collect
   const conf = data.conferences.find((x) => x.id === row.confId) ?? row.conf
   const set = (k: keyof Deadline, v: string | number) => setD((p) => ({ ...p, [k]: v }))
   const date = (k: 'abstract' | 'deadline' | 'noti' | 'event', label: string) => (
@@ -290,6 +291,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
     d.event && d.event < (d.noti || d.deadline) && `The conference starts before the ${d.noti ? 'notification date' : 'submission deadline'}.`,
   ].filter(Boolean) as string[]
   const submit = async () => {
+    if (row.added && !track.trim()) return alert('Name the track, e.g., Poster.')
     if (!isDate(d.deadline)) return alert('A submission deadline is required.')
     await save('deadlines', {
       ...d,
@@ -306,10 +308,14 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
     onClose()
   }
   return (
-    <Modal title={`Dates for ${rowLabel(row)}`} heading={<><span className="h-conf">{rowLabel(row)}</span><span className="h-sub">Dates</span></>} onClose={onClose} wide>
-      <p className="muted">
+    <Modal title={`Dates for ${rowLabel(row)}`} heading={<><span className="h-conf">{rowLabel(row)}</span><span className="h-sub">{adding ? 'New deadline' : 'Dates'}</span></>} onClose={onClose} wide>
+      {row.added ? (
+        <p className="muted">
+          A deadline for a track the site does not collect, such as a short-paper or poster track. It is kept as entered: nothing checks it against the conference site.
+        </p>
+      ) : <p className="muted">
         Check the dates against the conference site before saving. Saved dates are marked <b>Verified</b>{me ? ` by ${me}` : ''} and stay as saved. If the collected dates differ later, the row shows <b>Changed</b>.
-      </p>
+      </p>}
       {row.autoDiff && (
         <div className="notice">
           <span>
@@ -322,7 +328,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
       {/* Which round this is, then its dates in the order they happen, then where and when the conference is. */}
       <div className="grid g3">
         <Field label="Edition (year)"><input type="number" value={d.year} onChange={(e) => set('year', Number(e.target.value))} /></Field>
-        <Field label={numbered ? `Track (round ${row.round} is numbered automatically)` : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="e.g., Short Paper" /></Field>
+        <Field label={row.added ? 'Track*' : numbered ? `Track (round ${row.round} is numbered automatically)` : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="e.g., Short Paper" autoFocus={adding} /></Field>
         {date('abstract', 'Abstract')}
         {date('deadline', 'Submission*')}
         <Field label="Closing time (empty: 23:59 AoE)">
@@ -348,7 +354,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
         <button onClick={() => setEditConf(true)}>Edit conference</button>
         <span className="grow" />
         <button onClick={onClose}>Cancel</button>
-        <button className="primary" onClick={submit}>Save as verified</button>
+        <button className="primary" onClick={submit}>{adding ? 'Add deadline' : 'Save as verified'}</button>
       </footer>
       {editConf && <ConfModal conf={conf} onClose={() => setEditConf(false)} />}
     </Modal>
@@ -453,7 +459,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
       <div className="grid conf-form">
         <div className="field span">
           <span>Acronym*</span>
-          <input value={c.acronym} onChange={(e) => setC((p) => ({ ...p, acronym: e.target.value, ccfddl: conf ? p.ccfddl : '' }))} autoFocus={!conf} placeholder="e.g., SIGMOD, or SIGMOD (short) for a side track" />
+          <input value={c.acronym} onChange={(e) => setC((p) => ({ ...p, acronym: e.target.value, ccfddl: conf ? p.ccfddl : '' }))} autoFocus={!conf} placeholder="e.g., SIGMOD" />
           {matches.length > 0 && (
             <ul className="suggest">
               {matches.map((x) => (
@@ -463,13 +469,16 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
               ))}
             </ul>
           )}
-          <small className={'collect ' + (linked ? 'on' : '')}>
-            {dup
-              ? <><i className="dot warn" /> {c.acronym.trim()} is already tracked. Open it from the Deadlines table to edit it.</>
-              : linked
-              ? <><i className="dot ok" /> Dates are collected automatically ({linked.key}). <button type="button" className="link" onClick={() => set('ccfddl', '')}>Unlink</button></>
-              : <><i className="dot" /> Not linked to the collector. {conf ? 'Dates for this one are entered by hand.' : 'You will enter its dates in the next step.'}</>}
-          </small>
+          {/* Only while adding: an existing conference has nothing to say here */}
+          {!conf && (dup || q.length >= 2) && (
+            <small className={'collect ' + (linked && !dup ? 'on' : '')}>
+              {dup
+                ? <><i className="dot warn" /> {c.acronym.trim()} is already tracked. Open it from the Deadlines table to edit it.</>
+                : linked
+                ? <><i className="dot ok" /> Known conference: its name, ranks and area are filled in, and its dates are already collected.</>
+                : <><i className="dot" /> Not a known conference. You will enter its first deadline in the next step; later dates are read from its site.</>}
+            </small>
+          )}
         </div>
         <Field label="Full name" span><input value={c.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g., ACM SIGMOD International Conference on Management of Data" /></Field>
 
@@ -889,11 +898,12 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
   const [edit, setEdit] = useState(false)
   const [paper, setPaper] = useState<Paper | null>(null)
   const [pick, setPick] = useState(false)
+  const [add, setAdd] = useState<Row | null>(null)
   useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && !edit && !paper && !pick && onClose()
+    const h = (e: KeyboardEvent) => e.key === 'Escape' && !edit && !paper && !pick && !add && onClose()
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [onClose, edit, paper, pick])
+  }, [onClose, edit, paper, pick, add])
 
   // Re-read the row from the store so the drawer reflects edits made from inside it.
   const live = rows.find((r) => r.confId === row.confId && r.deadline === row.deadline) ?? rows.find((r) => r.id === row.id) ?? row
@@ -983,7 +993,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           {live.deadline >= today && <button onClick={() => setPick(true)}><Icon name="plus" size={14} /> Target</button>}
         </section>}
 
-        {others.length > 0 && (
+        {(others.length > 0 || !guest) && (
           <section>
             <h3>Other rounds &amp; editions</h3>
             <ul className="others">
@@ -995,11 +1005,19 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
                 </li>
               ))}
             </ul>
+            {/* The main track's dates are collected; this is for a short-paper or poster track someone submits to */}
+            {!guest && (
+              <button className="add-dl" title="For a track the site does not collect, e.g., Poster" onClick={() => setAdd({
+                id: uid(), confId: conf.id, conf, year: live.year, round: '', abstract: '', deadline: '', noti: '', event: live.event, location: live.location, url: live.url,
+                status: 'estimated', checkedAt: '', checkedBy: '', source: 'manual', note: '', virtual: true, added: true, at: 0, exact: false,
+              })}><Icon name="plus" size={14} /> Add a deadline</button>
+            )}
           </section>
         )}
         {live.note && <section><h3>Note</h3><p>{live.note}</p></section>}
       </aside>
       {edit && <DeadlineModal row={live} onClose={() => setEdit(false)} />}
+      {add && <DeadlineModal row={add} onClose={() => setAdd(null)} />}
       {paper && <PaperModal paper={paper} isNew={!data.papers.some((p) => p.id === paper.id)} onClose={() => setPaper(null)} />}
       {pick && <TargetModal row={live} onClose={() => setPick(false)} />}
     </div>
