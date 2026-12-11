@@ -120,7 +120,7 @@ export default function Deadlines() {
 
 
       <div className="filters">
-        <input ref={searchRef} type="search" placeholder="Search conferences ( / )" value={q} onChange={(e) => setQ(e.target.value)}
+        <input ref={searchRef} type="search" placeholder="Search conferences (Ctrl+K)" value={q} onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Escape') { setQ(''); e.currentTarget.blur() } }} />
         <MultiFilter label="All areas" noun="Area" value={area} onChange={setArea} options={areas.map((a) => ({ value: a, label: AREAS[a] ? `${a} (${AREAS[a]})` : a }))} />
         <MultiFilter label="Any rank" noun="Rank" value={rank} onChange={setRank} options={RANK_OPTIONS} />
