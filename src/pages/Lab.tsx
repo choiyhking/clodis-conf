@@ -45,13 +45,14 @@ export default function Lab() {
   const withEmail = local || (!!supabase && access === 'admin') // shared mode: the real list. Local mode: a rehearsal of it
   // Who may sign in with Google: member id → the address the admin listed, and whether it has signed in yet.
   const [emails, setEmails] = useState<Record<string, SignIn>>({})
-  const [emailMsg, setEmailMsg] = useState<{ id: string; text: string } | null>(null)
+  const [errs, setErrs] = useState<Record<string, string>>({}) // member id → why its last save was refused
+  const fail = (id: string, text: string) => setErrs((e) => ({ ...e, [id]: text }))
   // The reason a save was refused stays for a few seconds, long enough to read, then goes by itself.
   useEffect(() => {
-    if (!emailMsg) return
-    const t = setTimeout(() => setEmailMsg(null), 5000)
+    if (!Object.keys(errs).length) return
+    const t = setTimeout(() => setErrs({}), 5000)
     return () => clearTimeout(t)
-  }, [emailMsg])
+  }, [errs])
   const loadAdmin = async () => {
     if (local) return setEmails(readLocal())
     if (!supabase || access !== 'admin') return
@@ -80,17 +81,17 @@ export default function Lab() {
     const value = typed.trim().toLowerCase()
     const before = emails[m.id]?.email ?? ''
     if (value === before) return
-    if (!value && own(m)) return setEmailMsg({ id: m.id, text: 'You cannot take yourself off the list.' })
+    if (!value && own(m)) return fail(m.id, 'You cannot take yourself off the list.')
     if (!value && !confirm(`Take ${m.name} off the list? They can no longer sign in. Nobody else is affected.`)) return
     const error = await putEmail(m.id, value)
-    setEmailMsg(error ? { id: m.id, text: error } : null) // a save that worked says nothing: the line loses its tint
+    if (error) fail(m.id, error) // a save that worked says nothing: the line loses its tint
     void loadAdmin()
   }
   /** Give a member the admin's rights (they use them with their Google sign-in), or take them back. */
   const setAdmin = async (m: Member, on: boolean) => {
     if (on ? !confirm(`Make ${m.name} an admin? They can then add and remove members and admins.`) : !confirm(`Take admin rights from ${m.name}?`)) return
     const error = await putAdmin(m.id, on)
-    if (error) setEmailMsg({ id: m.id, text: error })
+    if (error) fail(m.id, error)
     void loadAdmin()
   }
   /** Removing a member also takes their address off the list (the database refuses it anyway once the member is gone). */
@@ -123,7 +124,7 @@ export default function Lab() {
     // The address goes with the new member; if the database refuses it, the member is there and the reason shows on their line.
     if (address && withEmail) {
       const error = await putEmail(id, address)
-      if (error) setEmailMsg({ id, text: error })
+      if (error) fail(id, error)
       void loadAdmin()
     }
   }
@@ -308,14 +309,14 @@ export default function Lab() {
             </Row>
             <ul className="adm-members">
               {members.map((m) => (
-                <MemberRow key={m.id} m={m} d={drafts[m.id] ?? stored(m)} withEmail={withEmail} changed={isChanged(m)} onChange={(d) => { setDrafts({ ...drafts, [m.id]: d }); if (emailMsg?.id === m.id) setEmailMsg(null) }} onEnter={saveAll}>
+                <MemberRow key={m.id} m={m} d={drafts[m.id] ?? stored(m)} withEmail={withEmail} changed={isChanged(m)} onChange={(d) => { setDrafts({ ...drafts, [m.id]: d }); if (errs[m.id]) setErrs(({ [m.id]: _, ...rest }) => rest) }} onEnter={saveAll}>
                   {withEmail && <>
                     <button className={'adm-toggle' + (emails[m.id]?.admin || own(m) ? ' on' : '') + (own(m) ? ' self' : '')} aria-pressed={!!emails[m.id]?.admin || own(m)} disabled={!emails[m.id] || own(m)}
                       onClick={() => setAdmin(m, !emails[m.id]?.admin)}>Admin</button>
                   </>}
                   {own(m) ? <span /> : <button className="ghost" aria-label={`Remove ${m.name}`} onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>}
                   {/* A save that did not go through: why, under the e-mail box of that line, for a few seconds */}
-                  {emailMsg?.id === m.id && <span className="row-err" role="alert">{emailMsg.text}</span>}
+                  {errs[m.id] && <span className="row-err" role="alert">{errs[m.id]}</span>}
                 </MemberRow>
               ))}
               <li className="new">
