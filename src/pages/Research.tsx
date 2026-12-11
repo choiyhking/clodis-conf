@@ -116,7 +116,7 @@ export default function Research() {
                     </span>
                   )}
                   <span className="pc-foot">
-                    <Avatars names={p.members} />
+                    {p.members.length ? <Avatars names={p.members} /> : <small className="muted nobody-yet">Nobody yet</small>}
                   </span>
                 </button>
               ))}
