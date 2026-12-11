@@ -1206,6 +1206,9 @@ input, select, textarea { color: var(--text); }
 /* nothing picked yet: the word in the box is a hint, greyed so it does not read as a role someone chose */
 .adm-members select.unset { color: var(--faint); }
 .adm-members select.unset option { color: var(--text); }
+/* why a line could not be saved: in red, under that line's e-mail box */
+.adm-members .row-err { grid-column: 3 / -1; margin-top: -3px; font-size: 12px; font-weight: 500; color: var(--hot); }
+@media (max-width: 760px) { .adm-members .row-err { grid-column: 1 / -1; } }
 /* Under review: the tick on a line of its own, then revision since, revision due and the result date in one row */
 .rev3 .check { grid-column: 1 / -1; height: auto; }
 .rev3 .rev-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }

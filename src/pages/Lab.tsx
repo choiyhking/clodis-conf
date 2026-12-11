@@ -292,8 +292,6 @@ export default function Lab() {
           <h2>Admin</h2>
           <div className="card settings admin">
             <Row title="Members" actions={<>
-              {/* Only when a save did not go through: whose line, and why */}
-              {emailMsg && <span className="set-msg" role="status">{data.members.find((m) => m.id === emailMsg.id)?.name ?? ''} {emailMsg.text}</span>}
               {changedMembers.length > 0 && <button onClick={() => setDrafts({})}>Cancel</button>}
               <button className="primary" disabled={!changedMembers.length} onClick={saveAll}>Save{changedMembers.length > 0 ? ` (${changedMembers.length})` : ''}</button>
             </>}>
@@ -304,12 +302,14 @@ export default function Lab() {
             </Row>
             <ul className="adm-members">
               {members.map((m) => (
-                <MemberRow key={m.id} m={m} d={drafts[m.id] ?? stored(m)} withEmail={withEmail} changed={isChanged(m)} onChange={(d) => setDrafts({ ...drafts, [m.id]: d })} onEnter={saveAll}>
+                <MemberRow key={m.id} m={m} d={drafts[m.id] ?? stored(m)} withEmail={withEmail} changed={isChanged(m)} onChange={(d) => { setDrafts({ ...drafts, [m.id]: d }); if (emailMsg?.id === m.id) setEmailMsg(null) }} onEnter={saveAll}>
                   {withEmail && <>
                     <button className={'adm-toggle' + (emails[m.id]?.admin || own(m) ? ' on' : '') + (own(m) ? ' self' : '')} aria-pressed={!!emails[m.id]?.admin || own(m)} disabled={!emails[m.id] || own(m)}
                       onClick={() => setAdmin(m, !emails[m.id]?.admin)}>Admin</button>
                   </>}
                   {own(m) ? <span /> : <button className="ghost" aria-label={`Remove ${m.name}`} onClick={() => removeMember(m)}><Icon name="close" size={14} /></button>}
+                  {/* A save that did not go through: why, under the e-mail box of that line, until the line is edited again */}
+                  {emailMsg?.id === m.id && <span className="row-err" role="alert">{emailMsg.text}</span>}
                 </MemberRow>
               ))}
               <li className="new">
