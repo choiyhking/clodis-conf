@@ -1026,7 +1026,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             </ul>
             {/* The main track's dates are collected; this is for a short-paper or poster track someone submits to */}
             {!guest && (
-              <button className="add-dl" title="For a side track, e.g., poster or short paper. Main-track dates appear on their own." onClick={() => setAdd({
+              <button className="add-dl" title="For a side track, e.g., poster or short paper." onClick={() => setAdd({
                 id: uid(), confId: conf.id, conf, year: live.year, round: '', abstract: '', deadline: '', noti: '', event: live.event, location: live.location, url: live.url,
                 status: 'estimated', checkedAt: '', checkedBy: '', source: 'manual', note: '', virtual: true, added: true, at: 0, exact: false,
               })}><Icon name="plus" size={14} /> Add a deadline</button>
