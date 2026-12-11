@@ -1,4 +1,4 @@
--- CLODIS Conf: who gets in.
+-- CLODIS Conf: Supabase setup, step 3 of 3: who gets in.
 -- Lab members sign in with Google; the admin lists each member's Google address in the Lab tab.
 -- Run after schema.sql and public-view-and-accounts.sql. Safe to run again.
 --
