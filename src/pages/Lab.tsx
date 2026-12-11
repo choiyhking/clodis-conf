@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { demoData, isDemo, withSampleRoles } from '../demo'
+import { demoData, demoSignIn, isDemo, withSampleRoles } from '../demo'
 import { fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
 import { MODE, loadPublicCopy, signInGoogle, supabase, useStore } from '../store'
 import { ROLES, type Data, type Member, type Role } from '../types'
@@ -12,6 +12,14 @@ const Row = ({ title, children, actions }: { title: string; children: ReactNode;
     {actions && <div className="set-acts">{actions}</div>}
   </div>
 )
+
+/** Who may sign in: the address the admin listed for a member, whether it has signed in yet, and admin rights. */
+export type SignIn = { email: string; seen: boolean; admin: boolean }
+// Local mode has no accounts. Its sign-in list is a rehearsal of the shared site's, kept in this browser:
+// the same lines and buttons, so the Admin area can be tried out, but nobody signs in with it.
+const LS_SIGNIN = 'labconf:signin'
+const readLocal = (): Record<string, SignIn> => { try { return JSON.parse(localStorage.getItem(LS_SIGNIN) ?? '{}') } catch { return {} } }
+const writeLocal = (x: Record<string, SignIn>) => localStorage.setItem(LS_SIGNIN, JSON.stringify(x))
 
 type Draft = { name: string; role: Role; email: string }
 /** One member's line in the Admin area. What is typed stays on the page until the one Save button is pressed. */
@@ -33,16 +41,34 @@ export default function Lab() {
   const { data, rows, today, save, remove, replaceAll, session, access, google, locked, me, setMe } = useStore()
   // Read by what follows (the member lines' drafts), so these come first.
   const manage = MODE === 'local' || access === 'admin'
-  const withEmail = !!supabase && access === 'admin' // the Google addresses exist only in shared mode
+  const local = MODE === 'local'
+  const withEmail = local || (!!supabase && access === 'admin') // shared mode: the real list. Local mode: a rehearsal of it
   // Who may sign in with Google: member id → the address the admin listed, and whether it has signed in yet.
-  const [emails, setEmails] = useState<Record<string, { email: string; seen: boolean; admin: boolean }>>({})
+  const [emails, setEmails] = useState<Record<string, SignIn>>({})
   const [emailMsg, setEmailMsg] = useState<{ id: string; text: string } | null>(null)
   const loadAdmin = async () => {
+    if (local) return setEmails(readLocal())
     if (!supabase || access !== 'admin') return
     const { data: list } = await supabase.rpc('member_emails')
     setEmails(Object.fromEntries(((list ?? []) as { member_id: string; email: string; seen: boolean; admin: boolean }[]).map((x) => [x.member_id, { email: x.email, seen: x.seen, admin: !!x.admin }])))
   }
   useEffect(() => { void loadAdmin() }, [access])
+  /** Write one member's address ('' takes it off the list) or admin right; returns what went wrong, if anything. */
+  const putEmail = async (id: string, value: string): Promise<string> => {
+    if (!local) return (await supabase!.rpc('set_member_email', { p_member: id, p_email: value })).error?.message ?? ''
+    const all = readLocal()
+    if (value) all[id] = { email: value, seen: false, admin: all[id]?.admin ?? false } // a new address has not signed in yet
+    else delete all[id]
+    writeLocal(all)
+    return ''
+  }
+  const putAdmin = async (id: string, on: boolean): Promise<string> => {
+    if (!local) return (await supabase!.rpc('set_member_admin', { p_member: id, p_admin: on })).error?.message ?? ''
+    const all = readLocal()
+    if (all[id]) all[id].admin = on
+    writeLocal(all)
+    return ''
+  }
   /** Save a member's Google address; an empty box takes them off the list, which signs them out for good. */
   const setEmail = async (m: Member, typed: string) => {
     const value = typed.trim().toLowerCase()
@@ -50,25 +76,26 @@ export default function Lab() {
     if (value === before) return
     if (!value && own(m)) return setEmailMsg({ id: m.id, text: 'You cannot take yourself off the list.' })
     if (!value && !confirm(`Take ${m.name} off the list? They can no longer sign in. Nobody else is affected.`)) return
-    const { error } = await supabase!.rpc('set_member_email', { p_member: m.id, p_email: value })
-    setEmailMsg({ id: m.id, text: error ? error.message : value ? 'Saved.' : 'Removed.' })
+    const error = await putEmail(m.id, value)
+    setEmailMsg({ id: m.id, text: error || (value ? 'Saved.' : 'Removed.') })
     void loadAdmin()
   }
   /** Give a member the admin's rights (they use them with their Google sign-in), or take them back. */
   const setAdmin = async (m: Member, on: boolean) => {
     if (on ? !confirm(`Make ${m.name} an admin? They can then add and remove members and admins.`) : !confirm(`Take admin rights from ${m.name}?`)) return
-    const { error } = await supabase!.rpc('set_member_admin', { p_member: m.id, p_admin: on })
-    if (error) setEmailMsg({ id: m.id, text: error.message })
+    const error = await putAdmin(m.id, on)
+    if (error) setEmailMsg({ id: m.id, text: error })
     void loadAdmin()
   }
   /** Removing a member also takes their address off the list (the database refuses it anyway once the member is gone). */
   // The line of the member who is signed in: removing it, or its address, would shut them out of their own site.
-  const own = (m: Member) => locked && m.name === me
+  // In local mode that is whoever "Pick your name" says this browser acts as.
+  const own = (m: Member) => (locked || local) && !!me && m.name === me
   const removeMember = async (m: Member) => {
     if (own(m)) return
     if (!confirm(`Remove ${m.name}? Their conferences and papers keep the name.${supabase ? ' They can no longer sign in.' : ''}`)) return
     await remove('members', m.id)
-    if (supabase && access === 'admin') { await supabase.rpc('set_member_email', { p_member: m.id, p_email: '' }); void loadAdmin() }
+    if (withEmail) { await putEmail(m.id, ''); void loadAdmin() }
   }
   const emailState = (m: Member) => !emails[m.id] ? 'Cannot sign in' : emails[m.id].seen ? 'Has signed in' : 'Not signed in yet'
   const [name, setName] = useState('')
@@ -86,9 +113,9 @@ export default function Lab() {
     setRole('')
     setNewEmail('')
     // The address goes with the new member; if the database refuses it, the member is there and the reason shows on their line.
-    if (address && supabase && access === 'admin') {
-      const { error } = await supabase.rpc('set_member_email', { p_member: id, p_email: address })
-      if (error) setEmailMsg({ id, text: error.message })
+    if (address && withEmail) {
+      const error = await putEmail(id, address)
+      if (error) setEmailMsg({ id, text: error })
       void loadAdmin()
     }
   }
@@ -147,6 +174,8 @@ export default function Lab() {
   const startOver = async () => {
     if (!confirm('This erases everything stored in this browser and copies the site\'s conferences and deadlines again. Continue?')) return
     await replaceAll(await loadPublicCopy())
+    writeLocal({})
+    void loadAdmin()
   }
 
   // Old deadlines are never deleted behind anyone's back; this lists the ones that are safe to drop.
@@ -165,12 +194,16 @@ export default function Lab() {
     for (const m of demo.members) await save('members', m)
     for (const d of demo.deadlines) await save('deadlines', d)
     for (const p of demo.papers) await save('papers', p)
+    writeLocal({ ...readLocal(), ...demoSignIn(demo.members) })
+    void loadAdmin()
   }
   const clearDemo = async () => {
     if (!confirm('Remove all sample members, papers and deadlines? Real data is not touched.')) return
     for (const p of data.papers.filter(isDemo)) await remove('papers', p.id)
     for (const d of data.deadlines.filter(isDemo)) await remove('deadlines', d.id)
     for (const m of data.members.filter(isDemo)) await remove('members', m.id)
+    writeLocal(Object.fromEntries(Object.entries(readLocal()).filter(([id]) => !isDemo({ id }))))
+    void loadAdmin()
   }
 
   const members = sortMembers(data.members)
@@ -263,7 +296,8 @@ export default function Lab() {
             </>}>
               Add, rename or remove members and set their role.
               {withEmail && <> A member signs in with the Google address typed here, under their own name, on any device. Empty the box (a graduate) and only that person is cut off. Press Admin to give a member the same rights as you.</>}
-              {withEmail && !google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
+              {local && <span className="set-msg"> Local mode: this list is a rehearsal kept in this browser. Nobody can sign in with it.</span>}
+              {withEmail && !local && !google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
             </Row>
             <ul className={'adm-members' + (withEmail ? '' : ' no-email')}>
               {members.map((m) => (

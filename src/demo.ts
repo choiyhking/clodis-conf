@@ -229,3 +229,27 @@ export function withSampleRoles(members: Member[]): Member[] {
   const fill: Role[] = ['PhD', 'MS']
   return members.map((m, i) => (m.role ? m : { ...m, role: fill[i % 2] }))
 }
+
+/**
+ * Sign-in list for the sample members (local mode's rehearsal of the Admin area), in every state:
+ * signed in, listed but not signed in yet, not listed, and one with admin rights.
+ */
+export function demoSignIn(members: Member[]): Record<string, { email: string; seen: boolean; admin: boolean }> {
+  const state: Record<string, { seen: boolean; admin: boolean } | null> = {
+    m1: { seen: true, admin: true }, // the postdoc helps run the list
+    m2: { seen: true, admin: false },
+    m5: { seen: false, admin: false }, // listed last week, has not signed in yet
+    m3: { seen: true, admin: false },
+    m6: { seen: false, admin: false },
+    m4: null, // an undergraduate who was never listed
+    m7: null, // a graduate, taken off the list
+    m8: null,
+  }
+  const out: Record<string, { email: string; seen: boolean; admin: boolean }> = {}
+  for (const m of members) {
+    const key = m.id.slice(DEMO_PREFIX.length)
+    const st = state[key]
+    if (isDemo(m) && st) out[m.id] = { email: `sample.${key}@example.com`, ...st }
+  }
+  return out
+}
