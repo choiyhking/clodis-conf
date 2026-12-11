@@ -97,7 +97,6 @@ export default function Lab() {
     await remove('members', m.id)
     if (withEmail) { await putEmail(m.id, ''); void loadAdmin() }
   }
-  const emailState = (m: Member) => !emails[m.id] ? 'Cannot sign in' : emails[m.id].seen ? 'Has signed in' : 'Not signed in yet'
   const [name, setName] = useState('')
   const [newEmail, setNewEmail] = useState('')
   const [showOld, setShowOld] = useState(false)
@@ -303,7 +302,8 @@ export default function Lab() {
               {members.map((m) => (
                 <MemberRow key={m.id} m={m} d={drafts[m.id] ?? stored(m)} withEmail={withEmail} changed={isChanged(m)} onChange={(d) => setDrafts({ ...drafts, [m.id]: d })} onEnter={saveAll}>
                   {withEmail && <>
-                    {emailMsg?.id === m.id ? <span className="set-msg" role="status">{emailMsg.text}</span> : <span className={'sign ' + (!emails[m.id] ? 'none' : emails[m.id].seen ? 'in' : 'wait')}>{emailState(m)}</span>}
+                    {/* What the last save on this line did ("Saved.", or why the database refused); empty otherwise */}
+                    <span className="set-msg" role="status">{emailMsg?.id === m.id ? emailMsg.text : ''}</span>
                     <button className={'adm-toggle' + (emails[m.id]?.admin || own(m) ? ' on' : '') + (own(m) ? ' self' : '')} aria-pressed={!!emails[m.id]?.admin || own(m)} disabled={!emails[m.id] || own(m)}
                       onClick={() => setAdmin(m, !emails[m.id]?.admin)}>Admin</button>
                   </>}
