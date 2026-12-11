@@ -120,8 +120,12 @@ export default function Deadlines() {
 
 
       <div className="filters">
-        <input ref={searchRef} type="search" placeholder="Search conferences (Ctrl+K)" value={q} onChange={(e) => setQ(e.target.value)}
+        {/* The shortcut is shown as a small key at the right edge while the box is empty */}
+        <span className="search-box">
+          <input ref={searchRef} type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Escape') { setQ(''); e.currentTarget.blur() } }} />
+          {!q && <kbd>Ctrl K</kbd>}
+        </span>
         <MultiFilter label="All areas" noun="Area" value={area} onChange={setArea} options={areas.map((a) => ({ value: a, label: AREAS[a] ? `${a} (${AREAS[a]})` : a }))} />
         <MultiFilter label="Any rank" noun="Rank" value={rank} onChange={setRank} options={RANK_OPTIONS} />
         {!guest && <MultiFilter label="Any owner" noun="Owner" value={owner} onChange={setOwner} options={[...sortMembers(data.members).map((m) => ({ value: m.name, label: m.name })), { value: '', label: 'Unassigned' }]} />}
