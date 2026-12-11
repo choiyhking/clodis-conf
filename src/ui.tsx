@@ -821,7 +821,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           <ul className="history">
             {p.history.map((h, i) => (
               <li key={i}>
-                <span className={`tag res-${h.result}`}>{RESULT_LABEL[h.result]}</span> {h.label} · submitted {fmt(h.deadline)}
+                <span className={`tag res-${h.result}`}>{RESULT_LABEL[h.result]}</span> {h.label} · Submitted {fmt(h.deadline)}
               </li>
             ))}
           </ul>
