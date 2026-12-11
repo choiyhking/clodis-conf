@@ -458,7 +458,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   if (first) return <DeadlineModal row={first} onClose={onClose} />
 
   return (
-    <Modal title={conf ? `Edit ${conf.acronym}` : 'Track a conference'} onClose={onClose}>
+    <Modal title={conf ? `Edit ${conf.acronym}` : 'New conference'} onClose={onClose}>
       <div className="grid conf-form">
         <div className="field span">
           <span>Acronym*</span>
@@ -526,7 +526,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
         )}
         <span className="grow" />
         <button onClick={onClose}>Cancel</button>
-        <button className="primary" onClick={submit}>{conf ? 'Save' : linked ? 'Track' : 'Next: dates'}</button>
+        <button className="primary" onClick={submit}>{conf ? 'Save' : linked ? 'Add' : 'Next: dates'}</button>
       </footer>
     </Modal>
   )
@@ -643,7 +643,7 @@ export const newPaper = (me: string, today: string, row?: Row): Paper => ({
   note: '',
   link: '',
 })
-const RESULT_LABEL = { accepted: 'Accepted', rejected: 'Rejected', withdrawn: 'Withdrawn' } as const
+const RESULT_LABEL = { accepted: 'Accepted', rejected: 'Rejected' } as const
 
 export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: boolean; onClose: () => void }) {
   const { save, remove, data, rows, today } = useStore()

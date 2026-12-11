@@ -90,10 +90,9 @@ export default function Deadlines() {
     ...rank.map((v) => ({ key: `r${v}`, label: RANK_OPTIONS.find((o) => o.value === v)!.label, clear: () => setRank(without(rank, v)) })),
     ...owner.map((v) => ({ key: `o${v}`, label: v ? `Owner: ${v}` : 'No owner', clear: () => setOwner(without(owner, v)) })),
     ...status.map((v) => ({ key: `s${v}`, label: STATUS_OPTIONS.find((o) => o.value === v)!.label, clear: () => setStatus(without(status, v)) })),
-    ...(onlyTarget ? [{ key: 'ours', label: 'Our targets only', clear: () => setOnlyTarget(false) }] : []),
     ...(past ? [{ key: 'past', label: 'Past year shown', clear: () => setPast(false) }] : []),
   ]
-  const clearAll = () => { setArea([]); setRank([]); setOwner([]); setStatus([]); setOnlyTarget(false); setPast(false) }
+  const clearAll = () => { setArea([]); setRank([]); setOwner([]); setStatus([]); setPast(false) }
 
   const firstFuture = shown.findIndex((r) => r.at > now)
   return (
@@ -116,7 +115,7 @@ export default function Deadlines() {
         {!guest && <button className={'only-ours' + (onlyTarget ? ' on' : '')} onClick={() => setOnlyTarget(!onlyTarget)} aria-pressed={onlyTarget}>
           <i className="switch" /> Our targets only
         </button>}
-        {!guest && <button className="primary" onClick={() => setAddConf(true)}><Icon name="plus" size={14} /> Track a conference</button>}
+        {!guest && <button className="primary" onClick={() => setAddConf(true)}><Icon name="plus" size={14} /> New conference</button>}
       </div>
 
       {/* what the row colours mean, right above the rows they describe */}

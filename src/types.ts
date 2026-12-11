@@ -101,7 +101,7 @@ export interface PaperTarget {
 export interface PaperHistory {
   label: string
   deadline: string
-  result: 'accepted' | 'rejected' | 'withdrawn'
+  result: 'accepted' | 'rejected'
   date: string
 }
 export interface Paper {

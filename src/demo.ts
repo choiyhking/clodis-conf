@@ -110,7 +110,6 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
       history: past(pulled, 'rejected'),
       note: 'Rejected over a bug in the evaluation. Redoing the experiments before choosing a venue.' },
 
-    // Withdrawn before the reviews came back: the third kind of result in a paper's log
     { title: 'Trace sampling for eBPF', group: 'Resource monitoring', members: who(0, 5), start: addDays(today, -240), status: 'research', target: null,
       history: [],
       note: 'Early measurements only. No venue chosen yet.' },
