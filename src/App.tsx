@@ -91,7 +91,7 @@ export default function App() {
               <Avatar name={me} dot />
               <span className="me-text">
                 <b>{me}</b>
-                <small className="muted">{meRole || 'No role'}</small>
+                <small className="muted">{meRole || 'Unassigned'}</small>
               </span>
               <button className="ghost" title={`Sign out (${session})`} aria-label="Sign out" onClick={() => confirm('Sign out?') && supabase!.auth.signOut()}><Icon name="out" size={15} /></button>
             </div>
@@ -101,7 +101,7 @@ export default function App() {
               <Avatar name={me || '?'} dot />
               <span className="me-text">
                 <b>{me || 'Pick your name'}</b>
-                <small className="muted">{me ? meRole || 'No role' : 'Not picked yet'}</small>
+                <small className="muted">{me ? meRole || 'Unassigned' : 'Not picked yet'}</small>
               </span>
               <Icon name="down" size={14} />
             </button>

@@ -1165,6 +1165,8 @@ input, select, textarea { color: var(--text); }
 .adm-toggle.on:hover { color: #fff; }
 .adm-toggle:disabled { opacity: 0.45; cursor: default; }
 .adm-toggle.self:disabled { opacity: 1; }
+/* a switch that cannot be pressed (no e-mail on the line) does not answer the pointer */
+.adm-toggle:not(.on):disabled:hover { background: none; }
 .revision .check { font-size: 14px; font-weight: 500; color: var(--text); }
 .revision .check input { width: 18px; height: 18px; }
 /* On: only the switch changes, the button stays as it is */

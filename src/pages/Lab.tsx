@@ -29,7 +29,7 @@ function MemberRow({ m, d, withEmail, changed, onChange, onEnter, children }: { 
     <li className={changed ? 'changed' : ''}>
       <input className="m-name" value={d.name} aria-label="Name" onChange={(e) => onChange({ ...d, name: e.target.value })} onKeyDown={enter} />
       <select value={d.role} onChange={(e) => onChange({ ...d, role: e.target.value as Role })} aria-label="Role">
-        {ROLES.map((r) => <option key={r}>{r}</option>)}<option value="">No role</option>
+        {ROLES.map((r) => <option key={r}>{r}</option>)}<option value="">Unassigned</option>
       </select>
       {withEmail && <input type="email" value={d.email} aria-label={`E-mail of ${m.name}`} onChange={(e) => onChange({ ...d, email: e.target.value })} onKeyDown={enter} />}
       {children}
@@ -100,7 +100,7 @@ export default function Lab() {
   const [name, setName] = useState('')
   const [newEmail, setNewEmail] = useState('')
   const [showOld, setShowOld] = useState(false)
-  // The new member's role: '' while nothing is picked (the box then shows a greyed "Role"), 'none' for "No role".
+  // The new member's role: '' while nothing is picked (the box then shows a greyed "Role"), 'none' for "Unassigned".
   const [role, setRole] = useState<Role | 'none'>('')
   /** A new member comes with the e-mail they will sign in with. */
   const canAdd = !!name.trim() && /^\S+@\S+\.\S+$/.test(newEmail.trim())
@@ -226,7 +226,7 @@ export default function Lab() {
           <div className="card mlist">
             {groups.map((g) => (
               <div key={g || 'none'} className="mgroup">
-                <h3>{g || 'No role'} <span>{members.filter((m) => m.role === g).length}</span></h3>
+                <h3>{g || 'Unassigned'} <span>{members.filter((m) => m.role === g).length}</span></h3>
                 {members.filter((m) => m.role === g).map((m) => (
                   <div key={m.id} className="mrow">
                     <Avatar name={m.name} dot />
@@ -314,7 +314,7 @@ export default function Lab() {
               ))}
               <li className="new">
                 <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="New member name" />
-                <select className={role ? '' : 'unset'} value={role} onChange={(e) => setRole(e.target.value as Role | 'none')} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}<option value="none">No role</option></select>
+                <select className={role ? '' : 'unset'} value={role} onChange={(e) => setRole(e.target.value as Role | 'none')} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}<option value="none">Unassigned</option></select>
                 {withEmail && <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder="E-mail" aria-label="E-mail of the new member" />}
                 <button className="primary" onClick={add} disabled={!canAdd}>Add</button>
               </li>
