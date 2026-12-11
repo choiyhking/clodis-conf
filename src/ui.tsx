@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
-  PAPER_STATUS, STATUS_LABEL, aimsAt, autoSig, blankRow, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel, rowOfTarget, sameRound, targetOf,
-  settleStatus, sortMembers, timeLeft, toKST, uid, addDays, todayStr,
+  PAPER_STATUS, aimsAt, autoSig, blankRow, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel, rowOfTarget, sameRound, targetOf,
+  settleStatus, siteUrl, sortMembers, statusLabel, timeLeft, toKST, uid, addDays, todayStr,
  AREAS, areaName, ownsConfs } from './logic'
 import { useStore } from './store'
 import type { Conf, Deadline, Paper, PaperStatus, PaperTarget, Row } from './types'
@@ -119,9 +119,9 @@ export function StatusBadge({ row }: { row: Row }) {
   const { guest } = useStore()
   const changed = !guest && !!row.autoDiff
   return (
-    <span className={`status st-${changed ? 'changed' : row.status}`}>
+    <span className={`status st-${changed ? 'changed' : row.added ? 'added' : row.status}`}>
       <i />
-      {changed ? 'Changed' : STATUS_LABEL[row.status]}
+      {changed ? 'Changed' : statusLabel(row)}
     </span>
   )
 }
@@ -318,6 +318,11 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
   const submit = async () => {
     if (row.added && !track.trim()) return alert('Name the track, e.g., Short or Poster.')
     if (!isDate(d.deadline)) return alert('A submission deadline is required.')
+    // The edition is part of the round's name: a slip here files the deadline under another edition. The year it
+    // already had is always accepted (an old deadline can still be corrected).
+    const thisYear = Number(today.slice(0, 4))
+    if (!Number.isInteger(d.year) || (d.year !== row.year && (d.year < thisYear - 1 || d.year > thisYear + 5)))
+      return alert(`The edition is the year the conference is held: a year from ${thisYear - 1} to ${thisYear + 5}.`)
     if (newConf) await save('conferences', newConf)
     await save('deadlines', {
       ...d,
@@ -330,6 +335,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
       // Saved by hand next to what the collectors show now: a date corrected here is not "Changed" the moment it is
       // saved, only once the collected dates change again.
       autoSig: row.autoNow ?? d.autoSig,
+      url: siteUrl(d.url),
       time: d.time || '',
       tz: d.time ? d.tz || 'AoE' : '',
     })
@@ -356,10 +362,10 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
           <button onClick={applyAuto}>Use these</button>
         </div>
       )}
-      {d.url && <p><a href={d.url} target="_blank" rel="noreferrer">Open conference site <Icon name="link" size={13} /></a></p>}
+      {d.url && <p><a href={siteUrl(d.url)} target="_blank" rel="noreferrer">Open conference site <Icon name="link" size={13} /></a></p>}
       {/* Which round this is, then its dates in the order they happen, then where and when the conference is. */}
       <div className="grid g3">
-        <Field label="Edition (year)"><input type="number" value={d.year} onChange={(e) => set('year', Number(e.target.value))} /></Field>
+        <Field label="Edition (year)"><input type="number" value={d.year || ''} onChange={(e) => set('year', Number(e.target.value))} /></Field>
         <Field label={row.added ? 'Track*' : numbered ? `Track (round ${row.round} is numbered automatically)` : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="e.g., Short, Poster, Demo, Industry" autoFocus={adding} /></Field>
         {date('abstract', 'Abstract')}
         {date('deadline', 'Submission*')}
@@ -787,7 +793,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
     const reviewing = p.status === 'submitted' && !!p.target
     const due = reviewing && isDate(p.resultDue ?? '') && p.resultDue !== p.target!.noti ? p.resultDue : undefined
     await save('papers', {
-      ...p, target: researching ? null : p.target, history, links: links.map((l) => l.trim()).filter(Boolean), link: '',
+      ...p, group: p.group.trim(), target: researching ? null : p.target, history, links: links.map((l) => l.trim()).filter(Boolean), link: '',
       after: (own ? after : []).filter((a) => a.label.trim() && isDate(a.date)).map((a) => ({ label: a.label.trim(), date: a.date })),
       resultDue: due, revision: reviewing && !!p.revision, revisionDue: reviewing && p.revision && isDate(p.revisionDue ?? '') ? p.revisionDue : undefined, revisionOn: reviewing && p.revision && isDate(p.revisionOn ?? '') ? p.revisionOn : undefined,
     })
@@ -842,6 +848,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
               <Field label="Notification"><DateInput value={p.target!.noti} onChange={(v) => setOther({ noti: v })} /></Field>
             </div>
             <small className="muted">Not tracked: shown on the Timeline and in Research only.</small>
+            {isDate(p.target!.noti) && isDate(p.target!.deadline) && p.target!.noti < p.target!.deadline && <p className="form-warn">The notification date is before the submission date. Check the dates.</p>}
           </div>
         )}
         {decided && p.target && (
@@ -961,11 +968,16 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
   const saveAll = async () => { for (const p of chosen) await assign(p); onClose() }
   return (
     <Modal title={`Target ${target.label}`} onClose={onClose} wide>
+      {/* Each date under its own label, in equal halves: nothing floats at an edge or crowds its neighbour */}
       <div className="tm-when">
-        <span>Submission</span>
-        <b className={row.status === 'estimated' ? 'est' : ''}>{fmt(row.deadline)}</b>
-        <Countdown deadline={row.deadline} today={today} at={row.at} />
-        {row.noti && <span className="muted">Notification <b>{fmt(row.noti)}</b></span>}
+        <div>
+          <span>Submission</span>
+          <p><b className={row.status === 'estimated' ? 'est' : ''}>{fmt(row.deadline)}</b><Countdown deadline={row.deadline} today={today} at={row.at} /></p>
+        </div>
+        <div>
+          <span>Notification</span>
+          <p>{row.noti ? <><b className={row.status === 'estimated' || row.notiEstimated ? 'est' : ''}>{fmt(row.noti)}</b><small>{diffDays(row.noti, row.deadline)}d after</small></> : <b className="faint">TBD</b>}</p>
+        </div>
       </div>
       <p className="muted">Which papers are going here? Pick one or more, then save.</p>
       <div className="tm-list">
@@ -1077,7 +1089,8 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             <StatusBadge row={live} />
           </div>
           <p className="muted">
-            {live.status === 'verified' && <>Verified{live.checkedBy ? ` by ${live.checkedBy}` : ''} on {fmt(live.checkedAt) || 'an unknown date'}.</>}
+            {live.added && <>A side track added by hand. Its dates are never updated automatically. </>}
+            {live.status === 'verified' && <>{live.added ? 'Saved' : 'Verified'}{live.checkedBy ? ` by ${live.checkedBy}` : ''} on {fmt(live.checkedAt) || 'an unknown date'}.</>}
             {live.status === 'auto' && <>Collected on {fmt(live.checkedAt)} from {(live.sources ?? [live.source]).map((s) => (s === 'site' ? 'the conference site' : s)).join(' and ')}. Not verified by a person yet.</>}
             {live.status === 'estimated' && <>This edition's dates aren't out yet. Showing last year's{live.derivedFrom ? ` (${fmt(live.derivedFrom)})` : ''} shifted by a year; they'll be replaced automatically once announced.</>}
           </p>
@@ -1088,7 +1101,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             </p>
           )}
           <div className="acts">
-            {live.url && <a className="btn" href={live.url} target="_blank" rel="noreferrer">Open site <Icon name="link" size={13} /></a>}
+            {live.url && <a className="btn" href={siteUrl(live.url)} target="_blank" rel="noreferrer">Open site <Icon name="link" size={13} /></a>}
             {!guest && live.status !== 'verified' && live.status !== 'estimated' && <button className="primary" onClick={() => verify(live)}><Icon name="check" size={14} /> Looks right</button>}
             {!guest && <button onClick={() => setEdit(true)}><Icon name="edit" size={14} /> {live.status === 'estimated' ? 'Enter real dates' : 'Edit'}</button>}
           </div>

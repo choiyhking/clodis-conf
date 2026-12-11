@@ -255,6 +255,15 @@ test('with no student on the list, an owner picked by hand stays and a name that
   assert.deepEqual(L.shareOwners(confs, [{ id: '1', name: 'Prof', role: 'Professor' }]).map((c) => `${c.id} "${c.owner}"`), ['b ""'])
 })
 
+// ---------- small rules ----------
+test('a site address typed without https:// still opens that site', () => {
+  assert.deepEqual(['sosp.org', ' https://a.org/x ', 'HTTP://a.org', '//a.org', 'javascript:alert(1)', ''].map(L.siteUrl),
+    ['https://sosp.org', 'https://a.org/x', 'HTTP://a.org', 'https://a.org', 'https://javascript:alert(1)', ''])
+})
+test('a side track added by hand reads Not tracked, whatever it is stored as', () => {
+  assert.deepEqual([{ status: 'verified', added: true }, { status: 'verified' }, { status: 'estimated' }].map(L.statusLabel), ['Not tracked', 'Verified', 'Estimated'])
+})
+
 // ---------- backup files ----------
 test('a backup of every kind of item is read back as it was', () => {
   const full = {

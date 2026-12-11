@@ -34,8 +34,10 @@ export default function Research() {
     }))
   }
   // The board can be narrowed to one research topic ('-' stands for papers without one)
-  const [topic, setTopic] = useState('')
+  const [picked, setTopic] = useState('')
   const topics = [...new Set(data.papers.map((p) => p.group).filter(Boolean))].sort()
+  // The topic picked may be gone (its last paper deleted or moved): the board then shows everything again, as the box says.
+  const topic = (picked === '-' ? data.papers.some((p) => !p.group) : topics.includes(picked)) ? picked : ''
   const papers = data.papers.filter((p) => (!who || p.members.includes(who)) && (!topic || (topic === '-' ? !p.group : p.group === topic)))
   const cols = PAPER_STATUS
   /** The site of the round a paper is aimed at, or failing that the conference's nearest round that has one. */

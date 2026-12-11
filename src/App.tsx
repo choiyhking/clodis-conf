@@ -66,7 +66,9 @@ export default function App() {
         <div className="brand"><b>{APP_NAME}</b></div>
         <nav>
           {tabs.map((t) => (
-            <button key={t.key} className={shownTab === t.key ? 'on' : ''} onClick={() => setTab(t.key)} aria-current={shownTab === t.key ? 'page' : undefined}>
+            <button key={t.key} className={shownTab === t.key ? 'on' : ''} onClick={() => setTab(t.key)} aria-current={shownTab === t.key ? 'page' : undefined}
+              // On a narrow screen only the icon shows: the name is still there for a screen reader and on hover
+              aria-label={t.key === 'inbox' && todo > 0 ? `${t.label}, ${todo} to check` : t.label} title={t.label}>
               <Icon name={t.icon} size={17} /> <span>{t.label}</span>
               {t.key === 'inbox' && todo > 0 && <span className="count">{todo}</span>}
             </button>

@@ -94,8 +94,8 @@ export default function Deadlines() {
     if (owner.length && !owner.includes(c.owner)) return false
     if (status.length && !status.includes(!guest && r.autoDiff ? 'changed' : r.status)) return false
     if (onlyTarget && !tg?.length) return false
-    // The acronym, the full name and the track ("poster" finds "SIGMOD (Poster)"); spaces around what was typed do not count.
-    if (q.trim() && !`${c.acronym} ${rowTrack(r)} ${c.name}`.toLowerCase().includes(q.trim().toLowerCase())) return false
+    // The acronym, the full name, the track ("poster" finds "SIGMOD (Poster)") and the place; spaces around what was typed do not count.
+    if (q.trim() && !`${c.acronym} ${rowTrack(r)} ${c.name} ${r.location}`.toLowerCase().includes(q.trim().toLowerCase())) return false
     return true
   })
 
@@ -111,6 +111,10 @@ export default function Deadlines() {
   const clearAll = () => { setArea([]); setRank([]); setOwner([]); setStatus([]); setPast(false) }
 
   const firstFuture = shown.findIndex((r) => r.at > now)
+  // Showing the past year puts a year of closed rows above today: the table is moved so that today stays in view.
+  const todayRow = useRef<HTMLTableRowElement>(null)
+  useEffect(() => { if (past) todayRow.current?.scrollIntoView({ block: 'center' }) }, [past])
+  const confCount = new Set(shown.map((r) => r.confId)).size
   return (
     <section>
       <header className="page-head">
@@ -142,8 +146,8 @@ export default function Deadlines() {
       {/* what the row colours mean, right above the rows they describe */}
       <div className="table-note">
         <span className="note-stats">
-          <span><b>{new Set(shown.map((r) => r.confId)).size}</b> conferences</span>
-          <span><b>{shown.length}</b> deadlines</span>
+          <span><b>{confCount}</b> {confCount === 1 ? 'conference' : 'conferences'}</span>
+          <span><b>{shown.length}</b> {shown.length === 1 ? 'deadline' : 'deadlines'}</span>
         </span>
         {active.length > 0 && (
           <span className="active-filters">
@@ -190,7 +194,7 @@ export default function Deadlines() {
               return (
                 <Fragment key={r.id}>
                   {i === firstFuture && (
-                    <tr className={'todayrow' + (i === 0 ? ' first' : '')} aria-label={`Today, ${today}`}>
+                    <tr ref={todayRow} className={'todayrow' + (i === 0 ? ' first' : '')} aria-label={`Today, ${today}`}>
                       <td colSpan={5} />
                       <td><span title={today}>Today</span></td>
                       <td colSpan={COLS - 6} />

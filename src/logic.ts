@@ -241,6 +241,13 @@ const NOT_A_SUBMISSION = /commitment|reviewed papers only/i
  */
 const OTHER_TRACK = /short|poster|workshop|demo|industr|tutorial|doctoral|journal|tools?|artifact|fast track|resubmission/i
 export const STATUS_LABEL: Record<Row['status'], string> = { verified: 'Verified', auto: 'Auto', estimated: 'Estimated' }
+/** What the status column says: a side track a member added is "Not tracked" (stored as verified, and never updated automatically). */
+export const statusLabel = (r: Pick<Row, 'status' | 'added'>) => (r.added ? 'Not tracked' : STATUS_LABEL[r.status])
+/** A site address as typed, made into one a link can open: "sosp.org" would otherwise open as a page of this site. */
+export const siteUrl = (typed: string) => {
+  const s = typed.trim()
+  return !s || /^https?:\/\//i.test(s) ? s : 'https://' + s.replace(/^\/+/, '')
+}
 export const PAPER_STATUS: { key: PaperStatus; label: string }[] = [
   { key: 'research', label: 'Researching' },
   { key: 'writing', label: 'Writing' },

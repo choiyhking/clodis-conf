@@ -484,10 +484,15 @@ td.conf { max-width: 184px; }
 .only-ours.on .switch::after { left: 14px; }
 
 /* target dialog */
-.tm-when { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--sunken); border-radius: var(--radius); margin-bottom: 10px; }
-.tm-when > span:first-child { font-size: 12px; color: var(--muted); }
-.tm-when b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.tm-when .muted { margin-left: auto; font-size: 12.5px; }
+.tm-when { display: grid; grid-template-columns: 1fr 1fr; padding: 12px 0; background: var(--sunken); border-radius: var(--radius); margin-bottom: 10px; }
+.tm-when > div { padding: 0 16px; min-width: 0; }
+.tm-when > div + div { border-left: 1px solid var(--line-strong); }
+.tm-when span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.tm-when p { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0; }
+.tm-when b { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tm-when small { font-size: 12.5px; color: var(--muted); }
+.tm-when .cd { height: 22px; padding: 0 9px; font-size: 12.5px; }
+.tm-when .cd:not(.hot):not(.warm):not(.urgent) { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .tm-group { margin-top: 12px; }
 .tm-group h3 { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
 .tm-group h3 span { font-weight: 500; color: var(--faint); }
@@ -833,6 +838,8 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 
 /* status is always one badge (Changed replaces Verified), so the column is narrow and the room goes to Targeting */
 .st-changed { color: var(--hot); } .st-changed i { background: var(--hot); }
+/* a side track added by hand: nobody collects it, so it carries neither the green of a check nor the amber of a guess */
+.st-added { color: var(--muted); } .st-added i { background: none; border: 1.5px solid var(--muted); }
 .sched col.c-status { width: 112px; }
 .sched col.c-target { width: 244px; }
 @media (min-width: 1500px) { .sched col.c-target { width: 300px; } }
@@ -863,13 +870,6 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* date editor: dates that are out of order */
 .form-warn { margin: 10px 0 0; color: var(--auto); font-size: 12.5px; }
 
-/* target dialog: the deadline line reads at one size, with the countdown as large as in the table */
-.tm-when { gap: 12px; padding: 12px 14px; }
-.tm-when > span:first-child, .tm-when .muted { font-size: 13px; }
-.tm-when b { font-size: 15px; }
-.tm-when .muted b { font-size: 13px; font-weight: 600; color: var(--text); }
-.tm-when .cd { height: 22px; padding: 0 9px; font-size: 12.5px; }
-.tm-when .cd:not(.hot):not(.warm):not(.urgent) { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
 
 /* detail panel: a label and its date never split across lines */
 .nw { white-space: nowrap; }
@@ -1117,9 +1117,6 @@ input, select, textarea { color: var(--text); }
 .other-venue { display: grid; gap: 6px; }
 .other-row.other-row { display: grid; grid-template-columns: minmax(0, 1fr) 170px 170px; gap: 12px; align-items: end; }
 .no-target { margin: 0; padding: 7px 0; }
-/* Target dialog header: the notification date reads as large as the submission date */
-.tm-when .muted b { font-size: 15px; font-weight: 700; }
-.tm-when .muted { display: inline-flex; align-items: baseline; gap: 10px; }
 /* Paper editor, review in progress: dates as ordinary fields, the revision as a plain tick box */
 .review { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sunken); }
 .review h4 { margin: 0; font-size: 12.5px; font-weight: 600; }
@@ -1304,10 +1301,33 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .tm-group .mini .tm-paper { display: grid; gap: 2px; min-width: 0; text-align: left; line-height: 1.3; }
 .tm-group .mini .tm-paper b, .tm-group .mini .tm-who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tm-group .mini .tm-who { font-size: 12px; font-weight: 400; color: var(--muted); }
-/* The notification date follows the submission date instead of sitting alone at the far edge */
-.tm-when .muted { margin-left: 14px; }
 .tm-group .mini .tm-from { margin-left: auto; }
 /* A notice that is only a sentence (no button): ordinary wrapping text */
 .notice.plain { padding: 8px 12px; }
 .notice.plain > span { display: block; }
 .notice.plain > span { text-wrap: balance; }
+
+/* ---------- narrow screens (phones) ----------
+   Last in the file, so that it wins over the width rules above. Nothing may be wider than the screen: what is
+   wide by nature (the deadlines table, the board, the timeline) scrolls inside its own frame. */
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .legend { flex-wrap: wrap; row-gap: 4px; }
+}
+@media (max-width: 640px) {
+  /* windows: as wide as the screen, one field to a line, buttons wrapping instead of being cut off */
+  .overlay { padding: 12px 8px; }
+  .overlay > .modal, .overlay > .modal.wide { width: 100%; min-width: 0; padding: 16px 14px; }
+  .grid, .grid.g3, .rev3, .other-row.other-row { grid-template-columns: minmax(0, 1fr); }
+  .grid > *, .grid.g3 > *, .grid.g3 .field.cols2, .rev3 > *, .rev3 .rev-note { grid-column: 1 / -1; }
+  .modal footer { flex-wrap: wrap; row-gap: 8px; justify-content: flex-end; }
+  .modal h2 { min-width: 0; overflow-wrap: anywhere; }
+  /* four worded choices (the review kinds) do not fit on one line: two lines of two */
+  .seg.choice:has(> button:nth-child(4):last-child) { flex-wrap: wrap; }
+  .seg.choice:has(> button:nth-child(4):last-child) button { flex: 1 1 40%; }
+  .seg.choice:has(> button:nth-child(4):last-child) button:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  /* the hint beside a group's heading goes under it */
+  .tm-group h3, .tm-group h3 > button.tm-fold { flex-wrap: wrap; }
+  .tm-group h3 small, .tm-group h3 > button.tm-fold small { margin-left: 0; flex-basis: 100%; }
+}

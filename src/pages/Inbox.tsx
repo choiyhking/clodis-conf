@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { diffParts, fmt, rowLabel } from '../logic'
+import { diffParts, fmt, rowLabel, siteUrl } from '../logic'
 import { useStore } from '../store'
 import type { Row } from '../types'
 import { ConfDrawer, DeadlineModal, Icon, useVerify } from '../ui'
@@ -25,7 +25,7 @@ export default function Inbox() {
       <div className="it-main">
         <div className="it-head">
           <button className="link it-title" onClick={() => setOpen(r)}>{rowLabel(r)} <small className="muted">{r.year}</small></button>
-          {r.url && <a className="it-site" href={r.url} target="_blank" rel="noreferrer" title="Open conference site" aria-label="Open conference site"><Icon name="link" size={13} /></a>}
+          {r.url && <a className="it-site" href={siteUrl(r.url)} target="_blank" rel="noreferrer" title="Open conference site" aria-label="Open conference site"><Icon name="link" size={13} /></a>}
         </div>
         <div className="it-dates">
           <span className="kv"><i>Abstract</i> {fmt(r.abstract) || <span className="faint none">–</span>}</span>
