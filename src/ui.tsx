@@ -976,7 +976,7 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
         </div>
         <div>
           <span>Notification</span>
-          <p>{row.noti ? <><b className={row.status === 'estimated' || row.notiEstimated ? 'est' : ''}>{fmt(row.noti)}</b><small>{diffDays(row.noti, row.deadline)}d after</small></> : <b className="faint">TBD</b>}</p>
+          <p>{row.noti ? <><b className={row.status === 'estimated' || row.notiEstimated ? 'est' : ''}>{fmt(row.noti)}</b></> : <b className="faint">TBD</b>}</p>
         </div>
       </div>
       <p className="muted">Which papers are going here? Pick one or more, then save.</p>
