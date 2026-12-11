@@ -292,7 +292,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
     d.event && d.event < (d.noti || d.deadline) && `The conference starts before the ${d.noti ? 'notification date' : 'submission deadline'}.`,
   ].filter(Boolean) as string[]
   const submit = async () => {
-    if (row.added && !track.trim()) return alert('Name the track, e.g., Poster.')
+    if (row.added && !track.trim()) return alert('Name the track, e.g., Short or Poster.')
     if (!isDate(d.deadline)) return alert('A submission deadline is required.')
     await save('deadlines', {
       ...d,
@@ -333,7 +333,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
       {/* Which round this is, then its dates in the order they happen, then where and when the conference is. */}
       <div className="grid g3">
         <Field label="Edition (year)"><input type="number" value={d.year} onChange={(e) => set('year', Number(e.target.value))} /></Field>
-        <Field label={row.added ? 'Track*' : numbered ? `Track (round ${row.round} is numbered automatically)` : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="e.g., Short Paper" autoFocus={adding} /></Field>
+        <Field label={row.added ? 'Track*' : numbered ? `Track (round ${row.round} is numbered automatically)` : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="e.g., Short, Poster, Demo, Industry" autoFocus={adding} /></Field>
         {date('abstract', 'Abstract')}
         {date('deadline', 'Submission*')}
         <Field label="Closing time (empty: 23:59 AoE)">
