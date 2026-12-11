@@ -34,6 +34,53 @@ export default function Timeline() {
     return () => ro.disconnect()
   }, [])
 
+  // Besides the buttons, the window moves a month at a time with the arrow keys, with a sideways scroll
+  // (a trackpad, or Shift and the wheel) and by dragging the chart.
+  const cardRef = useRef<HTMLDivElement>(null)
+  const dragged = useRef(false)
+  const busy = !!paper || !!open
+  useEffect(() => {
+    if (busy) return
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input, select, textarea, .overlay, .drawer')) return
+      e.preventDefault()
+      setOffset((o) => o + (e.key === 'ArrowRight' ? 1 : -1))
+    }
+    window.addEventListener('keydown', key)
+    const el = cardRef.current
+    if (!el) return () => window.removeEventListener('keydown', key)
+    let acc = 0
+    const wheel = (e: WheelEvent) => {
+      const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX
+      if (!dx || (!e.shiftKey && Math.abs(e.deltaX) <= Math.abs(e.deltaY))) return // an up-down scroll stays the page's
+      e.preventDefault()
+      acc += dx
+      const n = Math.trunc(acc / 90)
+      if (n) { acc -= n * 90; setOffset((o) => o + n) }
+    }
+    let from: number | null = null
+    const down = (e: PointerEvent) => { if (e.button === 0 && e.pointerType === 'mouse') { from = e.clientX; dragged.current = false } }
+    const move = (e: PointerEvent) => {
+      if (from === null) return
+      const step = Math.max(40, (trackRef.current?.clientWidth ?? 900) / 12) // one month's width on screen
+      const n = Math.trunc((from - e.clientX) / step)
+      if (n) { from -= n * step; dragged.current = true; el.classList.add('dragging'); setOffset((o) => o + n) }
+    }
+    const up = () => { from = null; el.classList.remove('dragging') }
+    el.addEventListener('wheel', wheel, { passive: false })
+    el.addEventListener('pointerdown', down)
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    return () => {
+      window.removeEventListener('keydown', key)
+      el.removeEventListener('wheel', wheel)
+      el.removeEventListener('pointerdown', down)
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+    }
+  }, [busy])
+
   // window: 2 months back, 10 ahead
   const months = useMemo(() => {
     const t = new Date(today + 'T00:00:00Z')
@@ -278,7 +325,8 @@ export default function Timeline() {
         </span>
       </div>
 
-      <div className="card tl">
+      {/* A drag that moved the chart must not also open what was under the pointer */}
+      <div className="card tl" ref={cardRef} onClickCapture={(e) => { if (dragged.current) { dragged.current = false; e.stopPropagation(); e.preventDefault() } }}>
         <div className="tl-inner">
           <div className="tl-row tl-head">
             <div className="tl-left" />
@@ -297,8 +345,8 @@ export default function Timeline() {
               <Grid />
               {keys.map(({ r, lane, isTarget }) => (
                 <button key={r.id} className={`key st-${r.status}` + (isTarget ? ' target' : '')} style={{ left: `${x(r.deadline)}%`, top: 7 + lane * LANE_H }}
-                  onClick={() => setOpen(r)} title={`${rowLabel(r)} · ${fmt(r.deadline)}${r.status === 'estimated' ? ' (estimated)' : ''}`}>
-                  <i /><span>{rowLabel(r)}{r.status === 'estimated' && <sup title="Date not announced yet">?</sup>}</span>
+                  onClick={() => setOpen(r)}>
+                  <i /><span>{rowLabel(r)}{r.status === 'estimated' && <sup>?</sup>}</span>
                 </button>
               ))}
               {keys.length === 0 && <span className="tl-empty muted">Target a deadline from a paper to see it here.</span>}

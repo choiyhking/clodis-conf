@@ -1265,3 +1265,4 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .ppl-count { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--sunken); font-size: 12px; font-weight: 600; line-height: 19px; text-align: center; color: var(--text); }
 /* Accepted and Rejected chips are one width wherever they stand in a column */
 .tag.res-accepted, .tag.res-rejected { display: inline-flex; justify-content: center; min-width: 70px; text-align: center; }
+.card.tl.dragging { cursor: grabbing; user-select: none; }
