@@ -926,7 +926,9 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
   const live = rows.find((r) => r.confId === row.confId && r.deadline === row.deadline) ?? rows.find((r) => r.id === row.id) ?? row
   const conf = data.conferences.find((c) => c.id === live.confId) ?? live.conf
   const others = rows.filter((r) => r.confId === conf.id && r.id !== live.id && diffDays(r.deadline, today) > -200)
-  const papers = data.papers.filter((p) => p.target?.confId === conf.id || p.history.some((h) => h.label.startsWith(conf.acronym)))
+  // Papers of this very round, as in the table's Targeting column: aimed at it now, or sent to it before
+  const here = (p: Paper) => p.target?.confId === conf.id && p.target.deadline === live.deadline
+  const papers = data.papers.filter((p) => here(p) || p.history.some((h) => h.label === rowLabel(live) && h.deadline === live.deadline))
   // The four dates this site tracks. Anything finer (rebuttal, camera-ready) is on the conference's own page.
   const fixed: { label: string; date: string; main?: boolean; soft?: boolean }[] = [
     { label: 'Abstract', date: live.abstract },
@@ -1004,7 +1006,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           {papers.map((p) => (
             <button key={p.id} className="mini" onClick={() => setPaper(p)}>
               <i className={`sdot ps-${p.status}`} /> <b title={p.members.join(', ')}>{p.title}</b>
-              <span className="muted">{p.target?.confId === conf.id ? p.target.label : 'Earlier attempt'}</span>
+              {!here(p) && <span className="muted">Earlier attempt</span>}
             </button>
           ))}
           {live.deadline >= today && <button onClick={() => setPick(true)}><Icon name="plus" size={14} /> Target</button>}
