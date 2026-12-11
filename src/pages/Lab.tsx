@@ -29,9 +29,9 @@ function MemberRow({ m, d, withEmail, changed, onChange, onEnter, children }: { 
     <li className={changed ? 'changed' : ''}>
       <input className="m-name" value={d.name} aria-label="Name" onChange={(e) => onChange({ ...d, name: e.target.value })} onKeyDown={enter} />
       <select value={d.role} onChange={(e) => onChange({ ...d, role: e.target.value as Role })} aria-label="Role">
-        {ROLES.map((r) => <option key={r}>{r}</option>)}<option value="">Role not set</option>
+        {ROLES.map((r) => <option key={r}>{r}</option>)}<option value="">No role</option>
       </select>
-      {withEmail && <input type="email" value={d.email} aria-label={`Google address of ${m.name}`} onChange={(e) => onChange({ ...d, email: e.target.value })} onKeyDown={enter} />}
+      {withEmail && <input type="email" value={d.email} aria-label={`E-mail of ${m.name}`} onChange={(e) => onChange({ ...d, email: e.target.value })} onKeyDown={enter} />}
       {children}
     </li>
   )
@@ -100,14 +100,17 @@ export default function Lab() {
   const [name, setName] = useState('')
   const [newEmail, setNewEmail] = useState('')
   const [showOld, setShowOld] = useState(false)
-  const [role, setRole] = useState<Role>('')
+  // The new member's role: '' while nothing is picked (the box then shows a greyed "Role"), 'none' for "No role".
+  const [role, setRole] = useState<Role | 'none'>('')
+  /** A new member comes with the e-mail they will sign in with. */
+  const canAdd = !!name.trim() && /^\S+@\S+\.\S+$/.test(newEmail.trim())
   const file = useRef<HTMLInputElement>(null)
 
   const add = async () => {
-    if (!name.trim()) return
+    if (!canAdd) return
     if (data.members.some((m) => m.name === name.trim())) return alert('Someone with that name already exists.')
     const id = uid(), address = newEmail.trim().toLowerCase()
-    await save('members', { id, name: name.trim(), role })
+    await save('members', { id, name: name.trim(), role: role === 'none' ? '' : role })
     setName('')
     setRole('')
     setNewEmail('')
@@ -223,7 +226,7 @@ export default function Lab() {
           <div className="card mlist">
             {groups.map((g) => (
               <div key={g || 'none'} className="mgroup">
-                <h3>{g || 'Role not set'} <span>{members.filter((m) => m.role === g).length}</span></h3>
+                <h3>{g || 'No role'} <span>{members.filter((m) => m.role === g).length}</span></h3>
                 {members.filter((m) => m.role === g).map((m) => (
                   <div key={m.id} className="mrow">
                     <Avatar name={m.name} dot />
@@ -271,7 +274,6 @@ export default function Lab() {
         </Row>
         <Row title="Old deadlines" actions={<>
           <button onClick={() => setShowOld(true)} disabled={obsolete.length === 0}>View ({obsolete.length})</button>
-          <button onClick={cleanUp} disabled={obsolete.length === 0}>Clean up</button>
         </>}>
           Deadlines that closed over a year ago and have a newer edition on record. The latest closed edition of each conference is always kept.
         </Row>
@@ -290,20 +292,20 @@ export default function Lab() {
           <h2>Admin</h2>
           <div className="card settings admin">
             <Row title="Members" actions={<>
+              {/* What the last save did to a line ("Saved.", or why the database refused) */}
+              {emailMsg && <span className="set-msg" role="status">{data.members.find((m) => m.id === emailMsg.id)?.name ?? ''} {emailMsg.text}</span>}
               {changedMembers.length > 0 && <button onClick={() => setDrafts({})}>Cancel</button>}
               <button className="primary" disabled={!changedMembers.length} onClick={saveAll}>Save{changedMembers.length > 1 ? ` (${changedMembers.length})` : ''}</button>
             </>}>
               Add, rename or remove members and set their role.
-              {withEmail && <> A member signs in with the Google address typed here, under their own name, on any device. Empty the box (a graduate) and only that person is cut off. Press Admin to give a member the same rights as you.</>}
+              {withEmail && <> A member signs in with Google, using the e-mail typed here, under their own name, on any device. Empty the box (a graduate) and only that person is cut off. Press Admin to give a member the same rights as you.</>}
               {local && <span className="set-msg"> Local mode: this list is a rehearsal kept in this browser. Nobody can sign in with it.</span>}
               {withEmail && !local && !google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
             </Row>
-            <ul className={'adm-members' + (withEmail ? '' : ' no-email')}>
+            <ul className="adm-members">
               {members.map((m) => (
                 <MemberRow key={m.id} m={m} d={drafts[m.id] ?? stored(m)} withEmail={withEmail} changed={isChanged(m)} onChange={(d) => setDrafts({ ...drafts, [m.id]: d })} onEnter={saveAll}>
                   {withEmail && <>
-                    {/* What the last save on this line did ("Saved.", or why the database refused); empty otherwise */}
-                    <span className="set-msg" role="status">{emailMsg?.id === m.id ? emailMsg.text : ''}</span>
                     <button className={'adm-toggle' + (emails[m.id]?.admin || own(m) ? ' on' : '') + (own(m) ? ' self' : '')} aria-pressed={!!emails[m.id]?.admin || own(m)} disabled={!emails[m.id] || own(m)}
                       onClick={() => setAdmin(m, !emails[m.id]?.admin)}>Admin</button>
                   </>}
@@ -312,9 +314,9 @@ export default function Lab() {
               ))}
               <li className="new">
                 <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="New member name" />
-                <select value={role} onChange={(e) => setRole(e.target.value as Role)} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}</select>
-                {withEmail && <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder="Google address (optional)" aria-label="Google address of the new member" />}
-                <button className="primary" onClick={add} disabled={!name.trim()}>Add</button>
+                <select className={role ? '' : 'unset'} value={role} onChange={(e) => setRole(e.target.value as Role | 'none')} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}<option value="none">No role</option></select>
+                {withEmail && <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder="E-mail" aria-label="E-mail of the new member" />}
+                <button className="primary" onClick={add} disabled={!canAdd}>Add</button>
               </li>
             </ul>
           </div>

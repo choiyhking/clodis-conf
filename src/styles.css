@@ -1147,14 +1147,10 @@ input, select, textarea { color: var(--text); }
 .sched .targeting .add:hover, .sched .targeting .add:focus-visible { border-style: solid; border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
 /* Lab, admin area: one line per member with everything the admin changes about them */
 .adm-members { list-style: none; margin: 0; padding: 0 16px 8px; }
-.adm-members li { display: grid; grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 124px 30px; align-items: center; gap: 8px 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; }
-.adm-members.no-email li { grid-template-columns: minmax(110px, 1fr) 160px 30px; max-width: 560px; }
-.adm-members li.new, .adm-members.no-email li.new { grid-template-columns: minmax(110px, 1fr) 140px auto; max-width: 560px; }
 .adm-members input, .adm-members select { width: 100%; min-width: 0; }
 .adm-members .m-name { font-weight: 600; }
 .adm-members li.new .m-name { font-weight: 400; }
 .adm-members .ghost:hover { color: var(--hot); background: var(--hot-soft); }
-@media (max-width: 760px) { .adm-members li, .adm-members.no-email li { grid-template-columns: 1fr 1fr; } }
 /* Lab, admin area: the members who are admins too */
 .adm-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .adm-list .tag { height: 26px; padding: 0 4px 0 10px; gap: 2px; font-size: 12.5px; color: var(--text); }
@@ -1163,7 +1159,6 @@ input, select, textarea { color: var(--text); }
 .tl-paper .bar-out.end-name { background: none; padding: 0; }
 /* Lab, admin area: whether a member can sign in, told apart by colour */
 /* Lab, admin area: the Admin switch on each member's line */
-@media (min-width: 761px) { .adm-members li { grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 124px 66px 30px; } }
 .adm-toggle { height: 26px; padding: 0 10px; justify-content: center; border-radius: 13px; font-size: 12px; font-weight: 500; color: var(--muted); border: 1px dashed var(--line-strong); background: none; }
 .adm-toggle:not(:disabled):hover { border-style: solid; border-color: var(--accent); color: var(--accent-ink); }
 .adm-toggle.on { border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
@@ -1177,12 +1172,6 @@ input, select, textarea { color: var(--text); }
 /* Deadlines row: the pale yellow of a targeted row on the Deadlines page, so the blue marks stand clear of it */
 .tl-keys.tl-keys, .tl-keys.tl-keys .tl-left, .tl-keys.tl-keys .tl-track { background: color-mix(in srgb, var(--row-target) 60%, var(--surface)); }
 /* Member lines: a Save button at the end, lit only when the line was changed */
-@media (min-width: 761px) {
-  .adm-members li:not(.new) { grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 124px 66px 30px 58px; }
-  .adm-members.no-email li:not(.new) { grid-template-columns: minmax(110px, 1fr) 160px 30px 58px; max-width: 620px; }
-}
-.adm-members .m-save { height: 28px; padding: 0 10px; justify-content: center; font-size: 12.5px; }
-.adm-members .m-save:disabled:not(.primary) { opacity: 0.4; }
 /* Links: the remove x sits inside the right end of its box, so every box ends where the fields above do */
 .links .combo > input { padding-right: 34px; }
 .links .combo > .ghost { position: relative; width: 26px; height: 26px; padding: 0; margin-left: -35px; align-self: center; justify-content: center; border-radius: 6px; color: var(--faint); }
@@ -1190,29 +1179,8 @@ input, select, textarea { color: var(--text); }
 /* Inbox: the owner follows the dates, in a column of its own */
 .it-dates .kv:nth-child(3) { min-width: 176px; }
 /* Member lines: boxes only as wide as what goes in them, and Save shows only on a line that was changed */
-@media (min-width: 761px) {
-  .adm-members li:not(.new) { grid-template-columns: 170px 130px 250px 124px 66px 30px 58px; justify-content: start; }
-  .adm-members.no-email li:not(.new) { grid-template-columns: 170px 130px 30px 58px; max-width: none; }
-  .adm-members li.new, .adm-members.no-email li.new { grid-template-columns: 170px 130px auto; justify-content: start; max-width: none; }
-}
-.adm-members .m-save:disabled { visibility: hidden; }
 /* Member list: only as wide as its lines, so the rules between lines stop where the lines do */
-@media (min-width: 761px) {
-  .adm-members { width: fit-content; max-width: 100%; }
-  .adm-members li:not(.new) { grid-template-columns: 190px 130px 280px 124px 66px 30px 58px; }
-  .adm-members.no-email li:not(.new) { grid-template-columns: 190px 130px 30px 58px; }
-  .adm-members li.new { grid-template-columns: 190px 130px 280px auto; }
-  .adm-members.no-email li.new { grid-template-columns: 190px 130px auto; }
-}
 /* Member list: full width again, one Save for all lines (in the heading); a changed line is marked until saved */
-@media (min-width: 761px) {
-  .adm-members { width: auto; max-width: none; }
-  .adm-members li:not(.new) { grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 124px 66px 30px; justify-content: stretch; }
-  .adm-members.no-email li:not(.new) { grid-template-columns: minmax(110px, 1fr) 160px 30px; }
-  .adm-members li.new { grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 230px; justify-content: stretch; }
-  .adm-members li.new > button { justify-self: start; }
-  .adm-members.no-email li.new { grid-template-columns: minmax(110px, 1fr) 160px auto; }
-}
 /* (a tint, not a blue border: with the focus ring a blue border read as two lines) */
 .adm-members li.changed input, .adm-members li.changed select { background: var(--accent-soft); }
 /* Under review: result date, then the revision tick with its two dates, all on one three-column grid */
@@ -1225,6 +1193,17 @@ input, select, textarea { color: var(--text); }
 @media (max-width: 640px) { .rev3 { grid-template-columns: 1fr; } .rev3 .rev-note { grid-column: auto; padding: 0; } }
 /* Member boxes: no blue ring while typing; the box in use only gets a darker edge */
 .adm-members input:focus-visible, .adm-members select:focus-visible { outline: none; border-color: var(--muted); }
+/* Member lines: name, role, e-mail, Admin, remove. The line for a new member sits on the same columns, with
+   Add where the Admin switch and the x are on the lines above. */
+.adm-members li { display: grid; grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 66px 28px; align-items: center; gap: 8px 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.adm-members li.new > button { grid-column: span 2; justify-content: center; }
+@media (max-width: 760px) { .adm-members li { grid-template-columns: 1fr 1fr; } .adm-members li.new > button { grid-column: auto; } }
+/* the x: a square the size of its column, so the tint under the pointer sits evenly around it */
+.adm-members .ghost { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 6px; }
+.adm-members .ghost .icon { display: block; }
+/* nothing picked yet: the word in the box is a hint, greyed so it does not read as a role someone chose */
+.adm-members select.unset { color: var(--faint); }
+.adm-members select.unset option { color: var(--text); }
 /* Under review: the tick on a line of its own, then revision since, revision due and the result date in one row */
 .rev3 .check { grid-column: 1 / -1; height: auto; }
 .rev3 .rev-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
