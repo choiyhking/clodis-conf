@@ -902,7 +902,7 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
       <footer>
         <span className="grow" />
         <button onClick={onClose}>Cancel</button>
-        <button className="primary" disabled={!chosen.length} onClick={saveAll}>{chosen.length > 1 ? `Save (${chosen.length})` : 'Save'}</button>
+        <button className="primary" disabled={!chosen.length} onClick={saveAll}>{chosen.length ? `Save (${chosen.length})` : 'Save'}</button>
       </footer>
     </Modal>
   )
