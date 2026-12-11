@@ -557,6 +557,12 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
       const shift = (d: string) => (d ? addYears(d, years) : '')
       const dl = shift(r.deadline)
       if (dl < today) continue
+      // The edition this would join already has as many announced rounds as the one it is projected from had
+      // ("2/2" → two; no number → one): it is fully announced, and a date that moved (ECAI: January in 2026,
+      // held with IJCAI; April in 2027) is not guessed a second time. The count comes from the round label,
+      // since earlier rounds of a past edition may no longer be among the rows.
+      const had = Number(/^\d+\/(\d+)$/.exec(r.round)?.[1] ?? 1)
+      if (list.filter((o) => o.status !== 'estimated' && o.year === r.year + years).length >= had) continue
       if (list.some((o) => Math.abs(diffDays(o.deadline, dl)) < 60 && !another(o, years))) continue // this round, real or projected, is already there
       const est: Row = {
         ...r,
