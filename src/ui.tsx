@@ -315,7 +315,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
           <p className="muted">For a side track, e.g., poster or short paper.</p>
           {/* The one thing to know about such a deadline, so it stands in the warning colour and not in the grey note */}
           <div className="notice plain" role="note">
-            <span><b>Not tracked.</b> These dates are never updated automatically. If the conference changes them, edit them here.</span>
+            <span><b>Not tracked.</b> These dates are never updated automatically. Edit them here if they change.</span>
           </div>
         </>
       ) : <p className="muted">

@@ -1302,3 +1302,4 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 /* A notice that is only a sentence (no button): ordinary wrapping text */
 .notice.plain { padding: 8px 12px; }
 .notice.plain > span { display: block; }
+.notice.plain > span { text-wrap: balance; }
