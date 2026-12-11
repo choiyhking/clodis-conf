@@ -271,9 +271,20 @@ export default function Timeline() {
           return (
             <>
               <div className="aft" style={{ left: `${x(a0)}%`, width: `${x(z) - x(a0)}%` }} />
-              {pts.filter((a) => inWin(a.date)).map((a, i) => (
-                <i key={i} className={'aft-dot' + (a.date < today ? ' past' : '')} style={{ left: `${x(a.date)}%` }}><span>{a.label}</span></i>
-              ))}
+              {(() => {
+                // Dates close together would write their names over each other: a name that would run into the
+                // one before it on the same side goes under the line instead, and back above when there is room.
+                const edge = { up: -1e9, down: -1e9 } // where the last name on each side ends, in pixels
+                return pts.filter((a) => inWin(a.date)).map((a, i) => {
+                  const mid = (x(a.date) / 100) * width, half = a.label.length * 3 + 4
+                  const side = mid - half >= edge.up ? 'up' : mid - half >= edge.down ? 'down' : edge.up <= edge.down ? 'up' : 'down'
+                  // Three or more in a huddle fit on neither side: the name then starts where the last one ended,
+                  // a little to the right of its own dot, so the names still read in the order of the dates.
+                  const push = Math.max(0, edge[side] + 6 - (mid - half))
+                  edge[side] = mid + half + push
+                  return <i key={i} className={'aft-dot' + (a.date < today ? ' past' : '') + (side === 'down' ? ' under' : '')} style={{ left: `${x(a.date)}%` }}><span style={push ? { transform: `translateX(calc(-50% + ${Math.round(push)}px))` } : undefined}>{a.label}</span></i>
+                })
+              })()}
             </>
           )
         })()}

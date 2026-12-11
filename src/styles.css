@@ -1266,3 +1266,5 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 /* Accepted and Rejected chips are one width wherever they stand in a column */
 .tag.res-accepted, .tag.res-rejected { display: inline-flex; justify-content: center; min-width: 70px; text-align: center; }
 .card.tl.dragging { cursor: grabbing; user-select: none; }
+/* A date's name that would run into its neighbour's sits under the line */
+.aft-dot.under span { bottom: auto; top: calc(100% + 3px); }
