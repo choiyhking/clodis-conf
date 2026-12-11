@@ -61,8 +61,8 @@ export function Rank({ conf }: { conf: Conf }) {
   return (
     <span className="rank">
       {/* Both slots are always rendered so the KIISE and BK columns line up down the table. */}
-      {conf.kiise ? <span className={`pill kiise-${conf.kiise}`} title={`KIISE rank ${conf.kiise}${conf.kiise === 'S' ? ' (top)' : ''}`}>{conf.kiise}</span> : <span className="pill none" title="Not on the KIISE list" />}
-      {conf.bk ? <span className={`pill bk bk-${conf.bk}`} title={`BK21 IF ${conf.bk} of 4`}>{conf.bk}</span> : <span className="pill none" title="Not on the BK21 list" />}
+      {conf.kiise ? <span className={`pill kiise-${conf.kiise}`}>{conf.kiise}</span> : <span className="pill none" />}
+      {conf.bk ? <span className={`pill bk bk-${conf.bk}`}>{conf.bk}</span> : <span className="pill none" />}
     </span>
   )
 }

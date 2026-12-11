@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { AREAS, areaName, diffDays, fmt, rowRound, rowTrack, sortMembers, venueOf } from '../logic'
 import { useStore } from '../store'
 import type { Paper, Row } from '../types'
@@ -30,6 +30,21 @@ export default function Deadlines() {
   const [status, setStatus] = useState<string[]>([])
   const [past, setPast] = useState(false)
   const [onlyTarget, setOnlyTarget] = useState(false)
+  // "/" (or Ctrl+K) jumps to the search box from anywhere on the page, unless something is being typed or a window is open
+  const searchRef = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const slash = e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey, k = e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)
+      if (!slash && !k) return
+      if (document.querySelector('.overlay, .drawer-wrap')) return
+      if (slash && (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return
+      e.preventDefault()
+      searchRef.current?.focus()
+      searchRef.current?.select()
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [])
   const [open, setOpen] = useState<Row | null>(null)
   const [addConf, setAddConf] = useState(false)
   const [paper, setPaper] = useState<Paper | null>(null)
@@ -105,7 +120,8 @@ export default function Deadlines() {
 
 
       <div className="filters">
-        <input type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input ref={searchRef} type="search" placeholder="Search conferences ( / )" value={q} onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Escape') { setQ(''); e.currentTarget.blur() } }} />
         <MultiFilter label="All areas" noun="Area" value={area} onChange={setArea} options={areas.map((a) => ({ value: a, label: AREAS[a] ? `${a} (${AREAS[a]})` : a }))} />
         <MultiFilter label="Any rank" noun="Rank" value={rank} onChange={setRank} options={RANK_OPTIONS} />
         {!guest && <MultiFilter label="Any owner" noun="Owner" value={owner} onChange={setOwner} options={[...sortMembers(data.members).map((m) => ({ value: m.name, label: m.name })), { value: '', label: 'Unassigned' }]} />}
@@ -147,7 +163,7 @@ export default function Deadlines() {
           </colgroup>
           <thead>
             <tr>
-              <th title="KIISE rank (S, A) and BK21 IF (1–4, 4 is highest)">Rank</th>
+              <th>Rank</th>
               <th>Area</th>
               <th>Conference</th>
               <th className="c">Abstract</th>
