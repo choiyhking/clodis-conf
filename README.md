@@ -35,4 +35,5 @@ Everything else (tracked conferences, saved deadlines, papers, members) is in Su
 
 ## Trying changes out
 
-`npm run dev:local` keeps everything in the browser and never writes to Supabase. Lab → Sample data loads a demo set.
+- `npm run dev:local` keeps everything in the browser and never writes to Supabase.
+- Lab → Sample data loads a demo set.
