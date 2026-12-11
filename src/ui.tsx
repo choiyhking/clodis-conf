@@ -311,9 +311,13 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
   return (
     <Modal title={`Dates for ${rowLabel(row)}`} heading={<><span className="h-conf">{rowLabel(row)}</span><span className="h-sub">{adding ? 'New deadline' : 'Dates'}</span></>} onClose={onClose} wide>
       {row.added ? (
-        <p className="muted">
-          A deadline for a track the site does not collect, such as a short-paper or poster track. It is kept as entered: nothing checks it against the conference site.
-        </p>
+        <>
+          <p className="muted">For a side track, e.g., poster or short paper.</p>
+          {/* The one thing to know about such a deadline, so it stands in the warning colour and not in the grey note */}
+          <div className="notice plain" role="note">
+            <span><b>Not tracked.</b> These dates are never updated automatically. If the conference changes them, edit them here.</span>
+          </div>
+        </>
       ) : <p className="muted">
         Check the dates against the conference site before saving. Saved dates are marked <b>Verified</b>{me ? ` by ${me}` : ''} and stay as saved. If the collected dates differ later, the row shows <b>Changed</b>.
       </p>}

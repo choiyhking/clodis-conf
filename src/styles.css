@@ -1299,3 +1299,6 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 /* The notification date follows the submission date instead of sitting alone at the far edge */
 .tm-when .muted { margin-left: 14px; }
 .tm-group .mini .tm-from { margin-left: auto; }
+/* A notice that is only a sentence (no button): ordinary wrapping text */
+.notice.plain { padding: 8px 12px; }
+.notice.plain > span { display: block; }
