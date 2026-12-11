@@ -1258,3 +1258,8 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .pick-list button:hover { background: var(--sunken); }
 .pick-list button.on { background: var(--accent-soft); color: var(--accent-ink); }
 .drawer .add-dl { margin-top: 8px; }
+/* People table: the counts sit in the middle of their columns, under centred headings */
+.plain.ppl th:not(:first-child), .plain.ppl td:not(:first-child) { text-align: center; }
+/* A member's papers: each group's heading is plain to read and its count stands in a pill */
+.ppl-sec h4 { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--text); }
+.ppl-count { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--sunken); font-size: 12px; font-weight: 600; line-height: 19px; text-align: center; color: var(--text); }

@@ -20,15 +20,17 @@ export default function Research() {
   const listed = (name: string, kind: Kind) => {
     const mine = data.papers.filter((p) => p.members.includes(name))
     if (kind === 'rej' || kind === 'acc') {
-      return mine.flatMap((p) => p.history.filter((h) => h.result === (kind === 'acc' ? 'accepted' : 'rejected')).map((h) => ({ p, note: `${h.label}, submitted ${fmt(h.deadline)}` })))
+      return mine.flatMap((p) => p.history.filter((h) => h.result === (kind === 'acc' ? 'accepted' : 'rejected')).map((h) => ({ p, note: `${h.label} · Submitted ${fmt(h.deadline)}` })))
         .sort((a, b) => b.note.localeCompare(a.note))
     }
     return mine.filter((p) => p.status === (kind === 'review' ? 'submitted' : kind)).map((p) => ({
       p,
-      note: !p.target ? p.group || 'No target yet'
-        : kind === 'writing' ? `${p.target.label}, due ${fmt(p.target.deadline)} (${countdown(p.target.deadline, today)})`
-        : kind === 'review' ? `${p.target.label}${p.revision ? ', in revision' : ''}, result ${resultDueOf(p) ? fmt(resultDueOf(p)) : 'TBD'}`
-        : p.target.label,
+      // The same words as on the board: Submission for the deadline ahead, Result for the answer awaited.
+      // A paper still being researched usually has no venue yet, and says so.
+      note: !p.target ? 'No target yet'
+        : kind === 'research' ? p.target.label
+        : kind === 'writing' ? `${p.target.label} · Submission ${fmt(p.target.deadline)} (${countdown(p.target.deadline, today)})`
+        : `${p.target.label}${p.revision ? ' · In revision' : ''} · Result ${resultDueOf(p) ? `${fmt(resultDueOf(p))} (${countdown(resultDueOf(p), today)})` : 'TBD'}`,
     }))
   }
   const papers = data.papers.filter((p) => !who || p.members.includes(who))
@@ -121,12 +123,12 @@ export default function Research() {
         <div>
           <h2>People</h2>
           <div className="card">
-            <table className="plain">
+            <table className="plain ppl">
               <thead><tr><th>Member</th><th>Researching</th><th>Writing</th><th>In review</th><th>Rejected</th><th>Accepted</th></tr></thead>
               <tbody>
                 {people.map(({ m, ...n }) => (
                   <tr key={m.id}>
-                    <td><span className="person"><button className="ppl-name" onClick={() => setList({ name: m.name, kind: '' })} title={`All papers of ${m.name}`}><Avatar name={m.name} whole /></button> {m.role && <small className="muted">{m.role}</small>}</span></td>
+                    <td><span className="person"><button className="ppl-name" onClick={() => setList({ name: m.name, kind: '' })}><Avatar name={m.name} whole /></button> <small className="muted">{m.role || 'Unassigned'}</small></span></td>
                     {KINDS.map((k) => (
                       <td key={k.key}>
                         {n[k.key] ? <button className="ppl-n" onClick={() => setList({ name: m.name, kind: k.key })}>{n[k.key]}</button> : <span className="muted">–</span>}
@@ -166,11 +168,11 @@ export default function Research() {
             if (!items.length && !list.kind) return null
             return (
               <div className="ppl-sec" key={k.key}>
-                {!list.kind && <h4>{k.label} <span className="muted">{items.length}</span></h4>}
+                {!list.kind && <h4>{k.label} <span className="ppl-count">{items.length}</span></h4>}
                 {items.map(({ p, note }, i) => (
                   <button className="ppl-item" key={p.id + i} onClick={() => { setList(null); setPaper(p) }}>
                     <b>{p.title}</b>
-                    <small className="muted">{note}</small>
+                    {note && <small className="muted">{note}</small>}
                   </button>
                 ))}
               </div>
