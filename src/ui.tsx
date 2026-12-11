@@ -349,9 +349,10 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
       </div>
       {odd.length > 0 && <p className="form-warn">{odd.join(' ')} Check the dates.</p>}
       <footer>
-        {!row.virtual && (
-          // A saved row that stands on a collected round is not removed from the table by this: it goes back to Auto
-          <button className="danger" onClick={async () => { if (confirm(backed ? 'Undo the verification? The row goes back to Auto and shows the collected dates.' : 'Delete this deadline?')) { await remove('deadlines', row.id); onClose() } }}>{backed ? 'Undo verification' : 'Delete'}</button>
+        {!row.virtual && !backed && (
+          // Only a deadline with no collected round under it can be deleted. One that has a round would only go back to
+          // Auto with the collected dates, which "Use these" already gives; so there is no button for it.
+          <button className="danger" onClick={async () => { if (confirm('Delete this deadline?')) { await remove('deadlines', row.id); onClose() } }}>Delete</button>
         )}
         <button onClick={() => setEditConf(true)}>Edit conference</button>
         <span className="grow" />
