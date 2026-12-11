@@ -856,7 +856,6 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
       target,
       resultDue: undefined, revision: false, revisionDue: undefined, revisionOn: undefined,
     })
-    onClose()
   }
   const groups = [
     { title: 'No target yet', hint: 'Free to take this deadline', tone: 'free', papers: candidates.filter((p) => !p.target && p.status !== 'rejected') },
@@ -866,15 +865,19 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
   // Moving a paper off the deadline it already has is the rare choice, and that list is the longest: it starts
   // folded, unless it is all there is to choose from.
   const [busyOpen, setBusyOpen] = useState(() => groups.every((g) => g.tone === 'busy'))
+  // A click only marks a paper, and several can be marked: nothing changes until Save
+  const [picked, setPicked] = useState<string[]>([])
+  const chosen = candidates.filter((p) => picked.includes(p.id))
+  const saveAll = async () => { for (const p of chosen) await assign(p); onClose() }
   return (
-    <Modal title={`Target ${target.label}`} onClose={onClose}>
+    <Modal title={`Target ${target.label}`} onClose={onClose} wide>
       <div className="tm-when">
         <span>Submission</span>
         <b className={row.status === 'estimated' ? 'est' : ''}>{fmt(row.deadline)}</b>
         <Countdown deadline={row.deadline} today={today} at={row.at} />
         {row.noti && <span className="muted">Notification <b>{fmt(row.noti)}</b></span>}
       </div>
-      <p className="muted">Which paper is going here?</p>
+      <p className="muted">Which papers are going here? Pick one or more, then save.</p>
       <div className="tm-list">
       {groups.map((g) => { const folded = g.tone === 'busy' && !busyOpen; return (
         <div key={g.title} className={`tm-group ${g.tone}` + (folded ? ' folded' : '')}>
@@ -882,8 +885,11 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
             ? <h3><button type="button" className="tm-fold" aria-expanded={busyOpen} onClick={() => setBusyOpen(!busyOpen)}><Icon name="down" size={13} />{g.title} <span>{g.papers.length}</span><small>{g.hint}</small></button></h3>
             : <h3>{g.title} <span>{g.papers.length}</span>{g.hint && <small>{g.hint}</small>}</h3>}
           {!folded && g.papers.map((p) => (
-            <button key={p.id} className="mini" onClick={() => assign(p)}>
-              <b title={p.members.join(', ')}>{p.title}</b>
+            <button key={p.id} className={'mini' + (picked.includes(p.id) ? ' on' : '')} aria-pressed={picked.includes(p.id)} onClick={() => setPicked((was) => (was.includes(p.id) ? was.filter((x) => x !== p.id) : [...was, p.id]))}>
+              <span className="tm-paper">
+                <b>{p.title}</b>
+                <small className="tm-who">{p.members.length ? p.members.join(', ') : 'Nobody yet'}</small>
+              </span>
               {p.target && (p.status === 'rejected'
                 ? <span className="tm-from"><i>Rejected at</i><span className="tag">{p.target.label}</span></span>
                 : <span className="tm-from"><i>Now at</i><span className="tag">{p.target.label}</span><span className="tm-date">{fmt(p.target.deadline)}</span></span>)}
@@ -896,6 +902,7 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
       <footer>
         <span className="grow" />
         <button onClick={onClose}>Cancel</button>
+        <button className="primary" disabled={!chosen.length} onClick={saveAll}>{chosen.length > 1 ? `Save (${chosen.length})` : 'Save'}</button>
       </footer>
     </Modal>
   )
