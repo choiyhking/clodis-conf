@@ -1,4 +1,4 @@
-import { addDays, rowLabel } from './logic'
+import { addDays, autoSig, rowLabel } from './logic'
 import type { Deadline, Member, Paper, PaperHistory, PaperTarget, Role, Row } from './types'
 
 export const DEMO_PREFIX = 'demo-'
@@ -12,11 +12,16 @@ export interface DemoData {
 
 /**
  * Sample data that exercises every feature:
- *  - members in every role (the students among them take a share of the conferences as owners),
+ *  - members in every role, and one whose role is not set (the students take a share of the conferences as owners),
  *  - papers in every status: no venue yet, due this week, two papers on one deadline, an estimated date,
- *    a venue that is not tracked (a journal, a domestic conference), under review, in revision with its own dates,
- *    a result due within days, accepted with dates to keep, rejected once and three times,
- *  - deadlines in every trust state (freshly verified, verified long ago, disagreeing with the collector).
+ *    a venue that is not tracked (a journal, a domestic conference), under review (one of them in a numbered
+ *    round), in revision with its own dates, a result due within days, accepted with dates still ahead,
+ *    rejected once and three times, withdrawn,
+ *  - deadlines a person saved, in every state: checked yesterday, checked long ago, a deadline the collector
+ *    has since moved (Changed), a notification it has moved, a difference the person already looked at,
+ *    a closing time typed in, a notification date that is a guess, dates entered before any collector had
+ *    them, and a pair old enough for Lab → Old deadlines.
+ * Each saved deadline says in its note what it is there to show.
  *
  * Everything is built from the real deadlines so the dates line up across pages, and every id starts
  * with "demo-" so it can all be removed again without touching real data.
@@ -30,6 +35,7 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
     { id: `${DEMO_PREFIX}m6`, name: '오민재', role: 'MS' },
     { id: `${DEMO_PREFIX}m4`, name: '한지호', role: 'Undergrad' },
     { id: `${DEMO_PREFIX}m7`, name: '송유진', role: 'Alumni' },
+    { id: `${DEMO_PREFIX}m8`, name: '강도윤', role: '' }, // role not set: listed apart on the Lab page
   ].filter((m) => !members.some((x) => x.name === m.name)) as Member[]
   const all = [...members, ...extra]
 
@@ -58,7 +64,7 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
     r ? [{ label: rowLabel(r), deadline: r.deadline, result, date: r.noti || r.deadline }] : []
 
   const prof = all.find((m) => m.role === 'Professor')?.name
-  const people = all.filter((m) => m.role !== 'Professor' && m.role !== 'Alumni').map((m) => m.name)
+  const people = all.filter((m) => m.role && m.role !== 'Professor' && m.role !== 'Alumni').map((m) => m.name)
   const gone = all.find((m) => m.role === 'Alumni')?.name
   const who = (...idx: number[]) => [...new Set(idx.map((i) => people[i % Math.max(1, people.length)]))].filter(Boolean)
   const withProf = (names: string[]) => (prof ? [...names, prof] : names)
@@ -72,15 +78,19 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   // The review that ends first: a result due within days
   const due = [...rows].filter(inReview).sort((a, b) => a.noti.localeCompare(b.noti))[0]
   if (due) used.add(due.confId)
-  const rev1 = pick(inReview, ['eurosys', 'conext', 'asplos'])
+  // One of the papers under review sits in a numbered round ("R1/2") where the data has one
+  const rev1 = pick((r) => inReview(r) && /^\d+\/\d+$/.test(r.round)) ?? pick(inReview, ['eurosys', 'conext', 'asplos'])
   const rev2 = pick(inReview, ['fast', 'nsdi', 'www'])
   const rev3 = pick(inReview, ['sigmetrics', 'icde', 'infocom'])
-  const won1 = pick(decided, ['socc', 'ccs', 'imc'])
+  // The acceptance that came in last, with the conference itself still ahead: its camera-ready is not due yet
+  const fresh = [...rows].filter((r) => decided(r) && (!r.event || r.event > addDays(today, 40))).sort((a, b) => b.noti.localeCompare(a.noti))[0]
+  const won1 = (fresh && pick((r) => r === fresh)) ?? pick(decided, ['socc', 'ccs', 'imc'])
   const won2 = pick(decided, ['icdcs', 'middleware', 'cluster'])
   const lost1 = pick(decided, ['usenix-security', 'ndss', 'sensys'])
   const lost2 = pick(decided, ['sc', 'hpdc', 'icpp'])
   const lost3 = pick(decided)
   const pulled = pick(decided)
+  const withdrawn = pick(decided)
   /** A venue this site does not track: its name and dates are typed in by the authors. */
   const other = (label: string, deadline: string, noti = ''): PaperTarget => ({ confId: '', label, deadline, noti })
   const auditTry2 = before(month) // Namespace escape audit: second rejection
@@ -100,6 +110,11 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
     { title: 'Syscall graph embeddings', group: 'Container security', members: who(3), start: addDays(today, -300), status: 'research', target: null,
       history: past(pulled, 'rejected'),
       note: 'Rejected over a bug in the evaluation. Redoing the experiments before choosing a venue.' },
+
+    // Withdrawn before the reviews came back: the third kind of result in a paper's log
+    { title: 'Trace sampling for eBPF', group: 'Resource monitoring', members: who(0, 5), start: addDays(today, -240), status: 'research', target: null,
+      history: withdrawn ? [{ label: rowLabel(withdrawn), deadline: withdrawn.deadline, result: 'withdrawn', date: addDays(withdrawn.deadline, 30) }] : [],
+      note: 'Withdrawn after a co-author found the baseline was misconfigured.' },
 
     // In progress: aimed at a deadline
     { title: 'Kernel patch triage', group: 'Container security', members: withProf(who(1, 4)), start: addDays(today, -110), status: 'writing', target: week ? target(week) : null, history: [],
@@ -131,10 +146,12 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
 
     // Decided
     { title: 'Sandbox policy synthesis', group: 'Container security', members: withProf(who(2)), start: addDays(today, -280), status: 'accepted', target: won1 ? target(won1) : null, history: past(won1, 'accepted'),
-      // Dates to keep after the result: between the notification and the conference itself, as they really fall
-      after: won1?.noti ? [{ label: 'Camera-ready', date: addDays(won1.noti, 21) }, { label: 'Registration', date: addDays(won1.noti, 35) }].filter((x) => !won1.event || x.date < won1.event) : [],
+      // Dates still ahead, one of them the authors' own: they show on the Timeline and in the Inbox
+      after: [{ label: 'Camera-ready', date: addDays(today, 8) }, { label: 'Registration', date: addDays(today, 20) }, { label: 'Travel grant form', date: addDays(today, 33) }].filter((x) => !won1?.event || x.date < won1.event),
       links: [link('overleaf', 'sandbox-policy'), link('github', 'sandbox-policy')] },
-    { title: 'Log template drift', group: 'Log analysis', members: who(3, 4), start: addDays(today, -400), status: 'accepted', target: won2 ? target(won2) : null, history: [...past(driftTry, 'rejected'), ...past(won2, 'accepted')] },
+    { title: 'Log template drift', group: 'Log analysis', members: who(3, 4), start: addDays(today, -400), status: 'accepted', target: won2 ? target(won2) : null, history: [...past(driftTry, 'rejected'), ...past(won2, 'accepted')],
+      // Dates that have already gone by, as they fell between the notification and the conference
+      after: won2?.noti ? [{ label: 'Camera-ready', date: addDays(won2.noti, 21) }, { label: 'Registration', date: addDays(won2.noti, 35) }].filter((x) => !won2.event || x.date < won2.event) : [] },
     { title: 'Power capping on shared GPUs', group: 'Resource monitoring', members: gone ? [gone, ...who(5)] : who(5), start: addDays(today, -260), status: 'accepted',
       target: other('KSC 2026', addDays(today, -90), addDays(today, -40)), history: [{ label: 'KSC 2026', deadline: addDays(today, -90), result: 'accepted', date: addDays(today, -40) }],
       note: 'With a graduate who has since left the lab.' },
@@ -156,20 +173,53 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   }
   const papers: Paper[] = drafts.map((p, i) => ({ note: '', links: [], ...p, start: began(p), link: '', id: `${DEMO_PREFIX}p${i + 1}` }))
 
-  // ---------- deadlines in each trust state ----------
-  // Only collected-but-unsaved rows are used, so removing the samples simply reveals the collected values again.
-  const candidates = rows.filter((r) => r.virtual && r.status === 'auto' && r.deadline > addDays(today, 20))
+  // ---------- deadlines a person saved, in each state ----------
+  // Built on collected rows that nobody has saved, one conference each, so removing the samples simply
+  // reveals the collected values again.
+  const taken = new Set<string>()
+  const one = (ok: (r: Row) => boolean) => {
+    const r = rows.find((x) => ok(x) && !taken.has(x.confId))
+    if (r) taken.add(r.confId)
+    return r
+  }
+  const open = (r: Row) => r.virtual && r.status === 'auto' && r.deadline > addDays(today, 20)
   const owners = (r: Row) => r.conf.owner || people[0] || ''
-  const asDoc = (r: Row, patch: Partial<Deadline>): Deadline => ({
+  const asDoc = (r: Row, note: string, patch: Partial<Deadline> = {}): Deadline => ({
     id: `${DEMO_PREFIX}d-${r.id}`, confId: r.confId, year: r.year, round: r.round, abstract: r.abstract, deadline: r.deadline, noti: r.noti,
-    event: r.event, location: r.location, url: r.url, status: 'verified', checkedAt: today, checkedBy: owners(r), source: 'manual', note: '', ...patch,
+    event: r.event, location: r.location, url: r.url, status: 'verified', checkedAt: today, checkedBy: owners(r), source: 'manual', note, ...patch,
   })
-  const deadlines: Deadline[] = [
-    ...candidates.slice(0, 3).map((r, i) => asDoc(r, { checkedAt: addDays(today, -1 - i) })), // freshly verified
-    ...candidates.slice(3, 6).map((r, i) => asDoc(r, { checkedAt: addDays(today, -60 - i * 9) })), // verified long ago
-    // verified with the old date, then the collector found a later one → Changed (a deadline extension)
-    ...candidates.slice(6, 8).map((r) => asDoc(r, { deadline: addDays(r.deadline, -7), abstract: r.abstract ? addDays(r.abstract, -7) : '', checkedAt: addDays(today, -12) })),
-  ]
+  const docs: (Deadline | undefined | false)[] = []
+  const add = (r: Row | undefined, make: (r: Row) => Deadline | Deadline[]) => r && docs.push(...[make(r)].flat())
+  // Checked a day or two ago, and checked so long ago that it is due another look
+  add(one(open), (r) => asDoc(r, 'Sample: checked yesterday.', { checkedAt: addDays(today, -1) }))
+  add(one(open), (r) => asDoc(r, 'Sample: checked two days ago.', { checkedAt: addDays(today, -2) }))
+  add(one(open), (r) => asDoc(r, 'Sample: checked two months ago.', { checkedAt: addDays(today, -60) }))
+  add(one(open), (r) => asDoc(r, 'Sample: checked eleven weeks ago.', { checkedAt: addDays(today, -78) }))
+  // Saved with the old date, then the collector found a later one → Changed (a deadline extension)
+  add(one(open), (r) => asDoc(r, 'Sample: saved a week earlier than the collector now says, as after an extension. Shows Changed.',
+    { deadline: addDays(r.deadline, -7), abstract: r.abstract ? addDays(r.abstract, -7) : '', checkedAt: addDays(today, -12) }))
+  // …and the same for a notification date alone
+  add(one((r) => open(r) && !!r.noti), (r) => asDoc(r, 'Sample: the notification date was saved ten days earlier than the collector now says. Shows Changed.',
+    { noti: addDays(r.noti, -10), checkedAt: addDays(today, -9) }))
+  // A difference the person has already looked at and decided to keep: no Changed until the collector moves again
+  add(one(open), (r) => asDoc(r, 'Sample: three days earlier than the collector, kept on purpose (the lab submits early). No Changed mark.',
+    { deadline: addDays(r.deadline, -3), checkedAt: addDays(today, -5), autoSig: autoSig(r) }))
+  // A closing time and zone typed in by a person
+  add(one(open), (r) => asDoc(r, 'Sample: closing time entered by hand, 17:00 Pacific.', { time: '17:00', tz: 'PT', checkedAt: addDays(today, -3) }))
+  // No notification date announced: the person saved a guess, shown like an estimate
+  add(one((r) => open(r) && !r.noti), (r) => asDoc(r, 'Sample: the notification date is a guess, not yet announced.',
+    { noti: addDays(r.deadline, 75), notiEstimated: true, checkedAt: addDays(today, -4) }))
+  // Dates a person entered before any collector had them: the estimate gives way to the saved row
+  add(one((r) => r.status === 'estimated' && r.deadline > addDays(today, 60)), (r) => asDoc(r, 'Sample: entered from the call for papers before the collectors had it. Replaces the estimate.',
+    { deadline: addDays(r.deadline, 4), abstract: r.abstract ? addDays(r.abstract, 4) : '', noti: r.noti ? addDays(r.noti, 4) : '', location: '', url: '', checkedAt: addDays(today, -2) }))
+  // An edition that has closed, and the one before it: the older one is listed under Lab → Old deadlines
+  add(one((r) => r.virtual && r.status === 'auto' && r.deadline < addDays(today, -15) && r.deadline > addDays(today, -90)), (r) => [
+    asDoc(r, 'Sample: a closed deadline that was checked before it closed.', { checkedAt: addDays(r.deadline, -30) }),
+    { ...asDoc(r, 'Sample: closed over a year ago with a newer edition saved. Listed under Lab, Old deadlines.',
+        { year: r.year - 1, deadline: addDays(r.deadline, -365), abstract: r.abstract ? addDays(r.abstract, -365) : '', noti: r.noti ? addDays(r.noti, -365) : '',
+          event: '', location: '', url: '', checkedAt: addDays(r.deadline, -395) }), id: `${DEMO_PREFIX}d-old-${r.id}` },
+  ])
+  const deadlines = docs.filter(Boolean) as Deadline[]
 
   return { members: extra, papers, deadlines }
 }
