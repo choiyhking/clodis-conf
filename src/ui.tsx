@@ -347,7 +347,7 @@ export function DeadlineModal({ row, onClose }: { row: Row; onClose: () => void 
         </Field>
         {date('noti', 'Notification')}
         {date('event', 'Conference starts')}
-        <Field label="Location"><input value={d.location} onChange={(e) => set('location', e.target.value)} placeholder="City, Country" /></Field>
+        <Field label="Location"><input value={d.location} onChange={(e) => set('location', e.target.value)} placeholder="City, Country or Virtual" /></Field>
         <Field label="URL" span><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
         <Field label="Note" span><input value={d.note} onChange={(e) => set('note', e.target.value)} /></Field>
       </div>
