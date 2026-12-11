@@ -754,10 +754,10 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           </div>
         )}
         {decided && p.target && (
-          <Field label="Result received" span>
+          <Field label="Notification received" span>
             <span className="after-foot">
               <DateInput value={resultOn || today} onChange={setResultOn} />
-              <small className="muted">The day the decision arrived. Notification is {p.target.noti ? fmt(p.target.noti) : 'TBD'}; an early reject comes sooner.</small>
+              <small className="muted">The day the decision arrived. The announced date is {p.target.noti ? fmt(p.target.noti) : 'TBD'}; an early reject comes sooner.</small>
             </span>
           </Field>
         )}
@@ -775,7 +775,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
             </fieldset>
             {!other && (
               <div className="field">
-                <span className="rev-label">Result expected
+                <span className="rev-label">Notification
                   {p.resultDue && p.resultDue !== p.target.noti && <button type="button" className="link" onClick={() => set('resultDue', undefined)}>Reset</button>}
                 </span>
                 <DateInput value={p.resultDue || p.target.noti} onChange={(v) => set('resultDue', v)} />

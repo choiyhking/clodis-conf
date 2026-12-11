@@ -134,7 +134,7 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
 
     // Under review
     { title: 'Tail latency of serverless chains', group: 'Resource monitoring', members: withProf(who(4, 0)), start: addDays(today, -200), status: 'submitted', target: due ? target(due) : null, history: [],
-      note: 'Result expected within days.' },
+      note: 'Notification expected within days.' },
     { title: 'MicroVM for IoT gateways', group: 'IoT & edge', members: withProf(who(1)), start: addDays(today, -230), status: 'submitted', target: rev1 ? target(rev1) : null, history: [], links: [link('overleaf', 'microvm')] },
     { title: 'Web crawling at the edge', group: 'IoT & edge', members: who(0, 6), start: addDays(today, -420), status: 'submitted', target: rev2 ? target(rev2) : null, history: past(crawlTry, 'rejected') },
     // In revision: its own dates, the conference's are not touched

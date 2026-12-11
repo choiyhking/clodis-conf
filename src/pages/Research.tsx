@@ -25,12 +25,12 @@ export default function Research() {
     }
     return mine.filter((p) => p.status === (kind === 'review' ? 'submitted' : kind)).map((p) => ({
       p,
-      // The same words as on the board: Submission for the deadline ahead, Result for the answer awaited.
+      // The same words as on the board: Submission for the deadline ahead, Notification for the answer awaited.
       // A paper still being researched usually has no venue yet, and says so.
       note: !p.target ? 'No target yet'
         : kind === 'research' ? p.target.label
         : kind === 'writing' ? `${p.target.label} · Submission ${fmt(p.target.deadline)} (${countdown(p.target.deadline, today)})`
-        : `${p.target.label}${p.revision ? ' · In revision' : ''} · Result ${resultDueOf(p) ? `${fmt(resultDueOf(p))} (${countdown(resultDueOf(p), today)})` : 'TBD'}`,
+        : `${p.target.label}${p.revision ? ' · In revision' : ''} · Notification ${resultDueOf(p) ? `${fmt(resultDueOf(p))} (${countdown(resultDueOf(p), today)})` : 'TBD'}`,
     }))
   }
   // The board can be narrowed to one research topic ('-' stands for papers without one)
@@ -111,7 +111,7 @@ export default function Research() {
                       {/* in revision: the revision's own deadline comes before the result */}
                       {s.key === 'submitted' && nextStepOf(p, today) && <small><i>{nextStepOf(p, today)!.label}</i> {fmt(nextStepOf(p, today)!.date)} ({countdown(nextStepOf(p, today)!.date, today)})</small>}
                       {s.key === 'submitted' && (
-                        <small><i>Result</i> {resultDueOf(p) ? <>{fmt(resultDueOf(p))} ({countdown(resultDueOf(p), today)})</> : 'TBD'}</small>
+                        <small><i>Notification</i> {resultDueOf(p) ? <>{fmt(resultDueOf(p))} ({countdown(resultDueOf(p), today)})</> : 'TBD'}</small>
                       )}
                     </span>
                   )}
