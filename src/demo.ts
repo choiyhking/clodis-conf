@@ -16,7 +16,7 @@ export interface DemoData {
  *  - papers in every status: no venue yet, due this week, two papers on one deadline, an estimated date,
  *    a venue that is not tracked (a journal, a domestic conference), under review (one of them in a numbered
  *    round), in revision with its own dates, a result due within days, accepted with dates still ahead,
- *    rejected once and three times, withdrawn,
+ *    rejected once and three times,
  *  - deadlines a person saved, in every state: checked yesterday, checked long ago, a deadline the collector
  *    has since moved (Changed), a notification it has moved, a difference the person already looked at,
  *    a closing time typed in, a notification date that is a guess, dates entered before any collector had
@@ -90,7 +90,6 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   const lost2 = pick(decided, ['sc', 'hpdc', 'icpp'])
   const lost3 = pick(decided)
   const pulled = pick(decided)
-  const withdrawn = pick(decided)
   /** A venue this site does not track: its name and dates are typed in by the authors. */
   const other = (label: string, deadline: string, noti = ''): PaperTarget => ({ confId: '', label, deadline, noti })
   const auditTry2 = before(month) // Namespace escape audit: second rejection
@@ -113,8 +112,8 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
 
     // Withdrawn before the reviews came back: the third kind of result in a paper's log
     { title: 'Trace sampling for eBPF', group: 'Resource monitoring', members: who(0, 5), start: addDays(today, -240), status: 'research', target: null,
-      history: withdrawn ? [{ label: rowLabel(withdrawn), deadline: withdrawn.deadline, result: 'withdrawn', date: addDays(withdrawn.deadline, 30) }] : [],
-      note: 'Withdrawn after a co-author found the baseline was misconfigured.' },
+      history: [],
+      note: 'Early measurements only. No venue chosen yet.' },
 
     // In progress: aimed at a deadline
     { title: 'Kernel patch triage', group: 'Container security', members: withProf(who(1, 4)), start: addDays(today, -110), status: 'writing', target: week ? target(week) : null, history: [],
