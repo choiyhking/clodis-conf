@@ -757,7 +757,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           <Field label="Notification received" span>
             <span className="after-foot">
               <DateInput value={resultOn || today} onChange={setResultOn} />
-              <small className="muted">The day you actually heard back{p.target.noti ? `, if not ${fmt(p.target.noti)}` : ''}.</small>
+              <small className="muted">The day you actually heard back. An early reject comes before the notification date.</small>
             </span>
           </Field>
         )}
