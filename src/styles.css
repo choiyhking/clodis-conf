@@ -1268,7 +1268,9 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 /* A date's name that would run into its neighbour's sits under the line */
 .aft-dot.under span { bottom: auto; top: calc(100% + 3px); }
 .search-box { position: relative; display: inline-flex; }
-.filters .search-box input[type='search'] { width: 228px; padding-right: 58px; }
+.filters .search-box input[type='search'] { width: 228px; }
+/* room for the key badge only while the box is empty; once something is typed the clear button sits at the edge */
+.filters .search-box input[type='search']:placeholder-shown { padding-right: 58px; }
 .search-box kbd { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); padding: 1px 5px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--sunken); font: 600 10.5px/15px inherit; font-family: inherit; color: var(--muted); pointer-events: none; }
 .search-box input:focus + kbd { display: none; }
 /* A deadline with several papers: one chip, the first title (shortened if need be) and "and 2 more" always whole */
