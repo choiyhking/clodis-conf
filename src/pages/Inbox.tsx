@@ -57,7 +57,7 @@ export default function Inbox() {
         </button>
       </header>
 
-      <Section title="Changed" n={changed.length} hint="A verified abstract, deadline or notification date no longer matches what the collector reads.">
+      <Section title="Changed" n={changed.length} hint="A verified date differs from the one collected now. Accept the new date, or keep yours.">
         {changed.map((r) => item(r, <>
           <button className="primary" onClick={() => verify(r, { deadline: r.autoDiff!.deadline, abstract: r.autoDiff!.abstract || r.abstract, noti: r.autoDiff!.noti || r.noti })}>Accept new</button>
           <button onClick={() => verify(r)}>Keep mine</button>
@@ -65,7 +65,7 @@ export default function Inbox() {
         </>, <div className="diff">{r.autoDiff!.source === 'site' ? 'The conference site' : 'ccfddl'} now shows: {diffParts(r).map((p, i) => <span key={p.label}>{i > 0 && ' · '}{p.label} <b>{fmt(p.value)}</b></span>)}</div>))}
       </Section>
 
-      <Section title="New dates to verify" n={autos.length} hint="Collected automatically and already shown on the Deadlines page as Auto.">
+      <Section title="New dates to verify" n={autos.length} hint="Upcoming deadlines collected automatically. They stay Auto on the Deadlines page until someone checks them.">
         {autos.map((r) => item(r, <>
           <button className="primary" onClick={() => verify(r)}><Icon name="check" size={14} /> Looks right</button>
           <button onClick={() => setEdit(r)}>Edit</button>
