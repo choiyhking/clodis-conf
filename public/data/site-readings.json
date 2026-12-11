@@ -123,7 +123,7 @@
    {
     "year": 2027,
     "url": "https://www2027.thewebconf.org/important-dates/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Dublin, Ireland",
     "eventStart": "2027-05-10",
     "eventEnd": "2027-05-14",
@@ -306,7 +306,7 @@
    {
     "year": 2028,
     "url": "https://2028.sigmod.org/calls/dates/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Seoul, South Korea",
     "eventStart": "2028-06-17",
     "eventEnd": "2028-06-23",
@@ -352,7 +352,7 @@
    {
     "year": 2027,
     "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Huntington Beach, CA, USA",
     "eventStart": "2027-06-13",
     "eventEnd": "2027-06-18",
@@ -845,13 +845,15 @@
    {
     "year": 2027,
     "url": "https://www.vldb.org/2027/important-dates.html",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
+    "place": "Athens, Greece",
     "evidence": [
      "All deadlines below are 5 p.m. PT, unless otherwise noted.",
      "Submissions Open: 20th of every month starting March 2026",
      "Paper submission: 1st of every month until March 2027",
      "Abstract submission: 25th of the previous month",
-     "Notifications: 15th of the next month following the deadline"
+     "Notifications: 15th of the next month following the deadline",
+     "Athens is not just the capital of Greece — it’s a vibrant blend of rich history, stunning landscapes, and dynamic modern living."
     ],
     "rounds": [
      {
@@ -1608,11 +1610,14 @@
    {
     "year": 2027,
     "url": "https://sc27.supercomputing.org/program/papers/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
+    "place": "Denver, CO, USA",
     "evidence": [
      "Abstract Submissions Close: THU 25 MAR 2027",
      "Paper Submissions Close: THU 1 APR 2027 (No Extensions)",
-     "Notifications Sent: THU 1 JUL 2027"
+     "Notifications Sent: THU 1 JUL 2027",
+     "Explore our host city, Denver, where urban sophistication meets outdoor adventure.",
+     "The Colorado Convention Center’s expansion features a new ballroom with stunning Rocky Mountain views."
     ],
     "rounds": [
      {
@@ -1684,7 +1689,7 @@
    {
     "year": 2027,
     "url": "https://acm-ieee-sec.org/2027/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "eventStart": "2027-12-07",
     "eventEnd": "2027-12-10",
     "evidence": [
@@ -1848,7 +1853,7 @@
    {
     "year": 2027,
     "url": "https://www.sosp.org/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Vancouver, BC, Canada",
     "eventStart": "2027-11-30",
     "eventEnd": "2027-12-03",
@@ -1885,7 +1890,7 @@
    {
     "year": 2027,
     "url": "https://srds-conference.org/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Neuchâtel, Switzerland",
     "eventStart": "2027-09-13",
     "eventEnd": "2027-09-17",
@@ -1925,7 +1930,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "evidence": [],
     "rounds": []
    },
@@ -2886,7 +2891,7 @@
    {
     "year": 2027,
     "url": "https://sensys.acm.org/2027/cfp.html",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Boulder, CO, USA",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
@@ -2897,18 +2902,22 @@
      "Abstract registration deadline: Thursday, October 29, 2026 (AoE)",
      "Paper submission deadline: Thursday, November 5, 2026 (AoE)",
      "Review results notification: Thursday, January 28, 2027",
+     "Paper Submission Friday, June 5, 2026, 23:59 AoE",
+     "Full Paper Submission Thursday, November 5, 2026, 23:59 AoE",
      "May 17–20, 2027 Boulder, CO, USA"
     ],
     "rounds": [
      {
       "abstract": "2026-05-29",
       "deadline": "2026-06-05",
+      "time": "23:59",
       "tz": "AoE",
       "noti": "2026-08-31"
      },
      {
       "abstract": "2026-10-29",
       "deadline": "2026-11-05",
+      "time": "23:59",
       "tz": "AoE",
       "noti": "2027-01-28"
      }
@@ -2919,7 +2928,7 @@
    {
     "year": 2027,
     "url": "https://wsdm-conference.org/2027/cffp.html",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Hong Kong",
     "eventStart": "2027-02-15",
     "eventEnd": "2027-02-19",
@@ -2929,7 +2938,7 @@
      "Notification Nov 2, 2026",
      "All deadlines are 11:59 pm Anywhere on Earth (AoE).",
      "Conference Feb 15-19, 2027",
-     "The WSDM 2027 @ Hong Kong"
+     "WSDM 2027 · HONG KONG"
     ],
     "rounds": [
      {
@@ -2946,7 +2955,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "evidence": [],
     "rounds": []
    },
@@ -3432,7 +3441,7 @@
    {
     "year": 2027,
     "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Atlanta, GA, USA",
     "eventStart": "2027-06-07",
     "eventEnd": "2027-06-10",
@@ -3623,7 +3632,7 @@
    {
     "year": 2027,
     "url": "https://sigir2027.org/pages/submit-full.html",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "San Jose, CA, USA",
     "eventStart": "2027-07-19",
     "eventEnd": "2027-07-24",
@@ -3670,7 +3679,7 @@
    {
     "year": 2027,
     "url": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Denver, CO, USA",
     "eventStart": "2027-08-11",
     "eventEnd": "2027-08-13",
@@ -3906,7 +3915,7 @@
    {
     "year": 2027,
     "url": "https://secon2027.ieee-secon.org/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "place": "Lisbon, Portugal",
     "eventStart": "2027-05-05",
     "eventEnd": "2027-05-07",
@@ -3996,7 +4005,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "evidence": [],
     "rounds": []
    },
