@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { demoData, demoSignIn, isDemo, withSampleRoles } from '../demo'
-import { blankRow, fmt, obsoleteDeadlines, roleRank, sortMembers, uid } from '../logic'
+import { blankRow, fmt, obsoleteDeadlines, ownsConfs, readBackup, roleRank, sortMembers, uid } from '../logic'
 import { LOG_SHOWN, MODE, loadPublicCopy, signInGoogle, supabase, useStore } from '../store'
-import { ROLES, type Conf, type Data, type Member, type Role, type Row as DeadlineRow } from '../types'
+import { ROLES, type Conf, type Member, type Role, type Row as DeadlineRow } from '../types'
 import { Avatar, ConfModal, DeadlineModal, Icon, Modal } from '../ui'
 
 /** One line of a settings card: what it is on the left, what you can do on the right. */
@@ -20,6 +20,9 @@ export type SignIn = { email: string; seen: boolean; admin: boolean }
 const LS_SIGNIN = 'labconf:signin'
 const readLocal = (): Record<string, SignIn> => { try { return JSON.parse(localStorage.getItem(LS_SIGNIN) ?? '{}') } catch { return {} } }
 const writeLocal = (x: Record<string, SignIn>) => localStorage.setItem(LS_SIGNIN, JSON.stringify(x))
+
+// The roles the sample data gave to members who had none, by member id: taken back when the sample is removed.
+const LS_DEMO_ROLES = 'labconf:demo-roles'
 
 type Draft = { name: string; role: Role; email: string }
 /** One member's line in the Admin area. What is typed stays on the page until the one Save button is pressed. */
@@ -100,7 +103,11 @@ export default function Lab() {
   const own = (m: Member) => (locked || local) && !!me && m.name === me
   const removeMember = async (m: Member) => {
     if (own(m)) return
-    if (!confirm(`Remove ${m.name}? Their conferences and papers keep the name.${supabase ? ' They can no longer sign in.' : ''}`)) return
+    // What really happens to their conferences: shared out again among the students who are left, or left without an owner
+    const owned = data.conferences.filter((c) => c.owner === m.name).length
+    const others = data.members.some((x) => x.id !== m.id && ownsConfs(x))
+    const confs = !owned ? '' : ` Their ${owned} conference${owned > 1 ? 's' : ''} ${others ? `${owned > 1 ? 'are' : 'is'} shared out among the other students.` : `${owned > 1 ? 'are' : 'is'} left without an owner.`}`
+    if (!confirm(`Remove ${m.name}? Their papers keep the name.${confs}${supabase ? ' They can no longer sign in.' : ''}`)) return
     await remove('members', m.id)
     if (withEmail) { await putEmail(m.id, ''); void loadAdmin() }
   }
@@ -178,9 +185,10 @@ export default function Lab() {
   }
   const importJson = async (f: File) => {
     try {
-      const d = JSON.parse(await f.text()) as Data
-      if (!Array.isArray(d.conferences) || !Array.isArray(d.deadlines)) throw new Error('not a backup file')
-      if (confirm(`Import ${d.conferences.length} conferences, ${d.deadlines.length} deadlines and ${d.papers?.length ?? 0} papers? Items with the same id are overwritten.`)) await replaceAll(d)
+      let raw: unknown
+      try { raw = JSON.parse(await f.text()) } catch { throw new Error('not a backup file') }
+      const d = readBackup(raw)
+      if (confirm(`Import ${d.conferences.length} conferences, ${d.deadlines.length} deadlines, ${d.papers.length} papers and ${d.members.length} members? Items with the same id are overwritten; everything else stays.`)) await replaceAll(d, true)
     } catch (e) {
       alert('Import failed: ' + (e instanceof Error ? e.message : e))
     }
@@ -205,7 +213,9 @@ export default function Lab() {
   /** Fill the site with removable examples of every feature (see demo.ts). */
   const loadDemo = async () => {
     const roled = withSampleRoles(data.members)
-    for (const m of roled) if (m.role !== data.members.find((x) => x.id === m.id)!.role) await save('members', m)
+    const given = roled.filter((m) => m.role !== data.members.find((x) => x.id === m.id)!.role)
+    for (const m of given) await save('members', m)
+    localStorage.setItem(LS_DEMO_ROLES, JSON.stringify(Object.fromEntries(given.map((m) => [m.id, m.role]))))
     const demo = demoData(rows, roled, today)
     for (const m of demo.members) await save('members', m)
     for (const d of demo.deadlines) await save('deadlines', d)
@@ -218,6 +228,11 @@ export default function Lab() {
     for (const p of data.papers.filter(isDemo)) await remove('papers', p.id)
     for (const d of data.deadlines.filter(isDemo)) await remove('deadlines', d.id)
     for (const m of data.members.filter(isDemo)) await remove('members', m.id)
+    // Members who had no role before the sample was loaded have none again, unless it was changed since
+    let given: Record<string, Role> = {}
+    try { given = JSON.parse(localStorage.getItem(LS_DEMO_ROLES) ?? '{}') } catch {}
+    for (const m of data.members) if (!isDemo(m) && given[m.id] && m.role === given[m.id]) await save('members', { ...m, role: '' })
+    localStorage.removeItem(LS_DEMO_ROLES)
     writeLocal(Object.fromEntries(Object.entries(readLocal()).filter(([id]) => !isDemo({ id }))))
     void loadAdmin()
   }
@@ -282,9 +297,13 @@ export default function Lab() {
         <Row title="Backup" actions={<>
           <button onClick={exportJson}>Download</button>
           {manage && <button onClick={() => file.current?.click()}>Restore</button>}
-          <input ref={file} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} />
+          <input ref={file} type="file" accept="application/json" hidden onChange={(e) => {
+            const f = e.target.files?.[0]
+            e.target.value = '' // or picking the same file again would not be noticed
+            if (f) void importJson(f)
+          }} />
         </>}>
-          Download all data as one file, or restore from one. Restoring overwrites matching items.
+          Download all data as one file, or restore from one. Restoring overwrites items of the same id and keeps the rest.
         </Row>
         <Row title="Old deadlines" actions={<>
           <button onClick={() => setShowOld(true)} disabled={obsolete.length === 0}>View ({obsolete.length})</button>

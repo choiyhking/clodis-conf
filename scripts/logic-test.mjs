@@ -244,6 +244,47 @@ test('a stored deadline is old once a later edition of the same track is stored'
   assert.deepEqual(L.obsoleteDeadlines(ds, TODAY).map((d) => d.deadline), ['2025-03-01'])
 })
 
+// ---------- owners ----------
+test('conferences are shared out among the students, and an owner who left the list is replaced', () => {
+  const confs = ['A', 'B', 'C', 'D'].map((a) => ({ ...conf, id: a.toLowerCase(), acronym: a, owner: a < 'C' ? 'Gone' : 'Kim' }))
+  const moved = L.shareOwners(confs, [{ id: '1', name: 'Kim', role: 'PhD' }, { id: '2', name: 'Lee', role: 'MS' }])
+  assert.deepEqual(moved.map((c) => `${c.acronym} ${c.owner}`), ['A Lee', 'B Lee'])
+})
+test('with no student on the list, an owner picked by hand stays and a name that left the list is taken off', () => {
+  const confs = [{ ...conf, id: 'a', owner: 'Prof' }, { ...conf, id: 'b', owner: 'Gone' }, { ...conf, id: 'c', owner: '' }]
+  assert.deepEqual(L.shareOwners(confs, [{ id: '1', name: 'Prof', role: 'Professor' }]).map((c) => `${c.id} "${c.owner}"`), ['b ""'])
+})
+
+// ---------- backup files ----------
+test('a backup of every kind of item is read back as it was', () => {
+  const full = {
+    conferences: [{ ...conf, ccfddl: 'DB/x' }], deadlines: [D('2027-03-01', { time: '23:59', tz: 'AoE', added: true })],
+    papers: [{ ...paper({ confId: 'x', label: 'X', deadline: '2027-03-01', noti: '', year: 2027, track: '', seq: 1, of: 1 }), history: [{ label: 'X', deadline: '2026-03-01', result: 'rejected', date: '2026-05-01' }], links: ['https://x.org'] }],
+    members: [{ id: 'm', name: 'Kim', role: 'PhD' }, { id: 'n', name: 'Lee', role: '' }], log: [{ id: 'l', at: '2026-12-01T00:00:00Z', by: 'Kim', text: 'Added X' }],
+  }
+  assert.deepEqual(L.readBackup(JSON.parse(JSON.stringify(full))), full)
+})
+test('a backup with only some of the lists is read, and missing optional fields get their empty value', () => {
+  const d = L.readBackup({ conferences: [{ id: 'y', acronym: 'Y' }] })
+  assert.deepEqual(d.conferences, [{ id: 'y', acronym: 'Y', name: '', area: '', kiise: '', bk: null, blind: '', owner: '' }])
+  assert.deepEqual([d.deadlines, d.papers, d.members, d.log], [[], [], [], []])
+})
+test('a file of another shape is refused, with the first thing that is wrong', () => {
+  const refuse = (raw, why) => assert.throws(() => L.readBackup(raw), (e) => e.message.includes(why), JSON.stringify(raw).slice(0, 60))
+  refuse([1, 2], 'not a backup file')
+  refuse({ hello: 1 }, 'not a backup file')
+  refuse({ conferences: [{ id: 'y' }] }, 'conferences, item 1: no acronym')
+  refuse({ conferences: [conf, null] }, 'conferences, item 2: not an item')
+  refuse({ conferences: [conf, conf] }, 'used twice')
+  refuse({ conferences: [], deadlines: 'none' }, 'deadlines is not a list')
+  refuse({ deadlines: [{ ...D('2027-03-01'), year: '2027' }] }, 'year is not a number')
+  refuse({ deadlines: [D('03/01/2027')] }, 'is not a date')
+  refuse({ deadlines: [{ ...D('2027-03-01'), status: 'done' }] }, 'status is "done"')
+  refuse({ papers: [{ ...paper(null), members: 'Kim' }] }, 'members is not a list of names')
+  refuse({ papers: [{ ...paper('X') }] }, 'target is not an item')
+  refuse({ members: [{ id: 'm', name: 'Kim', role: 'Boss' }] }, 'role is "Boss"')
+})
+
 // ---------- the repository's own collected data ----------
 test('the collected data in this repository builds into rows with one name each', () => {
   const read = (f) => JSON.parse(fs.readFileSync(`public/data/${f}`, 'utf8'))

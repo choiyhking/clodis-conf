@@ -711,11 +711,12 @@ export const ownsConfs = (m: Member) => m.role === 'MS' || m.role === 'PhD'
  * Conferences shared out evenly among the MS and PhD students; returns only the ones whose owner changes.
  * Everyone keeps what they already have where the numbers allow, so adding one conference or one person
  * moves as few as possible. When the count does not divide, the extra ones go to MS students first, then PhD.
- * With no student on the list nothing is touched.
+ * With no student on the list owners are picked by hand and stay as picked: only a name that is no longer on
+ * the member list at all is taken off.
  */
 export function shareOwners(confs: Conf[], members: Member[]): Conf[] {
   const people = members.filter(ownsConfs).sort((a, b) => (a.role === 'MS' ? 0 : 1) - (b.role === 'MS' ? 0 : 1) || a.name.localeCompare(b.name))
-  if (!people.length || !confs.length) return []
+  if (!people.length) return confs.filter((c) => c.owner && !members.some((m) => m.name === c.owner)).map((c) => ({ ...c, owner: '' }))
   const base = Math.floor(confs.length / people.length), extra = confs.length % people.length
   const sorted = [...confs].sort((a, b) => a.acronym.localeCompare(b.acronym) || a.id.localeCompare(b.id))
   const room = new Map(people.map((p, i) => [p.name, base + (i < extra ? 1 : 0)]))
@@ -728,4 +729,82 @@ export function shareOwners(confs: Conf[], members: Member[]): Conf[] {
   const out: Conf[] = []
   for (const p of people) for (let n = room.get(p.name)!; n > 0 && pool.length; n--) out.push({ ...pool.shift()!, owner: p.name })
   return out
+}
+
+// ---------- backup files ----------
+const STATUSES = ['verified', 'auto', 'estimated']
+const PAPER_STATUSES = ['research', 'writing', 'submitted', 'accepted', 'rejected', 'idea', 'dropped'] // the last two are retired and still read
+
+/**
+ * A backup file, checked before any of it is stored: a file of another shape would otherwise be saved as it is
+ * and break every page that reads it. Throws with the first thing that is wrong ("conferences, item 3: no acronym").
+ * A list the file does not have counts as empty, an optional field that is missing gets its empty value, and
+ * fields this version does not know are kept.
+ */
+export function readBackup(raw: unknown): Data {
+  const bad = (what: string): never => { throw new Error(what) }
+  const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
+  if (!isObj(raw)) return bad('not a backup file')
+  const COLLS: Coll[] = ['conferences', 'deadlines', 'papers', 'members', 'log']
+  if (!COLLS.some((k) => Array.isArray(raw[k]))) bad('not a backup file')
+
+  const items = <T,>(coll: Coll, read: (o: Record<string, unknown>, f: ReturnType<typeof fields>) => T): T[] => {
+    const list = raw[coll] ?? []
+    if (!Array.isArray(list)) return bad(`${coll} is not a list`)
+    const ids = new Set<string>()
+    return list.map((x, i) => {
+      const where = `${coll}, item ${i + 1}`
+      if (!isObj(x)) return bad(`${where}: not an item`)
+      const f = fields(x, where)
+      const id = f.need('id')
+      if (ids.has(id)) bad(`${where}: the id "${id}" is used twice`)
+      ids.add(id)
+      return read(x, f)
+    })
+  }
+  const fields = (o: Record<string, unknown>, where: string) => ({
+    /** Text that has to be there. */
+    need: (k: string) => (typeof o[k] === 'string' && (o[k] as string).trim() ? (o[k] as string) : bad(`${where}: no ${k}`)),
+    /** Text that may be missing. */
+    text: (k: string) => (o[k] == null ? '' : typeof o[k] === 'string' ? (o[k] as string) : bad(`${where}: ${k} is not text`)),
+    /** A list of texts that may be missing. */
+    texts: (k: string) => (o[k] == null ? [] : Array.isArray(o[k]) && (o[k] as unknown[]).every((v) => typeof v === 'string') ? (o[k] as string[]) : bad(`${where}: ${k} is not a list of names`)),
+    oneOf: (k: string, allowed: string[]) => (allowed.includes(o[k] as string) ? (o[k] as string) : bad(`${where}: ${k} is "${String(o[k])}", not one of ${allowed.join(', ')}`)),
+    where,
+  })
+
+  return {
+    conferences: items('conferences', (o, f) => ({
+      ...o, id: f.need('id'), acronym: f.need('acronym'), name: f.text('name'), area: f.text('area'), kiise: f.text('kiise'),
+      bk: o.bk == null ? null : typeof o.bk === 'number' ? o.bk : bad(`${f.where}: bk is not a number`),
+      blind: f.text('blind'), owner: f.text('owner'), ...(o.ccfddl == null ? {} : { ccfddl: f.text('ccfddl') }),
+    })),
+    deadlines: items('deadlines', (o, f) => ({
+      ...o, id: f.need('id'), confId: f.need('confId'),
+      year: typeof o.year === 'number' && Number.isFinite(o.year) ? o.year : bad(`${f.where}: year is not a number`),
+      round: f.text('round'), abstract: f.text('abstract'),
+      deadline: !f.text('deadline') || isDate(f.text('deadline')) ? f.text('deadline') : bad(`${f.where}: deadline "${f.text('deadline')}" is not a date`),
+      noti: f.text('noti'), event: f.text('event'), location: f.text('location'), url: f.text('url'),
+      status: f.oneOf('status', STATUSES) as Deadline['status'], checkedAt: f.text('checkedAt'), checkedBy: f.text('checkedBy'), source: f.text('source'), note: f.text('note'),
+    })),
+    papers: items('papers', (o, f) => {
+      const t = o.target
+      if (t != null && !isObj(t)) bad(`${f.where}: target is not an item`)
+      const tf = isObj(t) ? fields(t, `${f.where}, target`) : null
+      const history = o.history == null ? [] : Array.isArray(o.history) ? o.history : bad(`${f.where}: history is not a list`)
+      return {
+        ...o, id: f.need('id'), title: f.text('title'), group: f.text('group'), members: f.texts('members'), start: f.text('start'),
+        status: f.oneOf('status', PAPER_STATUSES) as PaperStatus,
+        target: tf ? ({ ...(t as object), confId: tf.text('confId'), label: tf.text('label'), deadline: tf.text('deadline'), noti: tf.text('noti') } as PaperTarget) : null,
+        history: history.map((h, i) => {
+          if (!isObj(h)) return bad(`${f.where}, history ${i + 1}: not an item`)
+          const hf = fields(h, `${f.where}, history ${i + 1}`)
+          return { ...h, label: hf.text('label'), deadline: hf.text('deadline'), result: hf.oneOf('result', ['accepted', 'rejected']) as 'accepted' | 'rejected', date: hf.text('date') }
+        }),
+        note: f.text('note'), link: f.text('link'), ...(o.links == null ? {} : { links: f.texts('links') }),
+      }
+    }),
+    members: items('members', (o, f) => ({ ...o, id: f.need('id'), name: f.need('name'), role: (o.role == null ? '' : f.oneOf('role', ['', ...ROLES])) as Member['role'] })),
+    log: items('log', (o, f) => ({ ...o, id: f.need('id'), at: f.text('at'), by: f.text('by'), text: f.text('text') })),
+  }
 }

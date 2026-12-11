@@ -83,7 +83,8 @@ interface Ctx {
   locked: boolean
   save: <K extends Coll>(coll: K, doc: Data[K][number]) => Promise<void>
   remove: (coll: Coll, id: string) => Promise<void>
-  replaceAll: (data: Data) => Promise<void>
+  /** Store a whole set of data. `keep`: what it does not name stays (restoring a backup); otherwise it replaces everything this browser holds (local mode's start over). */
+  replaceAll: (data: Data, keep?: boolean) => Promise<void>
   reload: () => Promise<void>
 }
 const StoreCtx = createContext<Ctx>(null as unknown as Ctx)
@@ -244,12 +245,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  const replaceAll: Ctx['replaceAll'] = async (d) => {
+  const replaceAll: Ctx['replaceAll'] = async (d, keep = false) => {
     if (guest) return
     const full = { ...EMPTY, ...d }
     if (!supabase) {
-      persistLocal(full)
-      setData(full)
+      // Kept: an item of the same id is overwritten where it stands, a new one goes to the end, the rest is untouched
+      const merged = (coll: Coll) => {
+        const mine = data[coll] as { id: string }[], theirs = new Map((full[coll] as { id: string }[]).map((x) => [x.id, x]))
+        const seen = new Set(mine.map((x) => x.id))
+        return [...mine.map((x) => theirs.get(x.id) ?? x), ...[...theirs.values()].filter((x) => !seen.has(x.id))]
+      }
+      const next = keep ? (Object.fromEntries(COLLS.map((coll) => [coll, merged(coll)])) as unknown as Data) : full
+      persistLocal(next)
+      setData(next)
       return
     }
     const now = new Date().toISOString()
@@ -270,9 +278,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const t = setTimeout(async () => {
       const moved = shareOwners(data.conferences, data.members)
       if (!moved.length) return
-      const who = [...new Set(moved.map((c) => c.owner))]
+      const who = [...new Set(moved.map((c) => c.owner))].filter(Boolean)
+      const count = `${moved.length} conference${moved.length > 1 ? 's' : ''}`
       const entry: LogEntry = { id: uid(), at: new Date().toISOString(), by: me || session || 'unknown',
-        text: `Owners shared out again: ${moved.length} conference${moved.length > 1 ? 's' : ''} to ${who.join(', ')}` }
+        text: who.length ? `Owners shared out again: ${count} to ${who.join(', ')}` : `Owner taken off ${count}: no longer on the member list` }
       const byId = new Map(moved.map((c) => [c.id, c]))
       setData((prev) => {
         const d = { ...prev, conferences: prev.conferences.map((c) => (byId.has(c.id) ? { ...c, owner: byId.get(c.id)!.owner } : c)), log: [...prev.log, entry] }
