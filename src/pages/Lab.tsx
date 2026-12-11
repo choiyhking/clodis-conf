@@ -277,12 +277,12 @@ export default function Lab() {
           {manage && <button onClick={() => file.current?.click()}>Restore</button>}
           <input ref={file} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} />
         </>}>
-          Save everything as one file, or load such a file back in. Restoring overwrites items with the same id.
+          Download all data as one file, or restore from one. Restoring overwrites matching items.
         </Row>
         <Row title="Old deadlines" actions={<>
           <button onClick={() => setShowOld(true)} disabled={obsolete.length === 0}>View ({obsolete.length})</button>
         </>}>
-          Deadlines that closed over a year ago and have a newer edition on record. The latest closed edition of each conference is always kept.
+          Deadlines closed for over a year that have a newer edition.
         </Row>
         {MODE === 'local' && (
           <Row title="Local copy" actions={<button onClick={startOver}>Start over</button>}>
@@ -302,8 +302,8 @@ export default function Lab() {
               {changedMembers.length > 0 && <button onClick={() => setDrafts({})}>Cancel</button>}
               <button className="primary" disabled={!changedMembers.length} onClick={saveAll}>Save{changedMembers.length > 0 ? ` (${changedMembers.length})` : ''}</button>
             </>}>
-              Add, rename or remove members and set their role.
-              {withEmail && <> A member signs in with Google, using the e-mail typed here, under their own name, on any device. Empty the box (a graduate) and only that person is cut off. Press Admin to give a member the same rights as you.</>}
+              Members and their roles.
+              {withEmail && <> A member signs in with Google using this e-mail; clear it to remove access. Admins can edit this list.</>}
               {local && <span className="set-msg"> Local mode: this list is a rehearsal kept in this browser. Nobody can sign in with it.</span>}
               {withEmail && !local && !google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
             </Row>
