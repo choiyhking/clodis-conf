@@ -75,7 +75,6 @@ export default function Research() {
         <select value={who} onChange={(e) => setWho(e.target.value)} aria-label="Person">
           <option value="">Everyone</option>{sortMembers(data.members).map((m) => <option key={m.id}>{m.name}</option>)}
         </select>
-        <span className="grow" />
         <button className="primary" onClick={() => setPaper(newPaper(me, today))}><Icon name="plus" size={14} /> New paper</button>
       </div>
 
