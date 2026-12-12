@@ -79,6 +79,11 @@ like the dates the daily script collects. This file is the task's instructions.
      is the other extended. A warning that stands after you looked goes in the report with the reason.
    - **Changes since the last commit** (old → new): copy these into your notes before you commit, since the
      next check compares with the new commit.
+   - **Shown on the site until now from ccfddl, and different in this reading** (old → new), when there are
+     any: dates the site's table showed from the other collector, which the reading you just recorded
+     replaces. The list above does not have them, because for your own record the edition or the field is
+     new. Copy these into your notes before you commit as well. They are for the report only: never change
+     the record to match them, and never take a date from them. What the page says stays.
    - **Not read for 3 days or more**, and **Never read**: conferences whose page keeps failing to load, or
      that have no entry yet. On the last check of the run, copy both lists into the report with the number
      of days; a lab member has to look at those by hand.
@@ -91,6 +96,10 @@ like the dates the daily script collects. This file is the task's instructions.
 7. **Report.** End with a short report from your notes, not one line per conference:
    - how many conferences were read, out of how many on the worklist;
    - every date or place that changed since the last reading (old → new), and each edition added;
+   - every date the site showed from ccfddl that your reading replaced (old → new), as the check printed
+     them. To a lab member these are dates that moved on the site, so they count among the dates that
+     changed, in the report and in any one-line summary of the run; a line the check marks as the same
+     moment in another zone is listed apart and not counted;
    - the pages that could not be read, and why;
    - the warnings of the check that still stand, and the reason for each;
    - the conferences the check lists as not read for 3 days or more, or never read;
@@ -291,7 +300,7 @@ Examples, as real pages print them:
 
 | Field | Meaning |
 | --- | --- |
-| `place` | Where the conference is held, as `City, Country` in English (`Rennes, France`). For the United States and Canada give the state or province by its two-letter code: `Anaheim, CA, USA`, `Montreal, QC, Canada`. Countries by their short everyday name, one spelling each: `USA`, `UK` (not "United Kingdom", "England" or "Scotland"), `South Korea` (not "Korea" or "Republic of Korea"), `UAE`, `Netherlands` (not "The Netherlands"), `China`, `Turkey`, `Czechia`. City and country only: no building, campus or hotel name. An edition held in a city that people can also attend online is that city and country, with nothing added about hybrid or online. `Virtual` only for an online-only edition. A city that is its own country goes alone (`Singapore`, `Hong Kong`). Leave it out when the site names no city yet (never write `TBD`). |
+| `place` | Where the conference is held, as `City, Country` in English (`Rennes, France`). For the United States and Canada give the state or province by its two-letter code: `Anaheim, CA, USA`, `Montreal, QC, Canada`. Countries by their short everyday name, one spelling each: `USA`, `UK` (not "United Kingdom", "England" or "Scotland"), `South Korea` (not "Korea" or "Republic of Korea"), `UAE`, `Netherlands` (not "The Netherlands"), `China`, `Turkey`, `Czechia`. City and country only: no building, campus or hotel name. An edition held in a city that people can also attend online is that city and country, with nothing added about hybrid or online. `Virtual` only for an online-only edition. A city that is its own country goes alone (`Singapore`, `Hong Kong`). An edition held in several cities at once names each of them, in the order the site gives them, with `; ` between: `Sydney, Australia; Atlanta, GA, USA; Paris, France` (four at most; the site shows the flag of the first). Leave it out when the site names no city yet (never write `TBD`). |
 | `eventStart`, `eventEnd` | First and last day of the conference itself (the whole event as the site gives it, co-located days included), as `YYYY-MM-DD`. A one-day event has the same date twice. Leave both out when the dates are not announced; `eventEnd` never goes without `eventStart`. |
 
 These are usually on the edition's front page or its header, not on the call for papers: look there once

@@ -1735,7 +1735,7 @@
     "year": 2026,
     "url": "https://neurips.cc/Conferences/2026/Dates",
     "checkedAt": "2026-12-12",
-    "place": "Sydney, Australia",
+    "place": "Sydney, Australia; Atlanta, GA, USA; Paris, France",
     "eventStart": "2026-12-06",
     "eventEnd": "2026-12-12",
     "evidence": [
@@ -1745,7 +1745,8 @@
      "NeurIPS Sydney Dec 6th Expo Day",
      "Dec 11th & 12th Workshops & Competitions",
      "Sydney (Main) Dec 6 - 12",
-     "Name Date (Australia/Sydney)"
+     "Name Date (Australia/Sydney)",
+     "This year NeurIPS will be held in Sydney, Atlanta, and Paris."
     ],
     "rounds": [
      {

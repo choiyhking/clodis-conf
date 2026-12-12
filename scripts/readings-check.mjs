@@ -42,8 +42,18 @@ const COUNTRY = {
   'Türkiye': 'Turkey', Turkiye: 'Turkey', 'Czech Republic': 'Czechia', 'United Arab Emirates': 'UAE',
 }
 const ONE_NAME = new Set(['Virtual', 'Singapore', 'Hong Kong', 'Macau', 'Monaco', 'Luxembourg'])
+// An edition held in several cities at once names each of them, the first one first, with "; " between:
+// "Sydney, Australia; Atlanta, GA, USA; Paris, France".
 function placeProblem(p) {
-  if (typeof p !== 'string' || p.length < 3 || p.length > 80 || /[\r\n<>]/.test(p)) return 'is 3 to 80 characters on one line, like "Rennes, France" or "Virtual"'
+  if (typeof p !== 'string') return 'is text, like "Rennes, France" or "Virtual"'
+  const each = p.split('; ')
+  if (each.length > 4) return 'names at most four cities'
+  if (new Set(each).size < each.length) return 'names each city once'
+  return each.map(onePlace).find(Boolean) ?? ''
+}
+function onePlace(p) {
+  if (p.length < 3 || p.length > 80 || /[\r\n<>]/.test(p)) return 'is 3 to 80 characters on one line, like "Rennes, France" or "Virtual"'
+  if (p.includes(';')) return 'with several cities has "; " between them: "Sydney, Australia; Paris, France"'
   if (/^(tbd|tba)$/i.test(p.trim())) return 'is left out when it is not announced'
   if (ONE_NAME.has(p)) return ''
   if (/\d/.test(p)) return 'is a city and a country: no dates, numbers or postcodes'
@@ -160,7 +170,8 @@ if (errors.length) {
 const changes = []
 let before = null
 try {
-  before = JSON.parse(execFileSync('git', ['show', `HEAD:${FILE}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }))
+  // READINGS_BASE names another commit to compare with, for trying the script out; a run compares with the last one.
+  before = JSON.parse(execFileSync('git', ['show', `${process.env.READINGS_BASE || 'HEAD'}:${FILE}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }))
 } catch {
   console.error('the last commit could not be read: changes were not compared')
 }
@@ -201,6 +212,74 @@ if (before?.confs) {
   }
   for (const [id, now] of Object.entries(data.confs)) for (const e of now) if (!(before.confs[id] ?? []).some((o) => o.year === e.year)) added += e.rounds.length || 1
   console.log(`Changes since the last commit: ${changes.length} date(s) or place(s) changed, ${added} new.` + changes.map((c) => '\n  ' + c).join(''))
+}
+// What the site's table showed from the other collector (ccfddl) and shows differently after this reading. An edition
+// the agent had no rounds for was shown with ccfddl's dates; once the page's rounds are on record they are the ones
+// shown, and ccfddl only fills what the page did not state. The comparison above cannot see that: for it the edition,
+// or the field, is simply new. The pairing here is plainer than the site's own (src/logic.ts, `collected`): rounds in
+// date order, one to one when both sides list as many, otherwise the nearest within 45 days.
+let ccfddl = null
+try {
+  ccfddl = JSON.parse(readFileSync(new URL('../public/data/ccfddl.json', import.meta.url), 'utf8')).ccfddl ?? {}
+} catch {
+  console.error('ccfddl.json could not be read: what the table showed from it was not compared')
+}
+if (before?.confs && site && ccfddl) {
+  const byDeadline = (a, b) => a.deadline.localeCompare(b.deadline)
+  const offset = (tz) => (tz === 'AoE' ? -12 : tz === 'UTC' || tz === 'GMT' ? 0 : /^UTC[+-]\d{1,2}$/.test(tz ?? '') ? Number(tz.slice(3)) : null)
+  // The minute a deadline closes; like the site, 23:59 when no time is given. null when the zone is not a plain one.
+  const moment = (date, time, tz) => {
+    const off = offset(tz)
+    if (off === null) return null
+    const [h, m] = (/^\d\d:\d\d$/.test(time ?? '') ? time : '23:59').split(':').map(Number)
+    return Date.parse(date) / 60000 + h * 60 + m - off * 60
+  }
+  const pair = (mine, theirs) => {
+    if (mine.length === theirs.length) return mine.map((r, i) => [r, theirs[i]])
+    const left = [...theirs]
+    return mine.map((r) => {
+      const t = left.map((x) => [Math.abs(gap(x.deadline, r.deadline)), x]).filter(([g]) => g <= 45).sort((a, b) => a[0] - b[0])[0]?.[1]
+      if (t) left.splice(left.indexOf(t), 1)
+      return [r, t]
+    })
+  }
+  const replaced = []
+  for (const c of site.confs) {
+    for (const n of data.confs[c.id] ?? []) {
+      const cc = c.ccfddl ? (ccfddl[c.ccfddl]?.editions ?? []).find((e) => e.year === n.year) : null
+      const listed = (cc?.rounds ?? []).filter((r) => isDate(r.deadline))
+      const theirs = (listed.some((r) => !r.comment) ? listed.filter((r) => !r.comment) : listed).sort(byDeadline)
+      if (!n.rounds.length || !theirs.length) continue
+      const at = `${c.id} ${n.year}`
+      const had = (before.confs[c.id] ?? []).find((e) => e.year === n.year)?.rounds ?? []
+      const aoe = n.evidence.some((l) => /AoE|anywhere on earth/i.test(String(l)))
+      const twins = pair([...n.rounds].sort(byDeadline), theirs)
+      for (const [r, t] of twins) {
+        if (!t) continue
+        if (!had.length) {
+          // The table showed ccfddl's round as it stood
+          const zone = r.tz ?? (aoe ? 'AoE' : r.time ? null : cc.timezone)
+          const a = moment(t.deadline, t.time, cc.timezone), b = moment(r.deadline, r.time, zone)
+          const sameMoment = a !== null && b !== null && Math.abs(a - b) <= 1
+          const shift = gap(r.deadline, t.deadline)
+          const full = (d, time, tz) => [d, time, tz].filter(Boolean).join(' ')
+          if (t.deadline !== r.deadline) replaced.push(`${at}: deadline ${full(t.deadline, t.time, cc.timezone)} → ${full(r.deadline, r.time, zone)}${sameMoment ? ' (the same moment, written in another zone)' : ''}`)
+          for (const f of ['abstract', 'noti']) {
+            if (!isDate(t[f]) || r[f] === undefined || t[f] === r[f]) continue
+            replaced.push(`${at}: ${f} ${t[f]} → ${r[f]}${sameMoment && gap(r[f], t[f]) === shift ? ' (the same day off as its deadline: another zone)' : ''}`)
+          }
+          continue
+        }
+        // The round was on record already: a field the page did not state then was filled from ccfddl
+        const was = had.map((x) => [Math.abs(gap(x.deadline, r.deadline)), x]).filter(([g]) => g <= 45).sort((x, y) => x[0] - y[0])[0]?.[1]
+        if (!was) continue
+        const shown = { abstract: t.deadline === was.deadline ? t.abstract : '', noti: isDate(t.noti) && t.noti > was.deadline ? t.noti : '' }
+        for (const f of ['abstract', 'noti']) if (was[f] === undefined && r[f] !== undefined && isDate(shown[f]) && shown[f] !== r[f]) replaced.push(`${at}: ${f} ${shown[f]} → ${r[f]}`)
+      }
+      if (!had.length) for (const t of theirs) if (!twins.some(([, x]) => x === t)) replaced.push(`${at}: the round due ${t.deadline} is no longer shown (the page does not list it)`)
+    }
+  }
+  if (replaced.length) console.log(`Shown on the site until now from ccfddl, and different in this reading: ${replaced.length}. For the report only: the record stays what the page says.` + replaced.map((c) => '\n  ' + c).join(''))
 }
 // Conferences nobody has read lately. A page that could not be read leaves its entry as it was, so only the
 // date of the last reading shows that it is being missed day after day.

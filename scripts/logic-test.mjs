@@ -272,6 +272,15 @@ test('a search in quotes names acronyms exactly', () => {
   assert.deepEqual(['CCS', 'AsiaCCS', 'ICS'].map((a) => hit(a, '"ccs" "ics"')), [true, false, true])
   assert.equal(hit('SIGMOD (Poster)', '"sigmod"'), true) // a conference stored with its track in the name
 })
+test('a place gets the flag of its country, the first one when it names several cities', () => {
+  const code = (p) => [...L.flagOf(p)].map((c) => String.fromCharCode(c.codePointAt(0) - 0x1f1e6 + 65)).join('')
+  assert.equal(code('Rennes, France'), 'FR')
+  assert.equal(code('Anaheim, CA, USA'), 'US')
+  assert.equal(code('Sydney, Australia; Atlanta, GA, USA; Paris, France'), 'AU')
+  assert.equal(code('San Diego Convention Center, USA; Mexico City, Mexico'), 'US')
+  assert.equal(L.flagOf('Virtual'), '🌐')
+  assert.equal(L.flagOf(''), '')
+})
 test('a side track added by hand reads Not tracked, whatever it is stored as', () => {
   assert.deepEqual([{ status: 'verified', added: true }, { status: 'verified' }, { status: 'estimated' }].map(L.statusLabel), ['Not tracked', 'Verified', 'Estimated'])
 })

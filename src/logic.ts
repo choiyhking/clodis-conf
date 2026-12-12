@@ -363,6 +363,8 @@ const US_STATE_NAMES = /\b(california|texas|georgia|massachusetts|colorado|washi
 export function flagOf(location: string): string {
   if (!location) return ''
   if (/virtual|online/i.test(location)) return '🌐'
+  // Held in several cities at once ("Sydney, Australia; Atlanta, USA; Paris, France"): the flag of the first
+  location = location.split(';')[0]
   const parts = location.split(',').map((p) => p.trim()).filter(Boolean)
   let code = ''
   for (let i = parts.length - 1; i >= 0 && !code; i--) {
