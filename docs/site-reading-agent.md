@@ -163,6 +163,21 @@ no script of your own, no made-up browser name.
 
 - **One page at a time, in the same tab, read only.** Several pages may go in one tool call as long as they
   are opened and read one after another. No clicking through forms, no sign-in, nothing typed into a page.
+  The one click allowed is the one that opens a tab of the page, described next.
+- **A page that keeps part of its text behind tabs is read once for each tab.** `get_page_text` returns only
+  the text that is on screen. On a call for papers with tabs, or with sections that fold away ("Second Cycle |
+  First Cycle", "Spring | Fall"), the dates of the closed ones are not in the text, and the page looks as if
+  it no longer stated them. The signs: the names of the tabs stand at the top of the text as bare lines
+  (`Second Cycle`, `First Cycle`) and only one of them is described below, or a round on record is nowhere in
+  today's text. Then, for each tab that was closed:
+  - find the tab's own address with `find` or `read_page` (a link that ends in `#…`: KDD's first cycle is
+    `…/research-track-call-for-papers/#july_cycle`), open it with `navigate` and ask for the text again;
+  - when the tab has no address of its own, or its address does not open it, click the tab's name or the
+    section's heading once and ask for the text again. Never click anything that submits, signs in, accepts
+    or downloads.
+  - `url` stays the page's address without the `#…` part, and `evidence` takes its lines from every tab.
+  A round or a date counts as no longer stated (step 3, and "looked for before it is kept" below) only after
+  every tab of the page was read.
 - **Read the text of the page as it is, not only the lines that carry a date.** Do not filter the text for
   words like "deadline" before reading it. The zone ("All deadlines are AoE"), the place and the conference
   dates, and a round still to be announced ("Winter deadline: TBD") are often on lines of their own.
@@ -173,7 +188,7 @@ no script of your own, no made-up browser name.
   closing time, the zone, the place and the conference dates from the page as it is today; do not carry them
   over from the earlier reading unread.
 - **A value on record that you did not see today is looked for before it is kept.** Its line in `evidence`
-  says what to look for. Read the page in `url` again with `max_chars` 60,000; if the line is not there, read
+  says what to look for. Read the page in `url` again with `max_chars` 60,000, every tab of it; if the line is not there, read
   the edition's Call for Papers, its Important Dates page and its home page in turn. Then:
   - the line is there as before: the value stands, and it is today's reading;
   - the line now says something else (another date, "TBA"): record what it says now, or remove the value;
