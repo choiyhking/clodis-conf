@@ -219,7 +219,7 @@
    {
     "year": 2027,
     "url": "https://www.podc.org/podc2027/call-for-papers/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Reykjavik, Iceland",
     "eventStart": "2027-06-21",
     "eventEnd": "2027-06-25",
@@ -268,7 +268,7 @@
    {
     "year": 2027,
     "url": "https://www.ieee-security.org/TC/SP2027/cfpapers.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Montreal, QC, Canada",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
@@ -1632,7 +1632,7 @@
    {
     "year": 2027,
     "url": "https://sc27.supercomputing.org/program/papers/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Denver, CO, USA",
     "evidence": [
      "Abstract Submissions Close: THU 25 MAR 2027",
@@ -1677,7 +1677,7 @@
    {
     "year": 2027,
     "url": "https://raid2027.org",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Chicago, IL, USA",
     "evidence": [
      "The 30th symposium will be held in Chicago. More details will be announced here as they become available."
@@ -1749,7 +1749,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
@@ -1784,7 +1784,7 @@
    {
     "year": 2027,
     "url": "https://2027.rtss.org/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "eventStart": "2027-11-30",
     "eventEnd": "2027-12-03",
     "evidence": [
@@ -1984,7 +1984,7 @@
    {
     "year": 2027,
     "url": "https://www.sacmat.org/2027/call-for-papers.php",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Durham, UK",
     "eventStart": "2027-07-19",
     "eventEnd": "2027-07-21",
@@ -1999,15 +1999,15 @@
     "rounds": [
      {
       "deadline": "2026-11-04",
-      "noti": "2026-12-21",
       "time": "23:59",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2026-12-21"
      },
      {
       "deadline": "2027-02-12",
-      "noti": "2027-03-29",
       "time": "23:59",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-03-29"
      }
     ]
    },
@@ -2184,7 +2184,7 @@
    {
     "year": 2027,
     "url": "https://2027.splashcon.org/track/splashoopsla2027",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "eventStart": "2027-10-10",
     "eventEnd": "2027-10-15",
     "evidence": [
@@ -2199,13 +2199,13 @@
     "rounds": [
      {
       "deadline": "2026-10-14",
-      "noti": "2026-12-18",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2026-12-18"
      },
      {
       "deadline": "2027-04-07",
-      "noti": "2027-07-02",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-07-02"
      }
     ]
    },
@@ -2755,7 +2755,7 @@
    {
     "year": 2027,
     "url": "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Seoul, South Korea",
     "eventStart": "2027-03-22",
     "eventEnd": "2027-03-26",
@@ -2789,7 +2789,7 @@
    {
     "year": 2027,
     "url": "https://www.usenix.org/conference/nsdi27/call-for-papers",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Providence, RI, USA",
     "eventStart": "2027-05-11",
     "eventEnd": "2027-05-13",
@@ -2824,7 +2824,7 @@
    {
     "year": 2027,
     "url": "https://ppopp27.sigplan.org/track/PPoPP-2027-papers",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Salt Lake City, UT, USA",
     "eventStart": "2027-03-20",
     "eventEnd": "2027-03-24",
@@ -2848,7 +2848,7 @@
    {
     "year": 2027,
     "url": "https://2027.rtas.org/cfp/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Boulder, CO, USA",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
@@ -2862,8 +2862,8 @@
     "rounds": [
      {
       "deadline": "2026-11-05",
-      "noti": "2027-01-28",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-01-28"
      }
     ]
    }
@@ -2872,7 +2872,7 @@
    {
     "year": 2027,
     "url": "https://www.sigapp.org/sac/sac2027/index.php",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Gwangju, South Korea",
     "eventStart": "2027-04-05",
     "eventEnd": "2027-04-09",
@@ -2885,8 +2885,8 @@
     "rounds": [
      {
       "deadline": "2026-10-16",
-      "noti": "2026-11-20",
-      "tz": "EST"
+      "tz": "EST",
+      "noti": "2026-11-20"
      }
     ]
    }
@@ -2895,7 +2895,7 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/dates/saner-2027",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [
      "Mon 21 Sep 2026 Research Track Abstract submission (mandatory)",
      "Fri 25 Sep 2026 Research Track Paper submission",
@@ -3320,7 +3320,7 @@
    {
     "year": 2027,
     "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Baltimore, MD, USA",
     "eventStart": "2027-07-07",
     "eventEnd": "2027-07-09",
@@ -3368,7 +3368,7 @@
    {
     "year": 2027,
     "url": "https://pakdd2027.org/pages/dates",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Wellington, New Zealand",
     "eventStart": "2027-06-29",
     "eventEnd": "2027-07-02",
@@ -3392,7 +3392,7 @@
    {
     "year": 2027,
     "url": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Huntington Beach, CA, USA",
     "eventStart": "2027-06-13",
     "eventEnd": "2027-06-18",
@@ -3463,16 +3463,35 @@
    },
    {
     "year": 2028,
-    "url": "https://2028.sigmod.org/",
-    "checkedAt": "2026-12-13",
+    "url": "https://2028.sigmod.org/calls/dates/",
+    "checkedAt": "2026-12-14",
     "place": "Seoul, South Korea",
     "eventStart": "2028-06-17",
     "eventEnd": "2028-06-23",
     "evidence": [
-     "Welcome to the home of the 2028 ACM SIGMOD/PODS Conference, to be held in Seoul, Korea, on June 17–23, 2028.",
-     "Deadlines for other tracks will be announced soon."
+     "All deadlines are 11:59 PM AoE (Anywhere on Earth).",
+     "PODS research papers | Abstract submission | May 26, 2027 | Dec 1, 2027",
+     "Full paper submission | Jun 2, 2027 | Dec 8, 2027",
+     "Initial notification | Aug 11, 2027 | Feb 9, 2028",
+     "Final notification | Sep 1, 2027 | Mar 1, 2028",
+     "Welcome to the home of the 2028 ACM SIGMOD/PODS Conference, to be held in Seoul, Korea, on June 17–23, 2028."
     ],
-    "rounds": []
+    "rounds": [
+     {
+      "abstract": "2027-05-26",
+      "deadline": "2027-06-02",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-08-11"
+     },
+     {
+      "abstract": "2027-12-01",
+      "deadline": "2027-12-08",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2028-02-09"
+     }
+    ]
    }
   ],
   "sigmetrics": [
@@ -3853,7 +3872,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
@@ -4025,7 +4044,7 @@
    {
     "year": 2027,
     "url": "https://noms2027.ieee-noms.org/authors/call-technical-session-paper",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Montreal, QC, Canada",
     "eventStart": "2027-05-10",
     "eventEnd": "2027-05-14",
@@ -4046,7 +4065,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
