@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T10:48:10.051Z",
+ "generatedAt": "2026-12-13T08:56:17.048Z",
  "ccfddl": {
   "AI/aaai": {
    "title": "AAAI",
@@ -4412,6 +4412,22 @@
        "comment": ""
       }
      ]
+    },
+    {
+     "year": 2027,
+     "link": "https://www.prcv.cn/",
+     "place": "Dunhuang, China",
+     "date": "October 15-17, 2027",
+     "timezone": "UTC+8",
+     "rounds": [
+      {
+       "abstract": "",
+       "deadline": "2027-06-10",
+       "time": "23:59",
+       "noti": "2027-08-01",
+       "comment": ""
+      }
+     ]
     }
    ]
   },
@@ -4829,6 +4845,22 @@
        "deadline": "2026-03-31",
        "time": "23:59",
        "noti": "2026-07-15",
+       "comment": ""
+      }
+     ]
+    },
+    {
+     "year": 2027,
+     "link": "https://ieeevis.org/year/2027/welcome/",
+     "place": "Chicago, Illinois, USA",
+     "date": "November 7-12, 2027",
+     "timezone": "AoE",
+     "rounds": [
+      {
+       "abstract": "2027-03-21",
+       "deadline": "2027-03-31",
+       "time": "23:59",
+       "noti": "2027-07-15",
        "comment": ""
       }
      ]
@@ -7421,7 +7453,7 @@
      "year": 2027,
      "link": "https://sstdconf27.github.io/",
      "place": "Raleigh, North Carolina, USA",
-     "date": "TBD",
+     "date": "September 1-3, 2027",
      "timezone": "AoE",
      "rounds": [
       {
