@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13",
+ "updatedAt": "2026-12-14",
  "confs": {
   "icml": [
    {
@@ -151,7 +151,7 @@
    {
     "year": 2027,
     "url": "https://2027.aclweb.org/calls/main/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Kyoto, Japan",
     "eventStart": "2027-08-17",
     "eventEnd": "2027-08-22",
@@ -194,7 +194,7 @@
    {
     "year": 2027,
     "url": "https://2027.coling-iccl.org/calls/main_conference_papers/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Macau",
     "eventStart": "2027-05-09",
     "eventEnd": "2027-05-14",
@@ -409,7 +409,7 @@
    {
     "year": 2027,
     "url": "https://conferences.sigcomm.org/co-next/2027/#!/cfp",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Rio de Janeiro, Brazil",
     "eventStart": "2027-12-06",
     "eventEnd": "2027-12-09",
@@ -489,7 +489,7 @@
    {
     "year": 2027,
     "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Hanoi, Vietnam",
     "eventStart": "2027-05-03",
     "eventEnd": "2027-05-07",
@@ -571,7 +571,7 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/dates/ase-2027",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "El Paso, TX, USA",
     "eventStart": "2027-10-24",
     "eventEnd": "2027-10-28",
@@ -819,7 +819,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
@@ -1041,7 +1041,7 @@
    {
     "year": 2027,
     "url": "https://github.com/ACM-CCS-2027/CfP/blob/main/CfP.md",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Atlanta, GA, USA",
     "eventStart": "2027-10-11",
     "eventEnd": "2027-10-15",
@@ -1115,7 +1115,7 @@
    {
     "year": 2027,
     "url": "https://services.conferences.computer.org/2027/cloud/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [
      "Our site is coming soon"
     ],
@@ -1145,7 +1145,7 @@
    {
     "year": 2027,
     "url": "https://clustercomp.org/2027/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Rennes, France",
     "eventStart": "2027-09-21",
     "eventEnd": "2027-09-24",
@@ -1182,7 +1182,7 @@
    {
     "year": 2027,
     "url": "https://www.disc-conference.org/wp/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Lisbon, Portugal",
     "evidence": [
      "DISC 2027 will be held in Lisbon, Portugal. More details will follow soon."
@@ -2226,7 +2226,7 @@
    {
     "year": 2027,
     "url": "https://aaai.org/conference/aaai/aaai-27/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Montreal, QC, Canada",
     "eventStart": "2027-02-16",
     "eventEnd": "2027-02-23",
@@ -2253,7 +2253,7 @@
    {
     "year": 2027,
     "url": "https://virtual.aistats.org/Conferences/2027",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Montreal, QC, Canada",
     "eventStart": "2027-05-03",
     "eventEnd": "2027-05-06",
@@ -2267,8 +2267,8 @@
      {
       "abstract": "2026-09-29",
       "deadline": "2026-10-06",
-      "noti": "2027-01-20",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-01-20"
      }
     ]
    }
@@ -2277,7 +2277,7 @@
    {
     "year": 2027,
     "url": "https://www.asplos-conference.org/asplos2027/cfp/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Heraklion, Greece",
     "evidence": [
      "All dates are expressed as AoE (Anywhere on Earth).",
@@ -2290,13 +2290,13 @@
     "rounds": [
      {
       "deadline": "2026-04-15",
-      "noti": "2026-07-27",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2026-07-27"
      },
      {
       "deadline": "2026-09-09",
-      "noti": "2026-12-21",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2026-12-21"
      }
     ]
    }
@@ -2305,7 +2305,7 @@
    {
     "year": 2027,
     "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Seattle, WA, USA",
     "eventStart": "2027-06-20",
     "eventEnd": "2027-06-24",
@@ -2319,8 +2319,8 @@
      {
       "abstract": "2026-11-10",
       "deadline": "2026-11-16",
-      "noti": "2027-02-25",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-02-25"
      }
     ]
    }
@@ -2329,7 +2329,7 @@
    {
     "year": 2027,
     "url": "https://dasfaa2027.github.io/CallforResearchTrack/list.htm",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Shenyang, China",
     "eventStart": "2027-05-27",
     "eventEnd": "2027-05-30",
@@ -2353,7 +2353,7 @@
    {
     "year": 2027,
     "url": "https://dsn2027-berlin.github.io/important-dates/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Berlin, Germany",
     "eventStart": "2027-06-22",
     "eventEnd": "2027-06-25",
@@ -2369,15 +2369,15 @@
      {
       "abstract": "2026-11-25",
       "deadline": "2026-12-02",
-      "noti": "2027-03-18",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-03-18"
      }
     ]
    },
    {
     "year": 2028,
     "url": "https://dsn2028.github.io/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [
      "Website under construction."
     ],
@@ -3007,7 +3007,7 @@
    {
     "year": 2027,
     "url": "https://asiaccs2027.cityu.edu.mo/call-for-papers/index.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Macau",
     "eventStart": "2027-07-12",
     "eventEnd": "2027-07-16",
@@ -3539,7 +3539,7 @@
    {
     "year": 2027,
     "url": "https://www.ieee-security.org/TC/CSF2027/cfp.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Tokyo, Japan",
     "eventStart": "2027-09-13",
     "eventEnd": "2027-09-17",
@@ -3557,18 +3557,18 @@
     "rounds": [
      {
       "deadline": "2026-08-03",
-      "noti": "2026-10-07",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2026-10-07"
      },
      {
       "deadline": "2026-10-15",
-      "noti": "2026-12-14",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2026-12-14"
      },
      {
       "deadline": "2027-01-28",
-      "noti": "2027-04-05",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-04-05"
      }
     ]
    },
@@ -3769,9 +3769,12 @@
   "cikm": [
    {
     "year": 2027,
-    "url": "",
-    "checkedAt": "2026-12-10",
-    "evidence": [],
+    "url": "https://conferences.cs.umbc.edu/cikm/",
+    "checkedAt": "2026-12-14",
+    "place": "Sydney, Australia",
+    "evidence": [
+     "CIKM 2027 will be held in Sydney, Australia"
+    ],
     "rounds": []
    },
    {
@@ -4059,7 +4062,7 @@
    {
     "year": 2027,
     "url": "https://atc.sigops.org/2027/call-for-papers/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Rennes, France",
     "eventStart": "2027-06-28",
     "eventEnd": "2027-07-01",
