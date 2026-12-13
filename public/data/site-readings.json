@@ -57,7 +57,7 @@
    {
     "year": 2027,
     "url": "https://conferences.sigcomm.org/imc/2027/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Atlanta, GA, USA",
     "eventStart": "2027-10-25",
     "eventEnd": "2027-10-29",
@@ -513,7 +513,7 @@
    {
     "year": 2027,
     "url": "https://klab-ai3.github.io/ics2027/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Atlanta, GA, USA",
     "eventStart": "2027-06-05",
     "eventEnd": "2027-06-08",
@@ -581,12 +581,14 @@
      "Wed 19 May 2027 | Research Papers | Early rejection notification",
      "Thu 10 Jun 2027 | Research Papers | Initial notification",
      "Tue 27 Jul 2027 | Research Papers | Major revision final notification",
-     "ASE 2027 will take place from October 24 to October 28, 2027, at the El Paso Convention Center, in Texas, USA."
+     "ASE 2027 will take place from October 24 to October 28, 2027, at the El Paso Convention Center, in Texas, USA.",
+     "Important Dates AoE (UTC-12h)"
     ],
     "rounds": [
      {
       "abstract": "2027-03-04",
       "deadline": "2027-03-10",
+      "tz": "AoE",
       "noti": "2027-06-10"
      }
     ]
@@ -702,7 +704,7 @@
    {
     "year": 2027,
     "url": "https://ispass.org/2027/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "New York, NY, USA",
     "eventStart": "2027-05-09",
     "eventEnd": "2027-05-11",
@@ -717,8 +719,8 @@
      {
       "abstract": "2026-12-11",
       "deadline": "2026-12-18",
-      "noti": "2027-03-08",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-03-08"
      }
     ]
    },
@@ -751,7 +753,7 @@
    {
     "year": 2027,
     "url": "https://middleware-conf.github.io/2027/call-for-papers/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Kyoto, Japan",
     "eventStart": "2027-12-13",
     "eventEnd": "2027-12-17",
@@ -782,7 +784,7 @@
    {
     "year": 2026,
     "url": "https://middleware-conf.github.io/2026/calls/call-for-research-papers/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Tarragona, Spain",
     "eventStart": "2026-12-14",
     "eventEnd": "2026-12-18",
@@ -1357,7 +1359,7 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Dublin, Ireland",
     "eventStart": "2027-04-25",
     "eventEnd": "2027-05-01",
@@ -1382,14 +1384,27 @@
    },
    {
     "year": 2028,
-    "url": "https://conf.researchr.org/home/icse-2028",
-    "checkedAt": "2026-12-13",
+    "url": "https://conf.researchr.org/track/icse-2028/icse-2028-papers",
+    "checkedAt": "2026-12-14",
     "eventStart": "2028-04-29",
     "eventEnd": "2028-05-07",
     "evidence": [
+     "(Mandatory) Abstract: June 23, 2027",
+     "Submission: June 30, 2027",
+     "Notification: October 22, 2027",
+     "Final decision (of major revision papers): December 20, 2027",
+     "All dates are 23:59:59 AoE (UTC-12h).",
      "The 50th edition of ICSE will be held in Hawaii, USA, at the beautiful Hilton Waikoloa Village resort. Conference events will run from April 29 to May 7, 2028, with the main conference on May 3-5, 2028."
     ],
-    "rounds": []
+    "rounds": [
+     {
+      "abstract": "2027-06-23",
+      "deadline": "2027-06-30",
+      "time": "23:59",
+      "tz": "AoE",
+      "noti": "2027-10-22"
+     }
+    ]
    }
   ],
   "icpp": [
@@ -1435,7 +1450,7 @@
    {
     "year": 2027,
     "url": "https://services.conferences.computer.org/2027/icws-2027/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [
      "Our site is coming soon"
     ],
@@ -1500,7 +1515,7 @@
    {
     "year": 2027,
     "url": "https://ieeevis.org/year/2027/info/call-participation/call-for-participation/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Chicago, IL, USA",
     "eventStart": "2027-11-07",
     "eventEnd": "2027-11-12",
@@ -1553,7 +1568,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
@@ -1586,7 +1601,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
@@ -2564,7 +2579,7 @@
    {
     "year": 2027,
     "url": "https://www.ipdps.org/ipdps2027/2027-call-for-papers.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Seattle, WA, USA",
     "eventStart": "2027-06-01",
     "eventEnd": "2027-06-05",
@@ -2590,7 +2605,7 @@
    {
     "year": 2027,
     "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "San Jose, CA, USA",
     "eventStart": "2027-08-01",
     "eventEnd": "2027-08-05",
@@ -2655,7 +2670,7 @@
    {
     "year": 2027,
     "url": "https://www.sigmobile.org/mobicom/2027/cfp.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [
      "Abstract Registration August 26, 2026 23:59 AoE",
      "Paper Submission September 2, 2026 23:59 AoE",
@@ -2716,7 +2731,7 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/dates/msr-2027",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Dublin, Ireland",
     "eventStart": "2027-04-26",
     "eventEnd": "2027-04-27",
@@ -3118,7 +3133,7 @@
    {
     "year": 2027,
     "url": "https://ifipsec.org/cfp.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Linköping, Sweden",
     "eventStart": "2027-06-14",
     "eventEnd": "2027-06-16",
@@ -3131,8 +3146,8 @@
     "rounds": [
      {
       "deadline": "2026-12-15",
-      "noti": "2027-02-18",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-02-18"
      }
     ]
    },
@@ -3163,7 +3178,7 @@
    {
     "year": 2027,
     "url": "https://2027.ijcai.org/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Kyoto, Japan",
     "eventStart": "2027-08-07",
     "eventEnd": "2027-08-13",
@@ -3211,17 +3226,19 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/dates/issta-2027",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [
      "Fri 8 Jan 2027 | Research Papers | Mandatory Abstract submission",
      "Mon 11 Jan 2027 | Research Papers | Full paper submission",
      "Tue 20 Apr 2027 | Research Papers | Initial Notification (Including Early Reject)",
-     "Thu 17 Jun 2027 | Research Papers | Final Notification"
+     "Thu 17 Jun 2027 | Research Papers | Final Notification",
+     "Important Dates AoE (UTC-12h)"
     ],
     "rounds": [
      {
       "abstract": "2027-01-08",
       "deadline": "2027-01-11",
+      "tz": "AoE",
       "noti": "2027-04-20"
      }
     ]
@@ -3252,7 +3269,7 @@
    {
     "year": 2027,
     "url": "https://www.sigmobile.org/mobisys/2027/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Ho Chi Minh City, Vietnam",
     "evidence": [
      "Abstract Registration November 27, 2026 23:59 AoE",
@@ -3806,7 +3823,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
@@ -3866,7 +3883,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
@@ -3982,7 +3999,7 @@
    {
     "year": 2027,
     "url": "https://infocom2027.ieee-infocom.org/call-papers",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Honolulu, HI, USA",
     "eventStart": "2027-05-24",
     "eventEnd": "2027-05-27",
