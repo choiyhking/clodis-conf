@@ -123,7 +123,7 @@
    {
     "year": 2027,
     "url": "https://www2027.thewebconf.org/important-dates/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Dublin, Ireland",
     "eventStart": "2027-05-10",
     "eventEnd": "2027-05-14",
@@ -306,7 +306,7 @@
    {
     "year": 2028,
     "url": "https://2028.sigmod.org/calls/dates/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Seoul, South Korea",
     "eventStart": "2028-06-17",
     "eventEnd": "2028-06-23",
@@ -352,7 +352,7 @@
    {
     "year": 2027,
     "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Huntington Beach, CA, USA",
     "eventStart": "2027-06-13",
     "eventEnd": "2027-06-18",
@@ -852,7 +852,7 @@
    {
     "year": 2027,
     "url": "https://www.vldb.org/2027/important-dates.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Athens, Greece",
     "eventStart": "2027-08-23",
     "eventEnd": "2027-08-27",
@@ -1037,6 +1037,19 @@
       "noti": "2026-04-15"
      }
     ]
+   },
+   {
+    "year": 2028,
+    "url": "https://www.vldb.org/2028/",
+    "checkedAt": "2026-12-14",
+    "place": "Marrakech, Morocco",
+    "eventStart": "2028-08-28",
+    "eventEnd": "2028-09-01",
+    "evidence": [
+     "The VLDB 2028 conference will take place from Aug 28th to Sep 1st, 2028 in Marrakech, Morocco.",
+     "This page is under construction. Information for VLDB 2028 will be available soon."
+    ],
+    "rounds": []
    }
   ],
   "ccs": [
@@ -1711,7 +1724,7 @@
    {
     "year": 2027,
     "url": "https://acm-ieee-sec.org/2027/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "eventStart": "2027-12-07",
     "eventEnd": "2027-12-10",
     "evidence": [
@@ -1876,7 +1889,7 @@
    {
     "year": 2027,
     "url": "https://www.sosp.org/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Vancouver, BC, Canada",
     "eventStart": "2027-11-30",
     "eventEnd": "2027-12-03",
@@ -1913,7 +1926,7 @@
    {
     "year": 2027,
     "url": "https://srds-conference.org/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Neuchâtel, Switzerland",
     "eventStart": "2027-09-13",
     "eventEnd": "2027-09-17",
@@ -1953,7 +1966,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
@@ -2914,7 +2927,7 @@
    {
     "year": 2027,
     "url": "https://sensys.acm.org/2027/cfp.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Boulder, CO, USA",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
@@ -2951,7 +2964,7 @@
    {
     "year": 2027,
     "url": "https://wsdm-conference.org/2027/cffp.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Hong Kong",
     "eventStart": "2027-02-15",
     "eventEnd": "2027-02-19",
@@ -2978,7 +2991,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "evidence": [],
     "rounds": []
    },
@@ -3498,7 +3511,7 @@
    {
     "year": 2027,
     "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Atlanta, GA, USA",
     "eventStart": "2027-06-07",
     "eventEnd": "2027-06-10",
@@ -3689,7 +3702,7 @@
    {
     "year": 2027,
     "url": "https://sigir2027.org/pages/submit-full.html",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "San Jose, CA, USA",
     "eventStart": "2027-07-19",
     "eventEnd": "2027-07-24",
@@ -3704,8 +3717,8 @@
      {
       "abstract": "2027-01-14",
       "deadline": "2027-01-21",
-      "noti": "2027-04-05",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-04-05"
      }
     ]
    },
@@ -3736,7 +3749,7 @@
    {
     "year": 2027,
     "url": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Denver, CO, USA",
     "eventStart": "2027-08-11",
     "eventEnd": "2027-08-13",
@@ -3756,14 +3769,14 @@
      {
       "abstract": "2026-08-18",
       "deadline": "2026-08-25",
-      "noti": "2026-12-03",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2026-12-03"
      },
      {
       "abstract": "2027-01-19",
       "deadline": "2027-01-26",
-      "noti": "2027-05-06",
-      "tz": "AoE"
+      "tz": "AoE",
+      "noti": "2027-05-06"
      }
     ]
    },
@@ -3975,7 +3988,7 @@
    {
     "year": 2027,
     "url": "https://secon2027.ieee-secon.org/",
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-14",
     "place": "Lisbon, Portugal",
     "eventStart": "2027-05-05",
     "eventEnd": "2027-05-07",
