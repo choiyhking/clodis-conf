@@ -84,7 +84,7 @@ export default function App() {
           )}
           {guest && !session && (
             <div className="guest-box">
-              <p className="muted">You are viewing the public deadlines. Lab members can sign in for more.</p>
+              <p className="muted"><b>Public view.</b> Lab members can sign in for more.</p>
               {google && <button className="primary" onClick={signInGoogle}>Sign in with Google</button>}
             </div>
           )}
