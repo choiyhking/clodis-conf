@@ -606,7 +606,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
         </div>
         {data.members.some(ownsConfs) ? (
           // Shared out among the students by the site: shown, not chosen
-          <Field label="Owner (automatic)"><input value={c.owner || 'Assigned automatically'} readOnly disabled /></Field>
+          <Field label="Owner"><input value={c.owner || 'Assigned automatically'} readOnly disabled /></Field>
         ) : (
           <Field label="Owner">
             <select value={c.owner} onChange={(e) => set('owner', e.target.value)}>
