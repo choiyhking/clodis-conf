@@ -20,9 +20,9 @@ const rankChip = (v: string) => {
 const STATUS_OPTIONS: FilterOption[] = [
   { value: 'verified', label: 'Verified' },
   { value: 'auto', label: 'Auto' },
+  { value: 'changed', label: 'Changed' },
   { value: 'estimated', label: 'Estimated' },
   { value: 'added', label: 'Not tracked' },
-  { value: 'changed', label: 'Changed' },
 ]
 const PAST_DAYS = 365 // "Show past" goes back one year; older rows stay in the data but off the table
 
