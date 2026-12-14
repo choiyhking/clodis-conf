@@ -25,6 +25,8 @@ const writeLocal = (x: Record<string, SignIn>) => localStorage.setItem(LS_SIGNIN
 const LS_DEMO_ROLES = 'labconf:demo-roles'
 
 type Draft = { name: string; role: Role; email: string }
+/** The roles in the order the lists use: Unassigned just before Alumni, which comes last. */
+const ACTIVE_ROLES = ROLES.filter((r) => r !== 'Alumni')
 /** One member's line in the Admin area. What is typed stays on the page until the one Save button is pressed. */
 function MemberRow({ m, d, withEmail, changed, onChange, onEnter, children }: { m: Member; d: Draft; withEmail: boolean; changed: boolean; onChange: (d: Draft) => void; onEnter: () => void; children: ReactNode }) {
   const enter = (e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') onEnter() }
@@ -32,7 +34,7 @@ function MemberRow({ m, d, withEmail, changed, onChange, onEnter, children }: { 
     <li className={changed ? 'changed' : ''}>
       <input className="m-name" value={d.name} aria-label="Name" onChange={(e) => onChange({ ...d, name: e.target.value })} onKeyDown={enter} />
       <select value={d.role} onChange={(e) => onChange({ ...d, role: e.target.value as Role })} aria-label="Role">
-        {ROLES.map((r) => <option key={r}>{r}</option>)}<option value="">Unassigned</option>
+        {ACTIVE_ROLES.map((r) => <option key={r}>{r}</option>)}<option value="">Unassigned</option><option>Alumni</option>
       </select>
       {withEmail && <input type="email" value={d.email} aria-label={`E-mail of ${m.name}`} onChange={(e) => onChange({ ...d, email: e.target.value })} onKeyDown={enter} />}
       {children}
@@ -318,7 +320,7 @@ export default function Lab() {
               ))}
               <li className={'new' + (canAdd ? ' changed' : '')}>
                 <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveAll()} aria-label="New member name" />
-                <select className={role ? '' : 'unset'} value={role} onChange={(e) => setRole(e.target.value as Role | 'none')} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}<option value="none">Unassigned</option></select>
+                <select className={role ? '' : 'unset'} value={role} onChange={(e) => setRole(e.target.value as Role | 'none')} aria-label="Role"><option value="" hidden>Role</option>{ACTIVE_ROLES.map((r) => <option key={r}>{r}</option>)}<option value="none">Unassigned</option><option>Alumni</option></select>
                 {withEmail && <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveAll()} placeholder="E-mail" aria-label="E-mail of the new member" />}
               </li>
             </ul>
