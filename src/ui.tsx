@@ -836,7 +836,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
     <Modal title={isNew ? 'New paper' : `Paper: ${paper.title}`} heading={isNew ? undefined : <><span className="h-conf">{paper.title || 'Untitled'}</span><span className="h-sub">Paper</span></>} onClose={onClose} wide>
       <div className="grid">
         <Field label="Title*" span>
-          <input value={p.title} onChange={(e) => set('title', e.target.value)} autoFocus={isNew} placeholder="e.g., LLM-seccomp" />
+          <input value={p.title} onChange={(e) => set('title', e.target.value)} autoFocus={isNew} />
         </Field>
         <Field label="Research topic" span>
           {newTopic || topics.length === 0 ? (
