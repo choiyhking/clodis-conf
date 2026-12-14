@@ -82,6 +82,7 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   const rev1 = pick((r) => inReview(r) && /^\d+\/\d+$/.test(r.round)) ?? pick(inReview, ['eurosys', 'conext', 'asplos'])
   const rev2 = pick(inReview, ['fast', 'nsdi', 'www'])
   const rev3 = pick(inReview, ['sigmetrics', 'icde', 'infocom'])
+  const rev4 = pick(inReview, ['vldb', 'mobicom', 'sensys'])
   // The acceptance that came in last, with the conference itself still ahead: its camera-ready is not due yet
   const fresh = [...rows].filter((r) => decided(r) && (!r.event || r.event > addDays(today, 40))).sort((a, b) => b.noti.localeCompare(a.noti))[0]
   const won1 = (fresh && pick((r) => r === fresh)) ?? pick(decided, ['socc', 'ccs', 'imc'])
@@ -96,6 +97,10 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   const auditTry1 = before(auditTry2) // …and the first
   const crawlTry = before(rev2)
   const driftTry = before(won2)
+  // Flaky test root causes: each try sent only after the one before came back, so the attempts never overlap
+  const flakyTry2 = before(lost3)
+  const flakyTry1 = before(flakyTry2)
+  const rolloutTry = before(rev4) // Firmware update rollouts: rejected once, now in revision elsewhere
 
   type Draft = Omit<Paper, 'id' | 'link' | 'note' | 'links'> & { note?: string; links?: string[] }
   const drafts: Draft[] = [
@@ -138,6 +143,11 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
     // In revision: its own dates, the conference's are not touched
     { title: 'Burst-aware autoscaling', group: 'Resource monitoring', members: who(3, 5), start: addDays(today, -140), status: 'submitted', target: rev3 ? target(rev3) : null, history: [],
       revision: true, revisionOn: addDays(today, -18), revisionDue: addDays(today, 24), resultDue: addDays(today, 66), note: 'Major revision: one more workload and a cost model.' },
+    // In revision after an earlier rejection: the earlier attempt shows as a Previous submission before it
+    { title: 'Firmware update rollouts', group: 'IoT & edge', members: who(6, 2), start: addDays(today, -320), status: 'submitted',
+      target: rev4 ? target(rev4) : other('IEEE TMC', addDays(today, -100), addDays(today, 80)), history: past(rolloutTry, 'rejected'),
+      revision: true, revisionOn: addDays(today, -9), revisionDue: addDays(today, 31), resultDue: addDays(today, 80),
+      note: 'Rejected once, then a major revision here: add the staged-rollout experiment.' },
     // A journal: submitted, with the result date the authors typed
     { title: 'Survey of container escape defences', group: 'Container security', members: withProf(who(2, 3)), start: addDays(today, -330), status: 'submitted',
       target: other('IEEE TDSC', addDays(today, -75), addDays(today, 50)), history: [], links: [link('overleaf', 'escape-survey')] },
@@ -157,11 +167,8 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
       note: 'Just came back. Pick the next venue.' },
     { title: 'GPU sharing fairness', group: 'Resource monitoring', members: who(5, 6), start: addDays(today, -210), status: 'rejected', target: lost2 ? target(lost2) : null, history: past(lost2, 'rejected') },
     { title: 'Flaky test root causes', group: 'Log analysis', members: who(0, 2, 4), start: addDays(today, -600), status: 'rejected', target: lost3 ? target(lost3) : null,
-      history: [
-        { label: 'ICSE 2026', deadline: addDays(today, -480), result: 'rejected', date: addDays(today, -400) },
-        { label: 'FSE 2026', deadline: addDays(today, -350), result: 'rejected', date: addDays(today, -270) },
-        ...past(lost3, 'rejected'),
-      ], note: 'Three rejections. Decide whether to split it into two papers.' },
+      history: [...past(flakyTry1, 'rejected'), ...past(flakyTry2, 'rejected'), ...past(lost3, 'rejected')],
+      note: 'Rejected again. Decide whether to split it into two papers.' },
   ]
   // Work starts well before the first submission, whatever the real dates turned out to be: a paper that was
   // submitted always shows a stretch of writing first.
