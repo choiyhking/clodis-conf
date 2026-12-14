@@ -300,7 +300,7 @@ export default function Lab() {
               {(changedMembers.length > 0 || typedNew) && <button onClick={() => { setDrafts({}); clearNew() }}>Cancel</button>}
               <button className="primary" disabled={!toSave} onClick={saveAll}>Save{toSave > 0 ? ` (${toSave})` : ''}</button>
             </>}>
-              {withEmail ? 'Each member signs in with Google using this e-mail. Clear it to remove access.' : 'Members and their roles.'}
+              {withEmail ? 'Only admins can edit this list. Members sign in with Google using the e-mail here.' : 'Members and their roles.'}
               {local && <span className="set-msg"> Local mode: this list is a rehearsal kept in this browser. Nobody can sign in with it.</span>}
               {withEmail && !local && !google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
             </Row>
