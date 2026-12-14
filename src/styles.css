@@ -1009,7 +1009,7 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .guest-box button:not(.link):not(.ghost) { width: 100%; justify-content: center; }
 .lab-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 12.5px; }
 div.me { padding: 7px 6px 7px 10px; background: var(--surface); }
-div.me .ghost { flex: none; width: 28px; height: 28px; padding: 0; color: var(--faint); }
+div.me .ghost { flex: none; width: 28px; height: 28px; padding: 0; justify-content: center; color: var(--faint); }
 div.me .ghost:hover { color: var(--text); }
 
 /* detail panel: collected dates beyond the three of the table */
