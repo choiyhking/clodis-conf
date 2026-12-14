@@ -293,6 +293,19 @@ test('each Research board column puts what needs attention first, papers without
   assert.deepEqual(order([P('old', { history: H('2025-06-01') }), P('new', { history: H('2026-11-01') }), P('z')], 'rejected'), ['new', 'old', 'z'])
   assert.deepEqual(order([P('b', { start: '2026-01-01' }), P('a', { start: '2026-01-01' })], 'research'), ['a', 'b'])
 })
+test('a conference on the grade list finds its ccfddl entry, however the two lists write it', () => {
+  const read = (f) => JSON.parse(fs.readFileSync(path.join('public', 'data', f), 'utf8'))
+  const catalog = Object.entries(read('ccfddl.json').ccfddl).map(([key, v]) => ({ key, title: v.title, name: v.name ?? '' }))
+  const grades = read('grades.json')
+  const of = (id) => L.ccfddlOfGrade(grades.find((g) => g.id === id), catalog)
+  assert.equal(of('cloud'), 'MX/cloud') // ccfddl writes it "Cloud"
+  assert.equal(of('cgo'), 'DS/cgo') // "IEEE/ACM CGO"
+  assert.equal(of('kdd'), 'DB/sigkdd') // "SIGKDD"
+  assert.equal(of('fse'), 'SE/fse') // two FSEs: the one of this name
+  assert.equal(of('fast-software-encryption'), 'SC/fse')
+  assert.equal(of('sac'), '') // ccfddl's SAC is another conference
+  assert.equal(L.idOf('S&P'), 'snp')
+})
 test('a side track added by hand reads Not tracked, whatever it is stored as', () => {
   assert.deepEqual([{ status: 'verified', added: true }, { status: 'verified' }, { status: 'estimated' }].map(L.statusLabel), ['Not tracked', 'Verified', 'Estimated'])
 })

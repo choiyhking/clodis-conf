@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import {
   PAPER_STATUS, aimsAt, autoSig, blankRow, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel, rowOfTarget, sameRound, targetOf,
   settleStatus, siteUrl, sortMembers, statusLabel, timeLeft, toKST, uid, addDays, todayStr,
- AREAS, areaName, ownsConfs } from './logic'
+ AREAS, areaName, ownsConfs, idOf, ccfddlOfGrade } from './logic'
 import { useStore } from './store'
 import type { Conf, Deadline, Paper, PaperStatus, PaperTarget, Row } from './types'
 
@@ -482,44 +482,47 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   const { save, remove, data, auto, today } = useStore()
   const [first, setFirst] = useState<Row | null>(null)
   const [c, setC] = useState<Conf>(() => conf ?? { id: '', acronym: '', name: '', area: '', kiise: '', bk: null, blind: '', owner: '', ccfddl: '' })
-  // Every conference on the KIISE and BK lists, by id: picking one fills in its name, grades and area.
-  const [known, setKnown] = useState<Record<string, Pick<Conf, 'name' | 'kiise' | 'bk' | 'area'>>>({})
+  // Every conference on the KIISE and BK lists: picking one fills in its name, grades and area.
+  const [grades, setGrades] = useState<Conf[]>([])
   useEffect(() => {
     fetch('./data/grades.json')
       .then((r) => r.json())
-      .then((list: Conf[]) => setKnown(Object.fromEntries(list.map((x) => [x.id, x]))))
+      .then((list: Conf[]) => setGrades(list))
       .catch(() => {})
   }, [])
   const set = <K extends keyof Conf>(k: K, v: Conf[K]) => setC((p) => ({ ...p, [k]: v }))
-  // The id a conference is stored under: its acronym in lower case, letters and digits of any script kept
-  // ("S&P" → "snp", "한국학회" stays as it is), anything else a hyphen.
-  const slug = (s: string) => s.toLowerCase().replace(/&/g, 'n').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
+  const slug = idOf
 
   // The KIISE sub-fields, then anything else already in use.
   const areas = useMemo(() => [...new Set([...Object.keys(AREAS), ...data.conferences.map((x) => x.area).filter(Boolean).sort()])], [data.conferences])
 
-  // Conferences the collector already knows. Picking one links it, so its dates arrive on their own.
-  const catalog = useMemo(() => Object.entries(auto?.ccfddl ?? {}).map(([key, v]) => ({ key, title: v.title, name: v.name ?? '' })), [auto])
-  type Known = (typeof catalog)[number]
+  // The conferences one can pick. Those on the grade list come first, as that list writes them ("CLOUD", not
+  // ccfddl's "Cloud"), each linked behind the scenes to its ccfddl entry so its dates arrive on their own; then
+  // the conferences only ccfddl has, which have no grade.
+  const known = useMemo(() => {
+    const catalog = Object.entries(auto?.ccfddl ?? {}).map(([key, v]) => ({ key, title: v.title, name: v.name ?? '' }))
+    const graded = grades.map((g) => ({ key: 'g:' + g.id, acronym: g.acronym, name: g.name, grade: g as Conf | undefined, ccfddl: ccfddlOfGrade(g, catalog) }))
+    const taken = new Set(graded.map((x) => x.ccfddl))
+    const rest = catalog.filter((x) => !taken.has(x.key)).map((x) => ({ key: 'c:' + x.key, acronym: x.title, name: x.name, grade: undefined as Conf | undefined, ccfddl: x.key }))
+    return [...graded, ...rest]
+  }, [auto, grades])
+  type Known = (typeof known)[number]
   const q = c.acronym.trim().toLowerCase()
-  const linked = catalog.find((x) => x.key === c.ccfddl)
-  const sameTitle = (x: Known) => catalog.filter((y) => y.title.toLowerCase() === x.title.toLowerCase())
-  // Offered until one is clicked. An acronym typed out in full links by itself, and the others stay on offer ("ICS", "ICSE").
+  const [cur, setCur] = useState<Known | undefined>(undefined)
+  const linked = !conf ? cur : undefined
+  // Offered until one is clicked, or until the acronym typed out in full links one by itself ("cloud" is CLOUD,
+  // and CSCloud is not offered over it). One more letter opens the list again ("ICS", then "ICSE").
   const [picked, setPicked] = useState(false)
-  const matches = !conf && q.length >= 2 && !picked ? catalog.filter((x) => x.key !== c.ccfddl && x.title.toLowerCase().includes(q)).slice(0, 6) : []
+  const whole = !!cur && cur.acronym.toLowerCase() === q
+  const matches = !conf && q.length >= 2 && !picked && !whole ? known.filter((x) => x.key !== cur?.key && x.acronym.toLowerCase().includes(q)).slice(0, 6) : []
   // Already tracked: under the same id, or as the same collected conference under another one ("vis" and "IEEE VIS").
-  const dup = !conf && !!q && data.conferences.some((x) => x.id === slug(c.acronym) || (!!c.ccfddl && x.ccfddl === c.ccfddl))
-
-  // The grade list knows a conference by its bare acronym: "IEEE/ACM CGO" is its "cgo". Only a society's name is
-  // taken off the front ("ASP-DAC" is not "DAC"), and of two conferences with one acronym only the one of that name.
-  const gradeOf = (x: Known) => {
-    const g = known[slug(x.title)] ?? known[slug(x.title.replace(/^(IEEE\/ACM|ACM\/IEEE|ACM|IEEE)\s+/i, ''))]
-    return g && (sameTitle(x).length === 1 || g.name.toLowerCase() === x.name.toLowerCase()) ? g : undefined
-  }
-  // The conference a typed acronym names: the only collected one with exactly that title.
+  const tracked = !conf && !!q ? data.conferences.find((x) => x.id === slug(c.acronym) || (!!c.ccfddl && x.ccfddl === c.ccfddl)) : undefined
+  const dup = !!tracked
+  // The conference a typed acronym names: the only one with exactly that acronym, the graded one if there are two (SAC).
   const exact = (s: string) => {
-    const same = catalog.filter((x) => x.title.toLowerCase() === s.trim().toLowerCase())
-    return same.length === 1 ? same[0] : undefined
+    const same = known.filter((x) => x.acronym.toLowerCase() === s.trim().toLowerCase())
+    const graded = same.filter((x) => x.grade)
+    return graded.length === 1 ? graded[0] : same.length === 1 ? same[0] : undefined
   }
   // What the linked conference filled in. It goes when the link does, except where somebody has typed over it.
   const [filled, setFilled] = useState<Partial<Pick<Conf, 'name' | 'kiise' | 'bk' | 'area'>>>({})
@@ -531,25 +534,25 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
       bk: filled.bk !== undefined && c.bk === filled.bk ? null : c.bk,
       area: filled.area !== undefined && c.area === filled.area ? '' : c.area,
     }
-    const g = x && gradeOf(x)
+    const g = x?.grade
     const f: typeof filled = {}
-    // The grade list's name comes first (it is the tidied one); a conference on neither list gets ccfddl's.
-    if (x && !p.name && (g?.name || x.name)) f.name = g?.name || x.name
+    if (x && !p.name && x.name) f.name = x.name
     if (g?.kiise) f.kiise = g.kiise
     if (g?.bk != null) f.bk = g.bk
     if (g?.area) f.area = g.area
     setFilled(f)
-    setC({ ...p, ...f, acronym, ccfddl: x?.key ?? '' })
+    setCur(x)
+    setC({ ...p, ...f, acronym, ccfddl: x?.ccfddl ?? '' })
   }
   const link = (x: Known) => {
-    relink(x.title, x)
+    relink(x.acronym, x)
     setPicked(true)
   }
   const type = (v: string) => {
     if (conf) return set('acronym', v)
     setPicked(false)
     const x = exact(v)
-    if (x && x.key === c.ccfddl) return set('acronym', v) // still the same conference: only its case or a space changed
+    if (x && x.key === cur?.key) return set('acronym', v) // still the same conference: only its case or a space changed
     relink(v, x)
   }
 
@@ -559,7 +562,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
     if (!id) return alert('The acronym needs at least one letter or digit.')
     if (!conf && (dup || data.conferences.some((x) => x.id === id))) return alert('This conference is already tracked.')
     // A linked conference is written the way the collector writes it ("sosp" typed is SOSP)
-    const acronym = !conf && linked && linked.title.toLowerCase() === q ? linked.title : c.acronym.trim()
+    const acronym = !conf && linked && linked.acronym.toLowerCase() === q ? linked.acronym : c.acronym.trim()
     const saved = { ...c, acronym, id }
     // A conference the collector does not know has no dates, and without one it would not show in the table.
     // So its first deadline is asked for right away, and the conference is stored only together with it.
@@ -583,7 +586,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
               <ul className="suggest">
                 {matches.map((x) => (
                   <li key={x.key}>
-                    <button type="button" onClick={() => link(x)} title={x.name}><b>{x.title}</b> <small className="muted">{sameTitle(x).length > 1 && x.name ? x.name : 'dates collected automatically'}</small></button>
+                    <button type="button" onClick={() => link(x)} title={x.name}><b>{x.acronym}</b> <small className="muted">{x.name}</small></button>
                   </li>
                 ))}
               </ul>
@@ -594,9 +597,11 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
           {!conf && (
             <small className={'collect ' + (linked && !dup ? 'on' : '')} style={dup || q.length >= 2 ? undefined : { visibility: 'hidden' }}>
               {dup
-                ? <><i className="dot warn" /> {c.acronym.trim()} is already tracked. Edit it from the Deadlines table.</>
-                : linked
+                ? <><i className="dot warn" /> {tracked?.acronym} is already tracked. Edit it from the Deadlines table.</>
+                : linked && linked.ccfddl
                 ? <><i className="dot ok" /> Known conference. Its details and dates are filled in.</>
+                : linked
+                ? <><i className="dot ok" /> Known conference. Its details are filled in; enter its first deadline next.</>
                 : <><i className="dot" /> Not a known conference. Enter its first deadline next.</>}
             </small>
           )}

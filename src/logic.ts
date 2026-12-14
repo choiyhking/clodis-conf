@@ -328,6 +328,33 @@ export const roleRank = (role: string) => {
   const i = ROLES.indexOf(role as (typeof ROLES)[number])
   return i < 0 ? ROLES.length : i
 }
+/**
+ * The id a conference is stored under: its acronym in lower case, letters and digits of any script kept
+ * ("S&P" → "snp", "한국학회" stays as it is), anything else a hyphen. The grade list's ids are made the same way.
+ */
+export const idOf = (s: string) => s.toLowerCase().replace(/&/g, 'n').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
+/** Conferences the two lists write differently: grade-list id → ccfddl key. */
+const CCFDDL_SAME_AS: Record<string, string> = {
+  csf: 'SC/csfw', europar: 'DS/europar', 'fast-software-encryption': 'SC/fse', 'ifip-sec': 'SC/sec',
+  kdd: 'DB/sigkdd', pkdd: 'DB/pkdd', ubicomp: 'HI/ubicomp',
+}
+/** Same acronym, another conference: the grade list's SAC is Applied Computing, ccfddl's is Selected Areas in Cryptography. */
+const CCFDDL_NOT: Record<string, string> = { sac: 'SC/sac' }
+/**
+ * The ccfddl entry of a conference on the grade list, '' when ccfddl does not have it. ccfddl may put a society
+ * in front ("IEEE/ACM CGO" is the grade list's "cgo"), and of two entries with one acronym (FSE) the one of
+ * that name is taken.
+ */
+export function ccfddlOfGrade(g: { id: string; name: string }, catalog: { key: string; title: string; name: string }[]): string {
+  const same = CCFDDL_SAME_AS[g.id]
+  if (same) return catalog.some((x) => x.key === same) ? same : ''
+  const hits = catalog.filter((x) => x.key !== CCFDDL_NOT[g.id] && (idOf(x.title) === g.id || idOf(x.title.replace(/^(IEEE\/ACM|ACM\/IEEE|ACM|IEEE)\s+/i, '')) === g.id))
+  if (hits.length <= 1) return hits[0]?.key ?? ''
+  const words = (s: string) => new Set(s.toLowerCase().match(/[a-z0-9]+/g) ?? [])
+  const mine = words(g.name)
+  const overlap = (s: string) => [...words(s)].filter((w) => mine.has(w)).length
+  return [...hits].sort((a, b) => overlap(b.name) - overlap(a.name))[0].key
+}
 export const sortMembers = (ms: Member[]) => [...ms].sort((a, b) => roleRank(a.role) - roleRank(b.role) || a.name.localeCompare(b.name))
 /**
  * The order of one column of the Research board, what needs attention first on top. Researching: started longest
