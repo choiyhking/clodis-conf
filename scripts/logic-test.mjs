@@ -279,6 +279,20 @@ test('members are listed by role, with Alumni after those whose role is not set'
   const ms = [['A', 'Alumni'], ['B', ''], ['C', 'PhD'], ['D', 'Professor'], ['E', 'MS']].map(([name, role]) => ({ id: name, name, role }))
   assert.deepEqual(L.sortMembers(ms).map((m) => m.name), ['D', 'C', 'E', 'B', 'A'])
 })
+test('each Research board column puts what needs attention first, papers without the date last', () => {
+  const P = (title, more = {}) => ({ id: title, title, group: '', members: [], status: 'writing', start: '', target: null, history: [], note: '', links: [], ...more })
+  const T = (deadline, noti = '') => ({ confId: 'x', label: 'X', deadline, noti })
+  const order = (ps, s) => L.sortBoard(ps, s, TODAY).map((p) => p.title)
+  assert.deepEqual(order([P('b', { start: '2026-05-01' }), P('a', { start: '' }), P('c', { start: '2026-01-01' })], 'research'), ['c', 'b', 'a'])
+  assert.deepEqual(order([P('late', { target: T('2027-05-01') }), P('none'), P('soon', { target: T('2027-01-10') })], 'writing'), ['soon', 'late', 'none'])
+  assert.deepEqual(order([P('b', { target: T('2026-10-01', '2027-02-01') }), P('a', { target: T('2026-09-01', '2027-01-05') })], 'submitted'), ['a', 'b'])
+  // In revision: the revision due on its card counts, not the later result
+  const rev = P('rev', { status: 'submitted', target: T('2026-09-01', '2027-03-01'), revision: true, revisionDue: '2026-12-20' })
+  assert.deepEqual(order([P('b', { status: 'submitted', target: T('2026-10-01', '2027-01-05') }), rev], 'submitted'), ['rev', 'b'])
+  const H = (date) => [{ label: 'X', deadline: '2026-01-01', result: 'rejected', date }]
+  assert.deepEqual(order([P('old', { history: H('2025-06-01') }), P('new', { history: H('2026-11-01') }), P('z')], 'rejected'), ['new', 'old', 'z'])
+  assert.deepEqual(order([P('b', { start: '2026-01-01' }), P('a', { start: '2026-01-01' })], 'research'), ['a', 'b'])
+})
 test('a side track added by hand reads Not tracked, whatever it is stored as', () => {
   assert.deepEqual([{ status: 'verified', added: true }, { status: 'verified' }, { status: 'estimated' }].map(L.statusLabel), ['Not tracked', 'Verified', 'Estimated'])
 })

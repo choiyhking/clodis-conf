@@ -329,6 +329,23 @@ export const roleRank = (role: string) => {
   return i < 0 ? ROLES.length : i
 }
 export const sortMembers = (ms: Member[]) => [...ms].sort((a, b) => roleRank(a.role) - roleRank(b.role) || a.name.localeCompare(b.name))
+/**
+ * The order of one column of the Research board, what needs attention first on top. Researching: started longest
+ * ago. Writing: the nearest target deadline. Under review: the nearest date on its card, the revision due while one
+ * is to be handed in, else the result. Accepted and Rejected: the latest result. A paper without that date goes
+ * last; ties go by title.
+ */
+export function sortBoard(ps: Paper[], status: PaperStatus, today: string): Paper[] {
+  const decided = (p: Paper) => p.history.map((h) => h.date).filter(Boolean).sort().pop() ?? ''
+  const key = (p: Paper) =>
+    status === 'research' ? p.start : status === 'writing' ? p.target?.deadline ?? '' : status === 'submitted' ? nextStepOf(p, today)?.date ?? resultDueOf(p) : decided(p)
+  const latestFirst = status === 'accepted' || status === 'rejected'
+  return [...ps].sort((a, b) => {
+    const x = key(a) || '', y = key(b) || ''
+    if (!x !== !y) return x ? -1 : 1
+    return (latestFirst ? y.localeCompare(x) : x.localeCompare(y)) || a.title.localeCompare(b.title)
+  })
+}
 /** A paper's links, including the single link older data stored. */
 export const paperLinks = (p: Paper): string[] => p.links ?? (p.link ? [p.link] : [])
 

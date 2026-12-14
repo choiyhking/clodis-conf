@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { PAPER_STATUS, countdown, diffDays, fmt, nextStepOf, resultDueOf, rowOfTarget, sortMembers, targetLeft } from '../logic'
+import { PAPER_STATUS, countdown, diffDays, fmt, nextStepOf, resultDueOf, rowOfTarget, sortBoard, sortMembers, targetLeft } from '../logic'
 import { useStore } from '../store'
 import type { Paper } from '../types'
 import { Avatar, Avatars, Icon, Modal, PaperModal, RESULT_LABEL, newPaper } from '../ui'
@@ -91,7 +91,7 @@ export default function Research() {
 
       <div className="board" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(190px, 1fr))` }}>
         {cols.map((s) => {
-          const list = papers.filter((p) => p.status === s.key)
+          const list = sortBoard(papers.filter((p) => p.status === s.key), s.key, today)
           return (
             <div className="col" key={s.key}>
               <h3><i className={`sdot ps-${s.key}`} /> {s.label} <span className="muted">{list.length}</span></h3>
