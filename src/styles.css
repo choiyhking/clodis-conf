@@ -273,7 +273,6 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
 .key, .key.st-verified, .key.st-auto { color: var(--text); }
 .key small { color: var(--faint); font-size: 10.5px; }
 .key.target { font-weight: 700; color: var(--accent-ink); } .key.target i { background: var(--accent); }
-.tl-empty { position: absolute; left: 12px; top: 9px; font-size: 12px; }
 .tl-ghead { border-top: 1px solid var(--line); }
 .tl-ghead .tl-left { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding-top: 10px; padding-bottom: 4px; }
 .tl-ghead .tl-track { height: 44px; }

@@ -362,7 +362,8 @@ export default function Timeline() {
 
           <div className="tl-row tl-keys">
             <div className="tl-left"><b>Deadlines</b><small className="muted">Conferences we are targeting</small></div>
-            <div className="tl-track" style={{ height: lanes * LANE_H + 14 }}>
+            {/* At least as tall as its marks need, and as tall as the row, so the month lines run to the bottom */}
+            <div className="tl-track" style={{ minHeight: lanes * LANE_H + 14 }}>
               <Grid />
               {keys.map(({ r, lane, isTarget }) => (
                 <button key={r.id} className={`key st-${r.status}` + (isTarget ? ' target' : '')} style={{ left: `${x(r.deadline)}%`, top: 7 + lane * LANE_H }}
@@ -370,7 +371,6 @@ export default function Timeline() {
                   <i /><span>{rowLabel(r)}{r.status === 'estimated' && <sup>?</sup>}</span>
                 </button>
               ))}
-              {keys.length === 0 && <span className="tl-empty muted">Target a deadline from a paper to see it here.</span>}
             </div>
           </div>
 
