@@ -784,9 +784,10 @@ button.me svg { flex: none; color: var(--faint); }
 .more-pop b { font-weight: 600; }
 /* table headings are written as words, not capitals, on every page */
 th { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
-/* dialogs sit in the middle of the window; one taller than the window starts at the top and scrolls */
+/* dialogs sit in the middle of the window; one taller than the window scrolls inside itself, under a title that stays put */
 .overlay { display: flex; padding: 5vh 12px; }
-.overlay > .modal { margin: auto; }
+.overlay > .modal { margin: auto; max-height: 90vh; overflow: auto; overscroll-behavior: contain; }
+.modal > header { position: sticky; top: -20px; z-index: 6; margin: -20px -22px 0; padding: 20px 22px 10px; background: var(--surface); }
 
 /* deadlines: conferences, deadlines and the last update, evenly divided by thin rules */
 .note-stats { display: inline-flex; align-items: center; color: var(--muted); }
@@ -1319,7 +1320,8 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 @media (max-width: 640px) {
   /* windows: as wide as the screen, one field to a line, buttons wrapping instead of being cut off */
   .overlay { padding: 12px 8px; }
-  .overlay > .modal, .overlay > .modal.wide { width: 100%; min-width: 0; padding: 16px 14px; }
+  .overlay > .modal, .overlay > .modal.wide { width: 100%; min-width: 0; padding: 16px 14px; max-height: calc(100dvh - 24px); }
+  .modal > header { top: -16px; margin: -16px -14px 0; padding: 16px 14px 10px; }
   .grid, .grid.g3, .rev3, .other-row.other-row { grid-template-columns: minmax(0, 1fr); }
   .grid > *, .grid.g3 > *, .grid.g3 .field.cols2, .rev3 > *, .rev3 .rev-note { grid-column: 1 / -1; }
   .modal footer { flex-wrap: wrap; row-gap: 8px; justify-content: flex-end; }
