@@ -305,6 +305,8 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
 .tl-today span { position: absolute; bottom: 3px; left: -22px; width: 44px; text-align: center; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--hot); border-radius: 8px; line-height: 16px; }
 .legend { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
 .lg { display: inline-block; width: 16px; height: 8px; border-radius: 3px; margin-left: 8px; }
+/* the result marks as they are drawn on the chart: a round badge with a cross or a tick */
+.lg.lg-res { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; vertical-align: -3px; font-size: 8.5px; font-weight: 700; font-style: normal; line-height: 1; color: #fff; }
 .range { margin: 0 6px; font-variant-numeric: tabular-nums; }
 
 /* papers */
