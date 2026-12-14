@@ -624,8 +624,11 @@ html { scrollbar-gutter: stable; }
 .sched col.c-target { width: 200px; }
 .pc-target .when { white-space: nowrap; }
 
-/* track names are part of the conference name */
-.conf-top .track { color: var(--text); }
+/* track names are part of the conference name: the same size, on the same baseline */
+.conf-top .track { color: var(--text); font-size: 14px; }
+.conf-top { align-items: baseline; }
+/* a round chip is a box, not text: it stays centred on the name */
+.conf-top > :not(b):not(.track) { align-self: center; }
 .sched col.c-target { width: 250px; }
 /* where there is room, people stand side by side instead of overlapping */
 .pc-foot .avatars, .tl-left .avatars { gap: 4px; }
