@@ -1062,9 +1062,9 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
   const live = found ?? row
   const conf = data.conferences.find((c) => c.id === live.confId) ?? live.conf
   const others = rows.filter((r) => r.confId === conf.id && r.id !== live.id && diffDays(r.deadline, today) > -200)
-  // Papers of this very round, as in the table's Targeting column: aimed at it now, or sent to it before
-  const here = (p: Paper) => aimsAt(p.target, live, rows)
-  const papers = data.papers.filter((p) => here(p) || p.history.some((h) => h.label === rowLabel(live) && h.deadline === live.deadline))
+  // Papers aiming at this very round now, as in the table's Targeting column: being written for it or under review
+  // there. Earlier submissions and decided papers are on the Research page.
+  const papers = data.papers.filter((p) => (p.status === 'writing' || p.status === 'submitted') && aimsAt(p.target, live, rows))
   // The four dates this site tracks. Anything finer (rebuttal, camera-ready) is on the conference's own page.
   const fixed: { label: string; date: string; main?: boolean; soft?: boolean }[] = [
     { label: 'Abstract', date: live.abstract },
@@ -1145,7 +1145,6 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           {papers.map((p) => (
             <button key={p.id} className="mini" onClick={() => setPaper(p)}>
               <i className={`sdot ps-${p.status}`} /> <b title={p.members.join(', ')}>{p.title}</b>
-              {!here(p) && <span className="muted">Previous submission</span>}
             </button>
           ))}
           {live.at > Date.now() && <button onClick={() => setPick(true)}><Icon name="plus" size={14} /> Target</button>}
