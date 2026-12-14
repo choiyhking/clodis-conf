@@ -121,9 +121,9 @@ export default function Deadlines() {
     ...rank.map((v) => ({ key: `r${v}`, label: rankChip(v), clear: () => setRank(without(rank, v)) })),
     ...owner.map((v) => ({ key: `o${v}`, label: v ? `Owner: ${v}` : 'No owner', clear: () => setOwner(without(owner, v)) })),
     ...status.map((v) => ({ key: `s${v}`, label: STATUS_OPTIONS.find((o) => o.value === v)!.label, clear: () => setStatus(without(status, v)) })),
-    ...(past ? [{ key: 'past', label: 'Past year shown', clear: () => setPast(false) }] : []),
   ]
-  const clearAll = () => { setArea([]); setRank([]); setOwner([]); setStatus([]); setPast(false) }
+  // Show past year is not a filter: only its own button turns it on and off
+  const clearAll = () => { setArea([]); setRank([]); setOwner([]); setStatus([]) }
 
   const firstFuture = shown.findIndex((r) => r.at > now)
   // Showing the past year puts a year of closed rows above today: the table is moved so that today stays in view.
