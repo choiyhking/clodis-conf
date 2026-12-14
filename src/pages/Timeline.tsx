@@ -342,7 +342,7 @@ export default function Timeline() {
         </select>
         <span className="grow" />
         <span className="legend">
-          <i className="lg ps-research" /> Researching <i className="lg ps-writing" /> Writing <i className="lg todo" /> Remaining <i className="lg rev" /> Under review <i className="lg rev revising" /> In revision <i className="lg lg-res ps-rejected">✕</i> Rejected <i className="lg try" /> Earlier attempt <i className="lg lg-res ps-accepted">✓</i> Accepted
+          <i className="lg ps-research" /> Researching <i className="lg ps-writing" /> Writing <i className="lg todo" /> Remaining <i className="lg rev" /> Under review <i className="lg rev revising" /> In revision <i className="lg try" /> Previous submission <i className="lg lg-res ps-rejected">✕</i> Rejected <i className="lg lg-res ps-accepted">✓</i> Accepted
         </span>
       </div>
 
