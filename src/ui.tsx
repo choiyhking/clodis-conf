@@ -928,7 +928,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
               ))}
               <span className="after-foot">
                 <button className="ghost add-link" onClick={() => setAfter([...after, { label: '', date: '' }])}><Icon name="plus" size={14} /> Add date</button>
-                <small className="muted">Conference starts {confStart ? fmt(confStart) : 'TBD'}, taken from the conference.</small>
+                <small className="muted">Conference starts {confStart ? fmt(confStart) : 'TBD'}</small>
               </span>
             </div>
           </div>
