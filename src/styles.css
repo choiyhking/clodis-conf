@@ -787,6 +787,8 @@ th { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* dialogs sit in the middle of the window; one taller than the window scrolls inside itself, under a title that stays put */
 .overlay { display: flex; padding: 5vh 12px; }
 .overlay > .modal { margin: auto; max-height: 90vh; overflow: auto; overscroll-behavior: contain; }
+/* a thin bar on a clear track, so the window's rounded corners stay round on the scrolling side too */
+.overlay > .modal { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .modal > header { position: sticky; top: -20px; z-index: 6; margin: -20px -22px 0; padding: 20px 22px 10px; background: var(--surface); }
 
 /* deadlines: conferences, deadlines and the last update, evenly divided by thin rules */
