@@ -132,7 +132,7 @@ export default function Research() {
       <div className="two">
         <div>
           <h2>People</h2>
-          <div className="card">
+          <div className="card ppl-card">
             <table className="plain ppl">
               <thead><tr><th>Member</th><th>Researching</th><th>Writing</th><th>In review</th><th>Rejected</th><th>Accepted</th></tr></thead>
               <tbody>

@@ -1125,6 +1125,9 @@ input, select, textarea { color: var(--text); }
 /* Timeline deadline marks: no white box on hover, the name is underlined instead */
 .key:hover, .key:focus { background: none; box-shadow: none; }
 .key:hover span { text-decoration: underline; text-underline-offset: 2px; }
+/* Research, People table: about 12 members show at once; more scroll inside the card under a heading that stays put */
+.ppl-card { max-height: 540px; overflow: auto; }
+.ppl-card thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px 0 var(--line); }
 /* Research: the submission log is as tall as the People table beside it and scrolls inside */
 @media (min-width: 901px) {
   .two .log-col { display: flex; flex-direction: column; }
