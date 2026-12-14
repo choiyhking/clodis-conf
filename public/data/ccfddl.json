@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T08:56:17.048Z",
+ "generatedAt": "2026-12-14T09:13:34.502Z",
  "ccfddl": {
   "AI/aaai": {
    "title": "AAAI",
@@ -1617,9 +1617,9 @@
      "rounds": [
       {
        "abstract": "",
-       "deadline": "",
-       "time": "",
-       "noti": "",
+       "deadline": "2027-03-16",
+       "time": "23:59",
+       "noti": "2027-06-02",
        "comment": ""
       }
      ]
@@ -2951,6 +2951,22 @@
        "abstract": "",
        "deadline": "2026-02-25",
        "time": "23:59",
+       "noti": "",
+       "comment": ""
+      }
+     ]
+    },
+    {
+     "year": 2027,
+     "link": "https://www.auai.org/uai2027/",
+     "place": "Toronto, Canada",
+     "date": "August 17-19, 2027",
+     "timezone": "AoE",
+     "rounds": [
+      {
+       "abstract": "",
+       "deadline": "",
+       "time": "",
        "noti": "",
        "comment": ""
       }
@@ -6975,11 +6991,11 @@
      "timezone": "AoE",
      "rounds": [
       {
-       "abstract": "",
-       "deadline": "",
-       "time": "",
-       "noti": "",
-       "comment": ""
+       "abstract": "2027-03-05",
+       "deadline": "2027-03-12",
+       "time": "23:59",
+       "noti": "2027-05-26",
+       "comment": "Research track"
       }
      ]
     }
@@ -7104,10 +7120,10 @@
      "timezone": "AoE",
      "rounds": [
       {
-       "abstract": "",
-       "deadline": "",
-       "time": "",
-       "noti": "",
+       "abstract": "2027-04-01",
+       "deadline": "2027-04-08",
+       "time": "23:59",
+       "noti": "2027-06-24",
        "comment": ""
       }
      ]
@@ -8649,8 +8665,8 @@
      "timezone": "AoE",
      "rounds": [
       {
-       "abstract": "2026-12-08",
-       "deadline": "2026-12-15",
+       "abstract": "2026-12-15",
+       "deadline": "2026-12-22",
        "time": "23:59",
        "noti": "2027-02-19",
        "comment": "Regular papers; official CFP dates. Clock 23:59:59 and timezone AoE are repository defaults, not published cutoff precision."
