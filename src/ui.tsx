@@ -369,7 +369,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
         <Field label={row.added ? 'Track*' : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="e.g., Short, Poster, Demo, Industry" autoFocus={adding} /></Field>
         {date('abstract', 'Abstract')}
         {date('deadline', 'Submission*')}
-        <Field label="Closing time (empty: 23:59 AoE)">
+        <Field label="Closing time (if empty, 23:59 AoE)">
           <div className="time-tz">
             <TimeInput value={d.time ?? ''} onChange={(v) => set('time', v)} />
             <select value={d.time ? d.tz || 'AoE' : ''} disabled={!d.time} onChange={(e) => set('tz', e.target.value)}>
