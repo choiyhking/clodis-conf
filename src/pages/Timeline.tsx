@@ -284,7 +284,9 @@ export default function Timeline() {
               {(() => {
                 // Dates close together would write their names over each other: a name that would run into the
                 // one before it on the same side goes under the line instead, and back above when there is room.
-                const edge = { up: -1e9, down: -1e9 } // where the last name on each side ends, in pixels
+                // Both sides start at the chart's left edge, so a name near it is moved right instead of running into
+                // the column of paper titles.
+                const edge = { up: 0, down: 0 } // where the last name on each side ends, in pixels
                 return pts.filter((a) => inWin(a.date)).map((a, i) => {
                   const mid = (x(a.date) / 100) * width, half = a.label.length * 3 + 4
                   const side = mid - half >= edge.up ? 'up' : mid - half >= edge.down ? 'down' : edge.up <= edge.down ? 'up' : 'down'

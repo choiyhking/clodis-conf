@@ -251,7 +251,7 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
 .others .cd { justify-self: end; }
 
 /* timeline */
-.tl { overflow-x: auto; --left: 232px; }
+.tl { overflow-x: auto; --left: 300px; }
 .tl-inner { min-width: 1080px; position: relative; padding-bottom: 22px; }
 .tl-row { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); }
 .tl-left { padding: 8px 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; min-width: 0; position: sticky; left: 0; background: var(--surface); z-index: 3; }
