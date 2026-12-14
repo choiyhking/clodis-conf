@@ -719,8 +719,6 @@ html { scrollbar-gutter: stable; }
 .set-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .set-msg { color: var(--accent-ink); font-weight: 500; }
 .settings.admin { border-color: color-mix(in srgb, var(--hot) 35%, var(--line)); }
-button.danger-btn { color: var(--hot); border-color: color-mix(in srgb, var(--hot) 45%, var(--line)); }
-button.danger-btn:hover { background: var(--hot-soft); color: var(--hot); }
 .lab-foot { margin-top: 20px; }
 .lab-foot .link { color: var(--muted); text-decoration: underline; font-size: 12.5px; }
 @media (max-width: 1100px) { .lab-cols { grid-template-columns: 1fr; } }
@@ -815,18 +813,6 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* the notice's label-and-date pairs never break in the middle; they sit side by side with a gap */
 .notice > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
 .notice .pair { white-space: nowrap; }
-
-/* lab: a plain list of names with a button or two (No dates) */
-.set-list { list-style: none; margin: 0; padding: 4px 16px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 24px; font-size: 13px; font-variant-numeric: tabular-nums; }
-.set-list li { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; }
-.set-list b { font-weight: 600; }
-
-/* lab: such a list in a dialog scrolls inside it */
-.modal .set-list { display: block; padding: 0; margin: 0 0 14px; max-height: min(52vh, 420px); overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
-.modal .set-list li { padding: 7px 12px; border-top: 1px solid var(--line); }
-.modal .set-list li:first-child { border-top: none; }
-.old-hint { margin: 0 0 12px; font-size: 13px; }
-.old-foot { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* lab: the activity log is exactly as tall as the members column beside it, and scrolls inside */
 @media (min-width: 1101px) {

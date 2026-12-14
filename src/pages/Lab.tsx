@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { demoData, demoSignIn, isDemo, withSampleRoles } from '../demo'
-import { blankRow, ownsConfs, readBackup, roleRank, sortMembers, uid } from '../logic'
+import { ownsConfs, readBackup, roleRank, sortMembers, uid } from '../logic'
 import { LOG_SHOWN, MODE, loadPublicCopy, signInGoogle, supabase, useStore } from '../store'
-import { ROLES, type Conf, type Member, type Role, type Row as DeadlineRow } from '../types'
-import { Avatar, ConfModal, DeadlineModal, Icon, Modal } from '../ui'
+import { ROLES, type Member, type Role } from '../types'
+import { Avatar, Icon } from '../ui'
 
 /** One line of a settings card: what it is on the left, what you can do on the right. */
 const Row = ({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) => (
@@ -113,12 +113,6 @@ export default function Lab() {
   }
   const [name, setName] = useState('')
   const [newEmail, setNewEmail] = useState('')
-  // Conferences with no row in the Deadlines table (no deadline stored, none collected): this is the one place
-  // they can still be opened from, to give them a date or to delete them.
-  const dateless = data.conferences.filter((c) => !rows.some((r) => r.confId === c.id)).sort((a, b) => a.acronym.localeCompare(b.acronym))
-  const [showDateless, setShowDateless] = useState(false)
-  const [editConf, setEditConf] = useState<Conf | null>(null)
-  const [firstDate, setFirstDate] = useState<DeadlineRow | null>(null)
   // The new member's role: '' while nothing is picked (the box then shows a greyed "Role"), 'none' for "Unassigned".
   const [role, setRole] = useState<Role | 'none'>('')
   /** A new member comes with the e-mail they will sign in with. */
@@ -296,11 +290,6 @@ export default function Lab() {
         </>}>
           Download all data as one file, or restore from one. Restoring overwrites items of the same id and keeps the rest.
         </Row>
-        {dateless.length > 0 && (
-          <Row title="No dates" actions={<button onClick={() => setShowDateless(true)}>View ({dateless.length})</button>}>
-            Conferences with no deadline on record. They are not in the Deadlines table.
-          </Row>
-        )}
         {MODE === 'local' && (
           <Row title="Local copy" actions={<button onClick={startOver}>Start over</button>}>
             Erase what this browser holds and copy the site's conferences and deadlines again. The shared data is not touched.
@@ -349,26 +338,6 @@ export default function Lab() {
       {supabase && !session && google && (
         <p className="lab-foot"><button className="link" onClick={signInGoogle}>Sign in with Google</button></p>
       )}
-      {showDateless && dateless.length > 0 && !editConf && !firstDate && (
-        <Modal title={`No dates (${dateless.length})`} onClose={() => setShowDateless(false)}>
-          <p className="muted old-hint">Add a deadline to put a conference back in the table, or open it to delete it.</p>
-          <ul className="set-list">
-            {dateless.map((c) => (
-              <li key={c.id}>
-                <b>{c.acronym}</b>
-                <span className="grow" />
-                <button onClick={() => setFirstDate(blankRow(c, Number(today.slice(0, 4)) + 1))}>Add dates</button>
-                <button onClick={() => setEditConf(c)}>Edit</button>
-              </li>
-            ))}
-          </ul>
-          <div className="old-foot">
-            <button onClick={() => setShowDateless(false)}>Close</button>
-          </div>
-        </Modal>
-      )}
-      {editConf && <ConfModal conf={editConf} onClose={() => setEditConf(null)} />}
-      {firstDate && <DeadlineModal row={firstDate} onClose={() => setFirstDate(null)} />}
     </section>
   )
 }
