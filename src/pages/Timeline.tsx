@@ -247,7 +247,7 @@ export default function Timeline() {
           )
         })}
         {show && !split && (
-          <div className={`bar ps-${p.status}` + (t ? '' : ' open') + (revising ? ' revising' : '')} style={{ left: `${x(from)}%`, width: `${w}%` }}>
+          <div className={`bar ps-${p.status}` + (t ? '' : ' open')} style={{ left: `${x(from)}%`, width: `${w}%` }}>
           </div>
         )}
         {show && split && (
@@ -259,8 +259,10 @@ export default function Timeline() {
         )}
         {reviewing && (
           <>
-            {/* In revision the whole row is in the revision colour: waiting is hatched, the revision itself is a bar of its own. */}
-            <div className={'rev' + (revising ? ' revising' : '')} style={{ left: `${x(t.deadline)}%`, width: `${x(revA || back) - x(t.deadline)}%` }} />
+            {/* Until the revision was asked for, the paper was simply under review: only from then on is it in the
+                revision colour, the revision itself a bar of its own and the wait after it hatched. Without either
+                date there is no telling when it began, so the whole wait takes the revision colour. */}
+            <div className={'rev' + (revising && !revA && !revDue ? ' revising' : '')} style={{ left: `${x(t.deadline)}%`, width: `${x(revA || back) - x(t.deadline)}%` }} />
             {revising && revDue && (
               <div className="bar ps-submitted revising" style={{ left: `${x(revA || t.deadline)}%`, width: `${x(revDue) - x(revA || t.deadline)}%` }}>
                 {inBar(revA || t.deadline, revDue, 'Revision') && <span>Revision</span>}
