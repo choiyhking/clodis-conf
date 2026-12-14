@@ -366,7 +366,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
       {/* Which round this is, then its dates in the order they happen, then where and when the conference is. */}
       <div className="grid g3">
         <Field label="Edition (year)"><input type="number" value={d.year || ''} onChange={(e) => set('year', Number(e.target.value))} /></Field>
-        <Field label={row.added ? 'Track*' : numbered ? `Track (round ${row.round} is numbered automatically)` : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="e.g., Short, Poster, Demo, Industry" autoFocus={adding} /></Field>
+        <Field label={row.added ? 'Track*' : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="e.g., Short, Poster, Demo, Industry" autoFocus={adding} /></Field>
         {date('abstract', 'Abstract')}
         {date('deadline', 'Submission*')}
         <Field label="Closing time (empty: 23:59 AoE)">
