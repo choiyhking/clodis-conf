@@ -576,19 +576,23 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
       <div className="grid conf-form">
         <div className="field span">
           <span>Acronym*</span>
-          <input value={c.acronym} onChange={(e) => type(e.target.value)} autoFocus={!conf} placeholder="e.g., SIGMOD" />
-          {matches.length > 0 && (
-            <ul className="suggest">
-              {matches.map((x) => (
-                <li key={x.key}>
-                  <button type="button" onClick={() => link(x)} title={x.name}><b>{x.title}</b> <small className="muted">{sameTitle(x).length > 1 && x.name ? x.name : 'dates collected automatically'}</small></button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {/* Only while adding: an existing conference has nothing to say here */}
-          {!conf && (dup || q.length >= 2) && (
-            <small className={'collect ' + (linked && !dup ? 'on' : '')}>
+          {/* The suggestions open over what is below, so the window keeps its size while one types */}
+          <div className="suggest-wrap">
+            <input value={c.acronym} onChange={(e) => type(e.target.value)} autoFocus={!conf} placeholder="e.g., SIGMOD" />
+            {matches.length > 0 && (
+              <ul className="suggest">
+                {matches.map((x) => (
+                  <li key={x.key}>
+                    <button type="button" onClick={() => link(x)} title={x.name}><b>{x.title}</b> <small className="muted">{sameTitle(x).length > 1 && x.name ? x.name : 'dates collected automatically'}</small></button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {/* Only while adding: an existing conference has nothing to say here. Its line is kept, empty until two
+              letters are typed, so the window does not grow when it appears. */}
+          {!conf && (
+            <small className={'collect ' + (linked && !dup ? 'on' : '')} style={dup || q.length >= 2 ? undefined : { visibility: 'hidden' }}>
               {dup
                 ? <><i className="dot warn" /> {c.acronym.trim()} is already tracked. Edit it from the Deadlines table.</>
                 : linked
