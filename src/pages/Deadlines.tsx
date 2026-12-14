@@ -21,6 +21,7 @@ const STATUS_OPTIONS: FilterOption[] = [
   { value: 'verified', label: 'Verified' },
   { value: 'auto', label: 'Auto' },
   { value: 'estimated', label: 'Estimated' },
+  { value: 'added', label: 'Not tracked' },
   { value: 'changed', label: 'Changed' },
 ]
 const PAST_DAYS = 365 // "Show past" goes back one year; older rows stay in the data but off the table
@@ -103,7 +104,8 @@ export default function Deadlines() {
     if (kiise.length && !kiise.includes(`k:${c.kiise}`)) return false
     if (bk.length && !bk.includes(`b:${c.bk ?? ''}`)) return false
     if (owner.length && !owner.includes(c.owner)) return false
-    if (status.length && !status.includes(!guest && r.autoDiff ? 'changed' : r.status)) return false
+    // As the row's badge reads: a side track added by hand is Not tracked, whatever it is stored as
+    if (status.length && !status.includes(!guest && r.autoDiff ? 'changed' : r.added ? 'added' : r.status)) return false
     if (onlyTarget && !tg?.length) return false
     if (named.length) {
       if (!isNamed(c.acronym, named)) return false
@@ -152,7 +154,7 @@ export default function Deadlines() {
         <MultiFilter label="Any rank" noun="Rank" value={rank} onChange={setRank} options={RANK_OPTIONS} />
         {!guest && <MultiFilter label="Any owner" noun="Owner" value={owner} onChange={setOwner} options={[...sortMembers(data.members).map((m) => ({ value: m.name, label: m.name })), { value: '', label: 'Unassigned' }]} />}
         <MultiFilter label="Any status" noun="Status" value={status} onChange={setStatus} options={guest ? STATUS_OPTIONS.filter((o) => o.value !== 'changed') : STATUS_OPTIONS} />
-        <button className={'toggle' + (past ? ' on' : '')} onClick={() => setPast(!past)} aria-pressed={past} title="Also show deadlines that closed in the last 12 months">Show past year</button>
+        <button className={'toggle' + (past ? ' on' : '')} onClick={() => setPast(!past)} aria-pressed={past}>Show past year</button>
         <span className="grow" />
         {!guest && <button className={'only-ours' + (onlyTarget ? ' on' : '')} onClick={() => setOnlyTarget(!onlyTarget)} aria-pressed={onlyTarget}>
           <i className="switch" /> Our targets only
