@@ -1032,7 +1032,7 @@ div.me .ghost:hover { color: var(--text); }
 :root[data-theme="dark"] { --revision: #f0a04b; }
 .rev.revising, .lg.rev.revising { background: repeating-linear-gradient(135deg, var(--revision) 0 4px, transparent 4px 8px); }
 .result.revising { border-color: var(--revision); }
-.tag.rev-tag { margin-left: 6px; color: var(--revision); border-color: color-mix(in srgb, var(--revision) 40%, transparent); background: color-mix(in srgb, var(--revision) 10%, transparent); }
+.tag.rev-tag { margin-left: 6px; font-weight: 600; color: color-mix(in srgb, var(--revision) 80%, var(--text)); border-color: color-mix(in srgb, var(--revision) 60%, transparent); background: color-mix(in srgb, var(--revision) 20%, transparent); }
 /* the part of a revision the authors are still writing: solid up to the revision deadline */
 .rev.revising.solid { background: var(--revision); border-radius: 4px 0 0 4px; }
 /* in revision, the paper's bars take the revision colour too */
