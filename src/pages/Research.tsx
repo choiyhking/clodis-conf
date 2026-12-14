@@ -6,7 +6,7 @@ import { Avatar, Avatars, Icon, Modal, PaperModal, RESULT_LABEL, newPaper } from
 
 type Kind = 'research' | 'writing' | 'review' | 'rej' | 'acc'
 const KINDS: { key: Kind; label: string }[] = [
-  { key: 'research', label: 'Researching' }, { key: 'writing', label: 'Writing' }, { key: 'review', label: 'In review' },
+  { key: 'research', label: 'Researching' }, { key: 'writing', label: 'Writing' }, { key: 'review', label: 'Under review' },
   { key: 'rej', label: 'Rejected' }, { key: 'acc', label: 'Accepted' },
 ]
 
@@ -134,7 +134,7 @@ export default function Research() {
           <h2>People</h2>
           <div className="card ppl-card">
             <table className="plain ppl">
-              <thead><tr><th>Member</th><th>Researching</th><th>Writing</th><th>In review</th><th>Rejected</th><th>Accepted</th></tr></thead>
+              <thead><tr><th>Member</th><th>Researching</th><th>Writing</th><th>Under review</th><th>Rejected</th><th>Accepted</th></tr></thead>
               <tbody>
                 {people.map(({ m, ...n }) => (
                   <tr key={m.id}>
