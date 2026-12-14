@@ -4,13 +4,19 @@ import { useStore } from '../store'
 import type { Paper, Row } from '../types'
 import { ConfDrawer, ConfModal, Countdown, Icon, MultiFilter, PaperModal, Place, Rank, StatusBadge, TargetModal, type FilterOption } from '../ui'
 
+// In the menu each option sits under its list's heading, so it does not repeat the list's name
 const RANK_OPTIONS: FilterOption[] = [
-  { group: 'KIISE', value: 'k:S', label: 'KIISE S' },
-  { group: 'KIISE', value: 'k:A', label: 'KIISE A' },
-  { group: 'KIISE', value: 'k:', label: 'Not on KIISE list' },
-  ...[4, 3, 2, 1].map((n) => ({ group: 'BK21', value: `b:${n}`, label: `BK21 IF ${n}` })),
-  { group: 'BK21', value: 'b:', label: 'Not on BK21 list' },
+  { group: 'KIISE', value: 'k:S', label: 'S' },
+  { group: 'KIISE', value: 'k:A', label: 'A' },
+  { group: 'KIISE', value: 'k:', label: 'Not on the list' },
+  ...[4, 3, 2, 1].map((n) => ({ group: 'BK21', value: `b:${n}`, label: `IF ${n}` })),
+  { group: 'BK21', value: 'b:', label: 'Not on the list' },
 ]
+/** A chosen rank as its chip above the table reads, where there is no heading: "KIISE S", "Not on BK21 list". */
+const rankChip = (v: string) => {
+  const o = RANK_OPTIONS.find((x) => x.value === v)!
+  return o.value.endsWith(':') ? `Not on ${o.group} list` : `${o.group} ${o.label}`
+}
 const STATUS_OPTIONS: FilterOption[] = [
   { value: 'verified', label: 'Verified' },
   { value: 'auto', label: 'Auto' },
@@ -110,7 +116,7 @@ export default function Deadlines() {
   const without = (list: string[], v: string) => list.filter((x) => x !== v)
   const active: { key: string; label: string; clear: () => void }[] = [
     ...area.map((v) => ({ key: `a${v}`, label: v, clear: () => setArea(without(area, v)) })),
-    ...rank.map((v) => ({ key: `r${v}`, label: RANK_OPTIONS.find((o) => o.value === v)!.label, clear: () => setRank(without(rank, v)) })),
+    ...rank.map((v) => ({ key: `r${v}`, label: rankChip(v), clear: () => setRank(without(rank, v)) })),
     ...owner.map((v) => ({ key: `o${v}`, label: v ? `Owner: ${v}` : 'No owner', clear: () => setOwner(without(owner, v)) })),
     ...status.map((v) => ({ key: `s${v}`, label: STATUS_OPTIONS.find((o) => o.value === v)!.label, clear: () => setStatus(without(status, v)) })),
     ...(past ? [{ key: 'past', label: 'Past year shown', clear: () => setPast(false) }] : []),
