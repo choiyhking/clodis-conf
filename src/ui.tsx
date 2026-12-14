@@ -393,7 +393,6 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
         )}
         {newConf ? onBack && <button onClick={onBack}>Back</button> : <button onClick={() => setEditConf(true)}>Edit conference</button>}
         <span className="grow" />
-        <button onClick={onClose}>Cancel</button>
         <button className="primary" onClick={submit}>{adding ? 'Add deadline' : 'Save as verified'}</button>
       </footer>
       {editConf && <ConfModal conf={conf} onClose={() => setEditConf(false)} />}
@@ -614,7 +613,6 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
           }}>Delete conference</button>
         )}
         <span className="grow" />
-        <button onClick={onClose}>Cancel</button>
         <button className="primary" onClick={submit}>{conf ? 'Save' : linked ? 'Add' : 'Next: dates'}</button>
       </footer>
     </Modal>
@@ -928,7 +926,6 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
       <footer>
         {!isNew && <button className="danger" onClick={async () => { if (confirm('Delete this paper and its history?')) { await remove('papers', p.id); onClose() } }}>Delete</button>}
         <span className="grow" />
-        <button onClick={onClose}>Cancel</button>
         <button className="primary" onClick={submit}>Save</button>
       </footer>
     </Modal>
@@ -1003,7 +1000,6 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
       {candidates.length === 0 && <p className="muted">No papers to choose from. Add one on the Research page first.</p>}
       <footer>
         <span className="grow" />
-        <button onClick={onClose}>Cancel</button>
         <button className="primary" disabled={!chosen.length} onClick={saveAll}>{chosen.length ? `Save (${chosen.length})` : 'Save'}</button>
       </footer>
     </Modal>
