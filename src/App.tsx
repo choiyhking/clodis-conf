@@ -77,9 +77,10 @@ export default function App() {
         <div className="side-foot">
           {guest && session && (
             // Signed in with a Google address the admin has not listed.
-            <div className="guest-box">
-              <p className="muted"><b>Not registered yet.</b> Ask the admin to add you.</p>
-              <button title={`Signed in as ${session}`} onClick={() => supabase!.auth.signOut()}><Icon name="out" size={14} /> Sign out</button>
+            <div className="guest-box guest-who">
+              <b className="muted">Not registered yet.</b>
+              <button className="ghost" title={`Sign out (${session})`} aria-label="Sign out" onClick={() => supabase!.auth.signOut()}><Icon name="out" size={15} /></button>
+              <p className="muted">Ask the admin to add you.</p>
             </div>
           )}
           {guest && !session && (
