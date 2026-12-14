@@ -149,11 +149,14 @@ export function Modal({ title, heading, onClose, children, wide }: { title: stri
   return (
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={'modal' + (wide ? ' wide' : '')} role="dialog" aria-label={title}>
-        <header>
-          <h2>{heading ?? title}</h2>
-          <button className="ghost" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
-        </header>
-        {children}
+        {/* The scrolling happens in here, so the window's rounded edge trims the scrollbar too */}
+        <div className="modal-in">
+          <header>
+            <h2>{heading ?? title}</h2>
+            <button className="ghost" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
+          </header>
+          {children}
+        </div>
       </div>
     </div>
   )
