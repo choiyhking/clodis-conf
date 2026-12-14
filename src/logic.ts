@@ -322,7 +322,9 @@ export function describeChange(coll: Coll, prev: unknown, next: unknown, data: D
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)
 
 // ---------- people ----------
+// Alumni come last, after members whose role is not set yet.
 export const roleRank = (role: string) => {
+  if (role === 'Alumni') return ROLES.length + 1
   const i = ROLES.indexOf(role as (typeof ROLES)[number])
   return i < 0 ? ROLES.length : i
 }

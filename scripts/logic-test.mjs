@@ -281,6 +281,10 @@ test('a place gets the flag of its country, the first one when it names several 
   assert.equal(L.flagOf('Virtual'), '🌐')
   assert.equal(L.flagOf(''), '')
 })
+test('members are listed by role, with Alumni after those whose role is not set', () => {
+  const ms = [['A', 'Alumni'], ['B', ''], ['C', 'PhD'], ['D', 'Professor'], ['E', 'MS']].map(([name, role]) => ({ id: name, name, role }))
+  assert.deepEqual(L.sortMembers(ms).map((m) => m.name), ['D', 'C', 'E', 'B', 'A'])
+})
 test('a side track added by hand reads Not tracked, whatever it is stored as', () => {
   assert.deepEqual([{ status: 'verified', added: true }, { status: 'verified' }, { status: 'estimated' }].map(L.statusLabel), ['Not tracked', 'Verified', 'Estimated'])
 })
