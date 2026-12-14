@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MONTHS, PAPER_STATUS, countdown, fmt, fmtShort, fromMs, nextStepOf, paperOwnDates, paperStatusLabel, resultDueOf, rowLabel, rowOfTarget, sortMembers, toMs } from '../logic'
+import { MONTHS, PAPER_STATUS, addDays, countdown, fmt, fmtShort, fromMs, nextStepOf, paperOwnDates, paperStatusLabel, resultDueOf, rowLabel, rowOfTarget, sortMembers, toMs } from '../logic'
 import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
@@ -135,9 +135,11 @@ export default function Timeline() {
     const h = p.history.find((x) => x.label === t.label && x.deadline === t.deadline)
     return h?.date && h.date > t.deadline ? h.date : t.noti
   }
+  // Which papers are listed does not depend on the months on screen, so moving left or right never changes the list:
+  // every paper still in progress, and a decided one until a year after its last date.
   const visible = (p: Paper) => {
     const last = [p.target?.noti, resultDueOf(p), p.target?.deadline, ...afterOf(p).map((a) => a.date), ...p.history.map((h) => h.date)].filter(Boolean).sort().pop() || today
-    return p.status === 'research' || p.status === 'writing' || p.status === 'submitted' || last >= start
+    return p.status === 'research' || p.status === 'writing' || p.status === 'submitted' || last >= addDays(today, -365)
   }
   // Groups fold; what a viewer folds or opens is remembered in their own browser.
   // The professor is on nearly every paper, and each of those is already listed under a student. So the

@@ -256,6 +256,9 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
 .tl-row { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); }
 .tl-left { padding: 8px 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; min-width: 0; position: sticky; left: 0; background: var(--surface); z-index: 3; }
 .tl-track { position: relative; min-width: 0; }
+/* a paper's chart part is as tall as its title and names beside it, so the row's hover colour is one straight band */
+.tl-row.tl-paper > .tl-track { height: auto; min-height: 40px; }
+.tl-row.tl-paper.idle > .tl-track { min-height: 30px; }
 /* a paper's marks and names stop at the chart's edges, cut off rather than over the titles: scroll to see the rest */
 .tl-paper .tl-track { overflow-x: clip; overflow-y: visible; }
 .gl { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
