@@ -1227,8 +1227,6 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .date-in button[aria-label='Open calendar'] { right: 4px; width: 24px; height: 24px; padding: 0; align-items: center; justify-content: center; border-radius: 6px; }
 /* …and its calendar: always six weeks, so it never changes size */
 .cal-pop { position: absolute; z-index: 40; left: 0; top: calc(100% + 4px); }
-.cal-pop.up { top: auto; bottom: calc(100% + 4px); }
-.cal-pop.right { left: auto; right: 0; }
 .cal { width: 256px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18); font-size: 13px; font-weight: 400; color: var(--text); }
 .cal button { position: static; transform: none; border: none; background: none; padding: 0; height: 30px; justify-content: center; border-radius: 8px; color: var(--text); }
 .cal-head { display: grid; grid-template-columns: 28px 28px 1fr 28px 28px; align-items: center; margin-bottom: 6px; }

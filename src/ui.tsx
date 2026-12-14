@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import {
   PAPER_STATUS, aimsAt, autoSig, blankRow, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel, rowOfTarget, sameRound, targetOf,
   settleStatus, siteUrl, sortMembers, statusLabel, timeLeft, toKST, uid, addDays, todayStr,
@@ -208,16 +208,49 @@ function Calendar({ value, onPick }: { value: string; onPick: (v: string) => voi
   )
 }
 
+/**
+ * Where a popup (calendar, pick list) goes, in screen coordinates. Windows scroll inside themselves, so a popup placed
+ * inside one would be cut off at its edge; this one floats over it instead. It opens below its box when it fits there
+ * or there is more room below, else above, and stays on screen. Scrolling anything but the popup, or resizing, closes it.
+ * `box` holds both the box and the popup; `size` is 'same' for a popup as wide as its box, 'min' for one at least as wide.
+ */
+function usePopup(box: RefObject<HTMLElement | null>, pop: RefObject<HTMLElement | null>, open: boolean, close: () => void, size?: 'same' | 'min') {
+  const [place, setPlace] = useState<CSSProperties | null>(null)
+  useLayoutEffect(() => {
+    if (!open || !box.current || !pop.current) return setPlace(null)
+    const a = box.current.getBoundingClientRect(), p = pop.current.getBoundingClientRect()
+    const width = size === 'same' ? a.width : size === 'min' ? Math.max(a.width, p.width) : p.width
+    const below = innerHeight - a.bottom - 8, above = a.top - 8
+    const down = p.height + 4 <= below || below >= above
+    setPlace({
+      position: 'fixed', right: 'auto', left: Math.max(8, Math.min(a.left, innerWidth - width - 8)),
+      ...(size === 'same' ? { width } : size === 'min' ? { minWidth: a.width } : {}),
+      // Below: from the box down, lifted only as far as needed to stay on screen. Above: kept against the box, so a list
+      // that gets shorter while searching stays attached to it.
+      ...(down ? { top: Math.max(8, Math.min(a.bottom + 4, innerHeight - p.height - 8)), bottom: 'auto' } : { top: 'auto', bottom: innerHeight - a.top + 4 }),
+    })
+  }, [open])
+  useEffect(() => {
+    if (!open) return
+    const scrolled = (e: Event) => { if (!(e.target instanceof Node && pop.current?.contains(e.target))) close() }
+    addEventListener('scroll', scrolled, true)
+    addEventListener('resize', close)
+    return () => { removeEventListener('scroll', scrolled, true); removeEventListener('resize', close) }
+  }, [open])
+  return place ?? undefined
+}
+
 export function DateInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const [text, setText] = useState(value)
-  const [open, setOpen] = useState<'' | 'down' | 'up'>('')
-  const [right, setRight] = useState(false)
+  const [open, setOpen] = useState(false)
   const box = useRef<HTMLSpanElement>(null)
+  const pop = useRef<HTMLSpanElement>(null)
+  const place = usePopup(box, pop, open, () => setOpen(false))
   useEffect(() => setText(value), [value])
   // The calendar closes when anything outside it is pressed
   useEffect(() => {
     if (!open) return
-    const h = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen('') }
+    const h = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
     document.addEventListener('mousedown', h)
     return () => document.removeEventListener('mousedown', h)
   }, [open])
@@ -225,20 +258,13 @@ export function DateInput({ value, onChange }: { value: string; onChange: (v: st
     const m = s.trim().match(/^(\d{4})[-./ ]?(\d{1,2})[-./ ]?(\d{1,2})$/)
     return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''
   }
-  const toggle = () => {
-    if (open) return setOpen('')
-    // Opens upwards or from the right edge when there is no room below or to the right
-    const r = box.current!.getBoundingClientRect()
-    setRight(r.left + 264 > window.innerWidth - 8)
-    setOpen(r.bottom + 300 > window.innerHeight && r.top > 300 ? 'up' : 'down')
-  }
   return (
-    <span className="date-in" ref={box} onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen('') } }}>
+    <span className="date-in" ref={box} onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false) } }}>
       <input type="text" inputMode="numeric" placeholder="YYYY-MM-DD" value={text}
         onChange={(e) => { const s = e.target.value; setText(s); if (!s.trim()) onChange(''); else if (isDate(s.trim())) onChange(s.trim()) }}
         onBlur={() => { if (!text.trim()) return; const t = tidy(text); if (t && isDate(t)) { onChange(t); setText(t) } else setText(value) }} />
-      <button type="button" aria-label="Open calendar" aria-expanded={!!open} onClick={toggle}><Icon name="calendar" size={14} /></button>
-      {open && <span className={'cal-pop ' + open + (right ? ' right' : '')}><Calendar value={value} onPick={(v) => { onChange(v); setText(v); setOpen('') }} /></span>}
+      <button type="button" aria-label="Open calendar" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="calendar" size={14} /></button>
+      {open && <span className="cal-pop" ref={pop} style={place}><Calendar value={value} onPick={(v) => { onChange(v); setText(v); setOpen(false) }} /></span>}
     </span>
   )
 }
@@ -418,11 +444,15 @@ function Choice<T extends string | number>({ value, options, onChange }: { value
 function AreaPick({ value, areas, onChange }: { value: string; areas: string[]; onChange: (v: string) => void }) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLSpanElement>(null)
+  const pop = useRef<HTMLUListElement>(null)
+  const place = usePopup(box, pop, open, () => setOpen(false), 'min')
   useEffect(() => {
     if (!open) return
     const h = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
     document.addEventListener('mousedown', h)
-    box.current?.querySelector('.on')?.scrollIntoView({ block: 'nearest' })
+    // Only the list itself scrolls to the chosen area: scrolling the window around it would close the list
+    const on = pop.current?.querySelector<HTMLElement>('.on')
+    if (on && pop.current) pop.current.scrollTop = on.offsetTop - pop.current.clientHeight / 2
     return () => document.removeEventListener('mousedown', h)
   }, [open])
   return (
@@ -431,7 +461,7 @@ function AreaPick({ value, areas, onChange }: { value: string; areas: string[]; 
         <span className={value ? '' : 'faint'}>{value || 'Not set'}</span><Icon name="down" size={14} />
       </button>
       {open && (
-        <ul className="pick-list" role="listbox">
+        <ul className="pick-list" role="listbox" ref={pop} style={place}>
           {['', ...areas].map((a) => (
             <li key={a}>
               <button type="button" role="option" aria-selected={a === value} className={a === value ? 'on' : ''} onClick={() => { onChange(a); setOpen(false) }}>
@@ -670,6 +700,8 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const ref = useRef<HTMLDivElement>(null)
+  const pop = useRef<HTMLDivElement>(null)
+  const place = usePopup(ref, pop, open, () => setOpen(false), 'same')
   useEffect(() => {
     if (!open) return
     const away = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false)
@@ -696,7 +728,7 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
         <Icon name="down" size={14} />
       </button>
       {open && (
-        <div className="tp-pop">
+        <div className="tp-pop" ref={pop} style={place}>
           <input autoFocus type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)} />
           <ul role="listbox">
             <li><button type="button" className={'tp-item' + (value && !value.confId ? ' on' : '')} onClick={() => choose('other')}><span><b>Other venue</b> <span className="muted">(e.g., journal, domestic conference)</span></span></button></li>
