@@ -510,11 +510,12 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   const q = c.acronym.trim().toLowerCase()
   const [cur, setCur] = useState<Known | undefined>(undefined)
   const linked = !conf ? cur : undefined
-  // Offered until one is clicked, or until the acronym typed out in full links one by itself ("cloud" is CLOUD,
-  // and CSCloud is not offered over it). One more letter opens the list again ("ICS", then "ICSE").
-  const [picked, setPicked] = useState(false)
-  const whole = !!cur && cur.acronym.toLowerCase() === q
-  const matches = !conf && q.length >= 2 && !picked && !whole ? known.filter((x) => x.key !== cur?.key && x.acronym.toLowerCase().includes(q)).slice(0, 6) : []
+  // Offered while one types, until one is picked (or the field is left). An acronym typed out in full already links
+  // its conference and stands first in the list ("cloud": CLOUD, then CSCloud); picking it closes the list.
+  const [listOpen, setListOpen] = useState(true)
+  const matches = !conf && q.length >= 2 && listOpen
+    ? known.filter((x) => x.acronym.toLowerCase().includes(q)).sort((a, b) => Number(b.acronym.toLowerCase() === q) - Number(a.acronym.toLowerCase() === q)).slice(0, 6)
+    : []
   // Already tracked: under the same id, or as the same collected conference under another one ("vis" and "IEEE VIS").
   const tracked = !conf && !!q ? data.conferences.find((x) => x.id === slug(c.acronym) || (!!c.ccfddl && x.ccfddl === c.ccfddl)) : undefined
   const dup = !!tracked
@@ -546,11 +547,11 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   }
   const link = (x: Known) => {
     relink(x.acronym, x)
-    setPicked(true)
+    setListOpen(false)
   }
   const type = (v: string) => {
     if (conf) return set('acronym', v)
-    setPicked(false)
+    setListOpen(true)
     const x = exact(v)
     if (x && x.key === cur?.key) return set('acronym', v) // still the same conference: only its case or a space changed
     relink(v, x)
@@ -581,12 +582,13 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
           <span>Acronym*</span>
           {/* The suggestions open over what is below, so the window keeps its size while one types */}
           <div className="suggest-wrap">
-            <input value={c.acronym} onChange={(e) => type(e.target.value)} autoFocus={!conf} placeholder="e.g., SIGMOD" />
+            <input value={c.acronym} onChange={(e) => type(e.target.value)} autoFocus={!conf} placeholder="e.g., SIGMOD"
+              onBlur={() => setListOpen(false)} onFocus={() => setListOpen(true)} onKeyDown={(e) => e.key === 'Escape' && matches.length > 0 && (e.stopPropagation(), setListOpen(false))} />
             {matches.length > 0 && (
               <ul className="suggest">
                 {matches.map((x) => (
                   <li key={x.key}>
-                    <button type="button" onClick={() => link(x)} title={x.name}><b>{x.acronym}</b> <small className="muted">{x.name}</small></button>
+                    <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => link(x)} title={x.name}><b>{x.acronym}</b> <small className="muted">{x.name}</small></button>
                   </li>
                 ))}
               </ul>
