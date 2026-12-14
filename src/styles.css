@@ -1136,6 +1136,8 @@ input, select, textarea { color: var(--text); }
 /* Timeline deadline marks: no white box on hover, the name is underlined instead */
 .key:hover, .key:focus { background: none; box-shadow: none; }
 .key:hover span { text-decoration: underline; text-underline-offset: 2px; }
+/* the ? of an estimated date stays out of the underline: only the conference's name is underlined */
+.key sup { display: inline-block; text-decoration: none; }
 /* Research, People table: about 12 members show at once; more scroll inside the card under a heading that stays put */
 .ppl-card { max-height: 540px; overflow: auto; }
 .ppl-card thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px 0 var(--line); }
