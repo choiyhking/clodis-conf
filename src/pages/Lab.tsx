@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { demoData, demoSignIn, isDemo, withSampleRoles } from '../demo'
-import { blankRow, fmt, obsoleteDeadlines, ownsConfs, readBackup, roleRank, sortMembers, uid } from '../logic'
+import { blankRow, ownsConfs, readBackup, roleRank, sortMembers, uid } from '../logic'
 import { LOG_SHOWN, MODE, loadPublicCopy, signInGoogle, supabase, useStore } from '../store'
 import { ROLES, type Conf, type Member, type Role, type Row as DeadlineRow } from '../types'
 import { Avatar, ConfModal, DeadlineModal, Icon, Modal } from '../ui'
@@ -113,7 +113,6 @@ export default function Lab() {
   }
   const [name, setName] = useState('')
   const [newEmail, setNewEmail] = useState('')
-  const [showOld, setShowOld] = useState(false)
   // Conferences with no row in the Deadlines table (no deadline stored, none collected): this is the one place
   // they can still be opened from, to give them a date or to delete them.
   const dateless = data.conferences.filter((c) => !rows.some((r) => r.confId === c.id)).sort((a, b) => a.acronym.localeCompare(b.acronym))
@@ -199,14 +198,6 @@ export default function Lab() {
     await replaceAll(await loadPublicCopy())
     writeLocal({})
     void loadAdmin()
-  }
-
-  // Old deadlines are never deleted behind anyone's back; this lists the ones that are safe to drop.
-  const obsolete = obsoleteDeadlines(data.deadlines, today)
-  const cleanUp = async () => {
-    if (!confirm(`Delete ${obsolete.length} deadlines that closed over a year ago and have a newer edition on record? This cannot be undone.`)) return
-    setShowOld(false) // or the window would open by itself the next time a deadline grows old
-    for (const d of obsolete) await remove('deadlines', d.id)
   }
 
   const hasDemo = [...data.papers, ...data.members, ...data.deadlines].some(isDemo)
@@ -305,11 +296,6 @@ export default function Lab() {
         </>}>
           Download all data as one file, or restore from one. Restoring overwrites items of the same id and keeps the rest.
         </Row>
-        <Row title="Old deadlines" actions={<>
-          <button onClick={() => setShowOld(true)} disabled={obsolete.length === 0}>View ({obsolete.length})</button>
-        </>}>
-          Deadlines closed for over a year that have a newer edition.
-        </Row>
         {dateless.length > 0 && (
           <Row title="No dates" actions={<button onClick={() => setShowDateless(true)}>View ({dateless.length})</button>}>
             Conferences with no deadline on record. They are not in the Deadlines table.
@@ -383,25 +369,6 @@ export default function Lab() {
       )}
       {editConf && <ConfModal conf={editConf} onClose={() => setEditConf(null)} />}
       {firstDate && <DeadlineModal row={firstDate} onClose={() => setFirstDate(null)} />}
-      {showOld && obsolete.length > 0 && (
-        <Modal title={`Old deadlines (${obsolete.length})`} onClose={() => setShowOld(false)}>
-          <p className="muted old-hint">Clean up deletes these. Each has a newer edition of the same conference on record.</p>
-          <ul className="set-list">
-            {[...obsolete].sort((x, y) => x.deadline.localeCompare(y.deadline)).map((d) => (
-              <li key={d.id}>
-                <b>{data.conferences.find((c) => c.id === d.confId)?.acronym ?? d.confId}{/^\d+\/\d+$/.test(d.round) ? ` R${d.round}` : d.round ? ` (${d.round})` : ''}</b>
-                <span className="muted">{d.year}</span>
-                <span className="grow" />
-                <span>closed {fmt(d.deadline)}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="old-foot">
-            <button onClick={() => setShowOld(false)}>Close</button>
-            <button className="danger-btn" onClick={cleanUp}>Clean up</button>
-          </div>
-        </Modal>
-      )}
     </section>
   )
 }

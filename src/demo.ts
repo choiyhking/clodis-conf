@@ -19,8 +19,8 @@ export interface DemoData {
  *    rejected once and three times,
  *  - deadlines a person saved, in every state: checked yesterday, checked long ago, a deadline the collector
  *    has since moved (Changed), a notification it has moved, a difference the person already looked at,
- *    a closing time typed in, a notification date that is a guess, dates entered before any collector had
- *    them, and a pair old enough for Lab → Old deadlines.
+ *    a closing time typed in, a notification date that is a guess, and dates entered before any collector
+ *    had them.
  * Each saved deadline says in its note what it is there to show.
  *
  * Everything is built from the real deadlines so the dates line up across pages, and every id starts
@@ -210,16 +210,11 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   // Dates a person entered before any collector had them: the estimate gives way to the saved row
   add(one((r) => r.status === 'estimated' && r.deadline > addDays(today, 60)), (r) => asDoc(r, 'Sample: entered from the call for papers before the collectors had it. Replaces the estimate.',
     { deadline: addDays(r.deadline, 4), abstract: r.abstract ? addDays(r.abstract, 4) : '', noti: r.noti ? addDays(r.noti, 4) : '', location: '', url: '', checkedAt: addDays(today, -2) }))
-  // An edition that has closed, and the one before it: the older one is listed under Lab → Old deadlines
   // A deadline of its own for a side track, ten days after the main one: it stays a separate row
   add(one((r) => open(r) && r.deadline > addDays(today, 30)), (r) => asDoc(r, 'Sample: a poster track added by hand. The main deadline above it is still collected.',
     { id: `${DEMO_PREFIX}d-poster-${r.id}`, round: 'Poster', added: true, abstract: '', deadline: addDays(r.deadline, 10), noti: r.noti ? addDays(r.noti, 10) : '', checkedAt: addDays(today, -4) }))
-  add(one((r) => r.virtual && r.status === 'auto' && r.deadline < addDays(today, -15) && r.deadline > addDays(today, -90)), (r) => [
-    asDoc(r, 'Sample: a closed deadline that was checked before it closed.', { checkedAt: addDays(r.deadline, -30) }),
-    { ...asDoc(r, 'Sample: closed over a year ago with a newer edition saved. Listed under Lab, Old deadlines.',
-        { year: r.year - 1, deadline: addDays(r.deadline, -365), abstract: r.abstract ? addDays(r.abstract, -365) : '', noti: r.noti ? addDays(r.noti, -365) : '',
-          event: '', location: '', url: '', checkedAt: addDays(r.deadline, -395) }), id: `${DEMO_PREFIX}d-old-${r.id}` },
-  ])
+  add(one((r) => r.virtual && r.status === 'auto' && r.deadline < addDays(today, -15) && r.deadline > addDays(today, -90)), (r) =>
+    asDoc(r, 'Sample: a closed deadline that was checked before it closed.', { checkedAt: addDays(r.deadline, -30) }))
   const deadlines = docs.filter(Boolean) as Deadline[]
 
   return { members: extra, papers, deadlines }

@@ -238,12 +238,6 @@ test('pairing keeps the order and takes the nearest dates', () => {
   assert.deepEqual(L.alignDates([], ['2027-01-01']), [])
 })
 
-// ---------- old deadlines ----------
-test('a stored deadline is old once a later edition of the same track is stored', () => {
-  const ds = [D('2025-03-01', { year: 2025 }), D('2026-03-01', { year: 2026 }), D('2025-03-10', { year: 2025, round: 'Poster', added: true })]
-  assert.deepEqual(L.obsoleteDeadlines(ds, TODAY).map((d) => d.deadline), ['2025-03-01'])
-})
-
 // ---------- owners ----------
 test('conferences are shared out among the students, and an owner who left the list is replaced', () => {
   const confs = ['A', 'B', 'C', 'D'].map((a) => ({ ...conf, id: a.toLowerCase(), acronym: a, owner: a < 'C' ? 'Gone' : 'Kim' }))

@@ -712,17 +712,6 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
   return out.sort((a, b) => a.deadline.localeCompare(b.deadline) || a.conf.acronym.localeCompare(b.conf.acronym))
 }
 
-/**
- * Stored deadlines that no longer serve a purpose: closed more than a year ago AND a later edition of the same
- * conference and track is stored. The latest stored edition is always kept: next year's estimate is made from it.
- */
-export function obsoleteDeadlines(deadlines: Deadline[], today: string): Deadline[] {
-  const cutoff = addYears(today, -1)
-  // A poster deadline a member added says nothing about the main track, and the other way round.
-  const track = (d: Deadline) => (d.added ? d.round.trim().toLowerCase() : '')
-  return deadlines.filter((d) => d.deadline < cutoff && deadlines.some((o) => o.confId === d.confId && track(o) === track(d) && o.year > d.year))
-}
-
 // ---------- owners ----------
 /** Who takes a share of the conferences: the students. Professors, postdocs, undergraduates and alumni do not. */
 export const ownsConfs = (m: Member) => m.role === 'MS' || m.role === 'PhD'
