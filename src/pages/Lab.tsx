@@ -330,7 +330,7 @@ export default function Lab() {
               <li className={'new' + (canAdd ? ' changed' : '')}>
                 <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveAll()} aria-label="New member name" />
                 <select className={role ? '' : 'unset'} value={role} onChange={(e) => setRole(e.target.value as Role | 'none')} aria-label="Role"><option value="" hidden>Role</option>{ACTIVE_ROLES.map((r) => <option key={r}>{r}</option>)}<option value="none">Unassigned</option><option>Alumni</option></select>
-                {withEmail && <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveAll()} placeholder="e.g., name@gmail.com" aria-label="E-mail of the new member" />}
+                {withEmail && <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveAll()} placeholder="sample@gmail.com" aria-label="E-mail of the new member" />}
               </li>
             </ul>
             <Row title="Backup" actions={<>
