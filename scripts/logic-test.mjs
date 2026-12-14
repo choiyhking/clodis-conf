@@ -15,12 +15,11 @@ await build({ entryPoints: ['src/logic.ts'], bundle: true, format: 'esm', outfil
 const L = await import(pathToFileURL(out).href)
 
 const TODAY = '2026-12-11'
-const conf = { id: 'x', acronym: 'X', name: 'X conf', ccfddl: '', area: 'Sys', kiise: '', bk: null, blind: '', owner: '' }
+const conf = { id: 'x', acronym: 'X', name: 'X conf', area: 'Sys', kiise: '', bk: null, blind: '', owner: '' }
 /** A collected round. */
 const R = (deadline, more = {}) => ({ abstract: '', deadline, noti: '', ...more })
 /** Collected data: { 2027: [rounds], 2028: [rounds] } as the conference site states it. */
 const site = (editions) => ({
-  generatedAt: `${TODAY}T00:00:00Z`, ccfddl: {},
   site: { x: Object.entries(editions).map(([year, rounds]) => ({ year: Number(year), url: 'https://x.org', rounds, evidence: [], fetchedAt: TODAY, place: '', event: '' })) },
 })
 /** A stored deadline, confirmed by a person unless said otherwise. */
@@ -293,18 +292,20 @@ test('each Research board column puts what needs attention first, papers without
   assert.deepEqual(order([P('old', { history: H('2025-06-01') }), P('new', { history: H('2026-11-01') }), P('z')], 'rejected'), ['new', 'old', 'z'])
   assert.deepEqual(order([P('b', { start: '2026-01-01' }), P('a', { start: '2026-01-01' })], 'research'), ['a', 'b'])
 })
-test('a conference on the grade list finds its ccfddl entry, however the two lists write it', () => {
-  const read = (f) => JSON.parse(fs.readFileSync(path.join('public', 'data', f), 'utf8'))
-  const catalog = Object.entries(read('ccfddl.json').ccfddl).map(([key, v]) => ({ key, title: v.title, name: v.name ?? '' }))
-  const grades = read('grades.json')
-  const of = (id) => L.ccfddlOfGrade(grades.find((g) => g.id === id), catalog)
-  assert.equal(of('cloud'), 'MX/cloud') // ccfddl writes it "Cloud"
-  assert.equal(of('cgo'), 'DS/cgo') // "IEEE/ACM CGO"
-  assert.equal(of('kdd'), 'DB/sigkdd') // "SIGKDD"
-  assert.equal(of('fse'), 'SE/fse') // two FSEs: the one of this name
-  assert.equal(of('fast-software-encryption'), 'SC/fse')
-  assert.equal(of('sac'), '') // ccfddl's SAC is another conference
-  assert.equal(L.idOf('S&P'), 'snp')
+test('a conference is stored under its acronym in lower case, other characters a hyphen', () => {
+  assert.deepEqual(['S&P', 'USENIX Security', 'IFIP-SEC', ' KCC 2027 ', '한국학회'].map(L.idOf), ['snp', 'usenix-security', 'ifip-sec', 'kcc-2027', '한국학회'])
+})
+test('a reading is shown as of the day it was read, and a page that says AoE gives its rounds that zone', () => {
+  const readings = { updatedAt: TODAY, confs: { x: [{ year: 2027, url: 'https://x.org', checkedAt: '2026-12-10', evidence: ['Submission deadline: March 1, 2027 (AoE)'], rounds: [R('2027-03-01')] }] } }
+  const [row] = rows([], L.fromReadings(readings)).filter((r) => r.year === 2027)
+  assert.equal(row.status, 'auto')
+  assert.equal(row.checkedAt, '2026-12-10')
+  assert.equal(row.tz, 'AoE')
+  // "AoE" only as a word: a page that merely contains the letters does not count
+  const other = { ...readings, confs: { x: [{ ...readings.confs.x[0], evidence: ['Paoe workshop: March 1, 2027'] }] } }
+  assert.equal(rows([], L.fromReadings(other)).find((r) => r.year === 2027).tz, '')
+  // Nothing read yet: no collected rows, and nothing fails
+  assert.deepEqual(L.fromReadings(null), { site: {} })
 })
 test('a side track added by hand reads Not tracked, whatever it is stored as', () => {
   assert.deepEqual([{ status: 'verified', added: true }, { status: 'verified' }, { status: 'estimated' }].map(L.statusLabel), ['Not tracked', 'Verified', 'Estimated'])
@@ -313,7 +314,7 @@ test('a side track added by hand reads Not tracked, whatever it is stored as', (
 // ---------- backup files ----------
 test('a backup of every kind of item is read back as it was', () => {
   const full = {
-    conferences: [{ ...conf, ccfddl: 'DB/x' }], deadlines: [D('2027-03-01', { time: '23:59', tz: 'AoE', added: true })],
+    conferences: [{ ...conf }], deadlines: [D('2027-03-01', { time: '23:59', tz: 'AoE', added: true })],
     papers: [{ ...paper({ confId: 'x', label: 'X', deadline: '2027-03-01', noti: '', year: 2027, track: '', seq: 1, of: 1 }), history: [{ label: 'X', deadline: '2026-03-01', result: 'rejected', date: '2026-05-01' }], links: ['https://x.org'] }],
     members: [{ id: 'm', name: 'Kim', role: 'PhD' }, { id: 'n', name: 'Lee', role: '' }], log: [{ id: 'l', at: '2026-12-01T00:00:00Z', by: 'Kim', text: 'Added X' }],
   }
@@ -343,7 +344,7 @@ test('a file of another shape is refused, with the first thing that is wrong', (
 // ---------- the repository's own collected data ----------
 test('the collected data in this repository builds into rows with one name each', () => {
   const read = (f) => JSON.parse(fs.readFileSync(`public/data/${f}`, 'utf8'))
-  const auto = L.withSiteReadings(read('ccfddl.json'), read('site-readings.json'))
+  const auto = L.fromReadings(read('site-readings.json'))
   const confs = Object.keys(auto.site).map((id) => ({ ...conf, id, acronym: id.toUpperCase() }))
   const list = L.buildRows(confs, [], auto, new Date().toISOString().slice(0, 10))
   assert.ok(list.length > confs.length / 2)

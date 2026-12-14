@@ -193,15 +193,6 @@ export const aimsAt = (t: PaperTarget | null | undefined, r: Row, rows: Row[]): 
 export const targetLeft = (t: PaperTarget, rows: Row[], now: number) =>
   timeLeft(rowOfTarget(t, rows)?.at || closesAt(t.deadline).at, now).text
 
-/** First day of a conference from free text such as "June 13-19, 2027" or "May 31 and June 2-4, 2026". */
-export function eventStart(text: string): string {
-  const m = text.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2})/)
-  const y = text.match(/20\d\d/)
-  const month = m ? MONTHS.findIndex((x) => x.toLowerCase() === m[1].slice(0, 3).toLowerCase()) : -1
-  if (!m || !y || month < 0) return ''
-  return `${y[0]}-${String(month + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`
-}
-
 // ---------- labels ----------
 /** "2/4" → "R2/4". Anything else is a named track ("Short Paper") and is shown as written. */
 export const roundTag = (round: string) => (/^\d+\/\d+$/.test(round) ? `R${round}` : round)
@@ -236,18 +227,6 @@ export const rowLabel = (r: { conf: Conf; round: string }) => {
   const track = rowTrack(r), round = rowRound(r)
   return venueOf(r.conf.acronym).name + (track ? ` (${track})` : '') + (round ? ` ${round}` : '')
 }
-/** Timeline entries that are a separate track rather than another round of the main one. */
-const SIDE_TRACK = /short|poster|workshop|demo|industr|tutorial|doctoral|journal|tool|artifact|optional abstract|fast track|resubmission/i
-/**
- * Entries that are not a deadline for submitting a paper at all: ACL-family "commitment" dates only apply
- * to papers that already went through ARR review. They are left out entirely.
- */
-const NOT_A_SUBMISSION = /commitment|reviewed papers only/i
-/**
- * Only the main track is tracked. Side tracks a source lists next to it (short papers, posters, fast tracks…)
- * are left out; one we do submit to is added by hand as its own entry, e.g. "WSDM (short)".
- */
-const OTHER_TRACK = /short|poster|workshop|demo|industr|tutorial|doctoral|journal|tools?|artifact|fast track|resubmission/i
 export const STATUS_LABEL: Record<Row['status'], string> = { verified: 'Verified', auto: 'Auto', estimated: 'Estimated' }
 /** What the status column says: a side track a member added is "Not tracked" (stored as verified, and never updated automatically). */
 export const statusLabel = (r: Pick<Row, 'status' | 'added'>) => (r.added ? 'Not tracked' : STATUS_LABEL[r.status])
@@ -306,7 +285,7 @@ export function describeChange(coll: Coll, prev: unknown, next: unknown, data: D
     const a = prev as Conf | undefined, b = next as Conf | undefined
     if (!b) return `Stopped tracking ${a!.acronym}`
     if (!a) return `Started tracking ${b.acronym}`
-    const keys = changed(a, b, ['acronym', 'name', 'area', 'kiise', 'bk', 'blind', 'owner', 'ccfddl'])
+    const keys = changed(a, b, ['acronym', 'name', 'area', 'kiise', 'bk', 'blind', 'owner'])
     return keys.length ? `Changed ${b.acronym}: ${keys.map((k) => `${k} ${arrow(a[k], b[k])}`).join(', ')}` : ''
   }
   if (coll === 'members') {
@@ -333,28 +312,6 @@ export const roleRank = (role: string) => {
  * ("S&P" → "snp", "한국학회" stays as it is), anything else a hyphen. The grade list's ids are made the same way.
  */
 export const idOf = (s: string) => s.toLowerCase().replace(/&/g, 'n').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
-/** Conferences the two lists write differently: grade-list id → ccfddl key. */
-const CCFDDL_SAME_AS: Record<string, string> = {
-  csf: 'SC/csfw', europar: 'DS/europar', 'fast-software-encryption': 'SC/fse', 'ifip-sec': 'SC/sec',
-  kdd: 'DB/sigkdd', pkdd: 'DB/pkdd', ubicomp: 'HI/ubicomp',
-}
-/** Same acronym, another conference: the grade list's SAC is Applied Computing, ccfddl's is Selected Areas in Cryptography. */
-const CCFDDL_NOT: Record<string, string> = { sac: 'SC/sac' }
-/**
- * The ccfddl entry of a conference on the grade list, '' when ccfddl does not have it. ccfddl may put a society
- * in front ("IEEE/ACM CGO" is the grade list's "cgo"), and of two entries with one acronym (FSE) the one of
- * that name is taken.
- */
-export function ccfddlOfGrade(g: { id: string; name: string }, catalog: { key: string; title: string; name: string }[]): string {
-  const same = CCFDDL_SAME_AS[g.id]
-  if (same) return catalog.some((x) => x.key === same) ? same : ''
-  const hits = catalog.filter((x) => x.key !== CCFDDL_NOT[g.id] && (idOf(x.title) === g.id || idOf(x.title.replace(/^(IEEE\/ACM|ACM\/IEEE|ACM|IEEE)\s+/i, '')) === g.id))
-  if (hits.length <= 1) return hits[0]?.key ?? ''
-  const words = (s: string) => new Set(s.toLowerCase().match(/[a-z0-9]+/g) ?? [])
-  const mine = words(g.name)
-  const overlap = (s: string) => [...words(s)].filter((w) => mine.has(w)).length
-  return [...hits].sort((a, b) => overlap(b.name) - overlap(a.name))[0].key
-}
 export const sortMembers = (ms: Member[]) => [...ms].sort((a, b) => roleRank(a.role) - roleRank(b.role) || a.name.localeCompare(b.name))
 /**
  * The order of one column of the Research board, what needs attention first on top. Researching: started longest
@@ -483,17 +440,17 @@ export function alignDates(a: string[], b: string[]): [number, number][] {
 const byDeadline = (a: { deadline: string }, b: { deadline: string }) => a.deadline.localeCompare(b.deadline)
 
 /**
- * Puts what the site-reading agent read off the conference sites next to the collected ccfddl list.
- * Entries that are not well-formed are dropped.
+ * The collected dates: what the site-reading agent read off each conference's own site
+ * (public/data/site-readings.json). Entries that are not well-formed are dropped.
  */
-export function withSiteReadings(auto: AutoData, readings: SiteReadings | null): AutoData {
-  if (!readings?.confs) return auto
-  const site: NonNullable<AutoData['site']> = {}
+export function fromReadings(readings: SiteReadings | null): AutoData {
+  const site: AutoData['site'] = {}
+  if (!readings?.confs) return { site }
   const web = (u: unknown) => typeof u === 'string' && /^https?:\/\//i.test(u)
   for (const [confId, editions] of Object.entries(readings.confs)) {
     for (const e of Array.isArray(editions) ? editions : []) {
       // A page that says its dates are "AoE" without a clock time: the zone is known, the time of day is not.
-      const aoe = (Array.isArray(e.evidence) ? e.evidence : []).some((l) => /AoE|anywhere on earth/i.test(String(l)))
+      const aoe = (Array.isArray(e.evidence) ? e.evidence : []).some((l) => /\bAoE\b|anywhere on earth/i.test(String(l)))
       const rounds = (Array.isArray(e.rounds) ? e.rounds : []).filter((r) => isDate(r.deadline)).map((r) => {
         const time = /^\d\d:\d\d$/.test(r.time ?? '') ? r.time : undefined
         return {
@@ -510,7 +467,7 @@ export function withSiteReadings(auto: AutoData, readings: SiteReadings | null):
       site[confId] = [...mine, { year: e.year, url: e.url, rounds, evidence: (Array.isArray(e.evidence) ? e.evidence : []).map((l) => String(l).slice(0, 260)).slice(0, 16), fetchedAt: isDate(e.checkedAt) ? e.checkedAt : '', place: typeof e.place === 'string' ? e.place.replace(/[\r\n<>]/g, ' ').trim().slice(0, 80) : '', event: e.eventStart && isDate(e.eventStart) ? e.eventStart : '' }].sort((a, b) => a.year - b.year)
     }
   }
-  return { ...auto, site }
+  return { site }
 }
 
 interface Collected {
@@ -518,61 +475,21 @@ interface Collected {
   link: string
   place: string
   event: string // first day of the conference, '' when unknown
+  checkedAt: string // the day the agent read it
   rounds: (Round & { sources: string[]; evidence: string[]; tz: string })[]
 }
 
-/**
- * One list of editions per conference from the collectors.
- * What the site-reading agent read on the official page comes first: its rounds are the edition's rounds, and
- * ccfddl only fills what the page did not state (a date, the place, the conference dates). A round only
- * ccfddl lists is left out: the page is read again every day, so a round it announces is here the day after.
- * Where the agent read no rounds, ccfddl is the source.
- */
+/** The editions of one conference whose dates the agent read on its official site. Only the main track is read. */
 export function collected(conf: Conf, auto: AutoData): Collected[] {
-  const ccf = (conf.ccfddl && auto.ccfddl[conf.ccfddl]?.editions) || []
-  const site = auto.site?.[conf.id] ?? []
-  const years = [...new Set([...ccf.map((e) => e.year), ...site.map((e) => e.year)])].sort()
-  const out: Collected[] = []
-  for (const year of years) {
-    const c = ccf.find((e) => e.year === year)
-    const s = site.find((e) => e.year === year)
-    const cRounds = (c?.rounds ?? []).filter((r) => isDate(r.deadline) && !NOT_A_SUBMISSION.test(r.comment ?? '') && !OTHER_TRACK.test(r.comment ?? ''))
-    const sRounds = (s?.rounds ?? []).filter((r) => isDate(r.deadline))
-    if (s && sRounds.length) {
-      // The same edition from two sources: its rounds are paired in date order, not by how near their dates lie.
-      const fromSite = [...sRounds].sort(byDeadline), fromCcf = cRounds.filter((r) => !SIDE_TRACK.test(r.comment ?? '')).sort(byDeadline)
-      const twin = new Map(alignDates(fromSite.map((r) => r.deadline), fromCcf.map((r) => r.deadline)).map(([i, j]) => [fromSite[i], fromCcf[j]]))
-      const rounds: Collected['rounds'] = fromSite.map((r) => {
-        const same = twin.get(r)
-        return {
-          ...r, abstract: r.abstract || (same?.deadline === r.deadline ? same.abstract : '') || '',
-          // ccfddl's notification date for the round, unless it lies before the deadline the page states
-          noti: r.noti || (same && same.noti > r.deadline ? same.noti : '') || '',
-          sources: same?.deadline === r.deadline ? ['site', 'ccfddl'] : ['site'], evidence: s.evidence, tz: r.tz ?? (r.time ? '' : c?.timezone ?? ''),
-        }
-      })
-      out.push({ year, link: s.url || c?.link || '', place: s.place || c?.place || '', event: s.event || eventStart(c?.date ?? ''), rounds })
-    } else if (cRounds.length) {
-      out.push({
-        year,
-        link: c!.link || s?.url || '',
-        place: s?.place || c!.place,
-        event: s?.event || eventStart(c!.date),
-        rounds: cRounds.map((r) => ({ ...r, noti: r.noti || '', sources: ['ccfddl'], evidence: [], tz: c!.timezone ?? '' })),
-      })
-    }
-  }
-  return out
+  return (auto.site[conf.id] ?? [])
+    .map((s) => ({
+      year: s.year, link: s.url, place: s.place, event: s.event, checkedAt: s.fetchedAt,
+      rounds: s.rounds.filter((r) => isDate(r.deadline)).map((r) => ({ ...r, abstract: r.abstract || '', noti: r.noti || '', sources: ['site'], evidence: s.evidence, tz: r.tz ?? '' })),
+    }))
+    .filter((e) => e.rounds.length)
+    .sort((a, b) => a.year - b.year)
 }
 
-/** A collected round that is a side track by its comment ("optional abstract") rather than a round of the main track. */
-const sideName = (a: Round): string => {
-  const comment = (a.comment ?? '').trim()
-  if (!SIDE_TRACK.test(comment)) return ''
-  // Named by the first clause of the comment: "AAAI fast track; eligible …" reads "AAAI fast track".
-  const short = comment.split(/[;:(]/)[0].trim() || comment
-  return short.length > 22 ? short.slice(0, 21).trimEnd() + '…' : short
-}
 const KEEP_DAYS = 400 // a collected round that closed longer ago than this is not listed (it still counts as a round of its edition)
 const AHEAD_YEARS = 3 // a conference with no news is projected this many years ahead at most
 
@@ -627,7 +544,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
     }
     const collectedRow = (ed: Collected, a: Collected['rounds'][number], round = ''): Row => ({
       id: '', confId: conf.id, conf, year: ed.year, round, abstract: a.abstract, deadline: a.deadline, noti: a.noti, event: ed.event, location: ed.place, url: ed.link,
-      status: 'auto', checkedAt: auto!.generatedAt.slice(0, 10), checkedBy: '', source: a.sources[0], note: '', virtual: true, at: 0, exact: false,
+      status: 'auto', checkedAt: ed.checkedAt, checkedBy: '', source: a.sources[0], note: '', virtual: true, at: 0, exact: false,
       key: '', track: '', seq: 1, of: 1, autoNow: autoSigTimed(a), sources: a.sources, evidence: a.evidence, time: a.time, tz: a.tz,
     })
     /** A stored deadline and the collected round of the same name: what is shown, and whether the two disagree. */
@@ -639,7 +556,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
         Object.assign(row, {
           abstract: a.abstract, deadline: a.deadline, noti: a.noti || row.noti, notiEstimated: !a.noti && !!row.noti, status: 'auto',
           url: ed.link || row.url, location: ed.place || row.location, event: ed.event || row.event, source,
-          checkedAt: auto!.generatedAt.slice(0, 10), checkedBy: '', sources: a.sources, evidence: a.evidence, time: a.time, tz: a.tz,
+          checkedAt: ed.checkedAt, checkedBy: '', sources: a.sources, evidence: a.evidence, time: a.time, tz: a.tz,
         })
         return
       }
@@ -692,16 +609,7 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
       const ed = editions.find((e) => e.year === year)
       const rounds: Row[] = [...mineHere]
       if (ed) {
-        const theirs = [...ed.rounds].sort(byDeadline)
-        // A side track the collector names ("optional abstract") is its own track; a stored row of that name is that track.
-        for (const a of theirs.filter(sideName)) {
-          const name = sideName(a), at = rounds.findIndex((r) => r.round === name)
-          const row = at >= 0 ? rounds.splice(at, 1)[0] : collectedRow(ed, a, name)
-          if (at >= 0) merge(row, ed, a)
-          number([row], year, `+${name.toLowerCase()}`)
-          if (!row.virtual || row.deadline > oldest) listed.push(row)
-        }
-        const mainRounds = theirs.filter((a) => !sideName(a))
+        const mainRounds = [...ed.rounds].sort(byDeadline)
         const pairs = alignDates(rounds.map((r) => r.deadline), mainRounds.map((a) => a.deadline))
         const rowOf = new Map(pairs.map(([i, j]) => [mainRounds[j], rounds[i]]))
         for (const a of mainRounds) {
@@ -829,7 +737,7 @@ export function readBackup(raw: unknown): Data {
     conferences: items('conferences', (o, f) => ({
       ...o, id: f.need('id'), acronym: f.need('acronym'), name: f.text('name'), area: f.text('area'), kiise: f.text('kiise'),
       bk: o.bk == null ? null : typeof o.bk === 'number' ? o.bk : bad(`${f.where}: bk is not a number`),
-      blind: f.text('blind'), owner: f.text('owner'), ...(o.ccfddl == null ? {} : { ccfddl: f.text('ccfddl') }),
+      blind: f.text('blind'), owner: f.text('owner'),
     })),
     deadlines: items('deadlines', (o, f) => ({
       ...o, id: f.need('id'), confId: f.need('confId'),

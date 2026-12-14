@@ -1,18 +1,16 @@
-# Collect conference dates every morning and redeploy the site.
-#  - push to main : deploy code changes
-#  - schedule     : 06:00 KST daily — collect dates, commit what changed, deploy
+# Test, build and deploy the site.
+#  - push to main : code changes, and the site-reading agent's daily site-readings.json
 #  - manual       : Actions tab → Run workflow
+# (The file name is kept so the Pages deployment stays where it was.)
 name: collect-and-deploy
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '0 21 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read # nothing is committed here any more: the agent commits its own readings
   pages: write
   id-token: write
 
@@ -30,26 +28,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-
-      # Dates are collected on the daily schedule and on manual runs only. Code pushes just build and
-      # deploy, so a data commit never races with the next push.
-      - name: Collect conference dates
-        if: github.event_name != 'push'
-        run: npm run fetch-ccfddl
-        continue-on-error: true
-
-      - name: Commit collected data
-        if: github.event_name != 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/ccfddl.json
-          git diff --cached --quiet && exit 0
-          git commit -m "data: collect conference dates $(date -u +%F)"
-          # Someone may have pushed while this ran: replay our commit on top, and never fail the
-          # deploy over it — tomorrow's run will commit the data again.
-          git pull --rebase origin main || git rebase --abort || true
-          git push || echo "::warning::Could not push collected data; will retry on the next run"
 
       # The scenarios in scripts/logic-test.mjs: how deadlines, estimates and paper targets are matched.
       # A change that breaks one does not go out.

@@ -1,8 +1,7 @@
 // The site-reading agent's worklist for one run.   node scripts/readings-worklist.mjs
 // Lists every conference tracked on the site, by name: the daily run reads all of them, so that a changed
 // date (an extension) is picked up the next day. For each one it prints, as JSON, where to start reading and
-// what the last reading recorded. Dates from ccfddl are left out on purpose: only its page addresses are
-// passed on, so that nothing but the conference's own page can end up in the record.
+// what the last reading recorded.
 // See docs/site-reading-agent.md.
 import { readFileSync } from 'node:fs'
 import { siteData } from './tracked.mjs'
@@ -32,7 +31,6 @@ if (!site) {
   process.exit(1)
 }
 const { confs, deadlines } = site
-const ccfddl = load('ccfddl.json', { ccfddl: {} }).ccfddl ?? {}
 const readings = load('site-readings.json', { confs: {} }).confs ?? {}
 const today = new Date().toISOString().slice(0, 10)
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '')
@@ -42,11 +40,10 @@ const list = confs.map((c) => {
   const mine = [...(readings[c.id] ?? [])].sort((a, b) => b.year - a.year)
   const verified = deadlines.filter((d) => d.confId === c.id && d.status === 'verified' && !d.added && isDate(d.deadline)) // not a side track a person added: the agent reads the main track only
   // Where to start reading: pages on record, newest edition first; for one edition the agent's own page,
-  // dates or not, comes before the address a lab member stored and the one ccfddl links.
+  // dates or not, comes before the address a lab member stored.
   const pages = [
     ...mine.map((e) => ({ year: e.year, url: e.url, rank: 0 })),
     ...verified.map((d) => ({ year: d.year, url: d.url, rank: 1 })),
-    ...((c.ccfddl && ccfddl[c.ccfddl]?.editions) || []).map((e) => ({ year: e.year, url: e.link, rank: 2 })),
   ].filter((p) => web(p.url)).sort((a, b) => b.year - a.year || a.rank - b.rank)
   return {
     id: c.id,

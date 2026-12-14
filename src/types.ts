@@ -7,7 +7,6 @@ export interface Conf {
   bk: number | null // BK21 recognised IF: 1–4
   blind: string
   owner: string // member who keeps this conference's dates correct
-  ccfddl?: string // key in the ccfddl dataset, e.g. "DB/sigmod"
 }
 
 export type DeadlineStatus = 'verified' | 'auto' | 'estimated'
@@ -41,7 +40,6 @@ export interface Round {
   abstract: string
   deadline: string
   noti: string
-  comment?: string
   time?: string // "23:59" — time of day of the deadline, when the source states it
   tz?: string // zone of that time when the round itself states one ("AoE", "UTC-5")
 }
@@ -53,7 +51,7 @@ export interface Row extends Deadline {
   derivedFrom?: string // for estimates: last year's deadline this was projected from
   autoDiff?: Round & { link?: string; source: string; sig: string; clock?: boolean } // collected value disagrees with the confirmed one (clock: the closing time does)
   autoNow?: string // signature of the collected round this row stands for, whether or not it differs
-  sources?: string[] // which collectors reported this deadline: 'ccfddl' | 'site'
+  sources?: string[] // which collectors reported this deadline: 'site' (the agent's reading of the conference's own site)
   evidence?: string[] // lines of the conference page the dates were read from
   time?: string // deadline time of day, e.g. "23:59"
   tz?: string // timezone that time is in, e.g. "AoE" or "UTC-8"
@@ -66,14 +64,6 @@ export interface Row extends Deadline {
   exact: boolean // false when the source gave no time of day and 23:59 AoE was assumed
 }
 
-export interface CcfEdition {
-  year: number
-  link: string
-  place: string
-  date: string
-  timezone?: string
-  rounds: Round[]
-}
 /** One edition as the site-reading agent read it off the conference's own site. */
 export interface SiteEdition {
   year: number
@@ -89,10 +79,9 @@ export interface SiteReadings {
   updatedAt: string
   confs: Record<string, { year: number; url: string; rounds: Round[]; evidence: string[]; checkedAt: string; place?: string; eventStart?: string; eventEnd?: string }[]>
 }
+/** The collected dates, by conference id: the agent's readings (see fromReadings). */
 export interface AutoData {
-  generatedAt: string
-  ccfddl: Record<string, { title: string; name?: string; editions: CcfEdition[] }> // name: the full name as ccfddl gives it
-  site?: Record<string, SiteEdition[]> // not in ccfddl.json: filled in from site-readings.json when both are loaded
+  site: Record<string, SiteEdition[]>
 }
 
 // research: being worked on, no venue chosen yet → writing: aimed at a deadline → submitted → accepted / rejected

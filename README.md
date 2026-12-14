@@ -17,12 +17,11 @@ Conference deadlines and paper planning for the CLODIS lab (Cloud & Distributed 
 | **Changed** | Verified, but the collected dates or closing time now differ. |
 | **Auto** | Collected automatically, not confirmed yet. |
 | **Estimated** | Not announced yet: last year's dates, one year on. |
-| **Not tracked** | A side-track deadline (poster, short paper) a member added. Never updated automatically. The status filter counts it as Verified. |
+| **Not tracked** | A side-track deadline (poster, short paper) a member added. Never updated automatically. |
 
 ## Where the dates come from
 
-- **Site-reading agent** — a scheduled Claude task reads each tracked conference's own site once a day and writes `public/data/site-readings.json`. Its rules: `docs/site-reading-agent.md`.
-- **ccfddl** — GitHub Actions copies the public ccfddl list into `public/data/ccfddl.json` every morning. It fills what the agent has not read.
+- **Site-reading agent** — a scheduled Claude task reads each tracked conference's own site once a day and writes `public/data/site-readings.json`, the only source of collected dates. Its rules: `docs/site-reading-agent.md`. A conference added on the site is read from the next morning on, so its first deadline is entered by hand when it is added.
 
 Everything else (tracked conferences, saved deadlines, papers, members) is in Supabase only. Back it up with Lab → Backup → Download.
 

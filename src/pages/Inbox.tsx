@@ -63,7 +63,7 @@ export default function Inbox() {
           <button className="primary" onClick={() => verify(r, { deadline: r.autoDiff!.deadline, abstract: r.autoDiff!.abstract || r.abstract, noti: r.autoDiff!.noti || r.noti, ...(r.autoDiff!.clock ? { time: r.autoDiff!.time, tz: r.autoDiff!.tz || 'AoE' } : {}) })}>Accept new</button>
           <button onClick={() => verify(r)}>Keep mine</button>
           <button onClick={() => setEdit(r)}>Edit</button>
-        </>, <div className="diff">{r.autoDiff!.source === 'site' ? 'The conference site' : 'ccfddl'} now shows: {diffParts(r).map((p, i) => <span key={p.label}>{i > 0 && ' · '}{p.label} <b>{p.value}</b></span>)}</div>))}
+        </>, <div className="diff">The conference site now shows: {diffParts(r).map((p, i) => <span key={p.label}>{i > 0 && ' · '}{p.label} <b>{p.value}</b></span>)}</div>))}
       </Section>
 
       <Section title="New dates to verify" n={autos.length} hint="Upcoming deadlines collected automatically. They stay Auto on the Deadlines page until someone checks them.">

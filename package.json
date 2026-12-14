@@ -8,8 +8,7 @@
     "dev:local": "vite --mode demo --port 5174",
     "test": "node scripts/logic-test.mjs",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "fetch-ccfddl": "node scripts/fetch-ccfddl.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",

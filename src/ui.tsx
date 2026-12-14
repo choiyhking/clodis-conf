@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import {
   PAPER_STATUS, aimsAt, autoSig, blankRow, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel, rowOfTarget, sameRound, targetOf,
   settleStatus, siteUrl, sortMembers, statusLabel, timeLeft, toKST, uid, addDays, todayStr,
- AREAS, areaName, ownsConfs, idOf, ccfddlOfGrade } from './logic'
+ AREAS, areaName, ownsConfs, idOf } from './logic'
 import { useStore } from './store'
 import type { Conf, Deadline, Paper, PaperStatus, PaperTarget, Row } from './types'
 
@@ -479,9 +479,9 @@ function AreaPick({ value, areas, onChange }: { value: string; areas: string[]; 
 }
 
 export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () => void }) {
-  const { save, remove, data, auto, today } = useStore()
+  const { save, remove, data, today } = useStore()
   const [first, setFirst] = useState<Row | null>(null)
-  const [c, setC] = useState<Conf>(() => conf ?? { id: '', acronym: '', name: '', area: '', kiise: '', bk: null, blind: '', owner: '', ccfddl: '' })
+  const [c, setC] = useState<Conf>(() => conf ?? { id: '', acronym: '', name: '', area: '', kiise: '', bk: null, blind: '', owner: '' })
   // Every conference on the KIISE and BK lists: picking one fills in its name, grades and area.
   const [grades, setGrades] = useState<Conf[]>([])
   useEffect(() => {
@@ -496,34 +496,25 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   // The KIISE sub-fields, then anything else already in use.
   const areas = useMemo(() => [...new Set([...Object.keys(AREAS), ...data.conferences.map((x) => x.area).filter(Boolean).sort()])], [data.conferences])
 
-  // The conferences one can pick. Those on the grade list come first, as that list writes them ("CLOUD", not
-  // ccfddl's "Cloud"), each linked behind the scenes to its ccfddl entry so its dates arrive on their own; then
-  // the conferences only ccfddl has, which have no grade.
-  const known = useMemo(() => {
-    const catalog = Object.entries(auto?.ccfddl ?? {}).map(([key, v]) => ({ key, title: v.title, name: v.name ?? '' }))
-    const graded = grades.map((g) => ({ key: 'g:' + g.id, acronym: g.acronym, name: g.name, grade: g as Conf | undefined, ccfddl: ccfddlOfGrade(g, catalog) }))
-    const taken = new Set(graded.map((x) => x.ccfddl))
-    const rest = catalog.filter((x) => !taken.has(x.key)).map((x) => ({ key: 'c:' + x.key, acronym: x.title, name: x.name, grade: undefined as Conf | undefined, ccfddl: x.key }))
-    return [...graded, ...rest]
-  }, [auto, grades])
+  // The conferences one can pick: those on the KIISE and BK lists, as the list writes them ("CLOUD").
+  const known = useMemo(() => grades.map((g) => ({ key: g.id, acronym: g.acronym, name: g.name, grade: g })), [grades])
   type Known = (typeof known)[number]
   const q = c.acronym.trim().toLowerCase()
   const [cur, setCur] = useState<Known | undefined>(undefined)
   const linked = !conf ? cur : undefined
   // Offered while one types, until one is picked (or the field is left). An acronym typed out in full already links
-  // its conference and stands first in the list ("cloud": CLOUD, then CSCloud); picking it closes the list.
+  // its conference and stands first in the list ("icse": ICSE, then ICSE-SEIP…); picking it closes the list.
   const [listOpen, setListOpen] = useState(true)
   const matches = !conf && q.length >= 2 && listOpen
     ? known.filter((x) => x.acronym.toLowerCase().includes(q)).sort((a, b) => Number(b.acronym.toLowerCase() === q) - Number(a.acronym.toLowerCase() === q)).slice(0, 6)
     : []
-  // Already tracked: under the same id, or as the same collected conference under another one ("vis" and "IEEE VIS").
-  const tracked = !conf && !!q ? data.conferences.find((x) => x.id === slug(c.acronym) || (!!c.ccfddl && x.ccfddl === c.ccfddl)) : undefined
+  // Already tracked: under the same id, or under another acronym the grade list writes the same way ("ATC", stored as sigops-atc)
+  const tracked = !conf && !!q ? data.conferences.find((x) => x.id === slug(c.acronym) || slug(x.acronym) === slug(c.acronym)) : undefined
   const dup = !!tracked
-  // The conference a typed acronym names: the only one with exactly that acronym, the graded one if there are two (SAC).
+  // The conference a typed acronym names: the only one on the list with exactly that acronym.
   const exact = (s: string) => {
     const same = known.filter((x) => x.acronym.toLowerCase() === s.trim().toLowerCase())
-    const graded = same.filter((x) => x.grade)
-    return graded.length === 1 ? graded[0] : same.length === 1 ? same[0] : undefined
+    return same.length === 1 ? same[0] : undefined
   }
   // What the linked conference filled in. It goes when the link does, except where somebody has typed over it.
   const [filled, setFilled] = useState<Partial<Pick<Conf, 'name' | 'kiise' | 'bk' | 'area'>>>({})
@@ -543,7 +534,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
     if (g?.area) f.area = g.area
     setFilled(f)
     setCur(x)
-    setC({ ...p, ...f, acronym, ccfddl: x?.ccfddl ?? '' })
+    setC({ ...p, ...f, acronym })
   }
   const link = (x: Known) => {
     relink(x.acronym, x)
@@ -562,14 +553,12 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
     const id = conf?.id ?? slug(c.acronym)
     if (!id) return alert('The acronym needs at least one letter or digit.')
     if (!conf && (dup || data.conferences.some((x) => x.id === id))) return alert('This conference is already tracked.')
-    // A linked conference is written the way the collector writes it ("sosp" typed is SOSP)
+    // A conference on the grade list is written the way the list writes it ("sosp" typed is SOSP)
     const acronym = !conf && linked && linked.acronym.toLowerCase() === q ? linked.acronym : c.acronym.trim()
     const saved = { ...c, acronym, id }
-    // A conference the collector does not know has no dates, and without one it would not show in the table.
-    // So its first deadline is asked for right away, and the conference is stored only together with it.
-    if (!conf && !saved.ccfddl) {
-      return setFirst(blankRow(saved, Number(today.slice(0, 4)) + 1))
-    }
+    // A new conference has no dates until the agent reads its site the next morning, and without one it would not
+    // show in the table. So its first deadline is asked for right away, and the conference is stored only with it.
+    if (!conf) return setFirst(blankRow(saved, Number(today.slice(0, 4)) + 1))
     await save('conferences', saved)
     onClose()
   }
@@ -600,8 +589,6 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
             <small className={'collect ' + (linked && !dup ? 'on' : '')} style={dup || q.length >= 2 ? undefined : { visibility: 'hidden' }}>
               {dup
                 ? <><i className="dot warn" /> {tracked?.acronym} is already tracked. Edit it from the Deadlines table.</>
-                : linked && linked.ccfddl
-                ? <><i className="dot ok" /> Known conference. Its details and dates are filled in.</>
                 : linked
                 ? <><i className="dot ok" /> Known conference. Its details are filled in; enter its first deadline next.</>
                 : <><i className="dot" /> Not a known conference. Enter its first deadline next.</>}
@@ -657,7 +644,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
           }}>Delete conference</button>
         )}
         <span className="grow" />
-        <button className="primary" onClick={submit}>{conf ? 'Save' : linked ? 'Add' : 'Next: dates'}</button>
+        <button className="primary" onClick={submit}>{conf ? 'Save' : 'Next: dates'}</button>
       </footer>
     </Modal>
   )
@@ -1139,7 +1126,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           </p>
           {!guest && live.autoDiff && (
             <p className="diff">
-              {live.autoDiff.source === 'site' ? 'The conference site' : 'ccfddl'} now shows{' '}
+              The conference site now shows{' '}
               {diffParts(live).map((p, i, all) => <span key={p.label} className="nw">{p.label.toLowerCase()} <b>{p.value}</b>{i < all.length - 1 ? ', ' : '.'}</span>)}
             </p>
           )}
