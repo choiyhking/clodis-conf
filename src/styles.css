@@ -680,7 +680,8 @@ html { scrollbar-gutter: stable; }
 
 /* public (signed-out) view and account controls */
 .guest-box { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); }
-.guest-box p { margin: 0; font-size: 12px; }
+.guest-box p { margin: 0; font-size: 12px; text-wrap: balance; }
+.guest-box p b { display: block; } /* "Public view." on a line of its own, the sentence below it */
 .guest-who { flex-direction: row; align-items: flex-start; }
 .guest-who p { flex: 1; }
 
