@@ -272,33 +272,23 @@ export default function Lab() {
         </div>
       </div>
 
-      <h2>Data</h2>
-      <div className="card settings">
-        {MODE === 'local' && (
-          <Row title="Local mode">
-            Everything is stored in this browser only. Connect Supabase (see README) to share it with the lab.
-          </Row>
-        )}
-        <Row title="Backup" actions={<>
-          <button onClick={exportJson}>Download</button>
-          {manage && <button onClick={() => file.current?.click()}>Restore</button>}
-          <input ref={file} type="file" accept="application/json" hidden onChange={(e) => {
-            const f = e.target.files?.[0]
-            e.target.value = '' // or picking the same file again would not be noticed
-            if (f) void importJson(f)
-          }} />
-        </>}>
-          Download all data as one file, or restore from one. Restoring overwrites items of the same id and keeps the rest.
-        </Row>
-        {MODE === 'local' && (
-          <Row title="Local copy" actions={<button onClick={startOver}>Start over</button>}>
-            Erase what this browser holds and copy the site's conferences and deadlines again. The shared data is not touched.
-          </Row>
-        )}
-        {MODE === 'local' && <Row title="Sample data" actions={hasDemo ? <button onClick={clearDemo}>Remove</button> : <button onClick={loadDemo}>Load</button>}>
-          Example members, papers and deadlines for trying the site out, kept in this browser like everything else here. The shared site does not offer them.
-        </Row>}
-      </div>
+      {/* Local mode only: what this browser holds. The backup is under Admin. */}
+      {local && (
+        <>
+          <h2>Data</h2>
+          <div className="card settings">
+            <Row title="Local mode">
+              Everything is stored in this browser only. Connect Supabase (see README) to share it with the lab.
+            </Row>
+            <Row title="Local copy" actions={<button onClick={startOver}>Start over</button>}>
+              Erase what this browser holds and copy the site's conferences and deadlines again. The shared data is not touched.
+            </Row>
+            <Row title="Sample data" actions={hasDemo ? <button onClick={clearDemo}>Remove</button> : <button onClick={loadDemo}>Load</button>}>
+              Example members, papers and deadlines for trying the site out, kept in this browser like everything else here. The shared site does not offer them.
+            </Row>
+          </div>
+        </>
+      )}
 
       {manage && (
         <>
@@ -332,6 +322,17 @@ export default function Lab() {
                 <button className="primary" onClick={add} disabled={!canAdd}>Add</button>
               </li>
             </ul>
+            <Row title="Backup" actions={<>
+              <button onClick={exportJson}>Download</button>
+              <button onClick={() => file.current?.click()}>Restore</button>
+              <input ref={file} type="file" accept="application/json" hidden onChange={(e) => {
+                const f = e.target.files?.[0]
+                e.target.value = '' // or picking the same file again would not be noticed
+                if (f) void importJson(f)
+              }} />
+            </>}>
+              Download all data as one file, or restore from one. Restoring overwrites items of the same id and keeps the rest.
+            </Row>
           </div>
         </>
       )}
