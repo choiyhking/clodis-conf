@@ -618,7 +618,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
 
         <div className="field">
           <span>KIISE rank</span>
-          <Choice value={c.kiise} onChange={(v) => set('kiise', v)} options={[{ value: '', label: 'None' }, { value: 'A', label: 'A' }, { value: 'S', label: 'S', title: 'Top tier' }]} />
+          <Choice value={c.kiise} onChange={(v) => set('kiise', v)} options={[{ value: '', label: 'None' }, { value: 'A', label: 'A' }, { value: 'S', label: 'S' }]} />
         </div>
         <div className="field">
           <span>BK21 IF</span>
