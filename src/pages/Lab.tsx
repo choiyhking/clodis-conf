@@ -115,8 +115,10 @@ export default function Lab() {
   const [newEmail, setNewEmail] = useState('')
   // The new member's role: '' while nothing is picked (the box then shows a greyed "Role"), 'none' for "Unassigned".
   const [role, setRole] = useState<Role | 'none'>('')
-  /** A new member comes with the e-mail they will sign in with. */
+  /** A new member comes with the e-mail they will sign in with. Saved with the other lines by the one Save button. */
   const canAdd = !!name.trim() && /^\S+@\S+\.\S+$/.test(newEmail.trim())
+  const typedNew = !!(name.trim() || newEmail.trim() || role)
+  const clearNew = () => { setName(''); setRole(''); setNewEmail('') }
   const file = useRef<HTMLInputElement>(null)
 
   const add = async () => {
@@ -124,9 +126,7 @@ export default function Lab() {
     if (data.members.some((m) => m.name === name.trim())) return alert('Someone with that name already exists.')
     const id = uid(), address = newEmail.trim().toLowerCase()
     await save('members', { id, name: name.trim(), role: role === 'none' ? '' : role })
-    setName('')
-    setRole('')
-    setNewEmail('')
+    clearNew()
     // The address goes with the new member; if the database refuses it, the member is there and the reason shows on their line.
     if (address && withEmail) {
       const error = await putEmail(id, address)
@@ -142,6 +142,7 @@ export default function Lab() {
     return !!d && !!d.name.trim() && (d.name.trim() !== was.name || d.role !== was.role || (withEmail && d.email.trim().toLowerCase() !== was.email))
   }
   const changedMembers = data.members.filter(isChanged)
+  const toSave = changedMembers.length + (canAdd ? 1 : 0)
   /**
    * Save on the member lines: names, roles and Google addresses together, only when pressed.
    * Names are how conferences and papers refer to people, so a rename has to follow them everywhere. All the renames
@@ -168,6 +169,7 @@ export default function Lab() {
     ])
     if (names.has(me)) setMe(names.get(me)!)
     if (withEmail) for (const [m, d] of todo) await setEmail(m, d.email)
+    if (canAdd) await add()
   }
   const exportJson = () => {
     const a = document.createElement('a')
@@ -295,11 +297,10 @@ export default function Lab() {
           <h2>Admin</h2>
           <div className="card settings admin">
             <Row title="Members" actions={<>
-              {changedMembers.length > 0 && <button onClick={() => setDrafts({})}>Cancel</button>}
-              <button className="primary" disabled={!changedMembers.length} onClick={saveAll}>Save{changedMembers.length > 0 ? ` (${changedMembers.length})` : ''}</button>
+              {(changedMembers.length > 0 || typedNew) && <button onClick={() => { setDrafts({}); clearNew() }}>Cancel</button>}
+              <button className="primary" disabled={!toSave} onClick={saveAll}>Save{toSave > 0 ? ` (${toSave})` : ''}</button>
             </>}>
-              Members and their roles.
-              {withEmail && <> A member signs in with Google using this e-mail; clear it to remove access. Admins can edit this list.</>}
+              {withEmail ? 'Each member signs in with Google using this e-mail. Clear it to remove access.' : 'Members and their roles.'}
               {local && <span className="set-msg"> Local mode: this list is a rehearsal kept in this browser. Nobody can sign in with it.</span>}
               {withEmail && !local && !google && <span className="set-msg"> Google sign-in is not switched on in Supabase yet, so nobody can use this for now.</span>}
             </Row>
@@ -315,11 +316,10 @@ export default function Lab() {
                   {errs[m.id] && <span className="row-err" role="alert">{errs[m.id]}</span>}
                 </MemberRow>
               ))}
-              <li className="new">
-                <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="New member name" />
+              <li className={'new' + (canAdd ? ' changed' : '')}>
+                <input className="m-name" placeholder="Add a member: name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveAll()} aria-label="New member name" />
                 <select className={role ? '' : 'unset'} value={role} onChange={(e) => setRole(e.target.value as Role | 'none')} aria-label="Role"><option value="" hidden>Role</option>{ROLES.map((r) => <option key={r}>{r}</option>)}<option value="none">Unassigned</option></select>
-                {withEmail && <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder="E-mail" aria-label="E-mail of the new member" />}
-                <button className="primary" onClick={add} disabled={!canAdd}>Add</button>
+                {withEmail && <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && saveAll()} placeholder="E-mail" aria-label="E-mail of the new member" />}
               </li>
             </ul>
             <Row title="Backup" actions={<>

@@ -1192,8 +1192,7 @@ input, select, textarea { color: var(--text); }
 /* Member lines: name, role, e-mail, Admin, remove. The line for a new member sits on the same columns, with
    Add where the Admin switch and the x are on the lines above. */
 .adm-members li { display: grid; grid-template-columns: minmax(110px, 1fr) 140px minmax(170px, 1.5fr) 66px 28px; align-items: center; gap: 8px 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; }
-.adm-members li.new > button { grid-column: span 2; justify-content: center; }
-@media (max-width: 760px) { .adm-members li { grid-template-columns: 1fr 1fr; } .adm-members li.new > button { grid-column: auto; } }
+@media (max-width: 760px) { .adm-members li { grid-template-columns: 1fr 1fr; } }
 /* the x: a square the size of its column, so the tint under the pointer sits evenly around it */
 .adm-members .ghost { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 6px; }
 .adm-members .ghost .icon { display: block; }
