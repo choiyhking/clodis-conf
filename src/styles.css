@@ -1205,8 +1205,8 @@ input, select, textarea { color: var(--text); }
 .adm-members .ghost { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 6px; }
 .adm-members .ghost .icon { display: block; }
 /* nothing picked yet: the word in the box is a hint, greyed so it does not read as a role someone chose */
-.adm-members select.unset { color: var(--faint); }
-.adm-members select.unset option { color: var(--text); }
+.adm-members select.unset, .combo select.unset { color: var(--faint); }
+.adm-members select.unset option, .combo select.unset option { color: var(--text); }
 /* why a line could not be saved: in red, under that line's e-mail box */
 .adm-members .row-err { grid-column: 3 / -1; margin-top: -3px; font-size: 12px; font-weight: 500; color: var(--hot); }
 @media (max-width: 760px) { .adm-members .row-err { grid-column: 1 / -1; } }

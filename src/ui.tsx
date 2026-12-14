@@ -846,8 +846,9 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
             </span>
           ) : (
             <span className="combo">
-              <select value={p.group} onChange={(e) => set('group', e.target.value)}>
-                <option value="">No topic</option>
+              {/* No "No topic" choice: a paper without one shows a greyed "Choose a topic" that cannot be picked */}
+              <select className={p.group ? '' : 'unset'} value={p.group} onChange={(e) => set('group', e.target.value)}>
+                <option value="" hidden>Choose a topic</option>
                 {topics.map((g) => <option key={g}>{g}</option>)}
               </select>
               <button onClick={() => { setNewTopic(true); set('group', '') }}><Icon name="plus" size={14} /> New</button>
