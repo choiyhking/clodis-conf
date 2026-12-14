@@ -487,7 +487,8 @@ td.conf { max-width: 184px; }
 .only-ours .switch { width: 26px; height: 14px; border-radius: 7px; background: var(--line-strong); position: relative; flex: none; transition: background 0.12s; }
 .only-ours .switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; transition: left 0.12s; }
 .only-ours.on { background: var(--row-target); border-color: #d9a400; }
-.only-ours.on .switch { background: #d9a400; }
+/* the accent colour, as the other buttons that are on: yellow and green are the colours of our targets' rows */
+.only-ours.on .switch { background: var(--accent); }
 .only-ours.on .switch::after { left: 14px; }
 
 /* target dialog */
