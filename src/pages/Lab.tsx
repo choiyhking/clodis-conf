@@ -25,6 +25,16 @@ const writeLocal = (x: Record<string, SignIn>) => localStorage.setItem(LS_SIGNIN
 const LS_DEMO_ROLES = 'labconf:demo-roles'
 
 type Draft = { name: string; role: Role; email: string }
+/**
+ * The question before a member is removed: what happens to their conferences (handed to the other students, or
+ * left without an owner), that they can no longer sign in (shared mode), and that their papers keep the name.
+ */
+function removeQuestion(name: string, owned: number, others: boolean, shared: boolean) {
+  const confs = !owned ? '' : `Their ${owned} conference${owned > 1 ? 's' : ''} ${others ? `${owned > 1 ? 'go' : 'goes'} to the other students` : 'will have no owner'}`
+  const signIn = shared ? 'they can no longer sign in' : ''
+  const middle = confs && signIn ? `${confs}, and ${signIn}.` : confs ? `${confs}.` : signIn ? 'They can no longer sign in.' : ''
+  return `Remove ${name}? ${middle ? middle + ' ' : ''}Their name stays on their papers.`
+}
 /** The roles in the order the lists use: Unassigned just before Alumni, which comes last. */
 const ACTIVE_ROLES = ROLES.filter((r) => r !== 'Alumni')
 /** One member's line in the Admin area. What is typed stays on the page until the one Save button is pressed. */
@@ -108,8 +118,7 @@ export default function Lab() {
     // What really happens to their conferences: shared out again among the students who are left, or left without an owner
     const owned = data.conferences.filter((c) => c.owner === m.name).length
     const others = data.members.some((x) => x.id !== m.id && ownsConfs(x))
-    const confs = !owned ? '' : ` Their ${owned} conference${owned > 1 ? 's' : ''} ${others ? `${owned > 1 ? 'are' : 'is'} shared out among the other students.` : `${owned > 1 ? 'are' : 'is'} left without an owner.`}`
-    if (!confirm(`Remove ${m.name}? Their papers keep the name.${confs}${supabase ? ' They can no longer sign in.' : ''}`)) return
+    if (!confirm(removeQuestion(m.name, owned, others, !!supabase))) return
     await remove('members', m.id)
     if (withEmail) { await putEmail(m.id, ''); void loadAdmin() }
   }
