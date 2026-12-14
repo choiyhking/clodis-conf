@@ -94,7 +94,7 @@ export default function Lab() {
   }
   /** Give a member the admin's rights (they use them with their Google sign-in), or take them back. */
   const setAdmin = async (m: Member, on: boolean) => {
-    if (on ? !confirm(`Make ${m.name} an admin? They can then add and remove members and admins.`) : !confirm(`Take admin rights from ${m.name}?`)) return
+    if (on ? !confirm(`Make ${m.name} an admin? They will be able to edit the member list and other admins.`) : !confirm(`Take admin rights from ${m.name}?`)) return
     const error = await putAdmin(m.id, on)
     if (error) fail(m.id, error)
     void loadAdmin()
