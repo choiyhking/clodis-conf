@@ -192,7 +192,7 @@ td.conf { max-width: 208px; }
 /* modal */
 .overlay { position: fixed; inset: 0; background: rgba(15, 15, 10, 0.4); display: grid; place-items: start center; padding: 7vh 12px; z-index: 40; overflow: auto; }
 .modal { background: var(--surface); border-radius: 14px; width: min(560px, 100%); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28); }
-.modal-in { padding: 20px 22px; }
+.modal-in { padding: 10px 22px; }
 .modal.wide { width: min(700px, 100%); }
 .modal header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .modal h2 { margin: 0; font-size: 17px; }
@@ -787,10 +787,11 @@ button.me svg { flex: none; color: var(--faint); }
 th { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* dialogs sit in the middle of the window; one taller than the window scrolls inside itself, under a title that stays put */
 .overlay { display: flex; padding: 5vh 12px; }
-.overlay > .modal { margin: auto; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+/* 10px above and below the scrolling part keep its scrollbar clear of the rounded corners */
+.overlay > .modal { margin: auto; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; padding: 10px 0; }
 /* the inside scrolls, so the window's rounded corners trim its (thin) scrollbar as well */
 .modal-in { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
-.modal-in > header { position: sticky; top: -20px; z-index: 6; margin: -20px -22px 0; padding: 20px 22px 10px; background: var(--surface); }
+.modal-in > header { position: sticky; top: -10px; z-index: 6; margin: -10px -22px 0; padding: 10px 22px 10px; background: var(--surface); }
 
 /* deadlines: conferences, deadlines and the last update, evenly divided by thin rules */
 .note-stats { display: inline-flex; align-items: center; color: var(--muted); }
@@ -1322,8 +1323,8 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
   /* windows: as wide as the screen, one field to a line, buttons wrapping instead of being cut off */
   .overlay { padding: 12px 8px; }
   .overlay > .modal, .overlay > .modal.wide { width: 100%; min-width: 0; max-height: calc(100dvh - 24px); }
-  .modal-in { padding: 16px 14px; }
-  .modal-in > header { top: -16px; margin: -16px -14px 0; padding: 16px 14px 10px; }
+  .modal-in { padding: 6px 14px; }
+  .modal-in > header { top: -6px; margin: -6px -14px 0; padding: 6px 14px 10px; }
   .grid, .grid.g3, .rev3, .other-row.other-row { grid-template-columns: minmax(0, 1fr); }
   .grid > *, .grid.g3 > *, .grid.g3 .field.cols2, .rev3 > *, .rev3 .rev-note { grid-column: 1 / -1; }
   .modal footer { flex-wrap: wrap; row-gap: 8px; justify-content: flex-end; }
