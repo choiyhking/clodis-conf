@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { buildRows, describeChange, fromReadings, shareOwners, syncTargets, todayStr, uid } from './logic'
-import type { AutoData, Coll, Conf, Data, Deadline, LogEntry, Member, SiteReadings, Row } from './types'
+import type { AutoData, Coll, Conf, Data, Deadline, LogEntry, SiteReadings, Row } from './types'
 
 /**
  * Two storage back-ends behind one interface:

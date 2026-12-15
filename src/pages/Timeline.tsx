@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MONTHS, PAPER_STATUS, countdown, fmt, fmtShort, fromMs, nextStepOf, paperOwnDates, paperStatusLabel, resultDueOf, rowLabel, rowOfTarget, sortMembers, toMs } from '../logic'
+import { MONTHS, PAPER_STATUS, fromMs, paperOwnDates, resultDueOf, rowLabel, rowOfTarget, sortMembers, toMs } from '../logic'
 import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
@@ -141,7 +141,6 @@ export default function Timeline() {
   // Groups fold; what a viewer folds or opens is remembered in their own browser.
   // The professor is on nearly every paper, and each of those is already listed under a student. So the
   // professor's group lists only the papers no one else is on.
-  const profs = new Set(data.members.filter((m) => m.role === 'Professor').map((m) => m.name))
   // "No one else" means no one else who is on the member list now: a name left on a paper by someone who has
   // since been removed does not take it away from the professor, or the paper would be listed nowhere.
   const others = new Set(data.members.filter((m) => m.role !== 'Professor').map((m) => m.name))

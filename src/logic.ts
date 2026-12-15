@@ -28,7 +28,6 @@ export const isDate = (s: string) => {
   return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]
 }
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 /** Every date in the UI is shown as ISO 2026-11-17; this only blanks out missing values. */
 export const fmt = (d: string) => (isDate(d) ? d : '')
 export const fmtShort = fmt
@@ -68,7 +67,6 @@ export const AREAS: Record<string, string> = {
   CGI: 'Graphics, Visualization and Human-Computer Interaction',
 }
 export const areaName = (a: string) => AREAS[a] ?? a
-export const monthTitle = (ym: string) => `${MONTHS_LONG[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`
 export function countdown(deadline: string, today: string) {
   const n = diffDays(deadline, today)
   return n === 0 ? 'Today' : n > 0 ? `${n}d` : 'Closed'
@@ -333,12 +331,6 @@ export function sortBoard(ps: Paper[], status: PaperStatus, today: string): Pape
 /** A paper's links, including the single link older data stored. */
 export const paperLinks = (p: Paper): string[] => p.links ?? (p.link ? [p.link] : [])
 
-/** Stable hue per name so a person keeps the same avatar colour everywhere. */
-export function hue(name: string) {
-  let h = 0
-  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 360
-  return h
-}
 /** Korean names read better as the given name (last two syllables); Latin names as initials. */
 export function initials(name: string) {
   const n = name.trim()

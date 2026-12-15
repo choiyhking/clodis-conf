@@ -84,8 +84,6 @@ input[type='checkbox'] { height: auto; accent-color: var(--accent); }
 .app { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 100%; }
 .side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 18px; padding: 18px 12px; border-right: 1px solid var(--line); background: var(--surface); }
 .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; font-size: 15px; letter-spacing: -0.01em; }
-.logo { width: 28px; height: 28px; flex: none; }
-.logo rect { fill: var(--accent); }
 .side nav { display: flex; flex-direction: column; gap: 2px; }
 .side nav button { justify-content: flex-start; gap: 10px; height: 36px; border: none; background: none; color: var(--muted); font-weight: 500; }
 .side nav button:hover { background: var(--sunken); color: var(--text); }
@@ -113,7 +111,6 @@ main { padding: 26px 24px 80px; min-width: 0; }
 .page-head:has(> button) > button { height: 28px; margin-top: -2px; }
 .page-head + .inbox-sec > h2 { margin-top: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-.card.pad { padding: 16px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 .filters input[type='search'] { width: 230px; }
 
@@ -172,14 +169,12 @@ th { position: sticky; top: 0; z-index: 2; background: var(--surface); font-size
 .sw.targeted { background: var(--row-target); } .sw.reviewing { background: var(--row-review); }
 td.conf { max-width: 208px; }
 .sched td:nth-child(8) { max-width: 132px; }
-.owner-status { display: inline-flex; align-items: center; gap: 7px; }
 .sched .place { display: flex; overflow: hidden; }
 .sched .place, .sched td:nth-child(8) small { overflow: hidden; text-overflow: ellipsis; }
 .conf-top { display: flex; align-items: center; gap: 6px; }
 .conf-top b { font-size: 14px; font-weight: 600; }
 
 .round { font-size: 11px; font-weight: 600; color: var(--text); background: none; box-shadow: inset 0 0 0 1px var(--line-strong); border-radius: 5px; padding: 0 5px; height: 18px; display: inline-grid; place-items: center; }
-.area { font-size: 11px; font-weight: 500; border-radius: 5px; padding: 0 6px; height: 18px; display: inline-grid; place-items: center; white-space: nowrap; background: var(--sunken); color: var(--text); }
 .clock { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
 .clock span { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 600; }
 .clock i { font-style: normal; font-weight: 500; color: var(--muted); font-size: 11.5px; }
@@ -189,7 +184,6 @@ td.conf { max-width: 208px; }
 .sched .c { text-align: center; }
 .kv i { font-style: normal; color: var(--muted); font-size: 12px; margin-right: 3px; }
 
-.conf-name { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
 .two-line { line-height: 1.3; }
 .two-line > *:first-child { display: block; }
 .two-line > .place { display: flex; }
@@ -414,7 +408,6 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
 .todo { position: absolute; top: 12px; height: 22px; border-left: none; border-radius: 0 3px 3px 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 9px; box-shadow: inset -3px 0 0 var(--writing); }
 .todo span { color: var(--accent-ink); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
 .lg.todo { height: 8px; }
-.lgx { display: inline-grid; place-items: center; width: 14px; height: 14px; margin-left: 8px; border-radius: 50%; font-size: 8.5px; font-style: normal; font-weight: 700; background: var(--hot-soft); color: var(--hot); }
 
 /* target picker */
 .tp { position: relative; }
@@ -460,7 +453,6 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
 .sched th, .sched td { padding-left: 6px; padding-right: 6px; }
 .sched th:first-child, .sched td:first-child { padding-left: 12px; }
 .paper-chip { max-width: 104px; }
-.owner-status { gap: 5px; }
 
 /* every review period is drawn the same, whichever attempt it belongs to */
 .rev { opacity: 0.8; }
@@ -564,7 +556,6 @@ td.conf { max-width: 184px; }
 /* targeting never grows a row: one paper, then "+N" */
 .targeting { flex-wrap: nowrap; }
 .paper-chip { flex: 0 1 auto; min-width: 0; }
-.more-chip { flex: none; height: 26px; padding: 0 8px; border-radius: 13px; font-size: 12px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
 
 /* what the row colours mean, in the filter row */
 .key-item { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
@@ -704,9 +695,6 @@ html { scrollbar-gutter: stable; }
 .owner-name.none { color: var(--faint); }
 /* timeline: papers sit a little in from the person's name */
 .tl-paper .tl-left { padding-left: 28px; }
-/* lab: a small role chip in front of each name */
-.role-chip { flex: none; width: 54px; height: 20px; display: inline-grid; place-items: center; border-radius: 5px; font-size: 11px; font-weight: 600; color: var(--muted); background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); }
-.role-chip.r-professor { color: var(--accent-ink); background: var(--accent-soft); box-shadow: none; }
 .tl-ghead .tl-left b { font-weight: 700; }
 
 /* timeline: a person (or topic) heads a band; the papers under it are lighter */
@@ -745,7 +733,6 @@ html { scrollbar-gutter: stable; }
 
 /* the plain countdown chip is a step darker than the grey a hovered row turns, so it never blends into it */
 .sched .cd:not(.hot):not(.warm):not(.urgent):not(.closed) { background: var(--line); color: color-mix(in srgb, var(--muted) 65%, var(--text)); }
-.sched .area { background: var(--line); }
 
 /* the name picker */
 .name-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
@@ -829,9 +816,6 @@ button.me svg { flex: none; color: var(--faint); }
 /* paper editor: notes get room for a few lines */
 .field textarea.notes { height: auto; min-height: 76px; padding: 8px 10px; line-height: 1.45; }
 
-/* deadlines: the "+2" chip opens the list of every paper aimed at that deadline */
-.more-chip { cursor: pointer; }
-.more-chip:hover { background: var(--accent); color: #fff; }
 .more-back { position: fixed; inset: 0; z-index: 40; }
 .more-pop { position: fixed; width: 288px; max-height: 320px; overflow: auto; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16); }
 .more-pop button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; height: auto; padding: 7px 9px; border: none; background: none; text-align: left; white-space: normal; }
@@ -856,7 +840,6 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .it-head { display: flex; align-items: center; gap: 8px; }
 .it-site { display: inline-flex; color: var(--muted); }
 .it-site:hover { color: var(--accent-ink); }
-.it-owner { font-size: 12.5px; }
 .ilist .acts { display: flex; align-items: center; gap: 4px; flex: none; }
 .ilist .acts button:not(.primary) { border-color: transparent; background: none; color: var(--muted); font-weight: 500; }
 .ilist .acts button:not(.primary):hover { background: var(--sunken); color: var(--text); }
@@ -943,9 +926,6 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 @media (min-width: 1500px) { .sched col.c-conf { width: 37%; } .sched col.c-loc { width: 33%; } .sched col.c-target { width: 30%; } }
 @media (min-width: 1740px) { .sched col.c-loc { width: 320px; } .sched col.c-conf { width: 56%; } .sched col.c-target { width: 44%; } }
 
-/* timeline: the venue name sits on the review stripe when the paper's own bar cannot carry it */
-.tl-paper .bar-out.rev-name { transform: translateX(-50%); padding: 0 6px; border-radius: 4px; background: var(--surface); color: var(--submitted); }
-.tl-paper .bar-out.rev-after { color: var(--submitted); }
 
 /* after acceptance: dates in the paper dialog, and a line with dots on the timeline */
 .after { display: grid; gap: 8px; }
@@ -955,14 +935,9 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .aft-dot { position: absolute; top: 14px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accepted); z-index: 1; }
 .aft-dot.past { background: var(--accepted); }
 .aft-dot span { position: absolute; bottom: calc(100% + 1px); left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 600; font-style: normal; line-height: 1; white-space: nowrap; color: var(--accepted); }
-.tl-paper .bar-out.aft-name { color: var(--accepted); }
-.tl-paper .bar-out.aft-name { top: 14px; }
 
 /* timeline: the date controls stay at the top while the page scrolls */
 .tl-filters { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; margin: -10px 0 2px; }
-/* a short earlier attempt is named on its review stripe */
-.tl-paper .bar-out.try-name { color: var(--muted); }
-.tl-paper .bar-out.try-name.res-rejected { color: var(--rejected); }
 
 /* timeline: on screens wide enough to need no sideways scroll, the month row sticks under the controls */
 @media (min-width: 1340px) {
@@ -978,7 +953,6 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .bar.ps-rejected span { color: color-mix(in srgb, var(--rejected) 75%, var(--text)); }
 /* after acceptance: the label stands clear of its dot, the venue name sits level with the line */
 .aft-dot span { bottom: calc(100% + 4px); }
-.tl-paper .bar-out.aft-name { top: 12px; }
 /* the Deadlines row sticks under the month row */
 @media (min-width: 1340px) {
   .tl-keys { position: sticky; top: calc(var(--tl-top, 56px) + 35px); z-index: 3; }
@@ -1055,12 +1029,6 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* timeline: the role next to a name has no patch of its own, so a hovered heading row is one even colour */
 .tl-ghead .tag { background: none; padding: 0; }
 
-/* who may sign in with Google (Lab, admin) */
-.plinks { list-style: none; margin: 0; padding: 0 16px 6px; }
-.plinks li { display: grid; grid-template-columns: 150px minmax(0, 280px) auto 1fr; align-items: center; gap: 8px 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
-.plinks li > :first-child { justify-self: start; max-width: 100%; }
-.plinks input { width: 100%; min-width: 0; }
-@media (max-width: 700px) { .plinks li { grid-template-columns: 1fr; } }
 .guest-box button:not(.link):not(.ghost) { width: 100%; justify-content: center; }
 .lab-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 12.5px; }
 div.me { padding: 7px 6px 7px 10px; background: var(--surface); }
@@ -1069,10 +1037,6 @@ div.me .ghost:hover { color: var(--text); }
 
 /* detail panel: collected dates beyond the three of the table */
 
-/* dates on the way while a paper is under review: dots on the review stretch, in the review colour */
-.aft-dot.rev-dot { border-color: var(--submitted); top: 14px; width: 10px; height: 10px; margin-left: -5px; }
-.aft-dot.rev-dot.past { background: var(--submitted); }
-.aft-dot.rev-dot span { color: var(--submitted); }
 /* five date columns now (Rebuttal joined them): each a little narrower, so Location keeps its room */
 .sched col.c-date { width: 94px; }
 
@@ -1083,8 +1047,6 @@ div.me .ghost:hover { color: var(--text); }
 .rev.revising, .lg.rev.revising { background: repeating-linear-gradient(135deg, var(--revision) 0 4px, transparent 4px 8px); }
 .result.revising { border-color: var(--revision); }
 .tag.rev-tag { margin-left: 6px; font-weight: 600; color: color-mix(in srgb, var(--revision) 80%, var(--text)); border-color: color-mix(in srgb, var(--revision) 60%, transparent); background: color-mix(in srgb, var(--revision) 20%, transparent); }
-/* the part of a revision the authors are still writing: solid up to the revision deadline */
-.rev.revising.solid { background: var(--revision); border-radius: 4px 0 0 4px; }
 /* in revision, the paper's bars take the revision colour too */
 .bar.ps-submitted.revising { background: color-mix(in srgb, var(--revision) 55%, var(--surface)); }
 .bar.ps-submitted.revising span { color: color-mix(in srgb, var(--revision) 45%, var(--text)); }
@@ -1175,7 +1137,6 @@ input, select, textarea { color: var(--text); }
 .pc-venue { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
 /* Member list as others than the admin see it: names only, nothing to edit */
 .mrow .m-fixed { grid-column: 2 / -1; padding: 6px 10px; font-weight: 600; }
-.m-note { margin: 8px 2px 0; font-size: 12.5px; }
 /* Timeline deadline marks: no white box on hover, the name is underlined instead */
 .key:hover, .key:focus { background: none; box-shadow: none; }
 .key:hover span { text-decoration: underline; text-underline-offset: 2px; }
@@ -1204,10 +1165,6 @@ input, select, textarea { color: var(--text); }
 .adm-members .m-name { font-weight: 600; }
 .adm-members li.new .m-name { font-weight: 400; }
 .adm-members .ghost:hover { color: var(--hot); background: var(--hot-soft); }
-/* Lab, admin area: the members who are admins too */
-.adm-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.adm-list .tag { height: 26px; padding: 0 4px 0 10px; gap: 2px; font-size: 12.5px; color: var(--text); }
-.adm-list .tag .ghost { width: 20px; height: 20px; padding: 0; justify-content: center; }
 /* Timeline: the venue name after a row has no box behind it (it looked like a white patch on a tinted row) */
 .tl-paper .bar-out.end-name { background: none; padding: 0; }
 /* Lab, admin area: whether a member can sign in, told apart by colour */
@@ -1240,12 +1197,11 @@ input, select, textarea { color: var(--text); }
 .adm-members li.changed input, .adm-members li.changed select { background: var(--accent-soft); }
 /* Under review: result date, then the revision tick with its two dates, all on one three-column grid */
 .rev3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; align-items: end; }
-.rev3 .rev-note { grid-column: span 2; align-self: end; padding-bottom: 9px; font-size: 12px; }
 .rev3 .check { font-size: 14px; font-weight: 500; color: var(--text); height: 36px; }
 .rev3 .check input { width: 18px; height: 18px; }
 .rev3 .rev-dates { display: contents; }
 .rev3 .rev-dates:disabled .field { opacity: 0.45; }
-@media (max-width: 640px) { .rev3 { grid-template-columns: 1fr; } .rev3 .rev-note { grid-column: auto; padding: 0; } }
+@media (max-width: 640px) { .rev3 { grid-template-columns: 1fr; } }
 /* Member boxes: no blue ring while typing; the box in use only gets a darker edge */
 .adm-members input:focus-visible, .adm-members select:focus-visible { outline: none; border-color: var(--muted); }
 /* Member lines: name, role, e-mail, Admin, remove. The line for a new member sits on the same columns, with
@@ -1375,7 +1331,7 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
   .modal-in { padding: 6px 14px; }
   .modal-in > header { top: -6px; margin: -6px -14px 0; padding: 6px 14px 10px; }
   .grid, .grid.g3, .rev3, .other-row.other-row { grid-template-columns: minmax(0, 1fr); }
-  .grid > *, .grid.g3 > *, .grid.g3 .field.cols2, .rev3 > *, .rev3 .rev-note { grid-column: 1 / -1; }
+  .grid > *, .grid.g3 > *, .grid.g3 .field.cols2, .rev3 > * { grid-column: 1 / -1; }
   .modal footer { flex-wrap: wrap; row-gap: 8px; justify-content: flex-end; }
   .modal h2 { min-width: 0; overflow-wrap: anywhere; }
   /* four worded choices (the review kinds) do not fit on one line: two lines of two */

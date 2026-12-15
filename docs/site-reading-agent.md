@@ -1,8 +1,8 @@
 # Site-reading agent: reading conference sites
 
 A scheduled Claude task reads the official site of every tracked conference once a day and records what they say in
-`public/data/site-readings.json`. The site shows these dates as **Auto** until a lab member confirms them, exactly
-like the dates the daily script collects. This file is the task's instructions.
+`public/data/site-readings.json`. The site shows these dates as **Auto** until a lab member confirms them.
+This file is the task's instructions.
 
 ## Ground rules
 

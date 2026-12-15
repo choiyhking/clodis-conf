@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { APP_NAME, LAB_NAME, sortMembers } from './logic'
+import { APP_NAME, sortMembers } from './logic'
 import Deadlines from './pages/Deadlines'
 import Inbox from './pages/Inbox'
 import Lab from './pages/Lab'
@@ -35,7 +35,7 @@ function NameModal({ onClose }: { onClose: () => void }) {
 }
 
 export default function App() {
-  const { ready, error, unsaved, dismissUnsaved, rows, data, today, me, session, guest, google, locked } = useStore()
+  const { ready, error, unsaved, dismissUnsaved, rows, data, me, session, guest, google, locked } = useStore()
   const [askedName, setAskedName] = useState(false)
   const [pickName, setPickName] = useState(false)
   const [tab, setTab] = useState<Tab>(() => (isTab(location.hash.slice(1)) ? (location.hash.slice(1) as Tab) : 'deadlines'))

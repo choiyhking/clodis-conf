@@ -6,7 +6,7 @@ import { ConfDrawer, DeadlineModal, Icon, useVerify } from '../ui'
 
 /** What waits for a person: collected dates to confirm, and verified dates that changed. */
 export default function Inbox() {
-  const { rows, today, me } = useStore()
+  const { rows, me } = useStore()
   const verify = useVerify()
   const [mine, setMine] = useState(!!me)
   const [edit, setEdit] = useState<Row | null>(null)

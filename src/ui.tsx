@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import {
-  PAPER_STATUS, aimsAt, autoSig, blankRow, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel, rowOfTarget, sameRound, targetOf,
+  PAPER_STATUS, aimsAt, blankRow, countdown, diffDays, diffParts, flagOf, fmt, initials, isDate, paperLinks, rowLabel, rowOfTarget, sameRound, targetOf,
   settleStatus, siteUrl, sortMembers, statusLabel, timeLeft, toKST, uid, addDays, todayStr,
  AREAS, ownsConfs, idOf } from './logic'
 import { useStore } from './store'
@@ -39,7 +39,7 @@ export function Icon({ name, size = 16 }: { name: keyof typeof ICONS | string; s
  *  - dot:     just the person's colour, for places where the name is typed or written right beside it
  */
 export function Avatar({ name, size = 22, whole = false, dot = false }: { name: string; size?: number; whole?: boolean; dot?: boolean }) {
-  const { data, me } = useStore()
+  const { me } = useStore()
   if (!name) return null
   const unknown = name === '?'
   // Everyone is the same quiet grey; only your own name carries the accent colour, so "mine" stands out.
@@ -65,10 +65,6 @@ export function Rank({ conf }: { conf: Conf }) {
       {conf.bk ? <span className={`pill bk bk-${conf.bk}`}>{conf.bk}</span> : <span className="pill none" />}
     </span>
   )
-}
-
-export function AreaTag({ area }: { area: string }) {
-  return area ? <span className="area">{area}</span> : null
 }
 
 export function Place({ location }: { location: string }) {
