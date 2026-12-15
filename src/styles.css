@@ -967,7 +967,8 @@ h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .bar.ps-submitted span { color: color-mix(in srgb, var(--submitted) 45%, var(--text)); }
 .bar.ps-accepted span, .bar.try.res-accepted span { color: color-mix(in srgb, var(--accepted) 45%, var(--text)); }
 .bar.ps-writing span, .bar.ps-research span { color: color-mix(in srgb, var(--writing) 45%, var(--text)); }
-/* a bar that has not started yet is all "remaining", so it takes the pale fill dark text can sit on */
+/* a bar that has not started yet is all "remaining", so it takes the pale fill dark text can sit on; one whose
+   end is not ahead (the deadline went by, or there is none) is all time spent, and keeps the full colour */
 .bar.ps-writing:not(.sofar) { background: color-mix(in srgb, var(--writing) 22%, var(--surface)); box-shadow: inset -3px 0 0 var(--writing); }
 /* a venue that does not fit in its bar is written right after the bar's end */
 .tl-paper .bar-out.end-name { padding: 0 5px; border-radius: 4px; background: var(--surface); z-index: 1; }
@@ -1355,3 +1356,13 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .mini.dr-paper > span { display: grid; gap: 2px; min-width: 0; line-height: 1.3; }
 .mini.dr-paper b, .mini.dr-paper small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini.dr-paper small { font-size: 12px; font-weight: 400; color: var(--muted); }
+
+/* Timeline: after the venue of a paper under review, how long until its next date, in lighter type */
+.tl-paper .bar-out.end-name .wait { font-style: normal; font-weight: 400; color: var(--muted); }
+.tl-paper .bar-out.end-name .wait .guess { font-size: 0.8em; font-weight: 700; color: var(--est); line-height: 0; }
+
+/* Timeline: the writing bar is a softer blue than the accent it comes from, so it weighs about the same as the
+   review bar next to it. The legend's sample and the mark at the deadline follow it. */
+.tl-paper, .legend { --tl-writing: color-mix(in srgb, var(--writing) 65%, var(--surface)); }
+.tl-paper .bar.ps-writing.sofar, .legend .lg.ps-writing { background: var(--tl-writing); }
+.tl-paper .bar.ps-writing:not(.sofar), .tl-paper .todo { box-shadow: inset -3px 0 0 var(--tl-writing); }

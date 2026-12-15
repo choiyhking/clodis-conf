@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MONTHS, PAPER_STATUS, fromMs, paperOwnDates, resultDueOf, rowLabel, rowOfTarget, sortMembers, toMs } from '../logic'
+import { MONTHS, PAPER_STATUS, diffDays, fromMs, isDate, nextStepOf, paperOwnDates, resultDueOf, rowLabel, rowOfTarget, sortMembers, toMs } from '../logic'
 import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
@@ -96,6 +96,14 @@ export default function Timeline() {
   const inWin = (d: string) => d >= start && d < end
 
   const [only, setOnly] = useState<PaperStatus | ''>('')
+  // The note after a venue's name ("submission in 3d"): on unless it was switched off, and remembered
+  const [daysLeft, setDaysLeft] = useState(() => {
+    try { return localStorage.getItem('labconf:tl-days') !== '0' } catch { return true }
+  })
+  const toggleDays = () => {
+    setDaysLeft(!daysLeft)
+    try { localStorage.setItem('labconf:tl-days', daysLeft ? '0' : '1') } catch { /* private window: not remembered */ }
+  }
   const papers = data.papers.filter((p) => !only || p.status === only)
   const aimed = new Set(papers.map((p) => rowOfTarget(p.target, rows)))
   const targeted = (r: Row) => aimed.has(r)
@@ -207,7 +215,8 @@ export default function Timeline() {
     })
 
     const from = cursor > start ? cursor : start
-    const to = t?.deadline ?? today
+    // No venue yet, or a venue with no deadline given (a journal): the work so far runs up to today
+    const to = t?.deadline || today
     const show = to > start && from < end && from < to
     const w = x(to) - x(from)
     // End of the review. Still under review: when this paper expects its result (the conference's notification
@@ -246,7 +255,7 @@ export default function Timeline() {
           )
         })}
         {show && !split && (
-          <div className={`bar ps-${p.status}` + (t ? '' : ' open')} style={{ left: `${x(from)}%`, width: `${w}%` }}>
+          <div className={`bar ps-${p.status}` + (t ? '' : ' open') + (to <= today ? ' sofar' : '')} style={{ left: `${x(from)}%`, width: `${w}%` }}>
           </div>
         )}
         {show && split && (
@@ -311,7 +320,28 @@ export default function Timeline() {
           const last = pts.length ? pts[pts.length - 1].date : ''
           const endAt = working ? to : [last, back, t.deadline, openWait ? today : ''].filter(Boolean).sort().pop()!
           if (!inWin(endAt)) return null
-          return <span className={`bar-out end-name ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `calc(${x(endAt)}% + ${working || (openWait && endAt === today) ? 8 : 16}px)` }}>{t.label}</span>
+          // How long until the next date this paper has. Being written: its submission deadline ("deadline passed"
+          // once that has gone by with the paper still unsent). Under review: a revision still to hand in comes
+          // first, then the notification; a notification day that has gone by with no result entered is "due".
+          // A date that is only an estimate carries the "?" it has everywhere else.
+          const wait = !daysLeft ? null : (() => {
+            const days = (d: string) => (diffDays(d, today) === 0 ? 'today' : `in ${diffDays(d, today)}d`)
+            const mark = <sup className="guess">?</sup>
+            if (working) {
+              if (!isDate(t.deadline)) return <>submission TBD</>
+              if (t.deadline < today) return <>deadline passed</>
+              return <>submission {days(t.deadline)}{rowOfTarget(t, rows)?.status === 'estimated' && mark}</>
+            }
+            if (p.status !== 'submitted') return null
+            const rev = nextStepOf(p, today)
+            if (rev) return <>revision {days(rev.date)}</>
+            if (!back) return <>noti TBD</>
+            if (back < today) return <>noti due</>
+            const row = rowOfTarget(t, rows)
+            const guess = !isDate(p.resultDue ?? '') && !!row && (row.status === 'estimated' || !!row.notiEstimated)
+            return <>noti {days(back)}{guess && mark}</>
+          })()
+          return <span className={`bar-out end-name ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `calc(${x(endAt)}% + ${working || (openWait && endAt === today) ? 8 : 16}px)` }}>{t.label}{wait && <i className="wait"> ({wait})</i>}</span>
         })()}
       </>
     )
@@ -340,6 +370,9 @@ export default function Timeline() {
           <option value="">All papers</option>
           {PAPER_STATUS.map((s) => <option key={s.key} value={s.key}>{s.label} only</option>)}
         </select>
+        <button className={'only-ours' + (daysLeft ? ' on' : '')} onClick={toggleDays} aria-pressed={daysLeft}>
+          <i className="switch" /> Days left
+        </button>
         <span className="grow" />
         <span className="legend">
           <i className="lg ps-research" /> Researching <i className="lg ps-writing" /> Writing <i className="lg todo" /> Remaining <i className="lg rev" /> Under review <i className="lg rev revising" /> In revision <i className="lg try" /> Previous submission <i className="lg lg-res ps-rejected">✕</i> Rejected <i className="lg lg-res ps-accepted">✓</i> Accepted

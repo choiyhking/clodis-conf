@@ -83,6 +83,10 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   const rev2 = pick(inReview, ['fast', 'nsdi', 'www'])
   const rev3 = pick(inReview, ['sigmetrics', 'icde', 'infocom'])
   const rev4 = pick(inReview, ['vldb', 'mobicom', 'sensys'])
+  // Under review where the notification date is only a guess (saved as one below, with the other sample deadlines)
+  // …a closed deadline whose notification date the site never gave: the collector has none to put in its place
+  const rev5 = pick((r) => r.deadline < today && r.deadline > addDays(today, -330) && !r.noti)
+  const rev5Noti = addDays(today, 41)
   // The acceptance that came in last, with the conference itself still ahead: its camera-ready is not due yet
   const fresh = [...rows].filter((r) => decided(r) && (!r.event || r.event > addDays(today, 40))).sort((a, b) => b.noti.localeCompare(a.noti))[0]
   const won1 = (fresh && pick((r) => r === fresh)) ?? pick(decided, ['socc', 'ccs', 'imc'])
@@ -135,6 +139,17 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
     { title: 'Container image provenance', group: 'Container security', members: who(6, 1), start: addDays(today, -80), status: 'writing', target: other('KCC 2027', addDays(today, 45)), history: [],
       note: 'Domestic conference first, then an extended version.' },
 
+    // Still being written after its deadline went by: "deadline passed"
+    { title: 'Checkpoint compression for VMs', group: 'Resource monitoring', members: who(6, 1), start: addDays(today, -85), status: 'writing',
+      target: other('IEEE Access', addDays(today, -5)), history: [], note: 'Sample: the deadline went by five days ago and the paper is still marked as being written.' },
+
+    // Being written for a venue with no deadline yet (a journal): "submission TBD"
+    { title: 'Tracing overhead in microservices', group: 'Resource monitoring', members: who(2, 4), start: addDays(today, -50), status: 'writing',
+      target: other('IEEE TSC', ''), history: [], note: 'Sample: a journal, with no deadline to write towards.' },
+    // Sent to a journal that gives no result date: "noti TBD"
+    { title: 'Container image deduplication', group: 'Container security', members: who(5, 0), start: addDays(today, -160), status: 'submitted',
+      target: other('ACM TOS', addDays(today, -45)), history: [], note: 'Sample: under review with no result date given.' },
+
     // Under review
     { title: 'Tail latency of serverless chains', group: 'Resource monitoring', members: withProf(who(4, 0)), start: addDays(today, -200), status: 'submitted', target: due ? target(due) : null, history: [],
       note: 'Notification expected within days.' },
@@ -151,6 +166,24 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
     // A journal: submitted, with the result date the authors typed
     { title: 'Survey of container escape defences', group: 'Container security', members: withProf(who(2, 3)), start: addDays(today, -330), status: 'submitted',
       target: other('IEEE TDSC', addDays(today, -75), addDays(today, 50)), history: [], links: [link('overleaf', 'escape-survey')] },
+
+    // Under review, the notification date a guess: the time left carries a "?"
+    { title: 'Kernel lockdown policies', group: 'Container security', members: who(1, 5), start: addDays(today, -190), status: 'submitted', target: rev5 ? target({ ...rev5, noti: rev5Noti }) : null, history: [],
+      note: 'Sample: the notification date has not been announced; the one shown is a guess.' },
+    // The result is expected today
+    { title: 'Page cache thrashing in containers', group: 'Resource monitoring', members: who(3, 1), start: addDays(today, -210), status: 'submitted',
+      target: other('IEEE TC', addDays(today, -95), today), history: [], note: 'Sample: the result is expected today.' },
+    // The result day has gone by and nobody has entered the result: "noti due"
+    { title: 'Cold-start prediction for functions', group: 'Resource monitoring', members: who(0, 3), start: addDays(today, -260), status: 'submitted',
+      target: other('IEEE TPDS', addDays(today, -130), addDays(today, -6)), history: [], note: 'Sample: the result was expected six days ago and has not been entered.' },
+    // A revision already handed in: what is left is the wait for the final result
+    { title: 'Syscall filtering at scale', group: 'Container security', members: who(4, 6), start: addDays(today, -300), status: 'submitted',
+      target: other('ACM TOCS', addDays(today, -170), addDays(today, -50)), history: [],
+      revision: true, revisionOn: addDays(today, -50), revisionDue: addDays(today, -8), resultDue: addDays(today, 37), note: 'Sample: the revision went in eight days ago.' },
+    // The revision is due today
+    { title: 'Energy-aware edge scheduling', group: 'IoT & edge', members: who(2, 6), start: addDays(today, -280), status: 'submitted',
+      target: other('IEEE IoT-J', addDays(today, -150), addDays(today, -35)), history: [],
+      revision: true, revisionOn: addDays(today, -35), revisionDue: today, resultDue: addDays(today, 45), note: 'Sample: the revision is due today.' },
 
     // Decided
     { title: 'Sandbox policy synthesis', group: 'Container security', members: withProf(who(2)), start: addDays(today, -280), status: 'accepted', target: won1 ? target(won1) : null, history: past(won1, 'accepted'),
@@ -214,6 +247,8 @@ export function demoData(rows: Row[], members: Member[], today: string): DemoDat
   // No notification date announced: the person saved a guess, shown like an estimate
   add(one((r) => open(r) && !r.noti), (r) => asDoc(r, 'Sample: the notification date is a guess, not yet announced.',
     { noti: addDays(r.deadline, 75), notiEstimated: true, checkedAt: addDays(today, -4) }))
+  // Under review with the notification date a guess (the paper "Kernel lockdown policies" is sent there)
+  add(rev5, (r) => asDoc(r, 'Sample: under review, and the notification date is a guess.', { noti: rev5Noti, notiEstimated: true, checkedAt: addDays(today, -20) }))
   // Dates a person entered before any collector had them: the estimate gives way to the saved row
   add(one((r) => r.status === 'estimated' && r.deadline > addDays(today, 60)), (r) => asDoc(r, 'Sample: entered from the call for papers before the collectors had it. Replaces the estimate.',
     { deadline: addDays(r.deadline, 4), abstract: r.abstract ? addDays(r.abstract, 4) : '', noti: r.noti ? addDays(r.noti, 4) : '', location: '', url: '', checkedAt: addDays(today, -2) }))
