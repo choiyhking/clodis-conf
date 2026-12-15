@@ -1029,7 +1029,7 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
           <span>Submission</span>
           <p><b className={row.status === 'estimated' ? 'est' : ''}>{fmt(row.deadline)}</b><Countdown deadline={row.deadline} today={today} at={row.at} /></p>
         </div>
-        {row.noti ? <p className="tm-span"><span className="days">{diffDays(row.noti, row.deadline)}d <i>review</i></span></p> : <span />}
+        {row.noti ? <p className="tm-span"><span className="days">{diffDays(row.noti, row.deadline)}d <i>review</i></span></p> : <p className="tm-span unknown" />}
         <div>
           <span>Notification</span>
           <p>{row.noti ? <b className={row.status === 'estimated' || row.notiEstimated ? 'est' : ''}>{fmt(row.noti)}</b> : <b className="faint">TBD</b>}</p>
