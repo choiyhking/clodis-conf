@@ -1010,9 +1010,9 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
     })
   }
   const groups = [
-    { title: 'No target yet', hint: 'Free to take this deadline', tone: 'free', papers: candidates.filter((p) => !p.target && p.status !== 'rejected') },
-    { title: 'Rejected', hint: 'Needs a new venue', tone: 'rej', papers: candidates.filter((p) => p.status === 'rejected') },
-    { title: 'Aimed at another deadline', hint: 'Choosing one moves it here', tone: 'busy', papers: candidates.filter((p) => !!p.target && p.status !== 'rejected') },
+    { title: 'No target yet', tone: 'free', papers: candidates.filter((p) => !p.target && p.status !== 'rejected') },
+    { title: 'Rejected', tone: 'rej', papers: candidates.filter((p) => p.status === 'rejected') },
+    { title: 'Aimed at another deadline', tone: 'busy', papers: candidates.filter((p) => !!p.target && p.status !== 'rejected') },
   ].filter((g) => g.papers.length)
   // Moving a paper off the deadline it already has is the rare choice, and that list is the longest: it starts
   // folded, unless it is all there is to choose from.
@@ -1040,8 +1040,8 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
       {groups.map((g) => { const folded = g.tone === 'busy' && !busyOpen; return (
         <div key={g.title} className={`tm-group ${g.tone}` + (folded ? ' folded' : '')}>
           {g.tone === 'busy'
-            ? <h3><button type="button" className="tm-fold" aria-expanded={busyOpen} onClick={() => setBusyOpen(!busyOpen)}><Icon name="down" size={13} />{g.title} <span>{g.papers.length}</span><small>{g.hint}</small></button></h3>
-            : <h3>{g.title} <span>{g.papers.length}</span>{g.hint && <small>{g.hint}</small>}</h3>}
+            ? <h3><button type="button" className="tm-fold" aria-expanded={busyOpen} onClick={() => setBusyOpen(!busyOpen)}><Icon name="down" size={13} />{g.title} <span>{g.papers.length}</span></button></h3>
+            : <h3>{g.title} <span>{g.papers.length}</span></h3>}
           {!folded && g.papers.map((p) => (
             <button key={p.id} className={'mini' + (picked.includes(p.id) ? ' on' : '')} aria-pressed={picked.includes(p.id)} onClick={() => setPicked((was) => (was.includes(p.id) ? was.filter((x) => x !== p.id) : [...was, p.id]))}>
               <span className="tm-paper">

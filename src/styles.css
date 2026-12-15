@@ -535,7 +535,6 @@ td.conf { max-width: 184px; }
 .tm-group { margin-top: 12px; }
 .tm-group h3 { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
 .tm-group h3 span { font-weight: 500; color: var(--faint); }
-.tm-group h3 small { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); }
 .tm-group.free h3 { color: var(--accent-ink); }
 .tm-group.free .mini { border-color: var(--accent); background: var(--accent-soft); }
 .tm-group.busy .mini b:first-child { font-weight: 500; }
@@ -1346,7 +1345,6 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .tm-group h3 > button.tm-fold { flex: 1; display: flex; align-items: baseline; gap: 6px; height: auto; padding: 0; border: none; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; text-align: left; }
 .tm-group h3 > button.tm-fold .icon { align-self: center; color: var(--muted); transition: transform 0.12s; }
 .tm-group h3 > button.tm-fold[aria-expanded='false'] .icon { transform: rotate(-90deg); }
-.tm-group h3 > button.tm-fold small { margin-left: auto; }
 .tm-group.folded h3 { margin-bottom: 0; }
 /* Target window: the marked paper, and who is on each paper right after its title */
 .tm-group.tm-group .mini { justify-content: flex-start; }
@@ -1384,9 +1382,6 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
   .seg.choice:has(> button:nth-child(4):last-child) { flex-wrap: wrap; }
   .seg.choice:has(> button:nth-child(4):last-child) button { flex: 1 1 40%; }
   .seg.choice:has(> button:nth-child(4):last-child) button:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
-  /* the hint beside a group's heading goes under it */
-  .tm-group h3, .tm-group h3 > button.tm-fold { flex-wrap: wrap; }
-  .tm-group h3 small, .tm-group h3 > button.tm-fold small { margin-left: 0; flex-basis: 100%; }
 }
 
 /* The "!" and "?" marks in the deadlines table are elements of their own: the explanation shows on the mark, not on
