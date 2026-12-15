@@ -241,9 +241,9 @@ export default function Deadlines() {
                     <td className={'date c emph' + (est || r.notiEstimated ? ' est' : '')}
                       title={r.noti && (est || r.notiEstimated) ? 'Estimated: the notification date has not been announced,\nso this is projected from the previous edition' : undefined}>{fmt(r.noti) || <span className="faint">TBD</span>}</td>
                     <td className="date c emph days">{r.noti ? `${diffDays(r.noti, r.deadline)}d` : <span className="faint">–</span>}</td>
+                    {/* The place only: when the conference starts is in the row's details, so a row is one line high */}
                     <td className="two-line">
                       <Place location={r.location} />
-                      <small>Starts {fmt(r.event) || 'TBD'}</small>
                     </td>
                     {/* The chip and the + act on their own; the empty space around them is the row's, and opens it. */}
                     {!guest && <td>
