@@ -2533,6 +2533,42 @@
   ],
   "edbt": [
    {
+    "year": 2028,
+    "url": "https://edbticdt.github.io/2028/important-dates.html",
+    "checkedAt": "2026-12-15",
+    "place": "Aarhus, Denmark",
+    "eventStart": "2028-03-28",
+    "eventEnd": "2028-03-31",
+    "evidence": [
+     "Welcome to the home of the 2028 EDBT/ICDT Joint Conference, to be held in Aarhus, Denmark, on 28th March - 31st March, 2028.",
+     "The conference takes place on 28th March - 31st March, 2028.",
+     "All EDBT deadlines are Anywhere on Earth (AoE).",
+     "Paper submission: February 3, 2027",
+     "Notification (accept, reject or revise): April 5, 2027",
+     "Paper submission: June 9, 2027",
+     "Notification (accept, reject or revise): August 9, 2027",
+     "Paper submission: October 6, 2027",
+     "Notification (accept, reject or revise): December 6, 2027"
+    ],
+    "rounds": [
+     {
+      "deadline": "2027-02-03",
+      "tz": "AoE",
+      "noti": "2027-04-05"
+     },
+     {
+      "deadline": "2027-06-09",
+      "tz": "AoE",
+      "noti": "2027-08-09"
+     },
+     {
+      "deadline": "2027-10-06",
+      "tz": "AoE",
+      "noti": "2027-12-06"
+     }
+    ]
+   },
+   {
     "year": 2027,
     "url": "https://edbticdt2027.github.io/?contents=important_dates.html",
     "checkedAt": "2026-12-14",
@@ -4357,6 +4393,153 @@
      {
       "deadline": "2026-06-10",
       "noti": "2026-09-18"
+     }
+    ]
+   }
+  ],
+  "ccgrid": [
+   {
+    "year": 2027,
+    "url": "https://hpcclab.org/ccgrid27/",
+    "checkedAt": "2026-12-15",
+    "place": "Dallas-Fort Worth, TX, USA",
+    "eventStart": "2027-05-24",
+    "eventEnd": "2027-05-27",
+    "evidence": [
+     "The 27th IEEE International Symposium on Cluster, Cloud, and Internet Computing",
+     "Dallas–Fort Worth, Texas, USA",
+     "24-27 May 2027",
+     "Abstract Deadline: November 24, 2026 (AoE) December 1, 2026 (AoE)",
+     "Paper Submission: December 1, 2026 (AoE) December 8, 2026 (AoE)",
+     "Notification: February 1, 2027",
+     "Conference: May 24–27, 2027",
+     "11/23/2026 Abstract and Paper submission deadline extended to Dec. 1 and Dec. 8 (AoE), respectively."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-12-01",
+      "deadline": "2026-12-08",
+      "tz": "AoE",
+      "noti": "2027-02-01"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://www.westernsydney.edu.au/ccgrid2026/submissions/papers",
+    "checkedAt": "2026-12-15",
+    "place": "Sydney, Australia",
+    "eventStart": "2026-05-18",
+    "eventEnd": "2026-05-21",
+    "evidence": [
+     "Abstract and paper deadline: 21 December 2025",
+     "Notification of acceptance: 10 February 2026",
+     "Conference: 18 to 21 May",
+     "18 to 21 May 2026, Sydney, Australia."
+    ],
+    "rounds": [
+     {
+      "abstract": "2025-12-21",
+      "deadline": "2025-12-21",
+      "noti": "2026-02-10"
+     }
+    ]
+   }
+  ],
+  "issre": [
+   {
+    "year": 2027,
+    "url": "https://conf.researchr.org/dates/issre-2027",
+    "checkedAt": "2026-12-15",
+    "place": "Macau",
+    "eventStart": "2027-10-19",
+    "eventEnd": "2027-10-22",
+    "evidence": [
+     "Abstract Submission Deadline : Fri 9 Apr 2027",
+     "Paper Submission Deadline : Fri 16 Apr 2027",
+     "Decisions and Early Notification : Tue 15 Jun 2027",
+     "Author Revision Period : Wed 16 Jun - Fri 2 Jul 2027",
+     "Notification to Authors : Fri 9 Jul 2027",
+     "Important Dates (AoE)",
+     "Tue 19 - Fri 22 October 2027 Taipa, Macao SAR China",
+     "ISSRE 2027 will be held in Macau from October 19th to 22nd, 2027."
+    ],
+    "rounds": [
+     {
+      "abstract": "2027-04-09",
+      "deadline": "2027-04-16",
+      "tz": "AoE",
+      "noti": "2027-06-15"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://cyprusconferences.org/issre2026/dates/",
+    "checkedAt": "2026-12-15",
+    "place": "Limassol, Cyprus",
+    "eventStart": "2026-10-20",
+    "eventEnd": "2026-10-23",
+    "evidence": [
+     "ISSRE 2026 Dates (AoE)",
+     "Abstract Submission Deadline: April 10, 2026 April 24, 2026",
+     "Paper Submission Deadline: April 17, 2026 April 24, 2026",
+     "Decisions and Early Notification: June 15, 2026",
+     "Author Revision Period: June 16 – July 3, 2026",
+     "Notification to Authors: July 8, 2026",
+     "ISSRE 2026 October 20 – 23, 2026 Limassol, Cyprus"
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-04-24",
+      "deadline": "2026-04-24",
+      "tz": "AoE",
+      "noti": "2026-06-15"
+     }
+    ]
+   }
+  ],
+  "sigcomm": [
+   {
+    "year": 2027,
+    "url": "https://conferences.sigcomm.org/sigcomm/2027/",
+    "checkedAt": "2026-12-15",
+    "place": "Bangkok, Thailand",
+    "eventStart": "2027-08-08",
+    "eventEnd": "2027-08-12",
+    "evidence": [
+     "Upcoming Deadlines",
+     "Tuesday, February 2, 2027 Main Conference Paper Submission",
+     "will be held between August 8 - 12, 2027, at the Queen Sirikit National Convention Center in Bangkok, Thailand."
+    ],
+    "rounds": [
+     {
+      "deadline": "2027-02-02"
+     }
+    ]
+   },
+   {
+    "year": 2026,
+    "url": "https://conferences.sigcomm.org/sigcomm/2026/cfp/",
+    "checkedAt": "2026-12-15",
+    "place": "Denver, CO, USA",
+    "eventStart": "2026-08-17",
+    "eventEnd": "2026-08-21",
+    "evidence": [
+     "Abstract registration deadline Friday, January 30, 2026 (AoE)",
+     "Paper submission deadline Friday, February 6, 2026 (AoE)",
+     "Early notification Thursday, April 2, 2026",
+     "Review results notification Monday, May 11, 2026",
+     "One-shot revision results notification Monday, June 29, 2026",
+     "Conference August 17 - 21, 2026",
+     "will be held between August 17 - 21, 2026, at theColorado Convention Center in Denver, Colorado, USA."
+    ],
+    "rounds": [
+     {
+      "abstract": "2026-01-30",
+      "deadline": "2026-02-06",
+      "tz": "AoE",
+      "noti": "2026-05-11"
      }
     ]
    }
