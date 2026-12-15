@@ -142,13 +142,7 @@ export default function Deadlines() {
         {!guest && <button className={'only-ours' + (onlyTarget ? ' on' : '')} onClick={() => setOnlyTarget(!onlyTarget)} aria-pressed={onlyTarget}>
           <i className="switch" /> Our targets only
         </button>}
-        {/* What the row colours mean, next to the switch that shows those rows alone. The two stay together. */}
-        {!guest && <span className="key-pair">
-          <span className="key-item"><i className="sw reviewing" /> Under review</span>
-          <span className="key-item"><i className="sw targeted" /> Targeted</span>
-        </span>}
-        <span className="grow" />
-        {!guest && <button className="primary" onClick={() => setAddConf(true)}><Icon name="plus" size={14} /> New conference</button>}
+        {!guest && <button className="primary new-conf" onClick={() => setAddConf(true)} aria-label="New conference"><Icon name="plus" size={14} /> New<span className="wide-only"> conference</span></button>}
       </div>
 
       {exact && (
@@ -175,7 +169,15 @@ export default function Deadlines() {
               <th className="c">Notification</th>
               <th className="c" title="Days from submission to notification">Review</th>
               <th>Location</th>
-              {!guest && <th>Targeting</th>}
+              {/* What the row colours mean stands in the heading of the column that causes them: a row is green or
+                  yellow because of the paper shown here. Cut off where the column is narrow; the title says it whole. */}
+              {!guest && <th className="th-target" title="Green row: a paper is under review there. Yellow row: a paper is aimed at it.">
+                <span className="th-key">
+                  Targeting
+                  <span className="key-item"><i className="sw reviewing" /> Under review</span>
+                  <span className="key-item"><i className="sw targeted" /> Targeted</span>
+                </span>
+              </th>}
               {!guest && <th className="c">Owner</th>}
               <th>Status</th>
             </tr>

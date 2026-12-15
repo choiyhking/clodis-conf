@@ -566,9 +566,20 @@ td.conf { max-width: 184px; }
   .dl-page { display: flex; flex-direction: column; height: calc(100vh - 38px); margin-bottom: -68px; }
   .dl-page > * { flex: none; }
   .dl-page > .tablewrap { flex: 0 1 auto; min-height: 0; max-height: none; }
-  .dl-page .filters .key-item { font-size: 12.5px; margin-right: 6px; }
-  .key-pair { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; margin-left: 6px; }
 }
+/* Where the window is not wide, the search box is narrower and the button says only "New", so the row stays one line */
+.dl-page .filters .new-conf { margin-left: auto; }
+@media (max-width: 1400px) {
+  .wide-only { display: none; }
+  .dl-page .filters .search-box input[type='search'] { width: 150px; text-overflow: ellipsis; }
+  .dl-page .filters .search-box input[type='search']:placeholder-shown { padding-right: 10px; }
+  .dl-page .filters .search-box kbd { display: none; }
+}
+.th-target { overflow: hidden; }
+.th-key { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.th-key .key-item { font-weight: 400; font-size: 12px; color: var(--muted); gap: 5px; }
+.th-key .key-item .sw { width: 12px; height: 12px; }
+.th-key .key-item:first-of-type { margin-left: 4px; }
 
 /* multi-select filter */
 .mf { position: relative; }
