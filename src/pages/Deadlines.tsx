@@ -238,7 +238,7 @@ export default function Deadlines() {
                           </button>
                         )}
                         {r.at > now && (
-                          <button className="ghost add" title="Target this deadline with one of our papers" onClick={(e) => { e.stopPropagation(); setPick(r) }}><Icon name="plus" size={14} /></button>
+                          <button className="ghost add" aria-label="Target this deadline with one of our papers" onClick={(e) => { e.stopPropagation(); setPick(r) }}><Icon name="plus" size={14} /></button>
                         )}
                       </span>
                     </td>}
