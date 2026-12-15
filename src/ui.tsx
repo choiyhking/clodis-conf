@@ -84,9 +84,10 @@ export function Place({ location }: { location: string }) {
 
 /**
  * Time left. Pass `at` (a row's exact closing moment) when there is one; plain dates fall back to whole days.
- * `assumed` adds a small ? when the closing time wasn't stated and 23:59 AoE was assumed.
+ * `assumed` adds a small mark when the closing time wasn't stated and 23:59 AoE was assumed; `quiet` leaves the mark
+ * without its hint, where the same thing is written out beside it.
  */
-export function Countdown({ deadline, today, at, assumed }: { deadline: string; today: string; at?: number; assumed?: boolean }) {
+export function Countdown({ deadline, today, at, assumed, quiet }: { deadline: string; today: string; at?: number; assumed?: boolean; quiet?: boolean }) {
   // Under a day the chip shows minutes, so it redraws every half minute.
   const [, tick] = useState(0)
   const near = !!at && at - Date.now() < 25 * 3600000 && at > Date.now()
@@ -103,7 +104,7 @@ export function Countdown({ deadline, today, at, assumed }: { deadline: string; 
       <span className={'cd-wrap' + (assumed && open ? ' assumed' : '')} title={open && !assumed ? `Closes ${kst} KST` : undefined}>
         <span className={`cd ${t.tone}`}>{t.text}</span>
         {/* The mark is its own element, so its explanation shows on the mark and not on the whole chip */}
-        {assumed && open && <i className="cd-mark" title={`Time not given: 23:59 AoE assumed (${kst} KST)`} />}
+        {assumed && open && <i className="cd-mark" title={quiet ? undefined : `Time not given: 23:59 AoE assumed (${kst} KST)`} />}
       </span>
     )
   }
@@ -1128,7 +1129,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : isPast(s) ? 'done' : '')}>
               <span>{s.label}</span>
               <b className={s.date && (live.status === 'estimated' || s.soft) ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
-              {s.main && <Countdown deadline={live.deadline} today={today} at={live.at} assumed={!live.exact} />}
+              {s.main && <Countdown deadline={live.deadline} today={today} at={live.at} assumed={!live.exact} quiet />}
               {s.main && !live.exact && live.at > Date.now() && <small className="muted when">{live.tz && !live.time ? `Closing time not stated, only the zone (${/^UTC-12$/i.test(live.tz) ? 'AoE' : live.tz}). 23:59 assumed.` : 'Closing time not stated. 23:59 AoE assumed.'}</small>}
               {s.main && live.time && live.tz && (
                 <small className="muted when">{live.time} {/^UTC-12$/i.test(live.tz) ? 'AoE' : live.tz}{toKST(live.deadline, live.time, live.tz) && <> = <b>{toKST(live.deadline, live.time, live.tz)} KST</b></>}</small>
