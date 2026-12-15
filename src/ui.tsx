@@ -387,7 +387,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
           </div>
         </>
       ) : newConf ? <p className="muted">
-        Enter the conference's dates. They are updated from its site every day.
+        Enter the conference information. It is updated from the site every day.
       </p> : <p className="muted">
         Check the dates against the conference site before saving. Saved dates are marked <b>Verified</b>{me ? ` by ${me}` : ''} and stay as saved. If the collected dates differ later, the row shows <b>Changed</b>.
       </p>}
