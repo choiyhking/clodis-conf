@@ -103,7 +103,7 @@ export default function Research() {
                     <span className="pc-target">
                       <span className="pc-venue">
                       {siteOf(p.target)
-                        ? <b className="pc-site" role="link" tabIndex={0} title="Open conference site"
+                        ? <b className="pc-site" role="link" tabIndex={0}
                             onClick={(e) => open(e, siteOf(p.target!))}
                             onKeyDown={(e) => { if (e.key === 'Enter') open(e, siteOf(p.target!)) }}>{p.target.label}</b>
                         : <b>{p.target.label}</b>}
