@@ -415,7 +415,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
       <div className="grid g3">
         <Field label="Edition (year)"><input type="number" value={d.year || ''} onChange={(e) => set('year', Number(e.target.value))} /></Field>
         {/* A main-track deadline has no track to name: its rounds are numbered automatically, and a side track is
-            added from the conference's details ("Add a deadline"). So the box is greyed out there, except for a
+            added from the conference's details ("Add a side track"). So the box is greyed out there, except for a
             deadline that already has a name. */}
         <Field label={row.added ? 'Track*' : newConf ? 'Track (leave empty for the main track)' : 'Track'} two>
           <input value={track} onChange={(e) => setTrack(e.target.value)} disabled={!showTrack} placeholder={showTrack ? 'e.g., Short, Poster, Demo, Industry' : 'Main'} autoFocus={adding} />
@@ -446,7 +446,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
         )}
         {newConf ? onBack && <button onClick={onBack}>Back</button> : <button onClick={() => setEditConf(true)}>Edit conference</button>}
         <span className="grow" />
-        <button className="primary" onClick={submit}>{newConf ? 'Add conference' : adding ? 'Add deadline' : 'Save as verified'}</button>
+        <button className="primary" onClick={submit}>{newConf ? 'Add conference' : adding ? 'Add side track' : 'Save as verified'}</button>
       </footer>
       {editConf && <ConfModal conf={conf} onClose={() => setEditConf(false)} />}
     </Modal>
@@ -1188,8 +1188,8 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
             </ul>
             {/* The main track's dates are collected; this is for a short-paper or poster track someone submits to */}
             {!guest && (
-              <button className="add-dl" title="For a side track, e.g., poster or short paper."
-                onClick={() => setAdd(blankRow(conf, live.year, { event: live.event, location: live.location, url: live.url, added: true }))}><Icon name="plus" size={14} /> Add a deadline</button>
+              <button className="add-dl"
+                onClick={() => setAdd(blankRow(conf, live.year, { event: live.event, location: live.location, url: live.url, added: true }))}><Icon name="plus" size={14} /> Add a side track</button>
             )}
           </section>
         )}
