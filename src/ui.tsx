@@ -411,7 +411,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
             added from the conference's details ("Add a deadline"). So the box is greyed out there, except for a
             deadline that already has a name. */}
         <Field label={row.added ? 'Track*' : newConf ? 'Track (leave empty for the main track)' : 'Track'} two>
-          <input value={track} onChange={(e) => setTrack(e.target.value)} disabled={!showTrack} placeholder={showTrack ? 'e.g., Short, Poster, Demo, Industry' : 'Main track'} autoFocus={adding} />
+          <input value={track} onChange={(e) => setTrack(e.target.value)} disabled={!showTrack} placeholder={showTrack ? 'e.g., Short, Poster, Demo, Industry' : 'Main'} autoFocus={adding} />
         </Field>
         {date('abstract', 'Abstract')}
         {date('deadline', 'Submission*')}
