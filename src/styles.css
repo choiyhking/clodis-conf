@@ -1115,7 +1115,6 @@ input, select, textarea { color: var(--text); }
 
 /* Area is a short code now */
 .sched col.c-area { width: 62px; }
-.sched td.areacol { cursor: help; }
 
 /* Dates dialog: three columns, the round on top, each date next to what belongs with it */
 .grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
