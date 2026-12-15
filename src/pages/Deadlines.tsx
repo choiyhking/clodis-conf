@@ -167,11 +167,11 @@ export default function Deadlines() {
               <th className="c">Submission</th>
               <th className="c">Left</th>
               <th className="c">Notification</th>
-              <th className="c" title="Days from submission to notification">Review</th>
+              <th className="c">Review</th>
               <th>Location</th>
               {/* What the row colours mean stands in the heading of the column that causes them: a row is green or
-                  yellow because of the paper shown here. Cut off where the column is narrow; the title says it whole. */}
-              {!guest && <th className="th-target" title="Green row: a paper is under review there. Yellow row: a paper is aimed at it.">
+                  yellow because of the paper shown here. Cut off where the column is narrow. */}
+              {!guest && <th className="th-target">
                 <span className="th-key">
                   Targeting
                   <span className="key-item"><i className="sw reviewing" /> Under review</span>
