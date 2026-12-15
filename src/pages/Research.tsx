@@ -154,7 +154,7 @@ export default function Research() {
           <h2>Submission log</h2>
           <div className="card log-card">
             {log.length === 0 ? (
-              <p className="empty">Results appear here when a paper is marked Accepted or Rejected.</p>
+              <p className="empty">Results appear here when a paper is marked Rejected or Accepted.</p>
             ) : (
               <table className="plain">
                 <thead><tr><th>Submitted</th><th>Venue</th><th>Paper</th><th>People</th><th>Result</th></tr></thead>
