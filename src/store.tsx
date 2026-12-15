@@ -83,6 +83,8 @@ interface Ctx {
   locked: boolean
   save: <K extends Coll>(coll: K, doc: Data[K][number]) => Promise<void>
   remove: (coll: Coll, id: string) => Promise<void>
+  /** Research topics renamed (`to` another name; one already in use merges the two) or taken off their papers (`to` ''). */
+  retopic: (changes: { from: string; to: string }[]) => Promise<void>
   /** Store a whole set of data. `keep`: what it does not name stays (restoring a backup); otherwise it replaces everything this browser holds (local mode's start over). */
   replaceAll: (data: Data, keep?: boolean) => Promise<void>
   reload: () => Promise<void>
@@ -244,6 +246,33 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  // A topic is not stored by itself: it is the name its papers carry. Renaming one is changing that name on each
+  // of them, stored in one go so that the topic is never left half renamed, with one line in the log per topic.
+  const retopic: Ctx['retopic'] = async (changes) => {
+    if (guest) return
+    const to = new Map(changes.filter((c) => c.from && c.from !== c.to).map((c) => [c.from, c.to]))
+    const moved = data.papers.filter((p) => to.has(p.group)).map((p) => ({ ...p, group: to.get(p.group)! }))
+    if (!moved.length) return
+    const at = new Date().toISOString()
+    const entries: LogEntry[] = [...to].flatMap(([from, name]) => {
+      const n = data.papers.filter((p) => p.group === from).length
+      if (!n) return []
+      const count = `${n} paper${n > 1 ? 's' : ''}`
+      return [{ id: uid(), at, by: me || session || 'unknown', text: name ? `Topic "${from}" renamed to "${name}" (${count})` : `Topic "${from}" removed (${count})` }]
+    })
+    const byId = new Map(moved.map((p) => [p.id, p]))
+    setData((prev) => {
+      const d = { ...prev, papers: prev.papers.map((p) => byId.get(p.id) ?? p), log: [...prev.log, ...entries] }
+      if (!supabase) persistLocal(d)
+      return d
+    })
+    if (supabase) {
+      const stamp = { updated_at: at, updated_by: session ?? me }
+      const { error } = await supabase.from('docs').upsert([...moved.map((p) => ({ coll: 'papers', id: p.id, data: p, ...stamp })), ...entries.map((e) => ({ coll: 'log', id: e.id, data: e, ...stamp }))])
+      if (error) refused(error.message)
+    }
+  }
+
   const replaceAll: Ctx['replaceAll'] = async (d, keep = false) => {
     if (guest) return
     const full = { ...EMPTY, ...d }
@@ -312,7 +341,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [data, rows])
 
   return (
-    <StoreCtx.Provider value={{ data: view, rows, auto, today, ready, error, unsaved, dismissUnsaved: () => setUnsaved(''), me, setMe, session, access, guest, google, locked, save, remove, replaceAll, reload }}>
+    <StoreCtx.Provider value={{ data: view, rows, auto, today, ready, error, unsaved, dismissUnsaved: () => setUnsaved(''), me, setMe, session, access, guest, google, locked, save, remove, retopic, replaceAll, reload }}>
       {children}
     </StoreCtx.Provider>
   )

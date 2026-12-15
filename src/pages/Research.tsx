@@ -2,13 +2,59 @@ import { useMemo, useState } from 'react'
 import { PAPER_STATUS, countdown, diffDays, fmt, nextStepOf, resultDueOf, rowOfTarget, sortBoard, sortMembers, targetLeft } from '../logic'
 import { useStore } from '../store'
 import type { Paper } from '../types'
-import { Avatar, Avatars, Icon, Modal, PaperModal, RESULT_LABEL, newPaper } from '../ui'
+import { Avatar, Avatars, Icon, Modal, PaperModal, RESULT_LABEL, newPaper, useDirty } from '../ui'
 
 type Kind = 'research' | 'writing' | 'review' | 'rej' | 'acc'
 const KINDS: { key: Kind; label: string }[] = [
   { key: 'research', label: 'Researching' }, { key: 'writing', label: 'Writing' }, { key: 'review', label: 'Under review' },
   { key: 'rej', label: 'Rejected' }, { key: 'acc', label: 'Accepted' },
 ]
+
+/**
+ * The research topics, to rename or take away. A topic is the name its papers carry, so a new name goes onto every
+ * one of them; a name another topic already has merges the two; a topic taken away leaves its papers without one.
+ */
+function TopicsModal({ topics, onSaved, onClose }: { topics: string[]; onSaved: (to: Map<string, string>) => void; onClose: () => void }) {
+  const { data, retopic } = useStore()
+  const [list, setList] = useState(() => topics.map((from) => ({ from, to: from, gone: false })))
+  const dirty = useDirty(list)
+  const set = (from: string, more: { to?: string; gone?: boolean }) => setList(list.map((x) => (x.from === from ? { ...x, ...more } : x)))
+  // A name another topic already has cannot be saved, and the line says why. Only the very same
+  // name counts: "db" beside "DB" is another topic.
+  const kept = list.filter((x) => !x.gone && x.to.trim())
+  const final = (x: (typeof list)[number]) => (x.gone ? '' : x.to.trim())
+  const taken = (x: (typeof list)[number]) => !x.gone && x.to !== x.from && kept.some((y) => y.from !== x.from && y.to.trim() === x.to.trim())
+  const changes = list.map((x) => ({ from: x.from, to: final(x) })).filter((c) => c.from !== c.to)
+  const blank = list.some((x) => !x.gone && !x.to.trim())
+  const submit = async () => {
+    await retopic(changes)
+    onSaved(new Map(changes.map((c) => [c.from, c.to])))
+    onClose()
+  }
+  return (
+    <Modal title="Research topics" onClose={onClose} dirty={dirty}>
+      <ul className="topic-list">
+        {list.map((x) => {
+          const n = data.papers.filter((p) => p.group === x.from).length
+          return (
+            <li key={x.from} className={(x.gone ? 'gone' : '') + (!x.gone && x.to !== x.from ? ' changed' : '')}>
+              <input value={x.to} disabled={x.gone} aria-label={`Name of ${x.from}`} onChange={(e) => set(x.from, { to: e.target.value })} />
+              <small className="muted">{n} paper{n === 1 ? '' : 's'}</small>
+              {x.gone
+                ? <button className="ghost" onClick={() => set(x.from, { gone: false })}>Undo</button>
+                : <button className="ghost del" aria-label={`Remove ${x.from}`} onClick={() => set(x.from, { gone: true })}><Icon name="close" size={14} /></button>}
+              {taken(x) && <em className="warn">This topic already exists</em>}
+            </li>
+          )
+        })}
+      </ul>
+      <footer>
+        <span className="grow" />
+        <button className="primary" disabled={!changes.length || blank || list.some(taken)} onClick={submit}>Save</button>
+      </footer>
+    </Modal>
+  )
+}
 
 export default function Research() {
   const { data, rows, today, me } = useStore()
@@ -35,6 +81,7 @@ export default function Research() {
   }
   // The board can be narrowed to one research topic ('-' stands for papers without one)
   const [picked, setTopic] = useState('')
+  const [editTopics, setEditTopics] = useState(false)
   const topics = [...new Set(data.papers.map((p) => p.group).filter(Boolean))].sort()
   // The topic picked may be gone (its last paper deleted or moved): the board then shows everything again, as the box says.
   const topic = (picked === '-' ? data.papers.some((p) => !p.group) : topics.includes(picked)) ? picked : ''
@@ -86,6 +133,7 @@ export default function Research() {
             {data.papers.some((p) => !p.group) && <option value="-">No topic</option>}
           </select>
         )}
+        {topics.length > 0 && <button className="topic-edit" onClick={() => setEditTopics(true)}><Icon name="edit" size={14} /> Edit topics</button>}
         <button className="primary" onClick={() => setPaper(newPaper(me, today))}><Icon name="plus" size={14} /> New paper</button>
       </div>
 
@@ -191,6 +239,7 @@ export default function Research() {
           {!list.kind && KINDS.every((k) => !listed(list.name, k.key).length) && <p className="muted">No papers yet.</p>}
         </Modal>
       )}
+      {editTopics && <TopicsModal topics={topics} onClose={() => setEditTopics(false)} onSaved={(to) => { if (to.has(picked)) setTopic(to.get(picked)!) }} />}
       {paper && <PaperModal paper={paper} isNew={!data.papers.some((p) => p.id === paper.id)} onClose={() => setPaper(null)} />}
     </section>
   )

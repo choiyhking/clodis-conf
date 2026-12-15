@@ -1377,3 +1377,16 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .tl-paper, .legend { --tl-writing: color-mix(in srgb, var(--writing) 65%, var(--surface)); }
 .tl-paper .bar.ps-writing.sofar, .legend .lg.ps-writing { background: var(--tl-writing); }
 .tl-paper .bar.ps-writing:not(.sofar), .tl-paper .todo { box-shadow: inset -3px 0 0 var(--tl-writing); }
+
+/* Research topics window: a name to edit, how many papers carry it, and a way to take it off them */
+.topic-list { list-style: none; margin: 0; padding: 0; }
+.topic-list li { display: grid; grid-template-columns: 1fr 70px 48px; align-items: center; gap: 4px 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.topic-list li:first-child { border-top: none; }
+.topic-list li small { white-space: nowrap; }
+.topic-list li button { justify-self: end; }
+.topic-list li em { grid-column: 1 / -1; font-style: normal; font-size: 12px; color: var(--muted); }
+.topic-list li button.del { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 6px; background: var(--hot-soft); color: var(--hot); }
+.topic-list li button.del:hover { background: var(--hot); color: #fff; }
+.topic-list li em.warn { color: var(--hot); }
+.topic-list li.changed input { background: var(--accent-soft); }
+.topic-list li.gone input { text-decoration: line-through; color: var(--muted); }
