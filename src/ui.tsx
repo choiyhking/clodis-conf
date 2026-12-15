@@ -1159,7 +1159,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           <div className="acts">
             {live.url && <a className="btn" href={siteUrl(live.url)} target="_blank" rel="noreferrer">Open site <Icon name="link" size={13} /></a>}
             {!guest && live.status !== 'verified' && live.status !== 'estimated' && <button className="primary" onClick={() => verify(live)}><Icon name="check" size={14} /> Looks right</button>}
-            {!guest && <button onClick={() => setEdit(true)}><Icon name="edit" size={14} /> {live.status === 'estimated' ? 'Enter real dates' : 'Edit'}</button>}
+            {!guest && <button onClick={() => setEdit(true)}><Icon name="edit" size={14} /> Edit</button>}
           </div>
         </section>
 
