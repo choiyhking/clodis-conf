@@ -46,7 +46,8 @@ export function Avatar({ name, size = 22, whole = false, dot = false }: { name: 
   const cls = unknown ? ' none' : name === me ? ' self' : ''
   if (dot) return <i className={'who-dot' + cls} />
   const n = name.trim()
-  const fits = /[가-힣]/.test(n) ? n.length <= 4 : n.length <= 8
+  // A Korean name is always written whole: where a long one would be cut is anyone's guess. A long Latin name is its initials.
+  const fits = /[가-힣]/.test(n) || n.length <= 8
   return (
     <span className={'avatar' + cls} title={unknown ? 'Not selected' : whole || fits ? undefined : n} style={{ height: size, fontSize: Math.min(13, Math.max(10.5, size * 0.5)) }}>
       {unknown ? '?' : whole || fits ? n : initials(n)}
