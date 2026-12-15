@@ -4,8 +4,6 @@ import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
 
-const LANE_H = 22
-const MAX_LANES = 6
 
 /** Twelve months on one screen: key deadlines on top, one bar per paper running to its target deadline. */
 export default function Timeline() {
@@ -105,25 +103,6 @@ export default function Timeline() {
     try { localStorage.setItem('labconf:tl-days', daysLeft ? '0' : '1') } catch { /* private window: not remembered */ }
   }
   const papers = data.papers.filter((p) => !only || p.status === only)
-  const aimed = new Set(papers.map((p) => rowOfTarget(p.target, rows)))
-  const targeted = (r: Row) => aimed.has(r)
-
-  // Deadline markers, packed into as few lanes as fit without overlapping labels.
-  const keys = useMemo(() => {
-    const list = rows.filter((r) => inWin(r.deadline) && targeted(r))
-    const laneEnd: number[] = []
-    return list.map((r) => {
-      const left = (x(r.deadline) / 100) * width
-      const w = rowLabel(r).length * 6.4 + 54
-      let lane = laneEnd.findIndex((e) => e < left - 6)
-      if (lane < 0) lane = laneEnd.length < MAX_LANES ? laneEnd.length : laneEnd.indexOf(Math.min(...laneEnd))
-      laneEnd[lane] = left + w
-      return { r, lane, isTarget: true }
-    })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, start, end, width, data.papers, only])
-  const lanes = Math.max(1, ...keys.map((k) => k.lane + 1))
-
   /** When the conference a paper targets starts, from the conference's own dates. */
   const confStart = (p: Paper) => {
     const t = p.target
@@ -343,7 +322,12 @@ export default function Timeline() {
             const guess = !isDate(p.resultDue ?? '') && !!row && (row.status === 'estimated' || !!row.notiEstimated)
             return <>noti {days(back)}{guess && mark}</>
           })()
-          return <span className={`bar-out end-name ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `calc(${x(endAt)}% + ${working || (openWait && endAt === today) ? 8 : 16}px)` }}>{t.label}{wait && <i className="wait"> ({wait})</i>}</span>
+          // The venue's name opens the conference's panel, as its row in the Deadlines table does. An edition the
+          // table no longer lists (long past) has no row to open, and its name is then only a name.
+          const row = rowOfTarget(t, rows) ?? rows.find((r) => r.confId === t.confId && r.year === t.year) ?? rows.find((r) => r.confId === t.confId)
+          return <span className={`bar-out end-name ps-${p.status}` + (revising ? ' revising' : '')} style={{ left: `calc(${x(endAt)}% + ${working || (openWait && endAt === today) ? 8 : 16}px)` }}>
+            {row ? <button className="venue" onClick={(e) => { e.stopPropagation(); setOpen(row) }} onKeyDown={(e) => e.stopPropagation()}>{t.label}</button> : t.label}{wait && <i className="wait"> ({wait})</i>}
+          </span>
         })()}
       </>
     )
@@ -391,20 +375,6 @@ export default function Timeline() {
                 <div key={m.start} className={'mon' + (today >= m.start && today < m.end ? ' now' : '')} style={{ left: `${x(m.start)}%`, width: `${(i === 11 ? 100 : x(months[i + 1].start)) - x(m.start)}%` }}>
                   {MONTHS[m.m]}{(i === 0 || m.m === 0) && <small> {m.y}</small>}
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="tl-row tl-keys">
-            <div className="tl-left"><b>Deadlines</b><small className="muted">Conferences we are targeting</small></div>
-            {/* At least as tall as its marks need, and as tall as the row, so the month lines run to the bottom */}
-            <div className="tl-track" style={{ minHeight: lanes * LANE_H + 14 }}>
-              <Grid />
-              {keys.map(({ r, lane, isTarget }) => (
-                <button key={r.id} className={`key st-${r.status}` + (isTarget ? ' target' : '')} style={{ left: `${x(r.deadline)}%`, top: 7 + lane * LANE_H }}
-                  onClick={() => setOpen(r)}>
-                  <i /><span>{rowLabel(r)}{r.status === 'estimated' && <sup>?</sup>}</span>
-                </button>
               ))}
             </div>
           </div>

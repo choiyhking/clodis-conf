@@ -1365,6 +1365,9 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .mini.dr-paper small { font-size: 12px; font-weight: 400; color: var(--muted); }
 
 /* Timeline: after the venue of a paper under review, how long until its next date, in lighter type */
+/* the venue's name is a button that opens the conference's panel: it looks like the name it was, underlined under the pointer */
+.tl-paper .bar-out.end-name .venue { all: unset; cursor: pointer; font: inherit; color: inherit; }
+.tl-paper .bar-out.end-name .venue:hover, .tl-paper .bar-out.end-name .venue:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
 .tl-paper .bar-out.end-name .wait { font-style: normal; font-weight: 400; color: var(--muted); }
 .tl-paper .bar-out.end-name .wait .guess { font-size: 0.8em; font-weight: 700; color: var(--est); line-height: 0; }
 
