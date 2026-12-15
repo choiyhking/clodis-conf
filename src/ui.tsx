@@ -1166,8 +1166,9 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           <h3>Papers</h3>
           {papers.length === 0 && <p className="nobody">Nobody is targeting <b>{rowLabel(live)}</b> yet.</p>}
           {papers.map((p) => (
-            <button key={p.id} className="mini" onClick={() => setPaper(p)}>
-              <i className={`sdot ps-${p.status}`} /> <b title={p.members.join(', ')}>{p.title}</b>
+            <button key={p.id} className="mini dr-paper" onClick={() => setPaper(p)}>
+              <i className={`sdot ps-${p.status}`} />
+              <span><b>{p.title}</b><small>{p.members.length ? p.members.join(', ') : 'Nobody yet'}</small></span>
             </button>
           ))}
           {live.at > Date.now() && <button onClick={() => setPick(true)}><Icon name="plus" size={14} /> Target</button>}
