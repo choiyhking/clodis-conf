@@ -101,7 +101,7 @@ export function Countdown({ deadline, today, at, assumed }: { deadline: string; 
     const open = t.tone !== 'closed'
     return (
       <span className={'cd-wrap' + (assumed && open ? ' assumed' : '')}
-        title={!open ? undefined : assumed ? `No closing time was given, so 23:59 AoE is assumed (${kst} KST). Check the conference site.` : `Closes ${kst} KST`}>
+        title={!open ? undefined : assumed ? `Time not given: 23:59 AoE assumed (${kst} KST)` : `Closes ${kst} KST`}>
         <span className={`cd ${t.tone}`}>{t.text}</span>
       </span>
     )
@@ -1125,7 +1125,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           {steps.map((s) => (
             <li key={s.label + s.date} className={(s === nextStep ? 'upnext' : isPast(s) ? 'done' : '')}>
               <span>{s.label}</span>
-              <b className={s.date && (live.status === 'estimated' || s.soft) ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated: not announced yet, projected from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
+              <b className={s.date && (live.status === 'estimated' || s.soft) ? 'est' : ''} title={s.date && (live.status === 'estimated' || s.soft) ? 'Estimated from the previous edition' : undefined}>{fmt(s.date) || (s.label === 'Abstract' ? '–' : 'TBD')}</b>
               {s.main && <Countdown deadline={live.deadline} today={today} at={live.at} assumed={!live.exact} />}
               {s.main && !live.exact && live.at > Date.now() && <small className="muted when">{live.tz && !live.time ? `Closing time not stated, only the zone (${/^UTC-12$/i.test(live.tz) ? 'AoE' : live.tz}). 23:59 assumed.` : 'Closing time not stated. 23:59 AoE assumed.'}</small>}
               {s.main && live.time && live.tz && (

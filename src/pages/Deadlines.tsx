@@ -19,6 +19,8 @@ const STATUS_OPTIONS: FilterOption[] = [
   { value: 'estimated', label: 'Estimated' },
   { value: 'added', label: 'Not tracked' },
 ]
+/** What the "?" beside a date means, on every date that carries it. */
+const EST_TIP = 'Estimated from the previous edition'
 const PAST_DAYS = 365 // "Show past" goes back one year; older rows stay in the data but off the table
 
 export default function Deadlines() {
@@ -206,11 +208,11 @@ export default function Deadlines() {
                         {rowRound(r) && <span className="round">{rowRound(r)}</span>}
                       </div>
                     </td>
-                    <td className={'date c' + est}>{fmt(r.abstract) || <span className="faint">–</span>}</td>
-                    <td className={'date strong c' + est}>{fmt(r.deadline)}</td>
+                    <td className={'date c' + est} title={est && r.abstract ? EST_TIP : undefined}>{fmt(r.abstract) || <span className="faint">–</span>}</td>
+                    <td className={'date strong c' + est} title={est ? EST_TIP : undefined}>{fmt(r.deadline)}</td>
                     <td className="c"><Countdown deadline={r.deadline} today={today} at={r.at} assumed={!r.exact && r.status !== 'estimated'} /></td>
                     <td className={'date c emph' + (est || r.notiEstimated ? ' est' : '')}
-                      title={r.noti && (est || r.notiEstimated) ? 'Estimated: the notification date has not been announced,\nso this is projected from the previous edition' : undefined}>{fmt(r.noti) || <span className="faint">TBD</span>}</td>
+                      title={r.noti && (est || r.notiEstimated) ? EST_TIP : undefined}>{fmt(r.noti) || <span className="faint">TBD</span>}</td>
                     <td className="date c emph days">{r.noti ? `${diffDays(r.noti, r.deadline)}d` : <span className="faint">–</span>}</td>
                     {/* The place only: when the conference starts is in the row's details, so a row is one line high */}
                     <td className="two-line">
