@@ -126,8 +126,8 @@ export default function Lab() {
   const [newEmail, setNewEmail] = useState('')
   // The new member's role: '' while nothing is picked (the box then shows a greyed "Role"), 'none' for "Unassigned".
   const [role, setRole] = useState<Role | 'none'>('')
-  /** A new member comes with the e-mail they will sign in with. Saved with the other lines by the one Save button. */
-  const canAdd = !!name.trim() && /^\S+@\S+\.\S+$/.test(newEmail.trim())
+  /** A new member needs a name. The e-mail they will sign in with can come now or later, on their line. Saved with the other lines by the one Save button. */
+  const canAdd = !!name.trim() && (!newEmail.trim() || /^\S+@\S+\.\S+$/.test(newEmail.trim()))
   const typedNew = !!(name.trim() || newEmail.trim() || role)
   const clearNew = () => { setName(''); setRole(''); setNewEmail('') }
   const file = useRef<HTMLInputElement>(null)
