@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MONTHS, PAPER_STATUS, diffDays, fromMs, isDate, nextStepOf, paperOwnDates, resultDueOf, rowLabel, rowOfTarget, sortMembers, sortTimeline, toMs } from '../logic'
+import { MONTHS, PAPER_STATUS, diffDays, fromMs, isDate, nextStepOf, paperOwnDates, resultDueOf, rowLabel, rowOfTarget, sortMembers, sortTimeline, toMs, topicsOf } from '../logic'
 import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
@@ -156,8 +156,8 @@ export default function Timeline() {
             ? [{ key: '-nobody', head: <b>Nobody yet</b>, papers: sorted.filter((p) => visible(p) && !p.members.some((n) => listed.has(n))) }]
             : []),
         ]
-      // Papers with no topic yet are listed last, under "No topic".
-      : [...new Set(sorted.map((p) => p.group || 'No topic'))].sort((a, b) => Number(a === 'No topic') - Number(b === 'No topic')).map((g) => ({
+      // The topics in the lab's own order (Research page, Edit topics); papers with none are listed last, under "No topic".
+      : [...topicsOf(data).filter((g) => sorted.some((p) => p.group === g)), ...(sorted.some((p) => !p.group) ? ['No topic'] : [])].map((g) => ({
           key: g,
           head: <b>{g}</b>,
           papers: sorted.filter((p) => (p.group || 'No topic') === g && visible(p)),

@@ -147,5 +147,8 @@ export interface Data {
   papers: Paper[]
   members: Member[]
   log: LogEntry[]
+  /** One item, 'list': the research topics in the order the lab put them. A topic only papers name comes after these. */
+  topics: TopicList[]
 }
+export interface TopicList { id: string; names: string[] }
 export type Coll = keyof Data

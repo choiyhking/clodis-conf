@@ -351,6 +351,15 @@ export function sortTimeline(ps: Paper[], today: string, nextOf: (p: Paper) => s
     return (a.status === 'rejected' ? y.localeCompare(x) : x.localeCompare(y)) || a.title.localeCompare(b.title)
   })
 }
+/**
+ * The research topics, in the lab's order: those on its list (Research page, Edit topics), then any a paper names
+ * that the list does not have yet (one typed on a paper), by name.
+ */
+export function topicsOf(data: Pick<Data, 'papers' | 'topics'>): string[] {
+  const listed = [...new Set((data.topics.find((t) => t.id === 'list')?.names ?? []).filter(Boolean))]
+  const rest = [...new Set(data.papers.map((p) => p.group).filter(Boolean))].filter((g) => !listed.includes(g)).sort()
+  return [...listed, ...rest]
+}
 /** A paper's links, including the single link older data stored. */
 export const paperLinks = (p: Paper): string[] => p.links ?? (p.link ? [p.link] : [])
 
@@ -716,7 +725,7 @@ export function readBackup(raw: unknown): Data {
   const bad = (what: string): never => { throw new Error(what) }
   const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
   if (!isObj(raw)) return bad('not a backup file')
-  const COLLS: Coll[] = ['conferences', 'deadlines', 'papers', 'members', 'log']
+  const COLLS: Coll[] = ['conferences', 'deadlines', 'papers', 'members', 'log', 'topics']
   if (!COLLS.some((k) => Array.isArray(raw[k]))) bad('not a backup file')
 
   const items = <T,>(coll: Coll, read: (o: Record<string, unknown>, f: ReturnType<typeof fields>) => T): T[] => {
@@ -777,5 +786,6 @@ export function readBackup(raw: unknown): Data {
     }),
     members: items('members', (o, f) => ({ ...o, id: f.need('id'), name: f.need('name'), role: (o.role == null ? '' : f.oneOf('role', ['', ...ROLES])) as Member['role'] })),
     log: items('log', (o, f) => ({ ...o, id: f.need('id'), at: f.text('at'), by: f.text('by'), text: f.text('text') })),
+    topics: items('topics', (o, f) => ({ ...o, id: f.need('id'), names: f.texts('names') })),
   }
 }

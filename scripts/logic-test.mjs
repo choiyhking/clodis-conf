@@ -349,18 +349,24 @@ test('a side track added by hand reads Not tracked, whatever it is stored as', (
 })
 
 // ---------- backup files ----------
+test('topics come in the order the lab listed them, then those only a paper names', () => {
+  const papers = ['Zeta', 'Beta', '', 'Alpha', 'Beta'].map((group, i) => ({ id: String(i), group }))
+  assert.deepEqual(L.topicsOf({ papers, topics: [] }), ['Alpha', 'Beta', 'Zeta'])
+  assert.deepEqual(L.topicsOf({ papers, topics: [{ id: 'list', names: ['Zeta', 'Empty', 'Alpha'] }] }), ['Zeta', 'Empty', 'Alpha', 'Beta'])
+})
 test('a backup of every kind of item is read back as it was', () => {
   const full = {
     conferences: [{ ...conf }], deadlines: [D('2027-03-01', { time: '23:59', tz: 'AoE', added: true })],
     papers: [{ ...paper({ confId: 'x', label: 'X', deadline: '2027-03-01', noti: '', year: 2027, track: '', seq: 1, of: 1 }), history: [{ label: 'X', deadline: '2026-03-01', result: 'rejected', date: '2026-05-01' }], links: ['https://x.org'] }],
     members: [{ id: 'm', name: 'Kim', role: 'PhD' }, { id: 'n', name: 'Lee', role: '' }], log: [{ id: 'l', at: '2026-12-01T00:00:00Z', by: 'Kim', text: 'Added X' }],
+    topics: [{ id: 'list', names: ['Systems', 'Security'] }],
   }
   assert.deepEqual(L.readBackup(JSON.parse(JSON.stringify(full))), full)
 })
 test('a backup with only some of the lists is read, and missing optional fields get their empty value', () => {
   const d = L.readBackup({ conferences: [{ id: 'y', acronym: 'Y' }] })
   assert.deepEqual(d.conferences, [{ id: 'y', acronym: 'Y', name: '', area: '', kiise: '', bk: null, blind: '', owner: '' }])
-  assert.deepEqual([d.deadlines, d.papers, d.members, d.log], [[], [], [], []])
+  assert.deepEqual([d.deadlines, d.papers, d.members, d.log, d.topics], [[], [], [], [], []])
 })
 test('a file of another shape is refused, with the first thing that is wrong', () => {
   const refuse = (raw, why) => assert.throws(() => L.readBackup(raw), (e) => e.message.includes(why), JSON.stringify(raw).slice(0, 60))

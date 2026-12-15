@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { PAPER_STATUS, countdown, diffDays, fmt, nextStepOf, resultDueOf, rowOfTarget, sortBoard, sortMembers, targetLeft } from '../logic'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { PAPER_STATUS, countdown, diffDays, fmt, nextStepOf, resultDueOf, rowOfTarget, sortBoard, sortMembers, targetLeft, topicsOf } from '../logic'
 import { useStore } from '../store'
 import type { Paper } from '../types'
 import { Avatar, Avatars, Icon, Modal, PaperModal, RESULT_LABEL, newPaper, useDirty } from '../ui'
@@ -11,46 +11,81 @@ const KINDS: { key: Kind; label: string }[] = [
 ]
 
 /**
- * The research topics, to rename or take away. A topic is the name its papers carry, so a new name goes onto every
- * one of them; a name another topic already has merges the two; a topic taken away leaves its papers without one.
+ * The research topics: their order, their names, new ones, and those to take away. A topic is the name its papers
+ * carry, so a new name goes onto every one of them, and a topic taken away leaves its papers without one. The order
+ * is the one the topics are listed in everywhere.
  */
 function TopicsModal({ topics, onSaved, onClose }: { topics: string[]; onSaved: (to: Map<string, string>) => void; onClose: () => void }) {
   const { data, retopic } = useStore()
-  const [list, setList] = useState(() => topics.map((from) => ({ from, to: from, gone: false })))
+  type Line = { key: number; from: string; to: string; gone: boolean } // from '': a topic added here
+  const [list, setList] = useState<Line[]>(() => topics.map((from, key) => ({ key, from, to: from, gone: false })))
   const dirty = useDirty(list)
-  const set = (from: string, more: { to?: string; gone?: boolean }) => setList(list.map((x) => (x.from === from ? { ...x, ...more } : x)))
-  // A name another topic already has cannot be saved, and the line says why. Only the very same
-  // name counts: "db" beside "DB" is another topic.
+  const set = (key: number, more: Partial<Line>) => setList(list.map((x) => (x.key === key ? { ...x, ...more } : x)))
+  // A line is dragged by its handle to where it should stand: while the handle is held, the line takes the place of
+  // whichever line the pointer is over. The arrow keys move it too, for a keyboard.
+  const [held, setHeld] = useState<number | null>(null)
+  const ul = useRef<HTMLUListElement>(null)
+  const place = (key: number, at: number) => setList((l) => {
+    const from = l.findIndex((x) => x.key === key)
+    if (from < 0 || at < 0 || at >= l.length || at === from) return l
+    const next = l.filter((x) => x.key !== key)
+    next.splice(at, 0, l[from])
+    return next
+  })
+  // The pointer is followed on the window, not on the handle: a line moved down is put back into the page lower
+  // down, and a handle that was holding the pointer lets go of it when that happens.
+  useEffect(() => {
+    if (held == null) return
+    const move = (e: PointerEvent) => {
+      const lines = [...(ul.current?.children ?? [])].map((li) => li.getBoundingClientRect())
+      const at = lines.findIndex((r) => e.clientY < r.bottom)
+      place(held, at < 0 ? lines.length - 1 : at)
+    }
+    const drop = () => setHeld(null)
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', drop)
+    window.addEventListener('pointercancel', drop)
+    return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', drop); window.removeEventListener('pointercancel', drop) }
+  }, [held])
+  const add = () => setList([...list, { key: Math.max(-1, ...list.map((x) => x.key)) + 1, from: '', to: '', gone: false }])
+  // A name another topic already has cannot be saved, and the line says why. Only the very same name counts:
+  // "db" beside "DB" is another topic.
   const kept = list.filter((x) => !x.gone && x.to.trim())
-  const final = (x: (typeof list)[number]) => (x.gone ? '' : x.to.trim())
-  const taken = (x: (typeof list)[number]) => !x.gone && x.to !== x.from && kept.some((y) => y.from !== x.from && y.to.trim() === x.to.trim())
-  const changes = list.map((x) => ({ from: x.from, to: final(x) })).filter((c) => c.from !== c.to)
+  const taken = (x: Line) => !x.gone && x.to !== x.from && kept.some((y) => y.key !== x.key && y.to.trim() === x.to.trim())
+  const changes = list.filter((x) => x.from).map((x) => ({ from: x.from, to: x.gone ? '' : x.to.trim() })).filter((c) => c.from !== c.to)
   const blank = list.some((x) => !x.gone && !x.to.trim())
   const submit = async () => {
-    await retopic(changes)
+    await retopic(kept.map((x) => x.to.trim()), changes)
     onSaved(new Map(changes.map((c) => [c.from, c.to])))
     onClose()
   }
   return (
     <Modal title="Research topics" onClose={onClose} dirty={dirty}>
-      <ul className="topic-list">
-        {list.map((x) => {
-          const n = data.papers.filter((p) => p.group === x.from).length
+      <ul className={'topic-list' + (held != null ? ' dragging' : '')} ref={ul}>
+        {list.map((x, i) => {
+          const n = x.from ? data.papers.filter((p) => p.group === x.from).length : 0
           return (
-            <li key={x.from} className={(x.gone ? 'gone' : '') + (!x.gone && x.to !== x.from ? ' changed' : '')}>
-              <input value={x.to} disabled={x.gone} aria-label={`Name of ${x.from}`} onChange={(e) => set(x.from, { to: e.target.value })} />
+            <li key={x.key} className={(x.gone ? 'gone' : '') + (!x.gone && x.to !== x.from ? ' changed' : '') + (held === x.key ? ' held' : '')}>
+              <button className="ghost grip" aria-label={`Move ${x.to || 'the new topic'}: drag, or use the arrow keys`}
+                onPointerDown={(e) => { e.preventDefault(); setHeld(x.key) }}
+                onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); place(x.key, i + (e.key === 'ArrowUp' ? -1 : 1)) } }}>
+                <Icon name="grip" size={16} />
+              </button>
+              <input value={x.to} disabled={x.gone} autoFocus={!x.from && !x.to} placeholder="Name the new topic" aria-label={x.from ? `Name of ${x.from}` : 'Name of the new topic'} onChange={(e) => set(x.key, { to: e.target.value })} />
               <small className="muted">{n} paper{n === 1 ? '' : 's'}</small>
               {x.gone
-                ? <button className="ghost" onClick={() => set(x.from, { gone: false })}>Undo</button>
-                : <button className="ghost del" aria-label={`Remove ${x.from}`} onClick={() => set(x.from, { gone: true })}><Icon name="close" size={14} /></button>}
+                ? <button className="ghost" onClick={() => set(x.key, { gone: false })}>Undo</button>
+                // A topic added here and not saved yet is simply taken off the list again
+                : <button className="ghost del" aria-label={`Remove ${x.from || 'the new topic'}`} onClick={() => (x.from ? set(x.key, { gone: true }) : setList(list.filter((y) => y.key !== x.key)))}><Icon name="close" size={14} /></button>}
               {taken(x) && <em className="warn">This topic already exists</em>}
             </li>
           )
         })}
       </ul>
       <footer>
+        <button onClick={add}><Icon name="plus" size={14} /> New</button>
         <span className="grow" />
-        <button className="primary" disabled={!changes.length || blank || list.some(taken)} onClick={submit}>Save</button>
+        <button className="primary" disabled={!dirty || blank || list.some(taken)} onClick={submit}>Save</button>
       </footer>
     </Modal>
   )
@@ -82,7 +117,7 @@ export default function Research() {
   // The board can be narrowed to one research topic ('-' stands for papers without one)
   const [picked, setTopic] = useState('')
   const [editTopics, setEditTopics] = useState(false)
-  const topics = [...new Set(data.papers.map((p) => p.group).filter(Boolean))].sort()
+  const topics = topicsOf(data)
   // The topic picked may be gone (its last paper deleted or moved): the board then shows everything again, as the box says.
   const topic = (picked === '-' ? data.papers.some((p) => !p.group) : topics.includes(picked)) ? picked : ''
   const papers = data.papers.filter((p) => (!who || p.members.includes(who)) && (!topic || (topic === '-' ? !p.group : p.group === topic)))
@@ -133,7 +168,7 @@ export default function Research() {
             {data.papers.some((p) => !p.group) && <option value="-">No topic</option>}
           </select>
         )}
-        {topics.length > 0 && <button className="topic-edit" onClick={() => setEditTopics(true)}><Icon name="edit" size={14} /> Edit topics</button>}
+        {<button className="topic-edit" onClick={() => setEditTopics(true)}><Icon name="edit" size={14} /> Edit topics</button>}
         <button className="primary" onClick={() => setPaper(newPaper(me, today))}><Icon name="plus" size={14} /> New paper</button>
       </div>
 

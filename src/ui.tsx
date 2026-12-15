@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import {
-  PAPER_STATUS, aimsAt, blankRow, countdown, diffDays, diffParts, flagOf, fmt, isDate, paperLinks, rowLabel, rowOfTarget, sameRound, targetOf,
+  PAPER_STATUS, aimsAt, blankRow, countdown, diffDays, diffParts, flagOf, fmt, isDate, paperLinks, rowLabel, rowOfTarget, sameRound, topicsOf, targetOf,
   settleStatus, siteUrl, sortMembers, statusLabel, timeLeft, toKST, uid, addDays, todayStr,
  AREAS, ownsConfs, idOf } from './logic'
 import { useStore } from './store'
@@ -20,6 +20,8 @@ const ICONS: Record<string, string> = {
   edit: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
   left: 'M15 18l-6-6 6-6',
   down: 'M6 9l6 6 6-6',
+  up: 'M18 15l-6-6-6 6',
+  grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
   right: 'M9 18l6-6-6-6',
   out: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
 }
@@ -818,7 +820,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
     setResultOn('')
     setP((x) => settleStatus({ ...x, target: t, status: x.status === 'rejected' || x.status === 'accepted' ? 'writing' : x.status, resultDue: undefined, revision: false, revisionDue: undefined, revisionOn: undefined }))
   }
-  const topics = useMemo(() => [...new Set(data.papers.map((x) => x.group).filter(Boolean))].sort(), [data.papers])
+  const topics = useMemo(() => topicsOf(data), [data.papers, data.topics])
   const [newTopic, setNewTopic] = useState(() => !!paper.group && !data.papers.some((x) => x.id !== paper.id && x.group === paper.group) && !data.papers.some((x) => x.group === paper.group))
   // Still open, by the closing moment and not the date: an AoE deadline is open through most of the next day in Korea.
   const upcoming = useMemo(() => { const now = Date.now(); return rows.filter((r) => r.at > now) }, [rows, today])

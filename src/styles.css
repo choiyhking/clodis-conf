@@ -1380,10 +1380,14 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 
 /* Research topics window: a name to edit, how many papers carry it, and a way to take it off them */
 .topic-list { list-style: none; margin: 0; padding: 0; }
-.topic-list li { display: grid; grid-template-columns: 1fr 70px 48px; align-items: center; gap: 4px 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.topic-list li { display: grid; grid-template-columns: auto 1fr 70px 48px; align-items: center; gap: 4px 10px; padding: 7px 0; border-top: 1px solid var(--line); }
 .topic-list li:first-child { border-top: none; }
 .topic-list li small { white-space: nowrap; }
-.topic-list li button { justify-self: end; }
+.topic-list li > button { justify-self: end; }
+.topic-list .grip { width: 22px; height: 26px; padding: 0; display: grid; place-items: center; color: var(--faint, var(--muted)); cursor: grab; touch-action: none; }
+.topic-list .grip:hover { color: var(--text); }
+.topic-list .grip .icon { stroke-width: 2.6; }
+.topic-list.dragging, .topic-list.dragging .grip { cursor: grabbing; user-select: none; }
 .topic-list li em { grid-column: 1 / -1; font-style: normal; font-size: 12px; color: var(--muted); }
 .topic-list li button.del { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 6px; background: var(--hot-soft); color: var(--hot); }
 .topic-list li button.del:hover { background: var(--hot); color: #fff; }

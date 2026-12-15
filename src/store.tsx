@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { buildRows, describeChange, fromReadings, shareOwners, syncTargets, todayStr, uid } from './logic'
+import { buildRows, describeChange, fromReadings, shareOwners, syncTargets, todayStr, topicsOf, uid } from './logic'
 import type { AutoData, Coll, Conf, Data, Deadline, LogEntry, SiteReadings, Row } from './types'
 
 /**
@@ -18,7 +18,7 @@ export const MODE = supabase ? 'supabase' : 'local'
 
 const LS_KEY = 'labconf:data:v1'
 const LS_ME = 'labconf:me'
-const EMPTY: Data = { conferences: [], deadlines: [], papers: [], members: [], log: [] }
+const EMPTY: Data = { conferences: [], deadlines: [], papers: [], members: [], log: [], topics: [] }
 const COLLS = Object.keys(EMPTY) as Coll[]
 const PAGE = 1000 // rows asked for in one request
 export const LOG_SHOWN = 200 // lines of the activity log that are read and shown
@@ -83,8 +83,11 @@ interface Ctx {
   locked: boolean
   save: <K extends Coll>(coll: K, doc: Data[K][number]) => Promise<void>
   remove: (coll: Coll, id: string) => Promise<void>
-  /** Research topics renamed (`to` another name; one already in use merges the two) or taken off their papers (`to` ''). */
-  retopic: (changes: { from: string; to: string }[]) => Promise<void>
+  /**
+   * The research topics as the lab wants them: `names` in order (a new one is simply in it), and what happened to
+   * those there were: renamed (`to` the new name) or removed (`to` ''), which goes onto every paper of the topic.
+   */
+  retopic: (names: string[], changes: { from: string; to: string }[]) => Promise<void>
   /** Store a whole set of data. `keep`: what it does not name stays (restoring a backup); otherwise it replaces everything this browser holds (local mode's start over). */
   replaceAll: (data: Data, keep?: boolean) => Promise<void>
   reload: () => Promise<void>
@@ -151,7 +154,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         // cuts the rest off without saying so. So what the site runs on is read page by page, in a fixed order,
         // until the count the database reports is reached. The activity log gains a line with every change and
         // only its latest lines are ever shown: those are all that is read.
-        const d: Data = { conferences: [], deadlines: [], papers: [], members: [], log: [] }
+        const d: Data = { conferences: [], deadlines: [], papers: [], members: [], log: [], topics: [] }
         const logLines = supabase.from('docs').select('data').eq('coll', 'log').order('updated_at', { ascending: false }).limit(LOG_SHOWN)
         for (let from = 0; ; ) {
           const { data: docs, error, count } = await supabase.from('docs').select('coll,id,data', { count: 'exact' })
@@ -246,29 +249,40 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  // A topic is not stored by itself: it is the name its papers carry. Renaming one is changing that name on each
-  // of them, stored in one go so that the topic is never left half renamed, with one line in the log per topic.
-  const retopic: Ctx['retopic'] = async (changes) => {
+  // A topic is the name its papers carry, and the list of topics keeps their order (and those no paper has yet).
+  // A rename is that name changed on each paper; all of it is stored in one go, so that a topic is never left half
+  // renamed, with one line in the log for each thing done.
+  const retopic: Ctx['retopic'] = async (names, changes) => {
     if (guest) return
     const to = new Map(changes.filter((c) => c.from && c.from !== c.to).map((c) => [c.from, c.to]))
     const moved = data.papers.filter((p) => to.has(p.group)).map((p) => ({ ...p, group: to.get(p.group)! }))
-    if (!moved.length) return
+    const before = topicsOf(data)
     const at = new Date().toISOString()
-    const entries: LogEntry[] = [...to].flatMap(([from, name]) => {
-      const n = data.papers.filter((p) => p.group === from).length
-      if (!n) return []
-      const count = `${n} paper${n > 1 ? 's' : ''}`
-      return [{ id: uid(), at, by: me || session || 'unknown', text: name ? `Topic "${from}" renamed to "${name}" (${count})` : `Topic "${from}" removed (${count})` }]
-    })
+    const line = (text: string): LogEntry => ({ id: uid(), at, by: me || session || 'unknown', text })
+    const count = (from: string) => { const n = data.papers.filter((p) => p.group === from).length; return n ? ` (${n} paper${n > 1 ? 's' : ''})` : '' }
+    const added = names.filter((n) => !before.includes(n) && ![...to.values()].includes(n))
+    const stay = (list: string[], other: string[]) => list.filter((n) => other.includes(n))
+    const renamed = before.map((n) => (to.has(n) ? to.get(n)! : n)).filter(Boolean)
+    const entries = [
+      ...[...to].map(([from, name]) => line(name ? `Topic "${from}" renamed to "${name}"${count(from)}` : `Topic "${from}" removed${count(from)}`)),
+      ...added.map((n) => line(`Topic "${n}" added`)),
+      ...(stay(renamed, names).join('\n') !== stay(names, renamed).join('\n') ? [line('Topics put in a new order')] : []),
+    ]
+    if (!entries.length) return
+    const list = { id: 'list', names }
     const byId = new Map(moved.map((p) => [p.id, p]))
     setData((prev) => {
-      const d = { ...prev, papers: prev.papers.map((p) => byId.get(p.id) ?? p), log: [...prev.log, ...entries] }
+      const d = { ...prev, papers: prev.papers.map((p) => byId.get(p.id) ?? p), topics: [list], log: [...prev.log, ...entries] }
       if (!supabase) persistLocal(d)
       return d
     })
     if (supabase) {
       const stamp = { updated_at: at, updated_by: session ?? me }
-      const { error } = await supabase.from('docs').upsert([...moved.map((p) => ({ coll: 'papers', id: p.id, data: p, ...stamp })), ...entries.map((e) => ({ coll: 'log', id: e.id, data: e, ...stamp }))])
+      const { error } = await supabase.from('docs').upsert([
+        { coll: 'topics', id: list.id, data: list, ...stamp },
+        ...moved.map((p) => ({ coll: 'papers', id: p.id, data: p, ...stamp })),
+        ...entries.map((e) => ({ coll: 'log', id: e.id, data: e, ...stamp })),
+      ])
       if (error) refused(error.message)
     }
   }
