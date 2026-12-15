@@ -301,6 +301,20 @@ test('members are listed by role, with Alumni after those whose role is not set'
   const ms = [['A', 'Alumni'], ['B', ''], ['C', 'PhD'], ['D', 'Professor'], ['E', 'MS']].map(([name, role]) => ({ id: name, name, role }))
   assert.deepEqual(L.sortMembers(ms).map((m) => m.name), ['D', 'C', 'E', 'B', 'A'])
 })
+test('a Timeline group lists papers by status, then by the date that comes next', () => {
+  const P = (title, status, more = {}) => ({ id: title, title, group: '', members: [], status, start: '', target: null, history: [], note: '', links: [], ...more })
+  const T = (deadline, noti = '') => ({ confId: 'x', label: 'X', deadline, noti })
+  const next = { won1: '2027-08-11', won2: '2027-02-16', wonDone: '' }
+  const ps = [
+    P('won1', 'accepted'), P('lostOld', 'rejected', { history: [{ label: 'X', deadline: '', result: 'rejected', date: '2026-03-01' }] }),
+    P('idea', 'research', { start: '2026-06-01' }), P('waitLate', 'submitted', { target: T('2026-11-05', '2027-01-28') }),
+    P('draftLate', 'writing', { target: T('2027-01-19') }), P('wonDone', 'accepted'), P('draftNoDate', 'writing', { target: T('') }),
+    P('waitSoon', 'submitted', { target: T('2026-10-08', '2026-12-21') }), P('won2', 'accepted'),
+    P('lostNew', 'rejected', { history: [{ label: 'X', deadline: '', result: 'rejected', date: '2026-11-01' }] }), P('draftSoon', 'writing', { target: T('2027-01-11') }),
+  ]
+  assert.deepEqual(L.sortTimeline(ps, TODAY, (p) => next[p.title] ?? '').map((p) => p.title),
+    ['draftSoon', 'draftLate', 'draftNoDate', 'waitSoon', 'waitLate', 'idea', 'lostNew', 'lostOld', 'won2', 'won1', 'wonDone'])
+})
 test('each Research board column puts what needs attention first, papers without the date last', () => {
   const P = (title, more = {}) => ({ id: title, title, group: '', members: [], status: 'writing', start: '', target: null, history: [], note: '', links: [], ...more })
   const T = (deadline, noti = '') => ({ confId: 'x', label: 'X', deadline, noti })

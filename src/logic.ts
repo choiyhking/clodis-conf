@@ -328,6 +328,29 @@ export function sortBoard(ps: Paper[], status: PaperStatus, today: string): Pape
     return (latestFirst ? y.localeCompare(x) : x.localeCompare(y)) || a.title.localeCompare(b.title)
   })
 }
+/**
+ * The papers of one Timeline group, top to bottom: what needs work first. By status (being written, under review,
+ * being researched, rejected, accepted), and within a status by the date that comes next: the deadline, the
+ * revision or the result, the start for one still being researched, the latest rejection first, and for an
+ * accepted paper `nextOf`, its next date still ahead (camera-ready, the conference). No date goes last.
+ */
+const TIMELINE_ORDER: PaperStatus[] = ['writing', 'submitted', 'research', 'rejected', 'accepted']
+export function sortTimeline(ps: Paper[], today: string, nextOf: (p: Paper) => string = () => ''): Paper[] {
+  const decided = (p: Paper) => p.history.map((h) => h.date).filter(Boolean).sort().pop() ?? ''
+  const key = (p: Paper) =>
+    p.status === 'research' ? p.start
+      : p.status === 'writing' ? p.target?.deadline ?? ''
+      : p.status === 'submitted' ? nextStepOf(p, today)?.date ?? resultDueOf(p)
+      : p.status === 'rejected' ? decided(p)
+      : nextOf(p)
+  return [...ps].sort((a, b) => {
+    const s = TIMELINE_ORDER.indexOf(a.status) - TIMELINE_ORDER.indexOf(b.status)
+    if (s) return s
+    const x = key(a) || '', y = key(b) || ''
+    if (!x !== !y) return x ? -1 : 1
+    return (a.status === 'rejected' ? y.localeCompare(x) : x.localeCompare(y)) || a.title.localeCompare(b.title)
+  })
+}
 /** A paper's links, including the single link older data stored. */
 export const paperLinks = (p: Paper): string[] => p.links ?? (p.link ? [p.link] : [])
 

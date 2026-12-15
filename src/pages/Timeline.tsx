@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MONTHS, PAPER_STATUS, diffDays, fromMs, isDate, nextStepOf, paperOwnDates, resultDueOf, rowLabel, rowOfTarget, sortMembers, toMs } from '../logic'
+import { MONTHS, PAPER_STATUS, diffDays, fromMs, isDate, nextStepOf, paperOwnDates, resultDueOf, rowLabel, rowOfTarget, sortMembers, sortTimeline, toMs } from '../logic'
 import { useStore } from '../store'
 import type { Paper, PaperStatus, Row } from '../types'
 import { ConfDrawer, Icon, PaperModal } from '../ui'
@@ -162,23 +162,25 @@ export default function Timeline() {
     try { localStorage.setItem('labconf:tl-fold', JSON.stringify(next)) } catch { /* private window: not remembered */ }
     return next
   })
+  // Within a person or a topic: by status, then by the date that comes next (see sortTimeline).
+  const sorted = sortTimeline(papers, today, (p) => afterOf(p).find((x) => x.date >= today)?.date ?? '')
   const allGroups: { key: string; head: ReactNode; papers: Paper[]; folded?: boolean }[] =
     by === 'person'
       ? [
           ...sortMembers(data.members).map((m) => ({
             key: m.id,
             head: <><b>{m.name}</b> <span className="tag">{m.role || 'Unassigned'}</span></>,
-            papers: papers.filter((p) => p.members.includes(m.name) && visible(p) && (m.role !== 'Professor' || mineOnly(p))),
+            papers: sorted.filter((p) => p.members.includes(m.name) && visible(p) && (m.role !== 'Professor' || mineOnly(p))),
           })),
           // A paper nobody on the list is on belongs under no name; it is still a paper, and is listed last.
-          ...(papers.some((p) => visible(p) && !p.members.some((n) => listed.has(n)))
-            ? [{ key: '-nobody', head: <b>Nobody yet</b>, papers: papers.filter((p) => visible(p) && !p.members.some((n) => listed.has(n))) }]
+          ...(sorted.some((p) => visible(p) && !p.members.some((n) => listed.has(n)))
+            ? [{ key: '-nobody', head: <b>Nobody yet</b>, papers: sorted.filter((p) => visible(p) && !p.members.some((n) => listed.has(n))) }]
             : []),
         ]
-      : [...new Set(papers.map((p) => p.group || 'No topic'))].map((g) => ({
+      : [...new Set(sorted.map((p) => p.group || 'No topic'))].map((g) => ({
           key: g,
           head: <b>{g}</b>,
-          papers: papers.filter((p) => (p.group || 'No topic') === g && visible(p)),
+          papers: sorted.filter((p) => (p.group || 'No topic') === g && visible(p)),
         }))
 
   // With a status picked, only the people (or topics) that have such a paper are listed.
