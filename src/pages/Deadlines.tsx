@@ -12,11 +12,6 @@ const RANK_OPTIONS: FilterOption[] = [
   ...[4, 3, 2, 1].map((n) => ({ group: 'BK21', value: `b:${n}`, label: `IF ${n}` })),
   { group: 'BK21', value: 'b:', label: 'Not on the list' },
 ]
-/** A chosen rank as its chip above the table reads, where there is no heading: "KIISE S", "Not on BK21 list". */
-const rankChip = (v: string) => {
-  const o = RANK_OPTIONS.find((x) => x.value === v)!
-  return o.value.endsWith(':') ? `Not on ${o.group} list` : `${o.group} ${o.label}`
-}
 const STATUS_OPTIONS: FilterOption[] = [
   { value: 'verified', label: 'Verified' },
   { value: 'auto', label: 'Auto' },
@@ -114,22 +109,10 @@ export default function Deadlines() {
     return true
   })
 
-  // Everything currently narrowing the table, as removable chips.
-  const without = (list: string[], v: string) => list.filter((x) => x !== v)
-  const active: { key: string; label: string; clear: () => void }[] = [
-    ...area.map((v) => ({ key: `a${v}`, label: v, clear: () => setArea(without(area, v)) })),
-    ...rank.map((v) => ({ key: `r${v}`, label: rankChip(v), clear: () => setRank(without(rank, v)) })),
-    ...owner.map((v) => ({ key: `o${v}`, label: v ? `Owner: ${v}` : 'No owner', clear: () => setOwner(without(owner, v)) })),
-    ...status.map((v) => ({ key: `s${v}`, label: STATUS_OPTIONS.find((o) => o.value === v)!.label, clear: () => setStatus(without(status, v)) })),
-  ]
-  // Show past year is not a filter: only its own button turns it on and off
-  const clearAll = () => { setArea([]); setRank([]); setOwner([]); setStatus([]) }
-
   const firstFuture = shown.findIndex((r) => r.at > now)
   // Showing the past year puts a year of closed rows above today: the table is moved so that today stays in view.
   const todayRow = useRef<HTMLTableRowElement>(null)
   useEffect(() => { if (past) todayRow.current?.scrollIntoView({ block: 'center' }) }, [past])
-  const confCount = new Set(shown.map((r) => r.confId)).size
   // What was typed is some conference's acronym, and other conferences came up with it ("sec" also finds every name with
   // "Security" in it): a strip on top of the table offers that conference alone. This is where the quotes are learnt.
   const hit = named.length || !typed ? undefined : shown.find((r) => isNamed(r.conf.acronym, [typed]))
@@ -146,7 +129,7 @@ export default function Deadlines() {
       <div className="filters">
         {/* The shortcut is shown as a small key at the right edge while the box is empty */}
         <span className="search-box">
-          <input ref={searchRef} type="search" placeholder={active.length ? 'Search conferences' : `Search ${confCount} conferences`} value={q} onChange={(e) => setQ(e.target.value)}
+          <input ref={searchRef} type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Escape') { setQ(''); e.currentTarget.blur() } }} />
           {!q && <kbd>Ctrl K</kbd>}
         </span>
@@ -155,33 +138,18 @@ export default function Deadlines() {
         {!guest && <MultiFilter label="Any owner" noun="Owner" value={owner} onChange={setOwner} options={[...sortMembers(data.members).map((m) => ({ value: m.name, label: m.name })), { value: '', label: 'Unassigned' }]} />}
         <MultiFilter label="Any status" noun="Status" value={status} onChange={setStatus} options={guest ? STATUS_OPTIONS.filter((o) => o.value !== 'changed') : STATUS_OPTIONS} />
         <button className={'toggle' + (past ? ' on' : '')} onClick={() => setPast(!past)} aria-pressed={past}>Show past year</button>
-        <span className="grow" />
-        {/* What the row colours mean: in the filter row, so the table gets the line this had */}
-        {!guest && <span className="key-item"><i className="sw reviewing" /> Under review</span>}
-        {!guest && <span className="key-item"><i className="sw targeted" /> Targeted</span>}
+        {/* It filters the table too, so it stands with the filters */}
         {!guest && <button className={'only-ours' + (onlyTarget ? ' on' : '')} onClick={() => setOnlyTarget(!onlyTarget)} aria-pressed={onlyTarget}>
           <i className="switch" /> Our targets only
         </button>}
+        {/* What the row colours mean, next to the switch that shows those rows alone. The two stay together. */}
+        {!guest && <span className="key-pair">
+          <span className="key-item"><i className="sw reviewing" /> Under review</span>
+          <span className="key-item"><i className="sw targeted" /> Targeted</span>
+        </span>}
+        <span className="grow" />
         {!guest && <button className="primary" onClick={() => setAddConf(true)}><Icon name="plus" size={14} /> New conference</button>}
       </div>
-
-      {/* How many are left, and the filters in use, each with its own way out: a line that is there only while
-          something is filtered or searched. Unfiltered, the search box says how many conferences there are. */}
-      {(active.length > 0 || !!q.trim()) && (
-        <div className="table-note">
-          <span className="note-stats">
-            <span><b>{confCount}</b> {confCount === 1 ? 'conference' : 'conferences'}</span>
-            <span><b>{shown.length}</b> {shown.length === 1 ? 'deadline' : 'deadlines'}</span>
-          </span>
-          {active.length > 0 && <span className="active-filters">
-            <b>{active.length} {active.length === 1 ? 'filter' : 'filters'}</b>
-            {active.map((f) => (
-              <button key={f.key} className="fchip" onClick={f.clear}>{f.label} <Icon name="close" size={11} /></button>
-            ))}
-            <button className="link clear-all" onClick={clearAll}>Clear all</button>
-          </span>}
-        </div>
-      )}
 
       {exact && (
         <div className="exact-strip">

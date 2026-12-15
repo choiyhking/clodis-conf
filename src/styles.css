@@ -555,8 +555,7 @@ td.conf { max-width: 184px; }
 .paper-chip { flex: 0 1 auto; min-width: 0; }
 .more-chip { flex: none; height: 26px; padding: 0 8px; border-radius: 13px; font-size: 12px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
 
-/* line between the filters and the table: how many rows, and what the row colours mean */
-.table-note { display: flex; align-items: center; gap: 18px; margin: -2px 2px 8px; font-size: 12.5px; }
+/* what the row colours mean, in the filter row */
 .key-item { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
 .key-item b { color: var(--text); font-weight: 600; }
 .key-item .sw { margin-left: 0; width: 14px; height: 14px; }
@@ -568,6 +567,7 @@ td.conf { max-width: 184px; }
   .dl-page > * { flex: none; }
   .dl-page > .tablewrap { flex: 0 1 auto; min-height: 0; max-height: none; }
   .dl-page .filters .key-item { font-size: 12.5px; margin-right: 6px; }
+  .key-pair { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; margin-left: 6px; }
 }
 
 /* multi-select filter */
@@ -614,14 +614,6 @@ td.conf { max-width: 184px; }
 .pc-target small i { font-style: normal; color: var(--muted); }
 .pc-target .cd { height: 18px; min-width: 0; padding: 0 7px; font-size: 11px; }
 
-/* active filters, listed where the row count is */
-.table-note { flex-wrap: wrap; row-gap: 6px; }
-.active-filters { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.active-filters > b { font-weight: 600; color: var(--accent-ink); margin-right: 2px; }
-.fchip { height: 24px; padding: 0 8px; gap: 5px; border-radius: 12px; font-size: 12px; font-weight: 500; color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
-.fchip:hover { background: var(--accent-soft); border-color: var(--accent); }
-.fchip .icon { opacity: 0.7; }
-.clear-all { font-size: 12.5px; text-decoration: underline; color: var(--muted); margin-left: 4px; }
 
 /* Deadlines table: fixed layout. Date-like columns have set widths; name, location and targeting share the rest. */
 .sched { table-layout: fixed; min-width: 1150px; }
@@ -830,10 +822,6 @@ th { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 .modal-in > header { position: sticky; top: -10px; z-index: 6; margin: -10px -22px 0; padding: 10px 22px 10px; background: var(--surface); }
 
 /* deadlines: conferences, deadlines and the last update, evenly divided by thin rules */
-.note-stats { display: inline-flex; align-items: center; color: var(--muted); }
-.note-stats > span { display: inline-flex; align-items: center; gap: 5px; padding: 0 12px; border-left: 1px solid var(--line-strong); line-height: 1; }
-.note-stats > span:first-child { padding-left: 0; border-left: none; }
-.note-stats b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* one rule for every heading and label on the site: written as a sentence, never forced into capitals */
 h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; }

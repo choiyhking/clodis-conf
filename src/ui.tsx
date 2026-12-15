@@ -690,7 +690,7 @@ export function MultiFilter({ label, noun, options, value, onChange, names }: { 
   }, [open])
   const toggle = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v])
   const chosen = options.filter((o) => value.includes(o.value))
-  // Just the count: which values are ticked is spelled out in the chips above the table.
+  // Just the count: which values are ticked shows when the list is opened.
   // In a form (`names`) the button is the field itself, so it lists what is ticked.
   const summary = chosen.length === 0 ? label : names ? chosen.map((o) => o.label).join(', ') : `${noun} · ${chosen.length}`
   const groups = [...new Set(options.map((o) => o.group ?? ''))]
