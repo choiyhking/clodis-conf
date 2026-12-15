@@ -679,12 +679,14 @@
   "fse": [
    {
     "year": 2027,
-    "url": "https://conf.researchr.org/dates/fse-2027",
-    "checkedAt": "2026-12-14",
+    "url": "https://conf.researchr.org/track/fse-2027/fse-2027-papers",
+    "checkedAt": "2026-12-15",
     "place": "Shenzhen, China",
     "eventStart": "2027-07-12",
     "eventEnd": "2027-07-16",
     "evidence": [
+     "Due to the system-wide HotCRP outage, we are extending the submission deadline by one day, to Oct. 3, AoE.",
+     "AoE (UTC-12h)",
      "Fri 2 Oct 2026 | Research Papers | Full paper submission",
      "Fri 22 Jan 2027 | Research Papers | Initial notification",
      "Fri 5 Mar 2027 | Research Papers | Major revision submission",
@@ -694,7 +696,8 @@
     ],
     "rounds": [
      {
-      "deadline": "2026-10-02",
+      "deadline": "2026-10-03",
+      "tz": "AoE",
       "noti": "2027-01-22"
      }
     ]
