@@ -591,7 +591,11 @@ td.conf { max-width: 184px; }
 .mf-pop h3 { margin: 6px 8px 2px; }
 .mf-item { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
 .mf-item:hover { background: var(--sunken); }
-.mf-clear { margin: 4px 2px 0; }
+/* Clear is the list's foot: it stays in view while a long list scrolls above it, and is one full row like the
+   items, with their highlight under the pointer (none while there is nothing to clear). */
+.mf-pop .mf-clear { position: sticky; bottom: -6px; display: flex; justify-content: flex-start; width: calc(100% + 12px); height: 34px; margin: 4px -6px -6px; padding: 0 14px; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--muted); }
+.mf-pop .mf-clear:hover:not(:disabled) { background: var(--sunken); color: var(--text); }
+.mf-pop .mf-clear:disabled { opacity: 1; color: var(--faint, var(--muted)); background: var(--surface); }
 
 /* the switch and the primary button share one height and text size */
 .only-ours, .filters button.primary { height: 32px; font-size: 13.5px; }
