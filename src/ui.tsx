@@ -323,6 +323,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
   // already on the row is kept as it is when the box is left empty.
   const numbered = /^\d+\/\d+$/.test(row.round)
   const [track, setTrack] = useState(numbered ? '' : row.round)
+  const [showTrack] = useState(() => !!row.added || !!newConf || (!numbered && !!row.round))
   const backed = !row.added && (!!row.sources?.length || !!row.autoDiff) // a collected round lies under this saved row
   const adding = !!row.added && row.virtual // a new deadline of its own, for a track the site does not collect
   const conf = data.conferences.find((x) => x.id === row.confId) ?? row.conf
@@ -348,9 +349,8 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
   const submit = async () => {
     if (row.added && !track.trim()) return alert('Name the track, e.g., Short or Poster.')
     // The URL is where the agent starts reading a new conference, and where a member checks a saved deadline.
-    // A side track added by hand is not read, so it may go without.
     const noDate = !isDate(d.deadline)
-    const noUrl = !row.added && !/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(siteUrl(d.url))
+    const noUrl = !/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(siteUrl(d.url))
     if (noDate && noUrl) return alert('A submission deadline and a URL are required.')
     if (noDate) return alert('A submission deadline is required.')
     if (noUrl) return alert('A URL is required.')
@@ -363,6 +363,9 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
     await save('deadlines', {
       ...d,
       round: track.trim() || (numbered ? row.round : ''),
+      // A new conference whose first deadline names a track ("Poster") starts with that side track: like any track
+      // added by hand it is not collected. Its main track appears once the agent has read the site.
+      ...(newConf && track.trim() ? { added: true } : {}),
       status: 'verified',
       notiEstimated: false,
       checkedAt: today,
@@ -404,7 +407,12 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
       {/* Which round this is, then its dates in the order they happen, then where and when the conference is. */}
       <div className="grid g3">
         <Field label="Edition (year)"><input type="number" value={d.year || ''} onChange={(e) => set('year', Number(e.target.value))} /></Field>
-        <Field label={row.added ? 'Track*' : 'Track (rounds are numbered automatically)'} two><input value={track} onChange={(e) => setTrack(e.target.value)} placeholder="e.g., Short, Poster, Demo, Industry" autoFocus={adding} /></Field>
+        {/* A main-track deadline has no track to name: its rounds are numbered automatically, and a side track is
+            added from the conference's details ("Add a deadline"). So the box is greyed out there, except for a
+            deadline that already has a name. */}
+        <Field label={row.added ? 'Track*' : newConf ? 'Track (leave empty for the main track)' : 'Track'} two>
+          <input value={track} onChange={(e) => setTrack(e.target.value)} disabled={!showTrack} placeholder={showTrack ? 'e.g., Short, Poster, Demo, Industry' : 'Main track'} autoFocus={adding} />
+        </Field>
         {date('abstract', 'Abstract')}
         {date('deadline', 'Submission*')}
         <Field label="Closing time (if empty, 23:59 AoE)">
@@ -419,7 +427,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
         {date('noti', 'Notification')}
         {date('event', 'Conference starts')}
         <Field label="Location"><input value={d.location} onChange={(e) => set('location', e.target.value)} placeholder="City, Country or Virtual" /></Field>
-        <Field label={row.added ? 'URL' : 'URL*'} span><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
+        <Field label="URL*" span><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
         <Field label="Note" span><input value={d.note} onChange={(e) => set('note', e.target.value)} /></Field>
       </div>
       {odd.length > 0 && <p className="form-warn">{odd.join(' ')} Check the dates.</p>}

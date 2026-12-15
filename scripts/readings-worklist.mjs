@@ -45,6 +45,8 @@ const list = confs.map((c) => {
     ...mine.map((e) => ({ year: e.year, url: e.url, rank: 0 })),
     ...verified.map((d) => ({ year: d.year, url: d.url, rank: 1 })),
   ].filter((p) => web(p.url)).sort((a, b) => b.year - a.year || a.rank - b.rank)
+  // A conference added with a side track only has no page of the main track yet: start from the side track's.
+  if (!pages.length) pages.push(...deadlines.filter((d) => d.confId === c.id && d.added && web(d.url)).sort((a, b) => b.year - a.year).map((d) => ({ year: d.year, url: d.url, rank: 2 })))
   return {
     id: c.id,
     acronym: c.acronym,
