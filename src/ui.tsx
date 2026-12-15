@@ -346,9 +346,12 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
   ].filter(Boolean) as string[]
   const submit = async () => {
     if (row.added && !track.trim()) return alert('Name the track, e.g., Short or Poster.')
-    if (!isDate(d.deadline)) return alert('A submission deadline is required.')
-    // A new conference is read from its own site every day from the next morning on: this is where the reading starts.
-    if (newConf && !/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(siteUrl(d.url))) return alert('The conference site address is required, e.g., https://sigmod.org. Its dates are read from there every day.')
+    // A new conference is read from its own site every day from the next morning on: its URL is where the reading starts.
+    const noDate = !isDate(d.deadline)
+    const noUrl = !!newConf && !/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(siteUrl(d.url))
+    if (noDate && noUrl) return alert('A submission deadline and a URL are required.')
+    if (noDate) return alert('A submission deadline is required.')
+    if (noUrl) return alert('A URL is required.')
     // The edition is part of the round's name: a slip here files the deadline under another edition. The year it
     // already had is always accepted (an old deadline can still be corrected).
     const thisYear = Number(today.slice(0, 4))
@@ -414,7 +417,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
         {date('noti', 'Notification')}
         {date('event', 'Conference starts')}
         <Field label="Location"><input value={d.location} onChange={(e) => set('location', e.target.value)} placeholder="City, Country or Virtual" /></Field>
-        <Field label={newConf ? 'Conference site URL*' : 'URL'} span><input value={d.url} onChange={(e) => set('url', e.target.value)} placeholder={newConf ? 'e.g., https://sigmod.org' : undefined} /></Field>
+        <Field label={newConf ? 'URL*' : 'URL'} span><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
         <Field label="Note" span><input value={d.note} onChange={(e) => set('note', e.target.value)} /></Field>
       </div>
       {odd.length > 0 && <p className="form-warn">{odd.join(' ')} Check the dates.</p>}
