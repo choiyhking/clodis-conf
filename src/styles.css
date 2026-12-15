@@ -396,7 +396,7 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
 /* countdown: under a day left is solid, and an assumed closing time carries a small ? */
 .cd.urgent { background: var(--hot); color: #fff; font-weight: 700; }
 .cd-wrap { display: inline-flex; align-items: flex-start; }
-.cd-wrap.assumed::after { content: '?'; display: inline-block; width: 0; overflow: visible; font-size: 10px; font-weight: 700; color: var(--est); line-height: 1; padding-left: 2px; }
+.cd-mark::before { content: '?'; display: inline-block; width: 0; overflow: visible; font-size: 10px; font-weight: 700; color: var(--est); line-height: 1; padding-left: 2px; }
 .clock { margin-bottom: 16px; }
 
 /* Today line across the deadlines table, labelled under the Left column */
@@ -493,7 +493,7 @@ td.conf { max-width: 196px; }
 /* an assumed closing time is a caution, not an unknown date: amber ! instead of the blue ? used for estimates */
 /* The mark takes no room (the 3px it stands off the chip is given back on its other side), so a chip with it
    is centred in its column exactly like one without, and like "Closed". */
-.cd-wrap.assumed::after { content: '!'; color: var(--auto); font-size: 11px; font-weight: 800; padding-left: 0; margin: 0 -3px 0 3px; }
+.cd-mark::before { content: '!'; color: var(--auto); font-size: 11px; font-weight: 800; padding-left: 0; margin: 0 -3px 0 3px; }
 
 /* deadlines: the targeting cell uses its whole width for the paper title */
 .sched td:nth-child(9) { width: 216px; min-width: 216px; }
@@ -1379,3 +1379,12 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
   .tm-group h3, .tm-group h3 > button.tm-fold { flex-wrap: wrap; }
   .tm-group h3 small, .tm-group h3 > button.tm-fold small { margin-left: 0; flex-basis: 100%; }
 }
+
+/* The "!" and "?" marks in the deadlines table are elements of their own: the explanation shows on the mark, not on
+   the date or chip beside it. Each takes no room and has a larger invisible area to point at. */
+.cd-mark, .est-mark { display: inline-block; width: 0; position: relative; font-style: normal; cursor: help; }
+.cd-mark::after, .est-mark::after { content: ''; position: absolute; left: -1px; top: -5px; width: 14px; height: 18px; }
+.est-mark { overflow: visible; font-size: 0.72em; font-weight: 700; color: var(--est); vertical-align: super; line-height: 0; padding-left: 1px; }
+.est-mark::after { top: -12px; }
+.cd-mark { display: inline-flex; align-items: flex-start; line-height: 1; }
+.sched td.est:has(.est-mark)::after { content: none; }

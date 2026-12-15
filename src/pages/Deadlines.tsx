@@ -19,8 +19,8 @@ const STATUS_OPTIONS: FilterOption[] = [
   { value: 'estimated', label: 'Estimated' },
   { value: 'added', label: 'Not tracked' },
 ]
-/** What the "?" beside a date means, on every date that carries it. */
-const EST_TIP = 'Estimated from the previous edition'
+/** The "?" beside an estimated date. Its own element, so what it means shows on the mark and not on the whole date. */
+const estMark = <i className="est-mark" title="Estimated from the previous edition">?</i>
 const PAST_DAYS = 365 // "Show past" goes back one year; older rows stay in the data but off the table
 
 export default function Deadlines() {
@@ -208,11 +208,10 @@ export default function Deadlines() {
                         {rowRound(r) && <span className="round">{rowRound(r)}</span>}
                       </div>
                     </td>
-                    <td className={'date c' + est} title={est && r.abstract ? EST_TIP : undefined}>{fmt(r.abstract) || <span className="faint">–</span>}</td>
-                    <td className={'date strong c' + est} title={est ? EST_TIP : undefined}>{fmt(r.deadline)}</td>
+                    <td className={'date c' + est}>{fmt(r.abstract) || <span className="faint">–</span>}{est && r.abstract && estMark}</td>
+                    <td className={'date strong c' + est}>{fmt(r.deadline)}{est && estMark}</td>
                     <td className="c"><Countdown deadline={r.deadline} today={today} at={r.at} assumed={!r.exact && r.status !== 'estimated'} /></td>
-                    <td className={'date c emph' + (est || r.notiEstimated ? ' est' : '')}
-                      title={r.noti && (est || r.notiEstimated) ? EST_TIP : undefined}>{fmt(r.noti) || <span className="faint">TBD</span>}</td>
+                    <td className={'date c emph' + (est || r.notiEstimated ? ' est' : '')}>{fmt(r.noti) || <span className="faint">TBD</span>}{r.noti && (est || r.notiEstimated) && estMark}</td>
                     <td className="date c emph days">{r.noti ? `${diffDays(r.noti, r.deadline)}d` : <span className="faint">–</span>}</td>
                     {/* The place only: when the conference starts is in the row's details, so a row is one line high */}
                     <td className="two-line">

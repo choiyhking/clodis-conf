@@ -100,9 +100,10 @@ export function Countdown({ deadline, today, at, assumed }: { deadline: string; 
     const kst = new Date(at).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 16)
     const open = t.tone !== 'closed'
     return (
-      <span className={'cd-wrap' + (assumed && open ? ' assumed' : '')}
-        title={!open ? undefined : assumed ? `Time not given: 23:59 AoE assumed (${kst} KST)` : `Closes ${kst} KST`}>
+      <span className={'cd-wrap' + (assumed && open ? ' assumed' : '')} title={open && !assumed ? `Closes ${kst} KST` : undefined}>
         <span className={`cd ${t.tone}`}>{t.text}</span>
+        {/* The mark is its own element, so its explanation shows on the mark and not on the whole chip */}
+        {assumed && open && <i className="cd-mark" title={`Time not given: 23:59 AoE assumed (${kst} KST)`} />}
       </span>
     )
   }

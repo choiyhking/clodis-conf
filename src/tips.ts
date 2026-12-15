@@ -1,4 +1,5 @@
-// Hover hints that show at once. The browser's own tooltip (the `title` attribute) waits about a second and
+// Hover hints that show at once (inside the deadlines table, after a short wait: the pointer crosses many of them
+// on its way down the rows). The browser's own tooltip (the `title` attribute) waits about a second and
 // cannot be told not to, so the text is moved off `title` the first time the pointer reaches the element and
 // drawn here instead, next to the pointer.
 export function installTips() {
@@ -7,9 +8,11 @@ export function installTips() {
   box.setAttribute('role', 'tooltip')
   document.body.appendChild(box)
   let on: Element | null = null
+  let wait = 0
 
   const hide = () => {
     on = null
+    clearTimeout(wait)
     box.classList.remove('show')
   }
 
@@ -52,6 +55,9 @@ export function installTips() {
     const text = textOf(el)
     if (!text || (el.textContent?.includes(text) && !cut(el))) return hide() // nothing to add: the same words are already on screen in full
     on = el
+    clearTimeout(wait)
+    box.classList.remove('show')
+    const show = () => {
     fill(text)
     // Measured at the window's corner, where it has room for its full width: left where the last hint stood, near the
     // right edge, it would be squeezed and wrap early
@@ -68,6 +74,9 @@ export function installTips() {
     if (y + h > vh - 8) y = Math.max(8, e.clientY - h - 10)
     box.style.left = `${x}px`
     box.style.top = `${y}px`
+    }
+    if (el.closest('.sched')) wait = window.setTimeout(show, 600)
+    else show()
   })
   document.addEventListener('mouseleave', hide)
   document.addEventListener('mousedown', hide, true)
