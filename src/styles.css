@@ -515,8 +515,9 @@ td.conf { max-width: 184px; }
 .only-ours.on .switch::after { left: 14px; }
 
 /* target dialog */
-.tm-when { display: grid; grid-template-columns: 1fr 1fr; padding: 12px 0; background: var(--sunken); border-radius: var(--radius); margin-bottom: 10px; }
-.tm-when > div { padding: 0 16px; min-width: 0; }
+.tm-when { display: grid; grid-template-columns: max-content max-content; justify-content: start; padding: 12px 0; background: var(--sunken); border-radius: var(--radius); margin-bottom: 10px; }
+.tm-when > div { padding: 0 24px 0 16px; min-width: 0; }
+.tm-when > div + div { padding-left: 24px; }
 .tm-when > div + div { border-left: 1px solid var(--line-strong); }
 /* only the label: the countdown is made of spans too, and must keep its own shape and place */
 .tm-when > div > span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
