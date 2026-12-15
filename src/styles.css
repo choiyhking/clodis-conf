@@ -1196,6 +1196,8 @@ input, select, textarea { color: var(--text); }
 /* Member list: full width again, one Save for all lines (in the heading); a changed line is marked until saved */
 /* (a tint, not a blue border: with the focus ring a blue border read as two lines) */
 .adm-members li.changed input, .adm-members li.changed select { background: var(--accent-soft); }
+/* The open list is not part of the line: it keeps the plain background, whatever the tint of the box. */
+.adm-members li.changed select option { background: var(--surface); color: var(--text); }
 /* Under review: result date, then the revision tick with its two dates, all on one three-column grid */
 .rev3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; align-items: end; }
 .rev3 .check { font-size: 14px; font-weight: 500; color: var(--text); height: 36px; }
