@@ -120,6 +120,15 @@ test('a side track is not carried to next year', () => {
 test('one round a year: the closed round is shown a year on, as the next edition', () => {
   assert.deepEqual(brief(rows([], site({ 2026: [R('2026-04-01', { noti: '2026-07-01' })] }))), ['2026 - 2026-04-01 auto', '2027 - 2027-04-01 estimated'])
 })
+test('an estimate carries the place and days its edition has already announced', () => {
+  const auto = site({ 2026: [R('2026-04-01')] })
+  auto.site.x[0].place = 'Rome, Italy'
+  auto.site.x.push({ year: 2027, url: 'https://x.org/2027', rounds: [], evidence: [], fetchedAt: TODAY, place: 'Naples, Italy', event: '2027-11-30' })
+  const est = rows([], auto).find((r) => r.status === 'estimated')
+  assert.deepEqual([est.year, est.deadline, est.location, est.event, est.url], [2027, '2027-04-01', 'Naples, Italy', '2027-11-30', 'https://x.org/2027'])
+  // Nothing announced for the edition: no place, as before.
+  assert.equal(rows([], site({ 2026: [R('2026-04-01')] })).find((r) => r.status === 'estimated').location, '')
+})
 test('the announced date replaces the estimate however far off it is', () => {
   assert.deepEqual(brief(rows([], site({ 2026: [R('2026-04-01')], 2027: [R('2027-07-20')] }))), ['2026 - 2026-04-01 auto', '2027 - 2027-07-20 auto'])
 })
@@ -284,6 +293,7 @@ test('a place gets the flag of its country, the first one when it names several 
   assert.equal(code('Anaheim, CA, USA'), 'US')
   assert.equal(code('Sydney, Australia; Atlanta, GA, USA; Paris, France'), 'AU')
   assert.equal(code('San Diego Convention Center, USA; Mexico City, Mexico'), 'US')
+  assert.equal(code('San José, Costa Rica'), 'CR')
   assert.equal(L.flagOf('Virtual'), '🌐')
   assert.equal(L.flagOf(''), '')
 })

@@ -1303,40 +1303,6 @@
     ]
    }
   ],
-  "fase": [
-   {
-    "year": 2027,
-    "url": "https://etaps.org/2027/cfp/",
-    "checkedAt": "2026-12-14",
-    "evidence": [
-     "iFS becomes a part of ETAPS as a merger of FASE and iFM."
-    ],
-    "rounds": []
-   },
-   {
-    "year": 2026,
-    "url": "https://etaps.org/2026/cfp/",
-    "checkedAt": "2026-12-11",
-    "place": "Turin, Italy",
-    "eventStart": "2026-04-11",
-    "eventEnd": "2026-04-16",
-    "evidence": [
-     "All the dates are AoE (Anywhere on Earth).",
-     "Submission deadline for TACAS, FoSSaCS, FASE: October 16, 2025",
-     "Paper notification and TACAS mandatory artifact notification: December 22, 2025",
-     "Turin, Italy, April 11–16, 2026",
-     "Main Conference: April 13–16, 2026",
-     "SATELLITE EVENTS (April 11–12, 2026)"
-    ],
-    "rounds": [
-     {
-      "deadline": "2025-10-16",
-      "tz": "AoE",
-      "noti": "2025-12-22"
-     }
-    ]
-   }
-  ],
   "esorics": [
    {
     "year": 2027,

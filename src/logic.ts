@@ -347,7 +347,7 @@ const COUNTRY: Record<string, string> = {
   'new zealand': 'NZ', sweden: 'SE', 'hong kong': 'HK', spain: 'ES', portugal: 'PT', austria: 'AT', switzerland: 'CH',
   brazil: 'BR', mexico: 'MX', taiwan: 'TW', thailand: 'TH', uae: 'AE', 'united arab emirates': 'AE', turkey: 'TR', 'türkiye': 'TR',
   norway: 'NO', finland: 'FI', israel: 'IL', chile: 'CL', argentina: 'AR', malaysia: 'MY', indonesia: 'ID', 'south africa': 'ZA',
-  egypt: 'EG', croatia: 'HR', cyprus: 'CY', malta: 'MT', luxembourg: 'LU', romania: 'RO', estonia: 'EE', slovenia: 'SI',
+  egypt: 'EG', 'costa rica': 'CR', croatia: 'HR', cyprus: 'CY', malta: 'MT', luxembourg: 'LU', romania: 'RO', estonia: 'EE', slovenia: 'SI',
   'saudi arabia': 'SA', qatar: 'QA', philippines: 'PH', colombia: 'CO', peru: 'PE', iceland: 'IS', bulgaria: 'BG', serbia: 'RS',
 }
 const US_STATES =
@@ -645,7 +645,9 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
       let years = 1
       while (years < AHEAD_YEARS && addYears(r.deadline, years) < today) years++
       if (addYears(r.deadline, years) < today) continue
-      const est = estimate(r, years)
+      // The edition itself may already be known by its place and days, with no deadline out yet: those are real.
+      const known = auto?.site[conf.id]?.find((s) => s.year === r.year + years)
+      const est = estimate(r, years, known ? { location: known.place || '', ...(known.event ? { event: known.event } : {}), url: known.url || r.url } : {})
       Object.assign(est, { key: `${conf.id}|${est.year}||${r.seq}`, id: `${conf.id}-${est.year}-${r.seq}` })
       while (taken.has(est.id)) est.id += '+'
       listed.push(est)

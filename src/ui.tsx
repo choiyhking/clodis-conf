@@ -70,10 +70,12 @@ export function Rank({ conf }: { conf: Conf }) {
 export function Place({ location }: { location: string }) {
   if (!location) return <span className="muted">TBD</span>
   const flag = flagOf(location)
+  // Held in several cities at once ("Sydney, Australia; Atlanta, GA, USA; Paris, France"): the first is shown, the rest on hover.
+  const first = location.split(';')[0].trim()
   return (
     <span className="place" title={location}>
       {flag && <span className={/\p{Regional_Indicator}/u.test(flag) ? 'flag' : 'flag sym'}>{flag}</span>}
-      {location}
+      {first}
     </span>
   )
 }
