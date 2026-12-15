@@ -60,7 +60,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button, .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 8px; cursor: pointer; font-weight: 500; white-space: nowrap; color: var(--text); }
 button:hover, .btn:hover { background: var(--sunken); text-decoration: none; }
 button:disabled { cursor: default; opacity: 0.55; }
-.field input:disabled { background: var(--sunken); color: var(--muted); cursor: not-allowed; }
+.field input:disabled { background: var(--sunken); color: var(--muted); }
 button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 button.primary:hover { filter: brightness(1.08); background: var(--accent); }
 @media (prefers-color-scheme: dark) { button.primary { color: #10122b; } }
