@@ -383,13 +383,13 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
           <p className="muted">For a side track, e.g., poster or short paper.</p>
           {/* The one thing to know about such a deadline, so it stands in the warning colour and not in the grey note */}
           <div className="notice plain" role="note">
-            <span><b>Not tracked.</b> These dates are never updated automatically. Edit them here if they change.</span>
+            <span><b>Not tracked.</b> This deadline is never updated automatically. Edit it here if it changes.</span>
           </div>
         </>
       ) : newConf ? <p className="muted">
         Enter the conference information. It is updated from the site every day.
       </p> : <p className="muted">
-        Check the information against the conference site before saving. It is saved as <b>Verified</b>{me ? ` by ${me}` : ''}. If the site differs later, the row shows <b>Changed</b>.
+        Check the information against the conference site before saving. It is saved as <b>Verified</b>{me ? ` by ${me}` : ''}.<br />If the site differs later, the row shows <b>Changed</b>.
       </p>}
       {row.autoDiff && (
         <div className="notice">
