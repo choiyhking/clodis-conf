@@ -387,7 +387,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
           <p className="muted">For a side track, e.g., poster or short paper.</p>
           {/* The one thing to know about such a deadline, so it stands in the warning colour and not in the grey note */}
           <div className="notice plain" role="note">
-            <span><b>Not tracked.</b> This deadline is never updated automatically. Edit it here if it changes.</span>
+            <span><b>Not tracked.</b> This deadline is never updated automatically.</span>
           </div>
         </>
       ) : newConf ? <>
@@ -395,7 +395,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
         {/* A named track makes this a side track: said the moment a name is typed, as in the side-track window */}
         {track.trim() && (
           <div className="notice plain" role="note">
-            <span><b>Not tracked.</b> This deadline is never updated automatically. Edit it here if it changes.</span>
+            <span><b>Not tracked.</b> This deadline is never updated automatically.</span>
           </div>
         )}
       </> : <p className="muted">
