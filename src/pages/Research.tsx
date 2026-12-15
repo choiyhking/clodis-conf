@@ -29,7 +29,7 @@ export default function Research() {
       // A paper still being researched usually has no venue yet, and says so.
       note: !p.target ? 'No target yet'
         : kind === 'research' ? p.target.label
-        : kind === 'writing' ? `${p.target.label} · Submission ${fmt(p.target.deadline)} (${targetLeft(p.target, rows, Date.now())})`
+        : kind === 'writing' ? `${p.target.label} · Submission ${p.target.deadline ? `${fmt(p.target.deadline)} (${targetLeft(p.target, rows, Date.now())})` : 'TBD'}`
         : `${p.target.label}${p.revision ? ' · In revision' : ''} · Notification ${resultDueOf(p) ? `${fmt(resultDueOf(p))} (${countdown(resultDueOf(p), today)})` : 'TBD'}`,
     }))
   }
@@ -110,7 +110,7 @@ export default function Research() {
                       {s.key === 'submitted' && p.revision && <span className="tag rev-tag">In revision</span>}
                       </span>
                       {/* the one date that matters at this stage, always with its label */}
-                      {s.key === 'writing' && <small><i>Submission</i> {fmt(p.target.deadline)} ({targetLeft(p.target, rows, Date.now())})</small>}
+                      {s.key === 'writing' && <small><i>Submission</i> {p.target.deadline ? <>{fmt(p.target.deadline)} ({targetLeft(p.target, rows, Date.now())})</> : 'TBD'}</small>}
                       {/* in revision: the revision's own deadline comes before the result */}
                       {s.key === 'submitted' && nextStepOf(p, today) && <small><i>{nextStepOf(p, today)!.label}</i> {fmt(nextStepOf(p, today)!.date)} ({countdown(nextStepOf(p, today)!.date, today)})</small>}
                       {s.key === 'submitted' && (
