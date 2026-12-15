@@ -76,7 +76,7 @@ export function Place({ location }: { location: string }) {
   const flag = flagOf(location)
   return (
     <span className="place" title={location}>
-      {flag && <span className="flag">{flag}</span>}
+      {flag && <span className={/\p{Regional_Indicator}/u.test(flag) ? 'flag' : 'flag sym'}>{flag}</span>}
       {location}
     </span>
   )

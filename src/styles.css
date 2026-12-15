@@ -135,6 +135,9 @@ main { padding: 26px 24px 80px; min-width: 0; }
 .avatars .avatar + .avatar { margin-left: -6px; box-shadow: 0 0 0 2px var(--surface); }
 .place { display: inline-flex; align-items: center; gap: 6px; }
 .flag { font-family: 'Flags', 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; font-size: 15px; line-height: 1; font-style: normal; }
+/* A symbol in a flag's place (the globe of a virtual venue) is a wider glyph: it takes a flag's width, so the place
+   names line up */
+.flag.sym { display: inline-flex; justify-content: center; width: 15px; font-size: 11.5px; }
 .cd { display: inline-flex; align-items: center; justify-content: center; min-width: 54px; height: 22px; padding: 0 8px; border-radius: 11px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--sunken); color: var(--muted); white-space: nowrap; }
 .cd.hot { background: var(--hot-soft); color: var(--hot); } .cd.warm { background: var(--warm-soft); color: var(--warm); } .cd.closed { background: none; color: var(--faint); font-weight: 500; }
 .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; white-space: nowrap; margin-right: 6px; font-style: normal; }
