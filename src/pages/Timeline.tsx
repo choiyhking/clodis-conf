@@ -156,7 +156,8 @@ export default function Timeline() {
             ? [{ key: '-nobody', head: <b>Nobody yet</b>, papers: sorted.filter((p) => visible(p) && !p.members.some((n) => listed.has(n))) }]
             : []),
         ]
-      : [...new Set(sorted.map((p) => p.group || 'No topic'))].map((g) => ({
+      // Papers with no topic yet are listed last, under "No topic".
+      : [...new Set(sorted.map((p) => p.group || 'No topic'))].sort((a, b) => Number(a === 'No topic') - Number(b === 'No topic')).map((g) => ({
           key: g,
           head: <b>{g}</b>,
           papers: sorted.filter((p) => (p.group || 'No topic') === g && visible(p)),
