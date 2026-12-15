@@ -185,8 +185,8 @@
  },
  {
   "id": "ccgrid",
-  "acronym": "CCGRID",
-  "name": "IEEE/ACM International Symposium on Cluster, Cloud, and Grid Computing",
+  "acronym": "CCGrid",
+  "name": "IEEE International Symposium on Cluster, Cloud, and Internet Computing",
   "area": "HPC",
   "kiise": "A",
   "bk": 1
