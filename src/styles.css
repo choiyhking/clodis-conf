@@ -1141,7 +1141,7 @@ input, select, textarea { color: var(--text); }
 .hint.show { display: block; }
 /* A hint that needs two lines gets two of about the same length, not a long one and a stub */
 .hint { width: max-content; text-wrap: balance; }
-.hint .nb, .nb { white-space: nowrap; }
+.hint .nb { white-space: nowrap; }
 .sched td.areacol { overflow: visible; cursor: default; }
 /* New / Cancel beside a field: the button keeps one width, so the field does not jump when the two swap */
 .combo > button:not(.ghost) { flex: none; width: 84px; justify-content: center; }
