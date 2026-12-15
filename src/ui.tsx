@@ -1176,7 +1176,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
 
         {(others.length > 0 || !guest) && (
           <section>
-            <h3>Other rounds &amp; editions</h3>
+            <h3>Other deadlines</h3>
             <ul className="others">
               {others.map((r) => (
                 <li key={r.id}>
