@@ -377,7 +377,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
     onClose()
   }
   return (
-    <Modal title={`Dates for ${rowLabel(row)}`} heading={<><span className="h-conf">{rowLabel(row)}</span><span className="h-sub">{adding ? 'New deadline' : 'Dates'}</span></>} onClose={onClose} wide>
+    <Modal title={`Dates for ${rowLabel(row)}`} heading={<span className="h-conf">{rowLabel(row)}</span>} onClose={onClose} wide>
       {row.added ? (
         <>
           <p className="muted">For a side track, e.g., poster or short paper.</p>
