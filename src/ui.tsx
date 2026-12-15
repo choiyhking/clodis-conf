@@ -389,7 +389,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
       ) : newConf ? <p className="muted">
         Enter the conference information. It is updated from the site every day.
       </p> : <p className="muted">
-        Check the dates against the conference site before saving. Saved dates are marked <b>Verified</b>{me ? ` by ${me}` : ''} and stay as saved. If the collected dates differ later, the row shows <b>Changed</b>.
+        Check the information against the conference site before saving. It is saved as <b>Verified</b>{me ? ` by ${me}` : ''}. If the site differs later, the row shows <b>Changed</b>.
       </p>}
       {row.autoDiff && (
         <div className="notice">
@@ -839,7 +839,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
     onClose()
   }
   return (
-    <Modal title={isNew ? 'New paper' : `Paper: ${paper.title}`} heading={isNew ? undefined : <><span className="h-conf">{paper.title || 'Untitled'}</span><span className="h-sub">Paper</span></>} onClose={onClose} wide>
+    <Modal title={isNew ? 'New paper' : `Paper: ${paper.title}`} heading={isNew ? undefined : <span className="h-conf">{paper.title || 'Untitled'}</span>} onClose={onClose} wide>
       <div className="grid">
         <Field label="Title*" span>
           <input value={p.title} onChange={(e) => set('title', e.target.value)} autoFocus={isNew} />

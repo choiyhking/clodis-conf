@@ -1244,7 +1244,6 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .adm-members input:focus-visible, .adm-members select:focus-visible { box-shadow: none; }
 /* Dialog heading: the conference first and plain to see, what the dialog is about after it */
 .modal h2 .h-conf { font-size: 19px; font-weight: 700; }
-.modal h2 .h-sub { margin-left: 10px; font-size: 13px; font-weight: 500; color: var(--muted); }
 /* Date box: the calendar button is a small rounded square well inside the box */
 .date-in button[aria-label='Open calendar'] { right: 4px; width: 24px; height: 24px; padding: 0; align-items: center; justify-content: center; border-radius: 6px; }
 /* …and its calendar: always six weeks, so it never changes size */
