@@ -135,7 +135,7 @@ export default function Deadlines() {
   const hit = named.length || !typed ? undefined : shown.find((r) => isNamed(r.conf.acronym, [typed]))
   const exact = hit && shown.some((r) => !isNamed(r.conf.acronym, [typed])) ? venueOf(hit.conf.acronym).name : ''
   return (
-    <section>
+    <section className="dl-page">
       <header className="page-head">
         <div>
           <h1>Deadlines</h1>
@@ -146,7 +146,7 @@ export default function Deadlines() {
       <div className="filters">
         {/* The shortcut is shown as a small key at the right edge while the box is empty */}
         <span className="search-box">
-          <input ref={searchRef} type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)}
+          <input ref={searchRef} type="search" placeholder={active.length ? 'Search conferences' : `Search ${confCount} conferences`} value={q} onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Escape') { setQ(''); e.currentTarget.blur() } }} />
           {!q && <kbd>Ctrl K</kbd>}
         </span>
@@ -156,31 +156,32 @@ export default function Deadlines() {
         <MultiFilter label="Any status" noun="Status" value={status} onChange={setStatus} options={guest ? STATUS_OPTIONS.filter((o) => o.value !== 'changed') : STATUS_OPTIONS} />
         <button className={'toggle' + (past ? ' on' : '')} onClick={() => setPast(!past)} aria-pressed={past}>Show past year</button>
         <span className="grow" />
+        {/* What the row colours mean: in the filter row, so the table gets the line this had */}
+        {!guest && <span className="key-item"><i className="sw reviewing" /> Under review</span>}
+        {!guest && <span className="key-item"><i className="sw targeted" /> Targeted</span>}
         {!guest && <button className={'only-ours' + (onlyTarget ? ' on' : '')} onClick={() => setOnlyTarget(!onlyTarget)} aria-pressed={onlyTarget}>
           <i className="switch" /> Our targets only
         </button>}
         {!guest && <button className="primary" onClick={() => setAddConf(true)}><Icon name="plus" size={14} /> New conference</button>}
       </div>
 
-      {/* what the row colours mean, right above the rows they describe */}
-      <div className="table-note">
-        <span className="note-stats">
-          <span><b>{confCount}</b> {confCount === 1 ? 'conference' : 'conferences'}</span>
-          <span><b>{shown.length}</b> {shown.length === 1 ? 'deadline' : 'deadlines'}</span>
-        </span>
-        {active.length > 0 && (
-          <span className="active-filters">
+      {/* How many are left, and the filters in use, each with its own way out: a line that is there only while
+          something is filtered or searched. Unfiltered, the search box says how many conferences there are. */}
+      {(active.length > 0 || !!q.trim()) && (
+        <div className="table-note">
+          <span className="note-stats">
+            <span><b>{confCount}</b> {confCount === 1 ? 'conference' : 'conferences'}</span>
+            <span><b>{shown.length}</b> {shown.length === 1 ? 'deadline' : 'deadlines'}</span>
+          </span>
+          {active.length > 0 && <span className="active-filters">
             <b>{active.length} {active.length === 1 ? 'filter' : 'filters'}</b>
             {active.map((f) => (
               <button key={f.key} className="fchip" onClick={f.clear}>{f.label} <Icon name="close" size={11} /></button>
             ))}
             <button className="link clear-all" onClick={clearAll}>Clear all</button>
-          </span>
-        )}
-        <span className="grow" />
-        {!guest && <span className="key-item"><i className="sw reviewing" /> Under review</span>}
-        {!guest && <span className="key-item"><i className="sw targeted" /> Targeted</span>}
-      </div>
+          </span>}
+        </div>
+      )}
 
       {exact && (
         <div className="exact-strip">
