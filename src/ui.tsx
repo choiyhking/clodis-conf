@@ -144,7 +144,19 @@ export function useEscape(onClose: () => void) {
   }, [])
 }
 
-export function Modal({ title, heading, onClose, children, wide }: { title: string; heading?: ReactNode; onClose: () => void; children: ReactNode; wide?: boolean }) {
+/** Whether what a form holds differs from what it opened with. Put back as it was, it is not changed. */
+export function useDirty(value: unknown): boolean {
+  const now = JSON.stringify(value)
+  const first = useRef(now)
+  return now !== first.current
+}
+
+/**
+ * `dirty`: the form has changes that are not saved. Closing it by the way out (Escape, the ×, a click beside the
+ * window) then asks first, since a slip of the hand would lose them. Saving closes it without asking.
+ */
+export function Modal({ title, heading, onClose: shut, children, wide, dirty }: { title: string; heading?: ReactNode; onClose: () => void; children: ReactNode; wide?: boolean; dirty?: boolean }) {
+  const onClose = () => { if (!dirty || confirm('Close without saving? Your changes will be lost.')) shut() }
   useEscape(onClose)
   return (
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -323,6 +335,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
   // already on the row is kept as it is when the box is left empty.
   const numbered = /^\d+\/\d+$/.test(row.round)
   const [track, setTrack] = useState(numbered ? '' : row.round)
+  const dirty = useDirty([d, track]) || !!newConf // a new conference is not stored until its first deadline is: leaving here loses it
   const [showTrack] = useState(() => !!row.added || !!newConf || (!numbered && !!row.round))
   const backed = !row.added && (!!row.sources?.length || !!row.autoDiff) // a collected round lies under this saved row
   const adding = !!row.added && row.virtual // a new deadline of its own, for a track the site does not collect
@@ -381,7 +394,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
     onClose()
   }
   return (
-    <Modal title={`Dates for ${rowLabel(row)}`} heading={<span className="h-conf">{rowLabel(row)}</span>} onClose={onClose} wide>
+    <Modal title={`Dates for ${rowLabel(row)}`} heading={<span className="h-conf">{rowLabel(row)}</span>} onClose={onClose} wide dirty={dirty}>
       {row.added ? (
         <>
           <p className="muted">For a side track, e.g., poster or short paper.</p>
@@ -505,6 +518,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   const { save, remove, data, today } = useStore()
   const [first, setFirst] = useState<Row | null>(null)
   const [c, setC] = useState<Conf>(() => conf ?? { id: '', acronym: '', name: '', area: '', kiise: '', bk: null, blind: '', owner: '' })
+  const dirty = useDirty(c)
   // Every conference on the KIISE and BK lists: picking one fills in its name, grades and area.
   const [grades, setGrades] = useState<Conf[]>([])
   useEffect(() => {
@@ -588,7 +602,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
   if (first) return <DeadlineModal row={first} newConf={first.conf} onBack={() => setFirst(null)} onClose={onClose} />
 
   return (
-    <Modal title={conf ? `Edit ${conf.acronym}` : 'New conference'} onClose={onClose}>
+    <Modal title={conf ? `Edit ${conf.acronym}` : 'New conference'} onClose={onClose} dirty={dirty}>
       <div className="grid conf-form">
         <div className="field span">
           <span>Acronym<i className="req">*</i></span>
@@ -826,6 +840,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   // revision after it. Kept on the attempt's history entry.
   const attempt = p.target ? p.history.find((h) => h.label === p.target!.label && h.deadline === p.target!.deadline) : undefined
   const [resultOn, setResultOn] = useState(attempt?.date ?? '')
+  const dirty = useDirty([p, resultOn])
   const decided = p.status === 'accepted' || p.status === 'rejected'
   const confStart = p.target ? (rowOfTarget(p.target, rows) ?? rows.find((r) => r.confId === p.target!.confId && r.year === p.target!.year))?.event ?? '' : ''
   const submit = async () => {
@@ -854,7 +869,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
     onClose()
   }
   return (
-    <Modal title={isNew ? 'New paper' : `Paper: ${paper.title}`} heading={isNew ? undefined : <span className="h-conf">{paper.title || 'Untitled'}</span>} onClose={onClose} wide>
+    <Modal title={isNew ? 'New paper' : `Paper: ${paper.title}`} heading={isNew ? undefined : <span className="h-conf">{paper.title || 'Untitled'}</span>} onClose={onClose} wide dirty={dirty}>
       <div className="grid">
         <Field label="Title*" span>
           <input value={p.title} onChange={(e) => set('title', e.target.value)} autoFocus={isNew} />
@@ -1021,7 +1036,7 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
   const chosen = candidates.filter((p) => picked.includes(p.id))
   const saveAll = async () => { for (const p of chosen) await assign(p); onClose() }
   return (
-    <Modal title={`Target ${target.label}`} onClose={onClose} wide>
+    <Modal title={`Target ${target.label}`} onClose={onClose} wide dirty={picked.length > 0}>
       {/* The two dates at the two ends, and the days under review on the line between them: that is what they are */}
       <div className="tm-when">
         <div>

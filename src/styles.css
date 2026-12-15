@@ -830,6 +830,8 @@ th { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* the inside scrolls, so the window's rounded corners trim its (thin) scrollbar as well */
 .modal-in { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .modal-in > header { position: sticky; top: -10px; z-index: 6; margin: -10px -22px 0; padding: 10px 22px 10px; background: var(--surface); }
+/* The Save row stays in view too, however long the form: a Save scrolled out of sight is a Save not pressed. */
+.modal-in > footer { position: sticky; bottom: -10px; z-index: 6; margin: 20px -22px -10px; padding: 12px 22px 10px; background: var(--surface); }
 
 /* deadlines: conferences, deadlines and the last update, evenly divided by thin rules */
 
@@ -1333,6 +1335,7 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
   .overlay > .modal, .overlay > .modal.wide { width: 100%; min-width: 0; max-height: calc(100dvh - 24px); }
   .modal-in { padding: 6px 14px; }
   .modal-in > header { top: -6px; margin: -6px -14px 0; padding: 6px 14px 10px; }
+  .modal-in > footer { bottom: -6px; margin: 20px -14px -6px; padding: 10px 14px 6px; }
   .grid, .grid.g3, .rev3, .other-row.other-row { grid-template-columns: minmax(0, 1fr); }
   .grid > *, .grid.g3 > *, .grid.g3 .field.cols2, .rev3 > * { grid-column: 1 / -1; }
   .modal footer { flex-wrap: wrap; row-gap: 8px; justify-content: flex-end; }
