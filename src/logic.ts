@@ -354,13 +354,6 @@ export function sortTimeline(ps: Paper[], today: string, nextOf: (p: Paper) => s
 /** A paper's links, including the single link older data stored. */
 export const paperLinks = (p: Paper): string[] => p.links ?? (p.link ? [p.link] : [])
 
-/** Korean names read better as the given name (last two syllables); Latin names as initials. */
-export function initials(name: string) {
-  const n = name.trim()
-  if (/[가-힣]/.test(n)) return n.length > 2 ? n.slice(-2) : n
-  return n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
-}
-
 // ---------- places ----------
 const COUNTRY: Record<string, string> = {
   usa: 'US', us: 'US', 'united states': 'US', uk: 'GB', 'united kingdom': 'GB', england: 'GB', scotland: 'GB', wales: 'GB',

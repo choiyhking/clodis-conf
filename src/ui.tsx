@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import {
-  PAPER_STATUS, aimsAt, blankRow, countdown, diffDays, diffParts, flagOf, fmt, initials, isDate, paperLinks, rowLabel, rowOfTarget, sameRound, targetOf,
+  PAPER_STATUS, aimsAt, blankRow, countdown, diffDays, diffParts, flagOf, fmt, isDate, paperLinks, rowLabel, rowOfTarget, sameRound, targetOf,
   settleStatus, siteUrl, sortMembers, statusLabel, timeLeft, toKST, uid, addDays, todayStr,
  AREAS, ownsConfs, idOf } from './logic'
 import { useStore } from './store'
@@ -31,10 +31,9 @@ export function Icon({ name, size = 16 }: { name: keyof typeof ICONS | string; s
   )
 }
 
-/** A person shown as their name (given name for Korean names, initials otherwise) on their own colour. */
 /**
  * A person, as a coloured name tag.
- *  - default: the name, or initials when it is too long to sit in a card ("Younghoon Choi" → "YC")
+ *  - default: the name; of a Latin name, the given name that comes first ("Younghoon Choi" → "Younghoon")
  *  - whole:   always the whole name — for places where the tag is the only mention of the person
  *  - dot:     just the person's colour, for places where the name is typed or written right beside it
  */
@@ -46,11 +45,12 @@ export function Avatar({ name, size = 22, whole = false, dot = false }: { name: 
   const cls = unknown ? ' none' : name === me ? ' self' : ''
   if (dot) return <i className={'who-dot' + cls} />
   const n = name.trim()
-  // A Korean name is always written whole: where a long one would be cut is anyone's guess. A long Latin name is its initials.
-  const fits = /[가-힣]/.test(n) || n.length <= 8
+  // A Korean name is written whole: where a long one would be cut is anyone's guess. A Latin name is entered given
+  // name first ("Shweta K C"), and is shown as that given name.
+  const short = /[가-힣]/.test(n) ? n : n.split(/\s+/)[0]
   return (
-    <span className={'avatar' + cls} title={unknown ? 'Not selected' : whole || fits ? undefined : n} style={{ height: size, fontSize: Math.min(13, Math.max(10.5, size * 0.5)) }}>
-      {unknown ? '?' : whole || fits ? n : initials(n)}
+    <span className={'avatar' + cls} title={unknown ? 'Not selected' : undefined} style={{ height: size, fontSize: Math.min(13, Math.max(10.5, size * 0.5)) }}>
+      {unknown ? '?' : whole ? n : short}
     </span>
   )
 }
