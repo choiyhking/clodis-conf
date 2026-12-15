@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import {
   PAPER_STATUS, aimsAt, autoSig, blankRow, countdown, diffDays, diffParts, flagOf, fmt, fmtShort, initials, isDate, paperLinks, paperOwnDates, rowLabel, rowOfTarget, sameRound, targetOf,
   settleStatus, siteUrl, sortMembers, statusLabel, timeLeft, toKST, uid, addDays, todayStr,
- AREAS, areaName, ownsConfs, idOf } from './logic'
+ AREAS, ownsConfs, idOf } from './logic'
 import { useStore } from './store'
 import type { Conf, Deadline, Paper, PaperStatus, PaperTarget, Row } from './types'
 
@@ -1117,7 +1117,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
 
         <div className="tags">
           <Rank conf={conf} />
-          {conf.area && <span className="tag" title={areaName(conf.area)}>{conf.area}</span>}
+          {conf.area && <span className="tag">{conf.area}</span>}
           {conf.blind && <span className="tag">{conf.blind}-blind</span>}
           <span className="tags-break" />
           <span className="tag"><Place location={live.location} /></span>
