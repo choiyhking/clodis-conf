@@ -103,6 +103,13 @@ main { padding: 26px 24px 80px; min-width: 0; }
 
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .page-head p { margin-top: 3px; }
+/* The page's name is in the menu, so it is not repeated above the page: it stays for a screen reader only.
+   A header left with nothing to show (all but the Inbox's, which keeps its button) takes no room. */
+.page-head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page-head:not(:has(> button)) { margin-bottom: 0; }
+/* The Inbox's button stands at the left, where the other pages have their filters */
+.page-head:has(> button) { justify-content: flex-start; }
+.page-head:has(> button) > div:first-child { display: contents; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .card.pad { padding: 16px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
@@ -321,7 +328,7 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
 .col-empty { text-align: center; padding: 14px 0; }
 /* A column never grows past the window: Accepted and Rejected only ever gain papers, so the cards scroll inside
    the column and its heading stays in view. */
-.col { max-height: max(360px, calc(100vh - 200px)); overflow-y: auto; scrollbar-width: thin; padding-top: 0; }
+.col { max-height: max(360px, calc(100vh - 155px)); overflow-y: auto; scrollbar-width: thin; padding-top: 0; }
 .col h3 { position: sticky; top: 0; z-index: 1; background: var(--sunken); margin: 0 0 2px; padding: 10px 0 8px; }
 .pcard { width: 100%; height: auto; flex-direction: column; align-items: flex-start; gap: 6px; padding: 11px 12px; margin-bottom: 8px; border-color: var(--line); box-shadow: var(--shadow); white-space: normal; text-align: left; }
 .pcard:hover { background: var(--surface); border-color: var(--line-strong); }
@@ -352,6 +359,8 @@ details { margin-top: 8px; } summary { cursor: pointer; color: var(--muted); fon
   .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 12px; gap: 10px; border-right: none; border-bottom: 1px solid var(--line); }
   .side nav { flex-direction: row; flex-wrap: wrap; }
   .side nav button span:not(.count) { display: none; }
+  /* only the icons show here, and no page repeats its name: the current page keeps its name */
+  .side nav button.on span:not(.count) { display: inline; }
   .side-foot { margin: 0 0 0 auto; }
   .sync { display: none; }
   main { padding: 16px 14px 60px; }
@@ -549,7 +558,7 @@ td.conf { max-width: 184px; }
 .key-item { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
 .key-item b { color: var(--text); font-weight: 600; }
 .key-item .sw { margin-left: 0; width: 14px; height: 14px; }
-.tablewrap { max-height: calc(100vh - 190px); }
+.tablewrap { max-height: calc(100vh - 145px); }
 
 /* multi-select filter */
 .mf { position: relative; }
