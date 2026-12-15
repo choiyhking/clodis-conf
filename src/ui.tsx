@@ -347,9 +347,10 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
   ].filter(Boolean) as string[]
   const submit = async () => {
     if (row.added && !track.trim()) return alert('Name the track, e.g., Short or Poster.')
-    // A new conference is read from its own site every day from the next morning on: its URL is where the reading starts.
+    // The URL is where the agent starts reading a new conference, and where a member checks a saved deadline.
+    // A side track added by hand is not read, so it may go without.
     const noDate = !isDate(d.deadline)
-    const noUrl = !!newConf && !/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(siteUrl(d.url))
+    const noUrl = !row.added && !/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(siteUrl(d.url))
     if (noDate && noUrl) return alert('A submission deadline and a URL are required.')
     if (noDate) return alert('A submission deadline is required.')
     if (noUrl) return alert('A URL is required.')
@@ -418,7 +419,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
         {date('noti', 'Notification')}
         {date('event', 'Conference starts')}
         <Field label="Location"><input value={d.location} onChange={(e) => set('location', e.target.value)} placeholder="City, Country or Virtual" /></Field>
-        <Field label={newConf ? 'URL*' : 'URL'} span><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
+        <Field label={row.added ? 'URL' : 'URL*'} span><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
         <Field label="Note" span><input value={d.note} onChange={(e) => set('note', e.target.value)} /></Field>
       </div>
       {odd.length > 0 && <p className="form-warn">{odd.join(' ')} Check the dates.</p>}
