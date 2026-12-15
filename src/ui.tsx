@@ -390,9 +390,15 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
             <span><b>Not tracked.</b> This deadline is never updated automatically. Edit it here if it changes.</span>
           </div>
         </>
-      ) : newConf ? <p className="muted">
-        Enter the conference information. It is updated from the site every day.
-      </p> : <p className="muted">
+      ) : newConf ? <>
+        <p className="muted">Enter the conference information. It is updated from the site every day.</p>
+        {/* A named track makes this a side track: said the moment a name is typed, as in the side-track window */}
+        {track.trim() && (
+          <div className="notice plain" role="note">
+            <span><b>Not tracked.</b> This deadline is never updated automatically. Edit it here if it changes.</span>
+          </div>
+        )}
+      </> : <p className="muted">
         Check the information against the conference site before saving. It is saved as <b>Verified</b>{me ? ` by ${me}` : ''}.<br />If the site differs later, the row shows <b>Changed</b>.
       </p>}
       {row.autoDiff && (
