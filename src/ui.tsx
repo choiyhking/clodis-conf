@@ -829,10 +829,10 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const links = paperLinks(p)
   const setLinks = (v: string[]) => setP((x) => ({ ...x, links: v, link: '' }))
   // Dates after acceptance: camera-ready and anything the authors add. Until someone edits them they are the
-  // conference's collected dates after the result, or nothing. Lines without a date are not saved.
+  // conference's collected dates after the result, or one empty line. Lines without a date are not saved.
   const [afterTouched, setAfterTouched] = useState(false)
   const accepted = p.status === 'accepted'
-  const suggested: { label: string; date: string }[] = [] // nothing is put there unasked: the authors add the dates they have
+  const suggested = accepted ? [{ label: '', date: '' }] : [] // one empty line to fill in; no name is put there unasked
   const own = accepted && (afterTouched || !!p.after?.length) // the authors keep their own list; otherwise it follows the conference
   const after = own ? p.after ?? [] : suggested
   const setAfter = (v: { label: string; date: string }[]) => { setAfterTouched(true); setP((x) => ({ ...x, after: v })) }
