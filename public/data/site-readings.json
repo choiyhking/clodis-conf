@@ -5,7 +5,7 @@
    {
     "year": 2027,
     "url": "https://icml.cc/Conferences/2027/Dates",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Rio de Janeiro, Brazil",
     "eventStart": "2027-07-31",
     "eventEnd": "2027-08-06",
@@ -639,7 +639,7 @@
    {
     "year": 2028,
     "url": "https://www.usenix.org/conference/fast28/call-for-papers",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Seattle, WA, USA",
     "eventStart": "2028-02-28",
     "eventEnd": "2028-03-01",
@@ -669,7 +669,7 @@
    {
     "year": 2027,
     "url": "https://www.usenix.org/conference/fast27/call-for-papers",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Renton, WA, USA",
     "eventStart": "2027-02-23",
     "eventEnd": "2027-02-25",
@@ -700,7 +700,7 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/track/fse-2027/fse-2027-papers",
-    "checkedAt": "2026-12-15",
+    "checkedAt": "2026-12-16",
     "place": "Shenzhen, China",
     "eventStart": "2027-07-12",
     "eventEnd": "2027-07-16",
@@ -1268,7 +1268,7 @@
    {
     "year": 2027,
     "url": "https://2027.euro-par.org/",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Groningen, Netherlands",
     "eventStart": "2027-08-23",
     "eventEnd": "2027-08-27",
@@ -1306,7 +1306,7 @@
    {
     "year": 2027,
     "url": "https://www.esorics2027.org/call-for/papers",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Vienna, Austria",
     "eventStart": "2027-09-13",
     "eventEnd": "2027-09-17",
@@ -1430,7 +1430,7 @@
    {
     "year": 2027,
     "url": "https://icpp2027.github.io/",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Sapporo, Japan",
     "eventStart": "2027-09-13",
     "eventEnd": "2027-09-17",
@@ -1506,14 +1506,14 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "evidence": [],
     "rounds": []
    },
    {
     "year": 2026,
     "url": "https://hipc.org/papers/",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Bengaluru, India",
     "eventStart": "2026-12-16",
     "eventEnd": "2026-12-19",
@@ -1886,7 +1886,7 @@
    {
     "year": 2027,
     "url": "https://hpdc.sci.utah.edu/2027/",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Atlanta, GA, USA",
     "eventStart": "2027-06-07",
     "eventEnd": "2027-06-10",
@@ -2113,7 +2113,7 @@
    {
     "year": 2027,
     "url": "https://conferences.computer.org/IC2E/2027/cfp-main.html",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Hannover, Germany",
     "eventStart": "2027-09-28",
     "eventEnd": "2027-10-01",
@@ -2159,7 +2159,7 @@
    {
     "year": 2027,
     "url": "https://ecai2027.org/calls/main-track.html",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Athens, Greece",
     "eventStart": "2027-10-02",
     "eventEnd": "2027-10-07",
@@ -2214,7 +2214,7 @@
    {
     "year": 2027,
     "url": "https://icdm2027-website.onrender.com/",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "eventStart": "2027-11-15",
     "eventEnd": "2027-11-18",
     "evidence": [
@@ -2465,7 +2465,7 @@
    {
     "year": 2027,
     "url": "https://dsn2027-berlin.github.io/important-dates/",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Berlin, Germany",
     "eventStart": "2027-06-22",
     "eventEnd": "2027-06-25",
@@ -2489,7 +2489,7 @@
    {
     "year": 2028,
     "url": "https://dsn2028.github.io/",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "evidence": [
      "Website under construction."
     ],
@@ -2500,7 +2500,7 @@
    {
     "year": 2028,
     "url": "https://edbticdt.github.io/2028/important-dates.html",
-    "checkedAt": "2026-12-15",
+    "checkedAt": "2026-12-16",
     "place": "Aarhus, Denmark",
     "eventStart": "2028-03-28",
     "eventEnd": "2028-03-31",
@@ -2536,7 +2536,7 @@
    {
     "year": 2027,
     "url": "https://edbticdt2027.github.io/?contents=important_dates.html",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Lille, France",
     "eventStart": "2027-04-06",
     "eventEnd": "2027-04-09",
@@ -2577,8 +2577,10 @@
    {
     "year": 2027,
     "url": "https://2027.eurosys.org/cfp.html",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Rabat, Morocco",
+    "eventStart": "2027-04-19",
+    "eventEnd": "2027-04-22",
     "evidence": [
      "Paper titles and abstracts due: Thursday, May 7, 2026",
      "Full paper submissions due: Thursday, May 14, 2026",
@@ -2588,7 +2590,7 @@
      "Notification to authors: Friday, January 29, 2027",
      "All deadlines are anywhere on Earth (AoE).",
      "Rabat, Morocco April 19—22, 2027",
-     "EuroSys 2027 will be held in Rabat, Morocco, from April 19 to 23, 2027, with the workshops on Monday, April 19."
+     "EuroSys 2027 will be held in Rabat, Morocco, from April 19 to 22, 2027, with the workshops on Monday, April 19."
     ],
     "rounds": [
      {
@@ -2610,7 +2612,7 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/track/hpca-2027/hpca-2027-main-conference",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Salt Lake City, UT, USA",
     "eventStart": "2027-03-20",
     "eventEnd": "2027-03-24",
@@ -2635,7 +2637,7 @@
    {
     "year": 2027,
     "url": "https://icde2027.github.io/cf-research-papers.html",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Copenhagen, Denmark",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-21",
@@ -2666,7 +2668,7 @@
    {
     "year": 2027,
     "url": "https://www.icpr2027.com/web/dates",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Virtual",
     "eventStart": "2027-10-04",
     "eventEnd": "2027-10-15",
@@ -3246,7 +3248,7 @@
    {
     "year": 2027,
     "url": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "place": "Melbourne, Australia",
     "eventStart": "2027-07-05",
     "eventEnd": "2027-07-08",
@@ -3855,7 +3857,7 @@
    {
     "year": 2027,
     "url": "https://gecco-2027.sigevo.org/Important+Dates",
-    "checkedAt": "2026-12-15",
+    "checkedAt": "2026-12-16",
     "place": "Kraków, Poland",
     "eventStart": "2027-07-12",
     "eventEnd": "2027-07-16",
@@ -4161,7 +4163,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-14",
+    "checkedAt": "2026-12-16",
     "evidence": [],
     "rounds": []
    },
