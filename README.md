@@ -8,6 +8,9 @@ Conference deadlines and paper planning for the CLODIS lab (Cloud & Distributed 
 
 - **Anyone** — the Deadlines table, read-only.
 - **Lab members** (Google sign-in) — also who is targeting what, plus Timeline, Research, Inbox and Lab.
+- **Admins** — also add and remove members and decide who may sign in, in the Lab tab.
+
+Each tracked conference has an owner, the member who checks its dates. Owners are shared out automatically among the MS, MS/PhD and PhD students, and shared out again whenever members or conferences change.
 
 ## Date status
 
@@ -16,12 +19,14 @@ Conference deadlines and paper planning for the CLODIS lab (Cloud & Distributed 
 | **Verified** | A person checked the conference site and saved the dates. |
 | **Changed** | Verified, but the collected dates or closing time now differ. |
 | **Auto** | Collected automatically, not confirmed yet. |
-| **Estimated** | Not announced yet: last year's dates, one year on. |
+| **Estimated** | Not announced yet: the previous edition's dates, moved one year on. |
 | **Not tracked** | A side-track deadline (poster, short paper) a member added. Never updated automatically. |
 
 ## Where the dates come from
 
 - **Site-reading agent** — a scheduled Claude task reads each tracked conference's own site once a day and writes `public/data/site-readings.json`, the only source of collected dates. Its rules: `docs/site-reading-agent.md`. A conference added on the site is read from the next morning on, so its first deadline and its site address are entered by hand when it is added.
+
+- **Grade list** — `public/data/grades.json` holds each conference's acronym, full name, area, KIISE grade and BK score, from the 2024 KIISE list and the 2018 BK21 Plus list. Picking a conference in New conference fills these in. A name is written the way the conference writes it today where the lists carry an older one.
 
 Everything else (tracked conferences, saved deadlines, papers, members) is in Supabase only. Back it up with Lab → Backup → Download.
 
@@ -34,6 +39,6 @@ Everything else (tracked conferences, saved deadlines, papers, members) is in Su
 
 ## Trying changes out
 
-- `npm run dev:local` keeps everything in the browser and never writes to Supabase.
+- `npm run dev:local` keeps everything in the browser and never writes to Supabase. It opens on port 5174 and treats you as an admin.
 - `npm test` runs the scenarios in `scripts/logic-test.mjs`: how deadlines, estimates and paper targets are matched. The deploy runs it before every build.
 - Lab → Sample data loads a demo set.
