@@ -165,7 +165,8 @@ export function Modal({ title, heading, onClose, children, wide }: { title: stri
 export function Field({ label, children, span, two }: { label: string; children: ReactNode; span?: boolean; two?: boolean }) {
   return (
     <label className={'field' + (span ? ' span' : '') + (two ? ' cols2' : '')}>
-      <span>{label}</span>
+      {/* The required mark is its own element: next to capitals ("URL*") the font would otherwise swap in a lower asterisk */}
+      <span>{label.endsWith('*') ? <>{label.slice(0, -1)}<i className="req">*</i></> : label}</span>
       {children}
     </label>
   )
@@ -575,7 +576,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
     <Modal title={conf ? `Edit ${conf.acronym}` : 'New conference'} onClose={onClose}>
       <div className="grid conf-form">
         <div className="field span">
-          <span>Acronym*</span>
+          <span>Acronym<i className="req">*</i></span>
           {/* The suggestions open over what is below, so the window keeps its size while one types */}
           <div className="suggest-wrap">
             <input value={c.acronym} onChange={(e) => type(e.target.value)} autoFocus={!conf} placeholder="e.g., SIGMOD"

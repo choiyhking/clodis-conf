@@ -201,6 +201,7 @@ td.conf { max-width: 208px; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field > span { font-size: 12px; color: var(--muted); font-weight: 500; }
+.field .req { font-style: normal; font-feature-settings: 'calt' 0, 'case' 0; }
 .span { grid-column: 1 / -1; }
 .notice { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--warm-soft); color: var(--warm); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
