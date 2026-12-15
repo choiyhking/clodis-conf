@@ -347,6 +347,8 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
   const submit = async () => {
     if (row.added && !track.trim()) return alert('Name the track, e.g., Short or Poster.')
     if (!isDate(d.deadline)) return alert('A submission deadline is required.')
+    // A new conference is read from its own site every day from the next morning on: this is where the reading starts.
+    if (newConf && !/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(siteUrl(d.url))) return alert('The conference site address is required, e.g., https://sigmod.org. Its dates are read from there every day.')
     // The edition is part of the round's name: a slip here files the deadline under another edition. The year it
     // already had is always accepted (an old deadline can still be corrected).
     const thisYear = Number(today.slice(0, 4))
@@ -380,7 +382,9 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
             <span><b>Not tracked.</b> These dates are never updated automatically. Edit them here if they change.</span>
           </div>
         </>
-      ) : <p className="muted">
+      ) : newConf ? <p className="muted">
+        Enter the first deadline and the conference site. From tomorrow the site is read every day, and later dates are filled in automatically.
+      </p> : <p className="muted">
         Check the dates against the conference site before saving. Saved dates are marked <b>Verified</b>{me ? ` by ${me}` : ''} and stay as saved. If the collected dates differ later, the row shows <b>Changed</b>.
       </p>}
       {row.autoDiff && (
@@ -410,7 +414,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
         {date('noti', 'Notification')}
         {date('event', 'Conference starts')}
         <Field label="Location"><input value={d.location} onChange={(e) => set('location', e.target.value)} placeholder="City, Country or Virtual" /></Field>
-        <Field label="URL" span><input value={d.url} onChange={(e) => set('url', e.target.value)} /></Field>
+        <Field label={newConf ? 'Conference site URL*' : 'URL'} span><input value={d.url} onChange={(e) => set('url', e.target.value)} placeholder={newConf ? 'e.g., https://sigmod.org' : undefined} /></Field>
         <Field label="Note" span><input value={d.note} onChange={(e) => set('note', e.target.value)} /></Field>
       </div>
       {odd.length > 0 && <p className="form-warn">{odd.join(' ')} Check the dates.</p>}
@@ -422,7 +426,7 @@ export function DeadlineModal({ row, onClose, newConf, onBack }: { row: Row; onC
         )}
         {newConf ? onBack && <button onClick={onBack}>Back</button> : <button onClick={() => setEditConf(true)}>Edit conference</button>}
         <span className="grow" />
-        <button className="primary" onClick={submit}>{adding ? 'Add deadline' : 'Save as verified'}</button>
+        <button className="primary" onClick={submit}>{newConf ? 'Add conference' : adding ? 'Add deadline' : 'Save as verified'}</button>
       </footer>
       {editConf && <ConfModal conf={conf} onClose={() => setEditConf(false)} />}
     </Modal>
@@ -590,8 +594,8 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
               {dup
                 ? <><i className="dot warn" /> {tracked?.acronym} is already tracked. Edit it from the Deadlines table.</>
                 : linked
-                ? <><i className="dot ok" /> Known conference. Its details are filled in; enter its first deadline next.</>
-                : <><i className="dot" /> Not a known conference. Enter its first deadline next.</>}
+                ? <><i className="dot ok" /> On the KIISE/BK21 list. Name, rank and area are filled in.</>
+                : <><i className="dot" /> Not on the KIISE/BK21 list. Enter its details yourself.</>}
             </small>
           )}
         </div>
@@ -644,7 +648,7 @@ export function ConfModal({ conf, onClose }: { conf: Conf | null; onClose: () =>
           }}>Delete conference</button>
         )}
         <span className="grow" />
-        <button className="primary" onClick={submit}>{conf ? 'Save' : 'Next: dates'}</button>
+        <button className="primary" onClick={submit}>{conf ? 'Save' : 'Next'}</button>
       </footer>
     </Modal>
   )

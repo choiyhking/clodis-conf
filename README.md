@@ -21,7 +21,7 @@ Conference deadlines and paper planning for the CLODIS lab (Cloud & Distributed 
 
 ## Where the dates come from
 
-- **Site-reading agent** — a scheduled Claude task reads each tracked conference's own site once a day and writes `public/data/site-readings.json`, the only source of collected dates. Its rules: `docs/site-reading-agent.md`. A conference added on the site is read from the next morning on, so its first deadline is entered by hand when it is added.
+- **Site-reading agent** — a scheduled Claude task reads each tracked conference's own site once a day and writes `public/data/site-readings.json`, the only source of collected dates. Its rules: `docs/site-reading-agent.md`. A conference added on the site is read from the next morning on, so its first deadline and its site address are entered by hand when it is added.
 
 Everything else (tracked conferences, saved deadlines, papers, members) is in Supabase only. Back it up with Lab → Backup → Download.
 
