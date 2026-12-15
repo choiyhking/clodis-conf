@@ -1146,7 +1146,7 @@ export function ConfDrawer({ row, onClose }: { row: Row; onClose: () => void }) 
           <p className="muted">
             {live.added && <>A side track added by hand. Its dates are never updated automatically. </>}
             {live.status === 'verified' && <>{live.added ? 'Saved' : 'Verified'}{live.checkedBy ? ` by ${live.checkedBy}` : ''} on {fmt(live.checkedAt) || 'an unknown date'}.</>}
-            {live.status === 'auto' && <>Collected on {fmt(live.checkedAt)} from {(live.sources ?? [live.source]).map((s) => (s === 'site' ? 'the conference site' : s)).join(' and ')}. Not verified by a person yet.</>}
+            {live.status === 'auto' && <>Collected on {fmt(live.checkedAt)} from {(live.sources ?? [live.source]).map((s) => (s === 'site' ? 'the conference site' : s)).join(' and ')}.<br />Not verified by a person yet.</>}
             {live.status === 'estimated' && <>This edition's dates aren't out yet. Showing last year's{live.derivedFrom ? ` (${fmt(live.derivedFrom)})` : ''} shifted by a year; they'll be replaced automatically once announced.</>}
           </p>
           {!guest && live.autoDiff && (
