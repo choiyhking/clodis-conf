@@ -270,7 +270,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     await reload()
   }
 
-  // Owners: the conferences are shared out evenly among the MS and PhD students, and shared out again whenever
+  // Owners: the conferences are shared out evenly among the MS, MS/PhD and PhD students, and shared out again whenever
   // a conference or a student is added or removed. A short wait lets a change made of several saves (a rename) finish first.
   useEffect(() => {
     if (!ready || guest) return

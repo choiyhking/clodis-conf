@@ -658,16 +658,17 @@ export function buildRows(confs: Conf[], deadlines: Deadline[], auto: AutoData |
 
 // ---------- owners ----------
 /** Who takes a share of the conferences: the students. Professors, postdocs, undergraduates and alumni do not. */
-export const ownsConfs = (m: Member) => m.role === 'MS' || m.role === 'PhD'
+export const ownsConfs = (m: Member) => m.role === 'MS' || m.role === 'MS/PhD' || m.role === 'PhD'
 /**
- * Conferences shared out evenly among the MS and PhD students; returns only the ones whose owner changes.
+ * Conferences shared out evenly among the MS, MS/PhD and PhD students; returns only the ones whose owner changes.
  * Everyone keeps what they already have where the numbers allow, so adding one conference or one person
- * moves as few as possible. When the count does not divide, the extra ones go to MS students first, then PhD.
+ * moves as few as possible. When the count does not divide, the extra ones go to MS students first, then MS/PhD, then PhD.
  * With no student on the list owners are picked by hand and stay as picked: only a name that is no longer on
  * the member list at all is taken off.
  */
+const SHARE_ORDER: string[] = ['MS', 'MS/PhD', 'PhD']
 export function shareOwners(confs: Conf[], members: Member[]): Conf[] {
-  const people = members.filter(ownsConfs).sort((a, b) => (a.role === 'MS' ? 0 : 1) - (b.role === 'MS' ? 0 : 1) || a.name.localeCompare(b.name))
+  const people = members.filter(ownsConfs).sort((a, b) => SHARE_ORDER.indexOf(a.role) - SHARE_ORDER.indexOf(b.role) || a.name.localeCompare(b.name))
   if (!people.length) return confs.filter((c) => c.owner && !members.some((m) => m.name === c.owner)).map((c) => ({ ...c, owner: '' }))
   const base = Math.floor(confs.length / people.length), extra = confs.length % people.length
   const sorted = [...confs].sort((a, b) => a.acronym.localeCompare(b.acronym) || a.id.localeCompare(b.id))

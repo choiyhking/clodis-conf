@@ -124,7 +124,7 @@ export interface Paper {
   revisionOn?: string // the day it was marked as in revision: where the revision starts when the notification date does not say
 }
 
-export const ROLES = ['Professor', 'Postdoc', 'PhD', 'MS', 'Undergrad', 'Alumni'] as const
+export const ROLES = ['Professor', 'Postdoc', 'PhD', 'MS/PhD', 'MS', 'Undergrad', 'Alumni'] as const // MS/PhD: the integrated course
 export type Role = (typeof ROLES)[number] | ''
 
 export interface Member {

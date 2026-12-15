@@ -243,6 +243,19 @@ test('conferences are shared out among the students, and an owner who left the l
   const moved = L.shareOwners(confs, [{ id: '1', name: 'Kim', role: 'PhD' }, { id: '2', name: 'Lee', role: 'MS' }])
   assert.deepEqual(moved.map((c) => `${c.acronym} ${c.owner}`), ['A Lee', 'B Lee'])
 })
+test('an MS/PhD student takes a share too, and an odd conference goes to MS, then MS/PhD, then PhD', () => {
+  const people = [{ id: '1', name: 'Kim', role: 'PhD' }, { id: '2', name: 'Park', role: 'MS/PhD' }, { id: '3', name: 'Lee', role: 'MS' }]
+  assert.equal(L.ownsConfs(people[1]), true)
+  const share = (n) => {
+    const confs = Array.from({ length: n }, (_, i) => ({ ...conf, id: `c${i}`, acronym: `C${i}`, owner: '' }))
+    const count = {}
+    for (const c of L.shareOwners(confs, people)) count[c.owner] = (count[c.owner] ?? 0) + 1
+    return `Lee ${count.Lee ?? 0}, Park ${count.Park ?? 0}, Kim ${count.Kim ?? 0}`
+  }
+  assert.equal(share(3), 'Lee 1, Park 1, Kim 1')
+  assert.equal(share(4), 'Lee 2, Park 1, Kim 1')
+  assert.equal(share(5), 'Lee 2, Park 2, Kim 1')
+})
 test('with no student on the list, an owner picked by hand stays and a name that left the list is taken off', () => {
   const confs = [{ ...conf, id: 'a', owner: 'Prof' }, { ...conf, id: 'b', owner: 'Gone' }, { ...conf, id: 'c', owner: '' }]
   assert.deepEqual(L.shareOwners(confs, [{ id: '1', name: 'Prof', role: 'Professor' }]).map((c) => `${c.id} "${c.owner}"`), ['b ""'])
