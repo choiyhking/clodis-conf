@@ -107,9 +107,11 @@ main { padding: 26px 24px 80px; min-width: 0; }
    A header left with nothing to show (all but the Inbox's, which keeps its button) takes no room. */
 .page-head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .page-head:not(:has(> button)) { margin-bottom: 0; }
-/* The Inbox's button stands at the left, where the other pages have their filters */
-.page-head:has(> button) { justify-content: flex-start; }
+/* The Inbox's button takes no line of its own: it stands at the right of the first section's heading */
+.page-head:has(> button) { height: 0; margin-bottom: 0; justify-content: flex-end; align-items: flex-start; position: relative; z-index: 1; }
 .page-head:has(> button) > div:first-child { display: contents; }
+.page-head:has(> button) > button { height: 28px; margin-top: -2px; }
+.page-head + .inbox-sec > h2 { margin-top: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .card.pad { padding: 16px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
