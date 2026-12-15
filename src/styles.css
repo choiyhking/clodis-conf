@@ -1292,6 +1292,8 @@ input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline
 .exact-strip button.link:hover { text-decoration: underline; }
 .tablewrap.under-strip { border-top-left-radius: 0; border-top-right-radius: 0; }
 /* A deadline with several papers: one chip, the first title (shortened if need be) and "and 2 more" always whole */
+/* The title clips at its own box, so that box is a full line high: at line-height 1 the tails of g, y and p were cut. */
+.paper-chip > span { line-height: 18px; }
 .paper-chip.multi > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 5.5em; }
 .paper-chip.multi > em { flex: none; font-style: normal; color: var(--muted); white-space: nowrap; }
 .sched { min-width: 1340px; }
