@@ -720,7 +720,7 @@ export function MultiFilter({ label, noun, options, value, onChange, names }: { 
 
 // ---------- target picker ----------
 /** Dropdown for a paper's target: venue, deadline and time left side by side, with a search box. */
-function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | null; rows: Row[]; today: string; onPick: (r: Row | null | 'other') => void }) {
+function TargetPicker({ value, rows, today, closedFirst, onPick }: { value: PaperTarget | null; rows: Row[]; today: string; closedFirst?: boolean; onPick: (r: Row | null | 'other') => void }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const ref = useRef<HTMLDivElement>(null)
@@ -735,6 +735,21 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
   const same = (r: Row) => aimsAt(value, r, rows)
   const current = rows.find(same)
   const list = rows.filter((r) => !q || `${rowLabel(r)} ${r.conf.name}`.toLowerCase().includes(q.toLowerCase()))
+  // Open deadlines, and the closed ones still waiting for their result (latest first), for a paper already handed
+  // in. A paper under review was handed in already, so its list starts with the closed ones.
+  const now = Date.now()
+  const still = list.filter((r) => r.at > now), closed = list.filter((r) => r.at <= now).reverse()
+  const item = (r: Row) => (
+    <li key={r.id}>
+      <button type="button" className={'tp-item' + (same(r) ? ' on' : '')} role="option" aria-selected={same(r)} onClick={() => choose(r)}>
+        <b>{rowLabel(r)}</b>
+        <span className={'tp-date' + (r.status === 'estimated' ? ' est' : '')}>{r.deadline}</span>
+        <Countdown deadline={r.deadline} today={today} at={r.at} />
+      </button>
+    </li>
+  )
+  const closedGroup = closed.length > 0 && <><li className="tp-head" role="presentation">Closed, result not out yet</li>{closed.map(item)}</>
+  const openGroup = <>{closedFirst && closed.length > 0 && still.length > 0 && <li className="tp-head" role="presentation">Open</li>}{still.map(item)}</>
   const choose = (r: Row | null | 'other') => { onPick(r); setOpen(false); setQ('') }
   return (
     <div className="tp" ref={ref} onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false) } }}>
@@ -756,16 +771,8 @@ function TargetPicker({ value, rows, today, onPick }: { value: PaperTarget | nul
           <input autoFocus type="search" placeholder="Search conferences" value={q} onChange={(e) => setQ(e.target.value)} />
           <ul role="listbox">
             <li><button type="button" className={'tp-item' + (value && !value.confId ? ' on' : '')} onClick={() => choose('other')}><span><b>Other venue</b> <span className="muted">(e.g., journal, domestic conference)</span></span></button></li>
-            {list.map((r) => (
-              <li key={r.id}>
-                <button type="button" className={'tp-item' + (same(r) ? ' on' : '')} role="option" aria-selected={same(r)} onClick={() => choose(r)}>
-                  <b>{rowLabel(r)}</b>
-                  <span className={'tp-date' + (r.status === 'estimated' ? ' est' : '')}>{r.deadline}</span>
-                  <Countdown deadline={r.deadline} today={today} at={r.at} />
-                </button>
-              </li>
-            ))}
-            {list.length === 0 && <li className="tp-none muted">No upcoming deadline matches.</li>}
+            {closedFirst ? <>{closedGroup}{openGroup}</> : <>{openGroup}{closedGroup}</>}
+            {list.length === 0 && <li className="tp-none muted">No deadline matches.</li>}
           </ul>
         </div>
       )}
@@ -806,7 +813,8 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
   const topics = useMemo(() => [...new Set(data.papers.map((x) => x.group).filter(Boolean))].sort(), [data.papers])
   const [newTopic, setNewTopic] = useState(() => !!paper.group && !data.papers.some((x) => x.id !== paper.id && x.group === paper.group) && !data.papers.some((x) => x.group === paper.group))
   // Still open, by the closing moment and not the date: an AoE deadline is open through most of the next day in Korea.
-  const upcoming = useMemo(() => { const now = Date.now(); return rows.filter((r) => r.at > now) }, [rows, today])
+  // A closed one is offered too while its result is still ahead: a paper already handed in is entered that way.
+  const upcoming = useMemo(() => { const now = Date.now(); return rows.filter((r) => r.at > now || (isDate(r.noti) && r.noti >= today)) }, [rows, today])
   // A venue that is not tracked: its name and dates are typed here. Editing them is not a new attempt.
   const researching = p.status === 'research' // still being worked on: no venue is chosen yet
   const other = !researching && !!p.target && !p.target.confId
@@ -893,7 +901,7 @@ export function PaperModal({ paper, isNew, onClose }: { paper: Paper; isNew?: bo
           <span>Target{researching ? '' : '*'}</span>
           {researching
             ? <p className="muted no-target">None while researching. Set the status to Writing to choose one.</p>
-            : <TargetPicker value={p.target} rows={upcoming} today={today} onPick={(r) => set('target', r === 'other' ? { confId: '', label: '', deadline: '', noti: '' } : r ? targetOf(r) : null)} />}
+            : <TargetPicker value={p.target} rows={upcoming} today={today} closedFirst={p.status === 'submitted'} onPick={(r) => set('target', r === 'other' ? { confId: '', label: '', deadline: '', noti: '' } : r ? targetOf(r) : null)} />}
         </div>
         {other && (
           <div className="span other-venue">
