@@ -1023,15 +1023,16 @@ export function TargetModal({ row, onClose }: { row: Row; onClose: () => void })
   const saveAll = async () => { for (const p of chosen) await assign(p); onClose() }
   return (
     <Modal title={`Target ${target.label}`} onClose={onClose} wide>
-      {/* Each date under its own label, in equal halves: nothing floats at an edge or crowds its neighbour */}
+      {/* The two dates at the two ends, and the days under review on the line between them: that is what they are */}
       <div className="tm-when">
         <div>
           <span>Submission</span>
           <p><b className={row.status === 'estimated' ? 'est' : ''}>{fmt(row.deadline)}</b><Countdown deadline={row.deadline} today={today} at={row.at} /></p>
         </div>
+        {row.noti ? <p className="tm-span"><span className="days">{diffDays(row.noti, row.deadline)}d <i>review</i></span></p> : <span />}
         <div>
           <span>Notification</span>
-          <p>{row.noti ? <><b className={row.status === 'estimated' || row.notiEstimated ? 'est' : ''}>{fmt(row.noti)}</b></> : <b className="faint">TBD</b>}</p>
+          <p>{row.noti ? <b className={row.status === 'estimated' || row.notiEstimated ? 'est' : ''}>{fmt(row.noti)}</b> : <b className="faint">TBD</b>}</p>
         </div>
       </div>
       <p className="muted">Which papers are going here? Pick one or more, then save.</p>

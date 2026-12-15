@@ -515,10 +515,10 @@ td.conf { max-width: 184px; }
 .only-ours.on .switch::after { left: 14px; }
 
 /* target dialog */
-.tm-when { display: grid; grid-template-columns: max-content max-content; justify-content: start; padding: 12px 0; background: var(--sunken); border-radius: var(--radius); margin-bottom: 10px; }
-.tm-when > div { padding: 0 24px 0 16px; min-width: 0; }
-.tm-when > div + div { padding-left: 24px; }
-.tm-when > div + div { border-left: 1px solid var(--line-strong); }
+.tm-when { display: grid; grid-template-columns: max-content 1fr max-content; align-items: end; padding: 12px 0; background: var(--sunken); border-radius: var(--radius); margin-bottom: 10px; }
+.tm-when > div { padding: 0 16px; min-width: 0; }
+.tm-when .tm-span { flex-wrap: nowrap; gap: 8px; min-width: 60px; }
+.tm-when .tm-span::before, .tm-when .tm-span::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
 /* only the label: the countdown is made of spans too, and must keep its own shape and place */
 .tm-when > div > span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
 .tm-when p { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0; min-height: 22px; }
@@ -526,6 +526,9 @@ td.conf { max-width: 184px; }
 .tm-when .cd-wrap { align-items: center; }
 .tm-when .cd { height: 22px; padding: 0 9px; font-size: 12.5px; }
 .tm-when .cd:not(.hot):not(.warm):not(.urgent) { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
+/* Days under review, on the line between the dates: plain, in the Review column's blue */
+.tm-when .tm-span .days { color: var(--accent-ink); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tm-when .tm-span .days i { font-style: normal; font-weight: 400; font-size: 12px; color: var(--muted); }
 .tm-group { margin-top: 12px; }
 .tm-group h3 { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
 .tm-group h3 span { font-weight: 500; color: var(--faint); }
