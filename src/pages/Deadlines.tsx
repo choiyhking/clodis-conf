@@ -180,7 +180,7 @@ export default function Deadlines() {
                   <span className="key-item"><i className="sw targeted" /> Targeted</span>
                 </span>
               </th>}
-              {!guest && <th className="c">Owner</th>}
+              {!guest && <th>Owner</th>}
               <th>Status</th>
             </tr>
           </thead>
@@ -242,7 +242,7 @@ export default function Deadlines() {
                         )}
                       </span>
                     </td>}
-                    {!guest && <td className="c owner-cell">
+                    {!guest && <td className="owner-cell">
                       <span className={'owner-name' + (r.conf.owner ? '' : ' none')}>{r.conf.owner || '–'}</span>
                     </td>}
                     <td className="st-cell">

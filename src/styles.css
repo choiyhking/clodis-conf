@@ -710,9 +710,9 @@ html { scrollbar-gutter: stable; }
 .sched col.c-status { width: 212px; }
 .sched col.c-status { width: 198px; }
 
-/* owner and status are separate columns: owner centred (a dash when nobody owns it), status with its tags */
+/* owner and status are separate columns: owner left-aligned like the other text columns (a dash when nobody owns it), status with its tags */
 .sched col.c-owner { width: 96px; } .sched col.c-status { width: 156px; }
-.owner-name { display: block; width: auto; text-align: center; color: var(--text); }
+.owner-name { display: block; width: auto; text-align: left; color: var(--text); }
 .owner-name.none { color: var(--faint); }
 .sched td.st-cell { white-space: nowrap; }
 .sched td.st-cell > .tag { display: inline-flex; margin-left: 5px; vertical-align: middle; padding: 0 5px; height: 17px; font-size: 10.5px; }
