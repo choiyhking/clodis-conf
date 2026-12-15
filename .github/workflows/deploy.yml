@@ -1,8 +1,7 @@
 # Test, build and deploy the site.
 #  - push to main : code changes, and the site-reading agent's daily site-readings.json
 #  - manual       : Actions tab → Run workflow
-# (The file name is kept so the Pages deployment stays where it was.)
-name: collect-and-deploy
+name: deploy
 
 on:
   push:
