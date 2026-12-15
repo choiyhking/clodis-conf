@@ -101,7 +101,7 @@ export function Countdown({ deadline, today, at, assumed }: { deadline: string; 
     const open = t.tone !== 'closed'
     return (
       <span className={'cd-wrap' + (assumed && open ? ' assumed' : '')}
-        title={assumed ? `No closing time was given, so 23:59 AoE is assumed (${kst} KST). Check the conference site.` : `Closes ${kst} KST`}>
+        title={!open ? undefined : assumed ? `No closing time was given, so 23:59 AoE is assumed (${kst} KST). Check the conference site.` : `Closes ${kst} KST`}>
         <span className={`cd ${t.tone}`}>{t.text}</span>
       </span>
     )
