@@ -155,6 +155,14 @@ the Call for Papers or Important Dates page also gives the notification and the 
 an edition without `noti` or without a closing time, open those pages too (follow the site's own menu links);
 a date is left out only after you read them and it is not there.
 
+**An edition with no deadline or no notification on record gets its Call for Papers opened on every run.** Take
+the address from the site's own menu today: look for "Call for Papers", "CFP", "Important Dates" or "Submission"
+on the edition's page and open what it links to. The page's text shows a menu entry but not whether it is a link,
+so check with `find` or `read_page`; if it is plain text, try the address the site uses for its other pages. Do
+not go by an earlier run's note that there was no such page: call pages open between two runs. One example: CLOUD
+2027's menu entry "Call for Papers" came back from `find` as plain text on 17 December 2026. On the 21st it was a
+link to a page with the deadline and the notification, and that day's run left both out because it did not open it.
+
 ## Reading a page
 
 Read every page with the Claude desktop app's built-in browser, the tools named `mcp__Claude_Browser__*`:

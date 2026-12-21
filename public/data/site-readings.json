@@ -1158,17 +1158,25 @@
   "cloud": [
    {
     "year": 2027,
-    "url": "https://services.conferences.computer.org/2027/cloud-2027/",
+    "url": "https://services.conferences.computer.org/2027/cloud-2027/cloud-cfp/",
     "checkedAt": "2026-12-21",
     "place": "Abu Dhabi, UAE",
     "eventStart": "2027-07-05",
     "eventEnd": "2027-07-09",
     "evidence": [
      "5-9 July 2027, Abu Dhabi, United Arab Emirates",
-     "[Mar 03] Paper Submission Deadline (AoE)",
-     "Part of the 2027 IEEE World Congress on SERVICES July 5-9 Abu Dhabi, UAE"
+     "Part of the 2027 IEEE World Congress on SERVICES July 5-9 Abu Dhabi, UAE",
+     "Important Dates (AoE)",
+     "Submission Deadline: March 3, 2027",
+     "Acceptance Notification: May 10, 2027"
     ],
-    "rounds": []
+    "rounds": [
+     {
+      "deadline": "2027-03-03",
+      "tz": "AoE",
+      "noti": "2027-05-10"
+     }
+    ]
    },
    {
     "year": 2026,
@@ -1468,7 +1476,7 @@
   "icws": [
    {
     "year": 2027,
-    "url": "https://services.conferences.computer.org/2027/icws-2027/",
+    "url": "https://services.conferences.computer.org/2027/icws-2027/icws-cfp/",
     "checkedAt": "2026-12-21",
     "place": "Abu Dhabi, UAE",
     "eventStart": "2027-07-05",
@@ -1476,9 +1484,17 @@
     "evidence": [
      "5-9 July 2027, Abu Dhabi, United Arab Emirates",
      "Part of the 2027 IEEE World Congress on SERVICES",
-     "[Mar 03] Paper Submission Deadline (AoE)"
+     "Important Dates (AoE)",
+     "Submission Deadline: March 3, 2027",
+     "Acceptance Notification: May 10, 2027"
     ],
-    "rounds": []
+    "rounds": [
+     {
+      "deadline": "2027-03-03",
+      "tz": "AoE",
+      "noti": "2027-05-10"
+     }
+    ]
    },
    {
     "year": 2026,
