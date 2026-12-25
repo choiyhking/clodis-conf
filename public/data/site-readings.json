@@ -123,7 +123,7 @@
    {
     "year": 2027,
     "url": "https://www2027.thewebconf.org/important-dates/",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Dublin, Ireland",
     "eventStart": "2027-05-10",
     "eventEnd": "2027-05-14",
@@ -317,7 +317,7 @@
    {
     "year": 2028,
     "url": "https://2028.sigmod.org/calls/dates/",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Seoul, South Korea",
     "eventStart": "2028-06-17",
     "eventEnd": "2028-06-23",
@@ -363,7 +363,7 @@
    {
     "year": 2027,
     "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Huntington Beach, CA, USA",
     "eventStart": "2027-06-13",
     "eventEnd": "2027-06-18",
@@ -879,7 +879,7 @@
    {
     "year": 2027,
     "url": "https://www.vldb.org/2027/important-dates.html",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Athens, Greece",
     "eventStart": "2027-08-23",
     "eventEnd": "2027-08-27",
@@ -1068,7 +1068,7 @@
    {
     "year": 2028,
     "url": "https://www.vldb.org/2028/",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Marrakech, Morocco",
     "eventStart": "2028-08-28",
     "eventEnd": "2028-09-01",
@@ -1950,7 +1950,7 @@
    {
     "year": 2027,
     "url": "https://www.sosp.org/",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Vancouver, BC, Canada",
     "eventStart": "2027-11-30",
     "eventEnd": "2027-12-03",
@@ -1987,7 +1987,7 @@
    {
     "year": 2027,
     "url": "https://srds-conference.org/",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Neuchâtel, Switzerland",
     "eventStart": "2027-09-13",
     "eventEnd": "2027-09-17",
@@ -2027,7 +2027,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "evidence": [],
     "rounds": []
    },
@@ -3096,7 +3096,7 @@
    {
     "year": 2027,
     "url": "https://sensys.acm.org/2027/cfp.html",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Boulder, CO, USA",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
@@ -3133,7 +3133,7 @@
    {
     "year": 2027,
     "url": "https://wsdm-conference.org/2027/cffp.html",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Hong Kong",
     "eventStart": "2027-02-15",
     "eventEnd": "2027-02-19",
@@ -3160,7 +3160,7 @@
    {
     "year": 2027,
     "url": "",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "evidence": [],
     "rounds": []
    },
@@ -3706,7 +3706,7 @@
    {
     "year": 2027,
     "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Atlanta, GA, USA",
     "eventStart": "2027-06-07",
     "eventEnd": "2027-06-10",
@@ -3923,7 +3923,7 @@
    {
     "year": 2027,
     "url": "https://sigir2027.org/pages/submit-full.html",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "San Jose, CA, USA",
     "eventStart": "2027-07-19",
     "eventEnd": "2027-07-24",
@@ -3972,7 +3972,7 @@
    {
     "year": 2027,
     "url": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Denver, CO, USA",
     "eventStart": "2027-08-11",
     "eventEnd": "2027-08-13",
@@ -4233,7 +4233,7 @@
    {
     "year": 2027,
     "url": "https://secon2027.ieee-secon.org/",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Lisbon, Portugal",
     "eventStart": "2027-05-05",
     "eventEnd": "2027-05-07",
@@ -4509,7 +4509,7 @@
    {
     "year": 2027,
     "url": "https://conferences.sigcomm.org/sigcomm/2027/",
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-26",
     "place": "Bangkok, Thailand",
     "eventStart": "2027-08-08",
     "eventEnd": "2027-08-12",
