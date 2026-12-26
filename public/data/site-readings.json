@@ -204,17 +204,14 @@
     "eventStart": "2027-05-09",
     "eventEnd": "2027-05-14",
     "evidence": [
-     "ARR submission deadline Monday October 12, 2026",
-     "Commitment after meta-reviews Wednesday December 23, 2026",
-     "Notification of acceptance Wednesday February 10, 2027",
-     "All deadlines are 11.59 pm (anywhere on earth).",
-     "The 32nd International Conference on Computational Linguistics (COLING 2027) will take place in Macau, China, May 9-14 2027.",
      "ARR submission deadline (long & short papers): October 12, 2026",
      "Notification of acceptance: February 10, 2027",
+     "All deadlines are 11.59 pm UTC -12h (anywhere on earth).",
+     "The 32nd International Conference on Computational Linguistics (COLING 2027) will take place in Macau, China, May 9-14 2027.",
      "Virtual Conference (online presentations): May 6–7, 2027",
      "Main Conference (in-person only): May 9–14, 2027",
-     "Tutorials Sunday May 9, 2027",
-     "Workshops Thursday - Friday May 13–14, 2027"
+     "Tutorials\tSunday\tMay 9, 2027",
+     "Workshops\tThursday - Friday\tMay 13–14, 2027"
     ],
     "rounds": [
      {
@@ -4049,7 +4046,6 @@
     "eventStart": "2027-11-01",
     "eventEnd": "2027-11-05",
     "evidence": [
-     "CIKM 2027 will be held in Sydney, Australia",
      "ACM INTERNATIONAL CONFERENCE ON INFORMATION AND KNOWLEDGE MANAGEMENT 2027",
      "1–5 November 2027",
      "International Convention Centre Sydney, New South Wales"
