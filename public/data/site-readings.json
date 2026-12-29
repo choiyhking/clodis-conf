@@ -276,7 +276,7 @@
    {
     "year": 2027,
     "url": "https://www.ieee-security.org/TC/SP2027/cfpapers.html",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Montreal, QC, Canada",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
@@ -1674,7 +1674,7 @@
    {
     "year": 2027,
     "url": "https://sc27.supercomputing.org/program/papers/",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Denver, CO, USA",
     "eventStart": "2027-11-14",
     "eventEnd": "2027-11-19",
@@ -1733,7 +1733,7 @@
    {
     "year": 2027,
     "url": "https://raid2027.org",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Chicago, IL, USA",
     "evidence": [
      "The 30th symposium will be held in Chicago. More details will be announced here as they become available."
@@ -1767,7 +1767,7 @@
    {
     "year": 2027,
     "url": "https://acm-ieee-sec.org/2027/",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Durham, NC, USA",
     "eventStart": "2027-12-07",
     "eventEnd": "2027-12-10",
@@ -1844,7 +1844,7 @@
    {
     "year": 2027,
     "url": "https://2027.rtss.org/",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Naples, Italy",
     "eventStart": "2027-11-30",
     "eventEnd": "2027-12-03",
@@ -2055,7 +2055,7 @@
    {
     "year": 2027,
     "url": "https://www.sacmat.org/2027/call-for-papers.php",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Durham, UK",
     "eventStart": "2027-07-19",
     "eventEnd": "2027-07-21",
@@ -2993,7 +2993,7 @@
    {
     "year": 2027,
     "url": "https://ppopp27.sigplan.org/track/PPoPP-2027-papers",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Salt Lake City, UT, USA",
     "eventStart": "2027-03-20",
     "eventEnd": "2027-03-24",
@@ -3017,7 +3017,7 @@
    {
     "year": 2027,
     "url": "https://2027.rtas.org/cfp/",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Boulder, CO, USA",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
@@ -3041,7 +3041,7 @@
    {
     "year": 2027,
     "url": "https://www.sigapp.org/sac/sac2027/index.php",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Gwangju, South Korea",
     "eventStart": "2027-04-05",
     "eventEnd": "2027-04-09",
@@ -3064,7 +3064,7 @@
    {
     "year": 2027,
     "url": "https://conf.researchr.org/dates/saner-2027",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Richmond, VA, USA",
     "eventStart": "2027-03-09",
     "eventEnd": "2027-03-12",
@@ -3093,7 +3093,7 @@
    {
     "year": 2027,
     "url": "https://sensys.acm.org/2027/cfp.html",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Boulder, CO, USA",
     "eventStart": "2027-05-17",
     "eventEnd": "2027-05-20",
@@ -4229,7 +4229,7 @@
    {
     "year": 2027,
     "url": "https://secon2027.ieee-secon.org/",
-    "checkedAt": "2026-12-29",
+    "checkedAt": "2026-12-30",
     "place": "Lisbon, Portugal",
     "eventStart": "2027-05-05",
     "eventEnd": "2027-05-07",
